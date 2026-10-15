@@ -22,7 +22,7 @@ from urllib.parse import urljoin
 
 HERE = Path(__file__).resolve().parent
 LIST_URL = "https://hikeandfly.com/de-ch/pages/shared-routes"
-USER_AGENT = "para-launchsite-scraper/0.1 (personal research; polite, 1 request/s)"
+USER_AGENT = "para-oracle/0.1 (personal research; polite, 1 request/s)"
 
 # Page label -> output field; values ending in "_m" are parsed to metres.
 FIELDS = {

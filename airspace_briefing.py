@@ -44,7 +44,7 @@ from shapely.ops import nearest_points, transform
 
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "cache"
-UA = {"User-Agent": "para-launchsite-scraper/0.1 (airspace briefing)"}
+UA = {"User-Agent": "para-oracle/0.1 (airspace briefing)"}
 TZ = ZoneInfo("Europe/Zurich") if ZoneInfo else None
 
 SHV_API = "https://airspace.shv-fsvl.ch/api/v2/geojson/"
