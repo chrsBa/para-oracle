@@ -1,0 +1,4634 @@
+[
+  {
+    "source": "210928_Eggberge.pdf",
+    "fluggebiet": "Ruogig/Eggberge/Haldi",
+    "startplaetze": [
+      {
+        "name": "1 Ruogig 1870m",
+        "category": "GS",
+        "coordinates": "46.9060, 8.6906",
+        "access": "20-30 min ab Bergstation Luftseilbahn Bürglen-Ruogig. Unbedingt dem beschilderten Weg folgen. Nicht querfeldein gehen!",
+        "difficulty": "leicht",
+        "wind": "SW-W",
+        "hazards": "Viele Transportseile (Hinderniskarte beachten).",
+        "lat": 46.906,
+        "lon": 8.6906
+      },
+      {
+        "name": "2 Eggberge 1634m",
+        "category": "GS",
+        "coordinates": "46.9037, 8.6516",
+        "access": "15-20 min ab Bergstation Luftseilbahn Flüelen-Eggberge.",
+        "difficulty": "leicht",
+        "wind": "N-NW",
+        "hazards": "Richtung Rophaien einige Heuseile (Hinderniskarte beachten), Stromkabel und Seilbahn in der Westflanke der Eggberge.",
+        "lat": 46.9037,
+        "lon": 8.6516
+      },
+      {
+        "name": "3 Haldi 1100m",
+        "category": "GS",
+        "coordinates": "46.8623, 8.6731",
+        "access": "10 min ab Bergstation Luftseilbahn Schattdorf-Haldi.",
+        "difficulty": "leicht",
+        "wind": "SW",
+        "hazards": "Bei Abwind nicht starten. Seilbahn und einige Transportseile (Hinderniskarte beachten).",
+        "lat": 46.8623,
+        "lon": 8.6731
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Schattdorf 480m",
+        "category": "GS",
+        "coordinates": "46.8668, 8.6558",
+        "difficulty": "mittel",
+        "remarks": "Im Sommer starker Talwind! Leerotoren hinter Häusern und Baumreihe!",
+        "lat": 46.8668,
+        "lon": 8.6558
+      },
+      {
+        "name": "B Altdorf 437m",
+        "category": "GS",
+        "coordinates": "46.8878, 8.6310",
+        "difficulty": "einfach",
+        "remarks": "Im Sommer starker Talwind! Faltplatz beim Stall.",
+        "lat": 46.8878,
+        "lon": 8.631
+      },
+      {
+        "name": "C Bürglen 686m",
+        "category": "GS",
+        "coordinates": "46.8753, 8.6790",
+        "difficulty": "mittel",
+        "remarks": "Zufahrt zum Landeplatz mit Fahrzeugen ist nicht gestattet. Das Landen ist nur bei gemähter Wiese erlaubt!",
+        "lat": 46.8753,
+        "lon": 8.679
+      }
+    ]
+  },
+  {
+    "source": "26_Gstaad_Web.pdf",
+    "fluggebiet": "Saanenland",
+    "startplaetze": [
+      {
+        "name": "1 Wispile Ost, 1930 m",
+        "coordinates": "46.4370, 7.2935",
+        "wind": "SO-NO",
+        "difficulty": "Leicht",
+        "remarks": "",
+        "lat": 46.437,
+        "lon": 7.2935
+      },
+      {
+        "name": "2 Wispile West, 1900 m",
+        "coordinates": "46.4399, 7.2922",
+        "wind": "SW-NW",
+        "difficulty": "",
+        "remarks": "Vorsicht Waldschneise",
+        "lat": 46.4399,
+        "lon": 7.2922
+      },
+      {
+        "name": "3 Wispile Nord, 1810 m",
+        "coordinates": "46.4430, 7.2936",
+        "wind": "NW-N",
+        "difficulty": "",
+        "remarks": "Vorsicht Waldschneise",
+        "lat": 46.443,
+        "lon": 7.2936
+      },
+      {
+        "name": "4 Horneggli, 1790 m",
+        "coordinates": "46.4879, 7.3100",
+        "wind": "SW-NW",
+        "difficulty": "Leicht",
+        "remarks": "beim Flugplatz anmelden",
+        "lat": 46.4879,
+        "lon": 7.31
+      },
+      {
+        "name": "5 Wasserngrat, 1870 m",
+        "coordinates": "46.4592, 7.3242",
+        "wind": "NW-NO",
+        "difficulty": "Leicht",
+        "remarks": "",
+        "lat": 46.4592,
+        "lon": 7.3242
+      },
+      {
+        "name": "6 Rodomont Devant, 1780 m",
+        "coordinates": "46.5065, 7.2192",
+        "wind": "S-NW",
+        "difficulty": "",
+        "remarks": "",
+        "lat": 46.5065,
+        "lon": 7.2192
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Gstaad Rütti, 1050 m",
+        "coordinates": "46.4616, 7.2832",
+        "difficulty": "Mittel",
+        "lat": 46.4616,
+        "lon": 7.2832
+      },
+      {
+        "name": "B Schönried Rellerli, 1250 m",
+        "coordinates": "46.5054, 7.2887",
+        "difficulty": "Mittel",
+        "lat": 46.5054,
+        "lon": 7.2887
+      },
+      {
+        "name": "C Schönried Horneggli, 1230 m",
+        "coordinates": "46.5052, 7.2952",
+        "difficulty": "Leicht",
+        "lat": 46.5052,
+        "lon": 7.2952
+      },
+      {
+        "name": "D Rougemont, 950 m",
+        "coordinates": "46.4873, 7.2087",
+        "difficulty": "Leicht",
+        "lat": 46.4873,
+        "lon": 7.2087
+      }
+    ]
+  },
+  {
+    "source": "26_Schaenis.pdf",
+    "fluggebiet": "Schänis",
+    "startplaetze": [
+      {
+        "name": "1 Hüsliberg, 1012 m",
+        "coordinates": "47.1897, 9.0747",
+        "category": "Gleitschirm/Delta",
+        "wind": "S–W",
+        "difficulty": "Leicht",
+        "access": "Mit Shuttlebus ab Landeplatz Rufi. Privatfahrten sind möglichst zu unterlassen. Bitte das Hüsliberg-Taxi benutzen.",
+        "active": "Ganzjährig bis auf je 3 Wochen Weidezeit im Juni und September, sowie Karfreitag, Ostersonntag und Pfingstsonntag.",
+        "remarks": "",
+        "lat": 47.1897,
+        "lon": 9.0747
+      },
+      {
+        "name": "2 Bogmen, 1432 m",
+        "coordinates": "47.1863, 9.0942",
+        "category": "Gleitschirm",
+        "wind": "S–W",
+        "difficulty": "Leicht",
+        "access": "Zu Fuss ab Landeplatz Rufi oder mit Shuttlebus bis Startplatz Hüsliberg und ab dort zu Fuss.",
+        "active": "Startverbot zwischen 15. März und 1. Juli (Brut- und Setzzeit).",
+        "remarks": "Starten ist nur im definierten Bereich erlaubt (siehe Detailansicht).",
+        "lat": 47.1863,
+        "lon": 9.0942
+      },
+      {
+        "name": "3 Hirzli, 1622 m",
+        "coordinates": "47.1341, 9.0072",
+        "category": "Gleitschirm",
+        "wind": "W–N",
+        "difficulty": "Mittel",
+        "access": "Seilbahn Niederurnen – Stöckberg, dann zu Fuss.",
+        "active": "Startverbot zwischen 21. Dezember und 30. Juni (Wildruhezone).",
+        "remarks": "",
+        "lat": 47.1341,
+        "lon": 9.0072
+      },
+      {
+        "name": "4 Altwis, 1055 m",
+        "coordinates": "47.2107, 9.0679",
+        "category": "Gleitschirm",
+        "wind": "W–N",
+        "difficulty": "Leicht",
+        "access": "Zu Fuss.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 47.2107,
+        "lon": 9.0679
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Rufi, 428 m",
+        "coordinates": "47.1834, 9.0472",
+        "category": "Gleitschirm/Delta",
+        "landing_pattern": "In der Regel Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Mit dem Bus nach Rufi Zentrum oder Parkplatz direkt beim Landeplatz.",
+        "active": "Ganzjährig, ausser Karfreitag, Ostersonntag und Pfingstsonntag.",
+        "remarks": "Strasse westlich des LP nicht überfliegen. Der Betrieb des Segelflugplatzes Schänis darf nicht gestört werden.",
+        "lat": 47.1834,
+        "lon": 9.0472
+      }
+    ]
+  },
+  {
+    "source": "Adelboden_A4.pdf",
+    "fluggebiet": "Adelboden",
+    "startplaetze": [
+      {
+        "name": "1. Startplatz Schwandfeldspitz",
+        "coordinates": "46°29‘51,00“N/7°32‘22,92“E",
+        "access": "Seilbahn ab Adelboden",
+        "difficulty": "Einfach",
+        "wind": "Ost oder West",
+        "remarks": "",
+        "active": "Ganzjährig",
+        "lat": 46.4975,
+        "lon": 7.5397
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A. Landeplatz Oey",
+        "coordinates": "46°29‘20,40“N/7°33‘44,28“E",
+        "access": "Zufahrt mit Auto",
+        "difficulty": "Einfach/Schwer",
+        "wind": "",
+        "remarks": "Im Winter einfach Im Sommer wegen starkem Talwind turbulent und schwer.",
+        "active": "Ganzjährig",
+        "lat": 46.489,
+        "lon": 7.5623
+      },
+      {
+        "name": "B. Landeplatz Boden",
+        "coordinates": "46°28‘48,00“N/7°33‘35,64“E",
+        "access": "Zufahrt mit Auto",
+        "difficulty": "Einfach",
+        "wind": "",
+        "remarks": "Winterlandeplatz neben der Langlaufloipe. Sommerlandeplatz auf der rechten Seite der Strasse beim Windsack auf der Scheune.",
+        "active": "Ganzjährig",
+        "lat": 46.48,
+        "lon": 7.5599
+      }
+    ]
+  },
+  {
+    "source": "Amden_A4.pdf",
+    "fluggebiet": "Amden",
+    "startplaetze": [
+      {
+        "name": "Durschlegi",
+        "category": "Delta und Gleitschirm",
+        "coordinates": "47°8‘46“N, 9°7‘6“E (WGS84), 1100 m.ü.M.",
+        "access": "An Sonn und Feiertagen: Flugtaxi (Info 055 615 15 04). An Wochentagen mit dem Auto. Wenn möglich Sammeltransport bis Sendeturm. Alternativ mit Postauto bis Amden, dann 40min Fussmarsch.",
+        "difficulty": "Mittel",
+        "wind": "Ost bis Südwest. Keinesfalls bei Nordwest bis Westwind (Leethermik mit Rotoren)",
+        "remarks": "Am Wochenende dürfen keine Autos am Startplatz parkiert werden. Der Kehrplatz beim Sendeturm ist freizuhalten. An Sonn und Feiertagen Fahrverbot von 13:00-17:00.",
+        "active": "Ganzjährig. Im Winter langer Fussmarsch",
+        "lat": 47.146111,
+        "lon": 9.118333
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "Gäsi",
+        "category": "Delta und Gleitschirm",
+        "coordinates": "47°7‘24“N 9°6‘2“E (WGS84), 424 m.ü.M.",
+        "access": "Kurzer Fussweg ab Parkplatz bei der Schweinemästerei. Bitte Autos nur dort parkieren.",
+        "difficulty": "Leicht. Bei starkem Talwind oft turbulent.",
+        "wind": "-",
+        "remarks": "Links und rechts der Strasse Richtung Gäsi. Jeweils die kürzer gemähte Wiese benutzen. Keine Landungen auf dem Modellflugplatz. Zusammenlegen nur auf dem Kiesplatz.",
+        "active": "Ganzjährig",
+        "lat": 47.123333,
+        "lon": 9.100556
+      }
+    ]
+  },
+  {
+    "source": "Andermatt_2021.pdf",
+    "fluggebiet": "Andermatt",
+    "startplaetze": [
+      {
+        "name": "1 Gemsstock Ost 2900m",
+        "coordinates": "46.6041, 8.6113",
+        "access": "5 Min ab Bergstation Luftseilbahn",
+        "difficulty": "Mittel - Schwer",
+        "wind": "Nord",
+        "remarks": "Anspruchsvoll, insbesondere bei östlichen Windrichtungen!",
+        "active": "Winter",
+        "lat": 46.6041,
+        "lon": 8.6113
+      },
+      {
+        "name": "2 Gemsstock West 2875m",
+        "coordinates": "46.6020, 8.6101",
+        "access": "5 Min ab Bergstation Luftseilbahn",
+        "difficulty": "Mittel",
+        "wind": "West",
+        "remarks": "Nicht auf der Piste starten",
+        "active": "Winter",
+        "lat": 46.602,
+        "lon": 8.6101
+      },
+      {
+        "name": "3 Gurschenalp 2280m",
+        "coordinates": "46.6194, 8.5957",
+        "access": "10 Min. ab Mittelstation Luftseilbahn bei Starthaus Skirennen",
+        "difficulty": "Mittel",
+        "wind": "Nord",
+        "remarks": "",
+        "active": "Bei Seilbahnbetrieb",
+        "lat": 46.6194,
+        "lon": 8.5957
+      },
+      {
+        "name": "4 Nätschen 2080m",
+        "coordinates": "46.6480, 8.6103",
+        "access": "30 Min. ab Bahnhof Nätschen",
+        "difficulty": "Leicht",
+        "wind": "Süd-West",
+        "remarks": "",
+        "active": "Ganzjährig",
+        "lat": 46.648,
+        "lon": 8.6103
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A. Andermatt 1434m",
+        "coordinates": "46.6312, 8.5907",
+        "access": "Parkplatz Luftseilbahn",
+        "difficulty": "Mittel",
+        "remarks": "Achtung Tragseil Luftseilbahn! Im Sommer teilweise turbulent.",
+        "active": "Ganzjährig",
+        "lat": 46.6312,
+        "lon": 8.5907
+      }
+    ]
+  },
+  {
+    "source": "Balsthal.pdf",
+    "fluggebiet": "Balsthal",
+    "startplaetze": [
+      {
+        "name": "1 Chutz",
+        "coordinates": "47.2876, 7.6710",
+        "access": "Vom Parkplatz Schwängimatt zu Fuss ca. 15 Minuten. (Normalerweise DC- Falk Bus benützen!)",
+        "difficulty": "Sehr schwierig",
+        "wind": "Süd, Südwest",
+        "remarks": "Klippenstart, sehr anspruchsvoll nur bei S-SW Wind! Delta und Gleitschirm",
+        "active": "Ganzjährig",
+        "Kosten": "Nichtmitglieder des DC-Falk, Startgebühr: 2.-. Kasse Schwängimatt",
+        "lat": 47.2876,
+        "lon": 7.671
+      },
+      {
+        "name": "2 Schwängimatt oben",
+        "coordinates": "47.2890, 7.6744",
+        "access": "Beim Parkplatz parkieren, zu Fuss auf die Erhöhung neben dem Skilift ca. 5 Minuten. (Normalerweise DC- Falk Bus benützen!)",
+        "difficulty": "Einfach",
+        "wind": "Nord, Nordost",
+        "remarks": "Steile Wiese, man fliegt zwischen dem Skilift und den Bäumen durch. Es ist relativ weit bis zur Waldkante. Wenn reingelandet werden muss, möglichst wenig Landschaden verursachen. Zusammenpacken nur auf abgemähter Wiese oder dem Weg. Delta und Gleitschirm",
+        "active": "Ganzjährig",
+        "Kosten": "Nichtmitglieder des DC-Falk, Startgebühr: 2.-",
+        "lat": 47.289,
+        "lon": 7.6744
+      },
+      {
+        "name": "3 Schwängimatt unten",
+        "coordinates": "47.2911, 7.6778",
+        "access": "Beim Windsack parkieren, Startplatz ist die Erhöhung gleich neben dem Windsack. (normalerweise DC- Falk Bus benützen!)",
+        "difficulty": "Einfach",
+        "wind": "Nordwest, Nordost",
+        "remarks": "Flache Wiese, es ist nicht garantiert, dass man über die Bäume kommt. Wenn reingelandet werden muss, möglichst wenig Landschaden verursachen. Zusammenpacken nur auf abgemähter Wiese oder dem Weg. Delta und Gleitschirm",
+        "active": "Ganzjährig",
+        "Kosten": "Nichtmitglieder des DC-Falk, Startgebühr: 2.-",
+        "lat": 47.2911,
+        "lon": 7.6778
+      },
+      {
+        "name": "4 Tannmatt",
+        "coordinates": "47.3097, 7.5659",
+        "access": "Zum Abladen ist es gestattet bis zum Startplatz zu fahren, danach zurückfahren und den Bauern (Obere Tannmatt) fragen, wo parkiert werden kann. (Normalerweise DC- Falk Bus benützen! Im Sommer fährt ein Postauto.)",
+        "difficulty": "Mittel",
+        "wind": "Süd, Südost",
+        "remarks": "Flache Wiese. Delta und Gleitschirm",
+        "active": "Ganzjährig, vom letzten Sonntag im März bis zum letzten Sonntag im Oktober muss beim Bauern geklärt werden, wo gestartet werden kann (Rinder).",
+        "Kosten": "",
+        "lat": 47.3097,
+        "lon": 7.5659
+      },
+      {
+        "name": "5 Sonnenberg",
+        "coordinates": "47.3247, 7.6034",
+        "access": "Parkieren vorne auf dem Parkplatz Brunnersberg, danach zu Fuss ca. 30 Minuten. (Normalerweise DC- Falk Bus benützen!)",
+        "difficulty": "Einfach",
+        "wind": "Südwest, Südost",
+        "remarks": "Flache Wiese, es ist nicht garantiert, dass man über die Bäume kommt, reinlanden ist einfach. Delta und Gleitschirm",
+        "active": "Nur zwischen dem letzten Sonntag im Oktober und dem letzten Sonntag im März.",
+        "Kosten": "",
+        "lat": 47.3247,
+        "lon": 7.6034
+      },
+      {
+        "name": "6 Oberi Wängi",
+        "coordinates": "47.3258, 7.6270",
+        "access": "Rote Route benutzen. Nicht vor dem Restaurant parkieren. (Normalerweise DC-Falk Bus benützen!)",
+        "difficulty": "Einfach",
+        "wind": "Südwest, Südost",
+        "remarks": "Flache bis steile Wiese. Delta und Gleitschirm",
+        "active": "Ganzjährig",
+        "Kosten": "Nichtmitglieder des DC-Falk, Startgebühr: 2.-",
+        "lat": 47.3258,
+        "lon": 7.627
+      },
+      {
+        "name": "7 Laupersdörfer Stierenberg",
+        "coordinates": "47.3318, 7.6449",
+        "access": "DC-Falk Bus benützen! Im Sommer fährt ein Postauto.",
+        "difficulty": "Mittel",
+        "wind": "Südwest, Süd",
+        "remarks": "Steile Wiese, man fliegt zwischen den Bäumen raus. Delta und Gleitschirm",
+        "active": "Ganzjährig",
+        "Kosten": "Nichtmitglieder des DC-Falk, Startgebühr: 2.-, Kasse am Landeplatz Schwängimatt",
+        "lat": 47.3318,
+        "lon": 7.6449
+      },
+      {
+        "name": "8 Walenmatt (nicht auf der Karte)",
+        "coordinates": "47.2847, 7.4861",
+        "access": "Nur mit Clubbus oder via Malsenberg (siehe Homepage DC-Falk). Zu Fuss ab Malsenberg ca. 30 Minuten.",
+        "difficulty": "Mittel",
+        "wind": "West, Nord",
+        "remarks": "Steile Wiese, man startet in einer Baumschneise. Delta und Gleitschirm",
+        "active": "Ganzjährig",
+        "Kosten": "",
+        "lat": 47.2847,
+        "lon": 7.4861
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Schwängimatt",
+        "coordinates": "47.3091, 7.6686",
+        "restrictions": "Landeplatz liegt leicht schräg am Hang.",
+        "difficulty": "Einfach",
+        "active": "Ganzjährig",
+        "Kosten": "Nichtmitglieder des DC-Falk, Landegebühr: 2.-",
+        "lat": 47.3091,
+        "lon": 7.6686
+      },
+      {
+        "name": "B Matzendorf",
+        "coordinates": "47.3060, 7.6358",
+        "restrictions": "Landeplatz wird mit einem kleinen Windsack durch den Bauern markiert.",
+        "difficulty": "Einfach",
+        "active": "Ganzjährig",
+        "Kosten": "Nichtmitglieder des DC-Falk, Landegebühr: 2.-",
+        "lat": 47.306,
+        "lon": 7.6358
+      },
+      {
+        "name": "C Herbetswil",
+        "coordinates": "47.2911, 7.5793",
+        "restrictions": "Position des Landeplatzes kann ändern, Talwind stärker als im restlichen Tal",
+        "difficulty": "Einfach",
+        "active": "Ganzjährig",
+        "Kosten": "",
+        "lat": 47.2911,
+        "lon": 7.5793
+      },
+      {
+        "name": "D Niederbipp",
+        "coordinates": "47.2753, 7.6953",
+        "restrictions": "Abgemähte Wiese in der Nähe des Windsackes benutzen, möglichst wenig Landschaden verursachen.",
+        "difficulty": "Einfach",
+        "active": "Ganzjährig",
+        "Kosten": "Nichtmitglieder des DC-Falk, Landegebühr: 2.-",
+        "lat": 47.2753,
+        "lon": 7.6953
+      },
+      {
+        "name": "E Corcelles (nicht auf der Karte)",
+        "coordinates": "47.2883, 7.4603",
+        "restrictions": "Abgemähte Wiese benutzen, kein Windsack vorhanden.",
+        "difficulty": "Einfach",
+        "active": "Ganzjährig",
+        "Kosten": "",
+        "lat": 47.2883,
+        "lon": 7.4603
+      }
+    ]
+  },
+  {
+    "source": "Boezingenberg_2020.pdf",
+    "fluggebiet": "Site de vol Bözingenberg",
+    "startplaetze": [
+      {
+        "name": "1. West",
+        "coordinates": "47.170201 N, 7.277090 E; 2 587 749 / 1 224 376",
+        "access": "Mit Auto letzte Strasse vor Restaurant links. En voiture dernière rue à gauche avant restaurant.",
+        "difficulty": "Einfach Facile",
+        "wind": "Süd-Ost bis Süd-West Sud-est à sud-ouest",
+        "remarks": "Elektrischer Weidezaun unterhalb Startplatz beachten und wenn nötig instand stellen. Falls dies nicht möglich ist, bitte Pächter informieren. 078 861 22 71 Attention à la clôture électrique au-dessous du décollage et remettre en fonction si nécessaire. Si cela n‘est pas possible, veuillez svp. informer le locateur. 078 861 22 71",
+        "lat": 47.170201,
+        "lon": 7.27709
+      },
+      {
+        "name": "2. Ost",
+        "coordinates": "47.17468 N, 7.29398 E; 2 589 036 / 1 224 867",
+        "access": "Mit Auto bis Restaurant (Bözingenbergstrasse 123). Dem Wanderweg Richtung Pieterlen/Lengnau folgen. En voiture jusqu‘au restaurant (Bözingenbergstrasse 123). Suivez le sentier de promenade direction Pieterlen / Lengnau.",
+        "difficulty": "Einfach Facile",
+        "wind": "Ost bis Süd Est à sud",
+        "remarks": "Bei West und Nord Wind nicht geeignet. Déconseillé en cas de vent de direction d’ouest ou de nord. Das Tor muss nach betreten des Startplatzes zwingend wieder geschlossen werden. La porte doit être refermée après l‘entrée dans la zone de décollage.",
+        "lat": 47.17468,
+        "lon": 7.29398
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Bözingenmoos",
+        "coordinates": "47.16401 N, 7.30034 E ; 2 589 515 / 1 223 681",
+        "access": "Parkplatz benutzen. Utilisier les parking.",
+        "difficulty": "Einfach Facile",
+        "lat": 47.16401,
+        "lon": 7.30034
+      }
+    ]
+  },
+  {
+    "source": "Braunwald.pdf",
+    "fluggebiet": "Braunwald",
+    "startplaetze": [
+      {
+        "name": "1 Gumengrat, 2064 m",
+        "coordinates": "46.9600, 8.9867",
+        "category": "Gleitschirm",
+        "wind": "SO–SW",
+        "difficulty": "Leicht",
+        "access": "Mit der Standseilbahn und der Kombibahn Gumen, dann Aufstieg zum Gumengrat. Marschzeit auf gutem Wanderweg ca. 30 min.",
+        "active": "Ganzjährig",
+        "remarks": "Maximal zwei bis drei Starts gleichzeitig. Der Startplatz liegt in einer sensiblen Alpweide. Um Landschäden zu vermeiden nur innerhalb des markierten Bereichs starten (insbesondere wenn schneefrei). Startvorbereitungen oberhalb dieses Platzes möglich. Es danken die Alpkorporation Braunwald und der Gleitschirmklub Glarnerland für die Rücksichtnahme und die Zusammenarbeit.",
+        "lat": 46.96,
+        "lon": 8.9867
+      },
+      {
+        "name": "2 Kiosk, 1242 m",
+        "coordinates": "46.9385, 8.9980",
+        "category": "Gleitschirm",
+        "wind": "SO–SW",
+        "difficulty": "Leicht",
+        "access": "Mit der Standseilbahn ab Linthal nach Braunwald. Startplatz bei der Bergstation. Bitte Weg unmittelbar nach dem Kiosk benutzen.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.9385,
+        "lon": 8.998
+      },
+      {
+        "name": "3 Gumen Winter, 1875 m",
+        "coordinates": "46.9551, 8.9843",
+        "category": "Gleitschirm",
+        "wind": "SO–SW",
+        "difficulty": "Leicht",
+        "access": "Mit der Standseilbahn und der Kombibahn Gumen, dann kurzer Abstieg zum Startplatz unterhalb der Bergstation.",
+        "active": "Winter",
+        "remarks": "Starten ist nur im abgesperrten Bereich erlaubt, wenn der Windsack vor Ort ist.",
+        "lat": 46.9551,
+        "lon": 8.9843
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Rüti, 630 m",
+        "coordinates": "46.9311, 9.0065",
+        "category": "Gleitschirm/Delta",
+        "landing_pattern": "Talwind: Rechtsvolte. Bergwind: Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Ab Linthal ca. 10 min entlang der Linth talauswärts.",
+        "active": "Ganzjährig",
+        "remarks": "Kein Picknick, keine Aufziehübungen während der Vegetationszeit. Im Winter die Langlaufloipen schonen.",
+        "lat": 46.9311,
+        "lon": 9.0065
+      }
+    ]
+  },
+  {
+    "source": "Brig.pdf",
+    "fluggebiet": "Brig",
+    "startplaetze": [
+      {
+        "name": "1 Riederalp Mitte, 1907 m",
+        "coordinates": "46.3773, 8.0304",
+        "category": "Gleitschirm",
+        "wind": "SW-S-O",
+        "difficulty": "Leicht",
+        "access": "www.aletscharena.ch",
+        "active": "Ganzjährig",
+        "lat": 46.3773,
+        "lon": 8.0304
+      },
+      {
+        "name": "2 Belalp, 2088 m",
+        "coordinates": "46.3718, 7.9750",
+        "category": "Gleitschirm",
+        "wind": "SO-O",
+        "difficulty": "Schwer",
+        "access": "www.belalp.ch",
+        "active": "Ganzjährig",
+        "lat": 46.3718,
+        "lon": 7.975
+      },
+      {
+        "name": "3 Hohbiel, 2658 m",
+        "coordinates": "46.3967, 7.9769",
+        "category": "Gleitschirm",
+        "wind": "SW-S-SO",
+        "difficulty": "Leicht",
+        "access": "www.belalp.ch",
+        "active": "Winter",
+        "lat": 46.3967,
+        "lon": 7.9769
+      },
+      {
+        "name": "4 Hohstock, 3080 m",
+        "coordinates": "46.4047, 7.9641",
+        "category": "Gleitschirm",
+        "wind": "S-O-NO",
+        "difficulty": "Mittel",
+        "access": "www.belalp.ch",
+        "active": "Winter",
+        "lat": 46.4047,
+        "lon": 7.9641
+      },
+      {
+        "name": "5 Rosswald S, 1792 m",
+        "coordinates": "46.3024, 8.0374",
+        "category": "Gleitschirm",
+        "wind": "S-SO",
+        "difficulty": "Mittel",
+        "access": "www.rosswald-bahnen.ch",
+        "active": "Frühling bis Herbst",
+        "lat": 46.3024,
+        "lon": 8.0374
+      },
+      {
+        "name": "6 Rosswald NW, 1750 m",
+        "coordinates": "46.3029, 8.0358",
+        "category": "Gleitschirm",
+        "wind": "NW",
+        "difficulty": "Mittel",
+        "access": "www.rosswald-bahnen.ch",
+        "active": "Frühling bis Herbst",
+        "lat": 46.3029,
+        "lon": 8.0358
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Bitsch, 699 m",
+        "coordinates": "46.3341, 8.0166",
+        "category": "Gleitschrim",
+        "landing_pattern": "Linksvolte bei Bergwind, Rechtsvolte bei Talwind.",
+        "difficulty": "Leicht",
+        "access": "Über Fussgängerbrücke zum Bahnhof Bitsch. Nur sehr begrenzt Parkplätze vorhanden.",
+        "active": "Ganzjährig",
+        "remarks": "Bitsch: Landen auf der oberen westlichen Hälfte der Wiese und zusammenpacken am Zaun westlich. Im Sommerhalbjahr ist am Nachmittag mit starkem und turbulentem Talwind zu rechnen. «Achtung!» bei Süd- sowie Nordföhn ist mit starken Turbulenzen sowie Windscherungen in allen Höhenlagen zu rechnen. Das Groundhandling auf den Landeplätzen ist untersagt.",
+        "lat": 46.3341,
+        "lon": 8.0166
+      },
+      {
+        "name": "B Baltschieder, 642 m",
+        "coordinates": "46.3066, 7.8583",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Bushaltestelle Baltschieder, Hofmatte.",
+        "active": "Ganzjährig",
+        "remarks": "Bitsch: Landen auf der oberen westlichen Hälfte der Wiese und zusammenpacken am Zaun westlich. «Achtung!» bei Süd- sowie Nordföhn ist mit starken Turbulenzen sowie Windscherungen in allen Höhenlagen zu rechnen.",
+        "lat": 46.3066,
+        "lon": 7.8583
+      }
+    ]
+  },
+  {
+    "source": "Chaeserrugg.pdf",
+    "fluggebiet": "Chäserrugg",
+    "startplaetze": [
+      {
+        "name": "1 West, 2300 m",
+        "coordinates": "47.1536, 9.3043",
+        "category": "Gleitschirm",
+        "wind": "W",
+        "difficulty": "Mittel",
+        "access": "Im Winter Absturz- und Abrutschgefahr im Schnee beachten.",
+        "active": "Ganzjährig",
+        "remarks": "Bei Thermikablösungen können an der Südwestkante thermische Rotoren entstehen. (Windpfeil von Messtation beachten) Das Fluggebiet liegt unter der LSR3 (max. 3050 m/Meer wenn aktiv) und gegenüber der LSR14 Säntis. Bitte vor dem Flug das DABS konsultieren!",
+        "lat": 47.1536,
+        "lon": 9.3043
+      },
+      {
+        "name": "2 Nordwest, 2295 m",
+        "coordinates": "47.1541, 9.3043",
+        "category": "Gleitschirm",
+        "wind": "NW",
+        "difficulty": "Mittel",
+        "access": "Im Winter Absturz- und Abrutschgefahr im Schnee beachten.",
+        "active": "Ganzjährig",
+        "remarks": "Das Fluggebiet liegt unter der LSR3 (max. 3050 m/Meer wenn aktiv) und gegenüber der LSR14 Säntis. Bitte vor dem Flug das DABS konsultieren!",
+        "lat": 47.1541,
+        "lon": 9.3043
+      },
+      {
+        "name": "3 Süd, 2296 m",
+        "coordinates": "47.1542, 9.3082",
+        "category": "Gleitschirm",
+        "wind": "SO, S, SW",
+        "difficulty": "Schwer",
+        "access": "Im Winter Absturz- und Abrutschgefahr im Schnee beachten.",
+        "active": "Ganzjährig",
+        "remarks": "Kurze Startstrecke Das Fluggebiet liegt unter der LSR3 (max. 3050 m/Meer wenn aktiv) und gegenüber der LSR14 Säntis. Bitte vor dem Flug das DABS konsultieren!",
+        "lat": 47.1542,
+        "lon": 9.3082
+      },
+      {
+        "name": "4 & 5 Ost, 2250 m Winter & 2235 m Sommer",
+        "coordinates": "4 Winter: 47.1549, 9.3140 5 Sommer: 47.1562, 9.3149",
+        "category": "Gleitschirm",
+        "wind": "NO–O",
+        "difficulty": "Schwer",
+        "access": "",
+        "active": "Ganzjährig",
+        "remarks": "Der Startplatz für den Sommer befindet sich unterhalb des Skilift Masten 16, an der Abzweigung des Wanderwegs in Richtung Gamserrugg. Das Fluggebiet liegt unter der LSR3 (max. 3050 m/Meer wenn aktiv) und gegenüber der LSR14 Säntis. Bitte vor dem Flug das DABS konsultieren!",
+        "lat": 47.1549,
+        "lon": 9.314
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Landeplatz Unterwasser, 904 m",
+        "coordinates": "47.1953, 9.3050",
+        "category": "Gleitschirm",
+        "difficulty": "Mittel",
+        "active": "Ganzjährig",
+        "remarks": "Talwind und Konvergenzen beachten, es hat im Dorf viele Fahnen!",
+        "lat": 47.1953,
+        "lon": 9.305
+      }
+    ]
+  },
+  {
+    "source": "ChaumontNord.pdf",
+    "fluggebiet": "Chaumont nord",
+    "startplaetze": [
+      {
+        "name": "1 Chaumont, 1140 m",
+        "coordinates": "47.0534, 6.9780",
+        "category": "Parapente",
+        "wind": "NO",
+        "difficulty": "Volte à droite Difficile Interdiction par vents du sud-ouest",
+        "access": "de rouler Voiture",
+        "active": "Toute l’année",
+        "remarks": "Dangereux par vent nul ou vent travers Attention! Zone de pliage",
+        "lat": 47.0534,
+        "lon": 6.978
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Savagnier, 822 m vents de",
+        "coordinates": "la forêt. 47.0553, 6.9710 AA",
+        "category": "Parapente",
+        "landing_pattern": "Volte à gauche Volte à gauche par vents du nord-est (flèche bleu) par vents du nord-est Volte à droite par vents du sud-ouest (flèche jaune)",
+        "difficulty": "Difficile",
+        "access": "Voiture",
+        "active": "Toute l’année",
+        "lat": 47.0553,
+        "lon": 6.971
+      }
+    ]
+  },
+  {
+    "source": "Cimetta.pdf",
+    "fluggebiet": "Cimetta",
+    "startplaetze": [
+      {
+        "name": "1 Cimetta",
+        "category": "Parapendio; Gleitschirm",
+        "coordinates": "46°12‘00.0“N, 8°47‘16.2“E, 1620m",
+        "access": "Funicolare, funivia e seggiovia; Luftseilbahn und Sessellift",
+        "difficulty": "Facile; Einfach",
+        "wind": "Sud a sud sud-est; Süd bis Südsüdost",
+        "remarks": "Mantenere le distanze dagli impianti di risalita; Sicherheitsabstand zur Bergbahn einhalten",
+        "active": "Vedi orari degli impianti di risalita; Siehe Fahrplan der Bergbahnen",
+        "lat": 46.2,
+        "lon": 8.787833
+      },
+      {
+        "name": "2 Cimino",
+        "category": "Parapendio + Deltaplano; Gleitschirm + Delta",
+        "coordinates": "46°12‘02.5“N, 8°47‘28.4“E, 1660m",
+        "access": "Funicolare, funivia e seggiovia; Luftseilbahn und Sessellift",
+        "difficulty": "Facile-medio; Einfach-mittel",
+        "wind": "Sud-ovest a sud sud-ovest; Südwest bis Südsüdwest",
+        "remarks": "Pendio ripido; Steiler Hang",
+        "active": "Vedi orari degli impianti di risalita; Siehe Fahrplan der Bergbahnen",
+        "lat": 46.200694,
+        "lon": 8.791222
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Ascona",
+        "category": "Parapendio + Deltaplano; Gleitschirm + Delta",
+        "coordinates": "46°09‘17.0“N, 8°46‘58.2“E, 200m",
+        "access": "Auto o mezzi pubblici (bus); Auto oder öffentliche Verkehrsmittel (Bus)",
+        "difficulty": "Facile; Einfach",
+        "remarks": "Attenzione alle turbolenze con vento da sud-ovest causate da piante e case! Achtung: bei Südwestwind gibt es Turbulenzen durch Bäume und Häusern!",
+        "active": "Tutto l‘anno; Ganzjährig",
+        "lat": 46.154722,
+        "lon": 8.782833
+      },
+      {
+        "name": "B Locarno",
+        "category": "Parapendio; Gleitschirm",
+        "coordinates": "46°09‘12.5“N, 8°48‘13.1“E, 195m",
+        "access": "Auto o mezzi pubblici (bus); Auto oder öffentliche Verkehrsmittel (Bus)",
+        "difficulty": "Facile; Einfach",
+        "remarks": "Atterraggio in spiaggia: attenzione al livello del lago! Strandlandung: Achtung auf den Wasserstand!",
+        "active": "Chiuso in inverno; Im Winter geschlossen",
+        "lat": 46.153472,
+        "lon": 8.803639
+      }
+    ]
+  },
+  {
+    "source": "Disentis.pdf",
+    "fluggebiet": "Disentis/Mustér",
+    "startplaetze": [
+      {
+        "name": "1.1 Gendusas unten (Sommer)",
+        "coordinates": "46.7063, 8.7988",
+        "wind": "SO",
+        "difficulty": "mittel",
+        "altitude": "2155m",
+        "remarks": "Von Disentis mit der Luftseilbahn nach Caischavedra und dann mit dem Sessellift bis Gendusas. Der Sesselbahn entlang 100m zurück bis zum Windsack, dort befindet sich der Startplatz. Im Sommer ist die Sesselbahn nur nach Rücksprache mit den Bergbahnen Disentis in Betrieb (www.disentis3000.ch/reservation).",
+        "lat": 46.7063,
+        "lon": 8.7988
+      },
+      {
+        "name": "1.2 Gendusas oben (Sommer)",
+        "coordinates": "46.7077, 8.8002",
+        "wind": "SO-SW",
+        "difficulty": "mittel/schwierig",
+        "altitude": "2214m",
+        "remarks": "Wie 1.1. nach Gendusas. Dem Wanderweg folgend in nordöstlicher Richtung über den Bach und nach einem kurzen Aufstieg von etwa 60 Höhenmetern erreicht man den oberen Startplatz von Gendusas. Der Startplatz ist etwas mehr nach Süden orientiert. Bei Rückenwind kein Start!",
+        "lat": 46.7077,
+        "lon": 8.8002
+      },
+      {
+        "name": "2 Lai Alv (Winter / Sommer)",
+        "coordinates": "46.7117, 8.7893 / 46.7124, 8.7905",
+        "wind": "S",
+        "difficulty": "leicht (Winter) schwierig (Sommer)",
+        "altitude": "2482m",
+        "remarks": "Im Winter erreicht man den Startplatz Lai Alv mit der 2. Sektion des Sesselliftes, im Sommer ist diese Sektion nicht in Betrieb. Der Winterstartplatz liegt unmittelbar östlich des Restaurants. Da der Startplatz auf der Skipiste liegt, muss vor dem Start ein Absperrnetz gespannt werden. Ein solches Netz liegt unter der Terrasse des Restaurants bereit. Der Sommerstartplatz auf Lai Alv liegt 130 m östlich vom Lift. Er ist nur zu Fuss erreichbar. Bei Rückenwind kein Start!",
+        "lat": 46.7117,
+        "lon": 8.7893
+      },
+      {
+        "name": "3 Péz Ault (Winter)",
+        "coordinates": "46.7243, 8.7839",
+        "wind": "O-SO",
+        "difficulty": "mittel",
+        "altitude": "2772m",
+        "remarks": "Im Winter kann mit dem Skilift der höchstgelegene Startplatz erreicht werden. Östlich vom Skilift wird auf einem flachen und dann steiler werdenden Schneefeld gestartet. Der Start erfolgt Richtung Val Gronda in der Regel links am Crap Baselgia vorbei.",
+        "lat": 46.7243,
+        "lon": 8.7839
+      },
+      {
+        "name": "4 Plaun Tir (Sommer)",
+        "coordinates": "46.7165, 8.8255",
+        "wind": "SW-SO",
+        "difficulty": "leicht/mittel",
+        "altitude": "2085m",
+        "remarks": "Erreicht wird der Startplatz von S. Catrina über den Bergwanderweg direkt entlang der Krete oder über Caischavedra und den Wanderweg Lag Serein und dann Richtung Plaun Tir. Der Startplatz liegt am unteren Ende der gut sichtbaren Schneeverwehungszäune. Er ist ein guter Ausgangspunkt für Thermikflüge. Dieser Startplatz kann nur im Sommer genutzt werden, im Winter liegt er im Wildschutzgebiet.",
+        "lat": 46.7165,
+        "lon": 8.8255
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "1 Sax Lodge (Sommer)",
+        "coordinates": "46.6977, 8.8423 / 46.6981, 8.8402",
+        "Landeplatz": "Sax",
+        "difficulty": "leicht",
+        "altitude": "1227m",
+        "remarks": "Der Landplatz liegt im Sommer vor der Terrasse der Lodge Sax. Im Winter wird oberhalb des Hotels zwischen dem Skilift und der Piste gelandet. Der Anflug ist einfach, im Sommer sind das Talwindsystem und die thermischen Ablösungen zu beachten. Für den Rückweg zu den Bergbahnen sind die Strassen und Wege zu benutzen. Bitte keine Wiesen überqueren.",
+        "lat": 46.6977,
+        "lon": 8.8423
+      },
+      {
+        "name": "1 Wiese Sax (Winter)",
+        "coordinates": "46.6977, 8.8423 / 46.6981, 8.8402",
+        "Landeplatz": "",
+        "difficulty": "",
+        "altitude": "",
+        "remarks": "Der Landplatz liegt im Sommer vor der Terrasse der Lodge Sax. Im Winter wird oberhalb des Hotels zwischen dem Skilift und der Piste gelandet. Der Anflug ist einfach, im Sommer sind das Talwindsystem und die thermischen Ablösungen zu beachten. Für den Rückweg zu den Bergbahnen sind die Strassen und Wege zu benutzen. Bitte keine",
+        "lat": 46.6977,
+        "lon": 8.8423
+      }
+    ]
+  },
+  {
+    "source": "Engelberg.pdf",
+    "fluggebiet": "Engelberg",
+    "startplaetze": [
+      {
+        "name": "1 Tümpfeli",
+        "altitude": "1800 m.ü.M.",
+        "coordinates": "46.838, 8.412",
+        "wind": "Süd/Süd-Ost",
+        "access": "Mit Luftseilbahn und Sessellift, restliches Stück zu Fuss (ca. 10 Min.) absteigen.",
+        "lat": 46.838,
+        "lon": 8.412
+      },
+      {
+        "name": "2 Härzlisee",
+        "altitude": "1870 m.ü.M.",
+        "coordinates": "46.8425, 8.4104",
+        "wind": "West",
+        "access": "Mit Luftseilbahn und Sessellift, restliches Stück zu Fuss (ca. 4 Min.) auf gleicher Höhe.",
+        "lat": 46.8425,
+        "lon": 8.4104
+      },
+      {
+        "name": "3 Fürenalp",
+        "altitude": "1900 m.ü.M.",
+        "coordinates": "46.8050, 8.4657",
+        "wind": "Süd-West",
+        "access": "Mit Luftseilbahn, restliches Stück zu Fuss (ca. 20 Min.) hinauf.",
+        "lat": 46.805,
+        "lon": 8.4657
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Engelberg",
+        "altitude": "1015 m.ü.M.",
+        "coordinates": "46.8170, 8.4078 Landeplatz Engelberg Übersicht",
+        "rules": "Regeln Landeplatz Engelberg: 1. Nach der Landung ist der Landebereich sofort Richtung o s t e r s t r a ss e Faltplatz zu verlassen. Haltestelle Ortsbus 2. Der Gleitschirm ist beim Faltplatz zusammen zu legen. 3. Aufziehübungen sind nicht erlaubt. Talstation Luftseilbahn 4. Wir bitten Sie den Landeplatz sauber zu halten. 5. Für die Strasse beim Landeplatz und bei den umliegenden Rechtsvolte bei Talwind Liegenschaften herrscht Halte- und Parkverbot. Bitte nut- B a hnho zen Sie die Parkplätze bei der Talstation der Brunni-Bah- g e Linksvolte bei Bergwind w nen. Für den Feldweg entlang der Engelberger Aa besteht p a l li k n ein Fahrverbot. ä B 6. Der Fussballplatz Wyden (Kunstrasen) darf nicht betreten Landeplatz Faltplatz oder für Landungen benutzt werden. 7. Im Winter ist auf die Beschneiungsanlage und die Lang- Fussweg zu den Brunni-Bahnen laufloipe Rücksicht zu nehmen (nicht in der Spur gehen).",
+        "lat": 46.817,
+        "lon": 8.4078
+      },
+      {
+        "name": "B Herrenrüti",
+        "altitude": "1095 m.ü.M.",
+        "coordinates": "46.7993, 8.4547",
+        "rules": "Brunni-Bahnen Engelberg Parkplatz Faltplatz Talstation Luftseilbahn Landeplatz Linksvolte bei Bergwind Rechtsvolte bei Talwind Beleuchtungskandelaber O be be g a ss e 7. Im Winter ist auf die Beschneiungsanlage und die Lang- Fussweg zu den Brunni-Bahnen",
+        "lat": 46.7993,
+        "lon": 8.4547
+      }
+    ]
+  },
+  {
+    "source": "Euthal.pdf",
+    "fluggebiet": "Euthal",
+    "startplaetze": [
+      {
+        "name": "1 Waldrand, oberhalb Kreuz, 990 m",
+        "coordinates": "47.0936, 8.8231",
+        "category": "Gleitschirm",
+        "wind": "Talwind SW-NW",
+        "difficulty": "Anspruchsvoll; Turbulenzen bei starkem Talwind",
+        "access": "10 min. zu Fuss ab Parkplatz",
+        "active": "Ganzjährig, bei Talwind",
+        "remarks": "Skilift und Stromleitung beachten bei tiefen Landeanflügen.",
+        "lat": 47.0936,
+        "lon": 8.8231
+      },
+      {
+        "name": "2 Chli Aubrig, 1620 m",
+        "coordinates": "47.1070, 8.8628",
+        "category": "Gleitschirm",
+        "wind": "S-W",
+        "difficulty": "Mittel",
+        "access": "Hike und Fly",
+        "active": "Oktober bis Mai",
+        "remarks": "Wildschongebiet Studen beachten (Dezember bis April). Tierüberflug nur mit genügend Abstand.",
+        "lat": 47.107,
+        "lon": 8.8628
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Euthal, 890 m",
+        "coordinates": "47.0924, 8.8187",
+        "category": "Gleitschirm",
+        "difficulty": "Mittel",
+        "access": "Parkplatz Skilift",
+        "active": "Ganzjährig",
+        "Faltplatz": "Nur auf dem vorgesehenen Faltplatz falten (dunkelblau).",
+        "remarks": "Bitte nur im markierten Landebereich landen (hellblau), Stromleitung beachten (paralell zur Strasse), Talwind kann sehr stark werden.",
+        "lat": 47.0924,
+        "lon": 8.8187
+      }
+    ]
+  },
+  {
+    "source": "Evolene.pdf",
+    "fluggebiet": "d´Evolène",
+    "startplaetze": [
+      {
+        "name": "1 Cotter, 2132 m",
+        "category": "Parapente",
+        "coordinates": "46.1175, 7.5136",
+        "access": "Pied, Bus Ecole ou Club",
+        "difficulty": "Facile",
+        "wind": "Ouest / SudSudOuest",
+        "remarks": "Danger: sous le vent du vent de vallée, falaises.",
+        "active": "Printemps à l‘automne",
+        "lat": 46.1175,
+        "lon": 7.5136
+      },
+      {
+        "name": "2 Béplan, 2393 m",
+        "category": "Parapente",
+        "coordinates": "46.1223, 7.5143",
+        "access": "Pied, Bus Ecole ou Club",
+        "difficulty": "Facile",
+        "wind": "Ouest / SudSudOuest",
+        "remarks": "Sensible au vent de vallée.",
+        "active": "Printemps à l‘automne",
+        "lat": 46.1223,
+        "lon": 7.5143
+      },
+      {
+        "name": "3 La Vieille, 2372 m",
+        "category": "Parapente",
+        "coordinates": "46.1194, 7.5259",
+        "access": "Pied, Bus Ecole ou Club",
+        "difficulty": "Facile",
+        "wind": "Ouest",
+        "remarks": "Alternative pour Béplan si le vent est trop travers.",
+        "active": "Printemps à l‘automne",
+        "lat": 46.1194,
+        "lon": 7.5259
+      },
+      {
+        "name": "4 Etoile, 2271 m",
+        "category": "Parapente",
+        "coordinates": "46.0871, 7.4836",
+        "access": "Pied, Bus Ecole ou Club",
+        "difficulty": "Facile",
+        "wind": "Est / SudEst",
+        "remarks": "Attention au vent de vallée en fin de matinée.",
+        "active": "Printemps à l‘automne",
+        "lat": 46.0871,
+        "lon": 7.4836
+      },
+      {
+        "name": "5 Chemeuille, 2232 m",
+        "category": "Parapente",
+        "coordinates": "46.1188, 7.4513",
+        "access": "Télésiège",
+        "difficulty": "Facile",
+        "wind": "Est / SudEst",
+        "remarks": "Utilisable seulement le matin. Après sous le vent de vallée.",
+        "active": "Eté et automne Selon ouverture Télé Evolène",
+        "lat": 46.1188,
+        "lon": 7.4513
+      },
+      {
+        "name": "6 Servacresse, 2505m",
+        "category": "Parapente",
+        "coordinates": "46.1222, 7.4441",
+        "access": "Remontées mécaniques à skis",
+        "difficulty": "Facile",
+        "wind": "Sud",
+        "remarks": "Décollage à skis.",
+        "active": "Hiver",
+        "lat": 46.1222,
+        "lon": 7.4441
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A La Fauchère, 1381 m",
+        "category": "Parapente",
+        "coordinates": "46.1062, 7.5014",
+        "access": "Parking Via Ferrata ou Evolène",
+        "difficulty": "Facile",
+        "remarks": "Attention à la ligne à haute tension.",
+        "active": "Annuel",
+        "lat": 46.1062,
+        "lon": 7.5014
+      },
+      {
+        "name": "B Les Haudères, 1420 m",
+        "category": "Parapente",
+        "coordinates": "46.0863, 7.5081",
+        "access": "Parking du village, 5‘ à pied.",
+        "difficulty": "Facile",
+        "remarks": "Attention à la ligne à haute tension.",
+        "active": "Annuel",
+        "lat": 46.0863,
+        "lon": 7.5081
+      },
+      {
+        "name": "C Lannaz, 1431 m",
+        "category": "Parapente",
+        "coordinates": "46.1201, 7.4766",
+        "access": "Parking du télésiège.",
+        "difficulty": "Moyen",
+        "remarks": "Attention très sensible au vent de vallée !",
+        "active": "Hiver",
+        "lat": 46.1201,
+        "lon": 7.4766
+      }
+    ]
+  },
+  {
+    "source": "Flumserberg.pdf",
+    "fluggebiet": "Flumserberg",
+    "startplaetze": [
+      {
+        "name": "1. Maschgenkamm",
+        "coordinates": "47.0694, 9.2519, 2000m",
+        "access": "Postauto/LUFAG/Bergbahn",
+        "difficulty": "Mittel bei Westwind, schwierig bei Südwind",
+        "wind": "Süd, Nord und West",
+        "active": "Juni-Oktober",
+        "lat": 47.0694,
+        "lon": 9.2519
+      },
+      {
+        "name": "2. Prodkamm",
+        "coordinates": "47.0720, 9.2671, 1969m",
+        "access": "Postauto/Bergbahn",
+        "difficulty": "Mittel",
+        "wind": "West bis Nordost",
+        "active": "ganzjährig bei Betrieb Bergbahn",
+        "lat": 47.072,
+        "lon": 9.2671
+      },
+      {
+        "name": "3. Schönhalde",
+        "coordinates": "47.0600, 9.3341, 1537m",
+        "access": "Auto/Bergbahn",
+        "difficulty": "Einfach",
+        "wind": "Nord",
+        "active": "ganzjährig bei Betrieb Bergbahn",
+        "lat": 47.06,
+        "lon": 9.3341
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A «Gauen Flums»",
+        "coordinates": "47.0895, 9.3524, 444 m",
+        "remarks": "Landen auf Wiese mit Windsack; wenn nicht vorhanden auf Bereich mit niedrigstem Gras. Schirme an Feldwegrand packen. Parkplätze sind vis à vis Kapelle sowie im Dorf (MZH) vorhanden.",
+        "lat": 47.0895,
+        "lon": 9.3524
+      },
+      {
+        "name": "B «EXI Walenstadt»",
+        "coordinates": "47.1235, 9.3076, 424m",
+        "remarks": "Bei starkem Westwind: Nicht zu weit über Parkplatz fliegen. Landeplatz wird nicht vom GCS betreut. GCS Tages- oder Jahreskarte nicht gültig.",
+        "lat": 47.1235,
+        "lon": 9.3076
+      }
+    ]
+  },
+  {
+    "source": "Fronalpstock.pdf",
+    "fluggebiet": "Fronalpstock / Stoos",
+    "startplaetze": [
+      {
+        "name": "1 Gipfel Fronalpstock, 1900 m",
+        "coordinates": "46.9693, 8.6372",
+        "category": "Gleitschirm",
+        "wind": "NO, O",
+        "difficulty": "Mittel",
+        "access": "Direkt neben der Bergstation",
+        "active": "Ganzjährig",
+        "remarks": "Flacher Grashang, ins Steile übergehend.",
+        "lat": 46.9693,
+        "lon": 8.6372
+      },
+      {
+        "name": "2 Bietstöckli, 1850 m",
+        "coordinates": "46.97257, 8.6370",
+        "category": "Gleitschirm",
+        "wind": "W, NW, N",
+        "difficulty": "Mittel",
+        "access": "Ab Bergstation ca. 6 Gehminuten auf abfallendem Wanderweg Richtung Norden. Leicht coupierter Grashang.",
+        "active": "Ganzjährig",
+        "remarks": "Start Richtung SW: Klippenstart",
+        "lat": 46.97257,
+        "lon": 8.637
+      },
+      {
+        "name": "3 Südstartplatz, 1860 m",
+        "coordinates": "46.9653 8.6401",
+        "category": "Gleitschirm",
+        "wind": "SO, S",
+        "difficulty": "Leicht",
+        "access": "Ab Bergstation ca. 10 Gehminuten auf Wanderweg Richtung Süden (Furggeli); flache Wiese. Für geübte Piloten Klippenstart möglich, wenn Zaun nicht montiert ist.",
+        "active": "Ganzjährig",
+        "remarks": "Nicht geeignet bei Wind > 20 km/h wegen Rotoren! Start Richtung SW: Klippenstart",
+        "lat": 46.9653,
+        "lon": 8.6401
+      },
+      {
+        "name": "4 Charenstöckli, 1807 m",
+        "coordinates": "46.97339, 8.6438",
+        "category": "Gleitschirm",
+        "wind": "N, NO, O",
+        "difficulty": "Leicht",
+        "access": "Alternativstartplatz bei starkem N-NO Wind am Gipfel. Ab Bergstation ca. 15 Geminuten auf Wanderweg Richtung Norden. Steile coupierte Wiese.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.97339,
+        "lon": 8.6438
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Stoos Winterlandeplatz, 1300 m",
+        "coordinates": "46.9793, 8.6653",
+        "category": "Gleitschirm",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "3 Gehminuten von der Talstation",
+        "active": "Nur im Winter mit Schnee",
+        "remarks": "Skifahrer beachten",
+        "lat": 46.9793,
+        "lon": 8.6653
+      },
+      {
+        "name": "B Brunnen, Bristenstrasse, 435 m",
+        "coordinates": "46.9979, 8.5957",
+        "category": "Gleitschirm / Delta",
+        "landing_pattern": "Linksvolte bei West-Seewind. Rechtsvolte bei Ostwind",
+        "difficulty": "Leicht",
+        "access": "5 Gehminuten bis zur Busstation und Talstation Urmiberg.",
+        "active": "Ganzjährig",
+        "remarks": "Faltplatz südlich vom roten Hydranten nutzen! Trottoir freihalten. ► Lärmbelastung minimieren – Funkgeräte ausschalten, leise Gespräche führen. ► Schatten der gegenüberliegenden Häuser nicht als Aufenthaltsbereich nutzen. ► Keine Autos am Landeplatz! Auch nicht zum Abholen von Ausrüstung. ► Naturschutzgebiet Hopfräben: Landeverbot!",
+        "lat": 46.9979,
+        "lon": 8.5957
+      }
+    ]
+  },
+  {
+    "source": "Frutigen_V2019.pdf",
+    "fluggebiet": "Frutigen",
+    "startplaetze": [
+      {
+        "name": "1 Mäggisseren",
+        "coordinates": "46.5875, 7.6092",
+        "wind": "Alle Windrichtungen. Normalerweise ist Aufwind",
+        "access": "Mit FFF-Bus oder mit Cloud-7 Bus. Selber hochfahren ist mit entsprechender Fahrbewilligung geduldet aber nicht erwünscht",
+        "difficulty": "Einfach",
+        "remarks": "Nachmittags starker Aufwind",
+        "active": "Ca. Anfang April bis Ende November",
+        "lat": 46.5875,
+        "lon": 7.6092
+      },
+      {
+        "name": "2 Grimer",
+        "coordinates": "46.5531, 7.6861",
+        "wind": "West, Südwest",
+        "access": "Mit FFF-Bus oder mit Cloud-7 Bus. Selber hochfahren ist mit entsprechender Fahrbewilligung geduldet aber nicht erwünscht.",
+        "difficulty": "Mittel",
+        "remarks": "Bei Bise und manchmal auch sonst drückt der Talwind als Rückenwind rein. Die Bedingungen sind dann extrem bockig und anspruchsvoll.",
+        "active": "Ca. Anfang April bis Ende November",
+        "lat": 46.5531,
+        "lon": 7.6861
+      },
+      {
+        "name": "3 Niesen",
+        "coordinates": "46.6444, 7.6484",
+        "wind": "West, Süd, Südwest",
+        "access": "Mit der Niesenbahn",
+        "difficulty": "Mittel",
+        "remarks": "Steiler Startplatz",
+        "active": "Anfang Mai bis Anfang November",
+        "lat": 46.6444,
+        "lon": 7.6484
+      }
+    ],
+    "landeplaetze": []
+  },
+  {
+    "source": "Goms.pdf",
+    "fluggebiet": "Goms",
+    "startplaetze": [
+      {
+        "name": "1 Heimatt (oben), 2241 m",
+        "coordinates": "46.4162, 8.1069",
+        "category": "Gleitschirm",
+        "wind": "SW, S, O",
+        "difficulty": "Mittel",
+        "access": "",
+        "active": "Frühling bis Herbst",
+        "remarks": "",
+        "lat": 46.4162,
+        "lon": 8.1069
+      },
+      {
+        "name": "2 Heimatt (unten), 2150 m",
+        "coordinates": "46.4143, 8.1078",
+        "category": "Gleitschirm",
+        "wind": "SW, S, O",
+        "difficulty": "Leicht",
+        "access": "Bergbahnen: www.aletscharena.ch/planen-buchen/fahrplan-betriebszeiten",
+        "active": "Ganzjährig",
+        "remarks": "Nur innerhalb des eingezäunten Bereichs starten.",
+        "lat": 46.4143,
+        "lon": 8.1078
+      },
+      {
+        "name": "3 Deltastartrampe, 2204 m",
+        "coordinates": "46.4121, 8.1033",
+        "category": "Delta",
+        "wind": "SO",
+        "difficulty": "Mittel",
+        "access": "Bergbahnen: www.aletscharena.ch/planen-buchen/fahrplan-betriebszeiten",
+        "active": "Frühling bis Herbst",
+        "remarks": "",
+        "lat": 46.4121,
+        "lon": 8.1033
+      },
+      {
+        "name": "4 Tandemstartplatz, 2192 m",
+        "coordinates": "46.4115, 8.1031",
+        "category": "Gleitschirm",
+        "wind": "SW, S, O",
+        "difficulty": "Schwer",
+        "access": "Bergbahnen: www.aletscharena.ch/planen-buchen/fahrplan-betriebszeiten",
+        "active": "Frühling bis Herbst",
+        "remarks": "Für Tandempiloten reserviert.",
+        "lat": 46.4115,
+        "lon": 8.1031
+      },
+      {
+        "name": "5 Galvera, 2173 m",
+        "coordinates": "46.4050, 8.0961",
+        "category": "Gleitschirm",
+        "wind": "SW, S, O",
+        "difficulty": "Leicht",
+        "access": "",
+        "active": "Frühling bis Herbst",
+        "remarks": "",
+        "lat": 46.405,
+        "lon": 8.0961
+      },
+      {
+        "name": "6 Steibenkreuz, 2442 m",
+        "coordinates": "46.4491, 8.1627",
+        "category": "Gleitschirm",
+        "wind": "S, SW, W",
+        "difficulty": "Mittel",
+        "access": "Bergbahn: www.bellwald.ch/bellwald/ destination/gewerbe/sportbahnen-bellwald",
+        "active": "Frühling bis Herbst",
+        "remarks": "",
+        "lat": 46.4491,
+        "lon": 8.1627
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Fiesch, 1057 m",
+        "coordinates": "46.4093, 8.1374",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Via Fiescherstrasse zum Bahnhof Fiesch oder Bushaltestelle Fiesch, Moos.",
+        "active": "Ganzjährig",
+        "remarks": "Parkplätze bei Talstation benutzen.",
+        "lat": 46.4093,
+        "lon": 8.1374
+      },
+      {
+        "name": "B Gluringen, 1355 m",
+        "coordinates": "46.4609, 8.2279",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Via Feldweg zum Bahnhof Gluringen oder via Dorfweg zum Bahnhof Biel.",
+        "active": "Frühling bis Herbst",
+        "remarks": "Groundhandling ist Veboten.",
+        "lat": 46.4609,
+        "lon": 8.2279
+      },
+      {
+        "name": "C Geschinen, 1343 m",
+        "coordinates": "46.5000, 8.2935",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "",
+        "difficulty": "Leicht",
+        "access": "Via Bahnhofstrasse zum Bahnhof Ulrichen oder Bushaltestelle Geschinen, Baschi.",
+        "active": "Frühling bis Herbst",
+        "remarks": "Groundhandling ist Veboten.",
+        "lat": 46.5,
+        "lon": 8.2935
+      }
+    ]
+  },
+  {
+    "source": "Grindelwald.pdf",
+    "fluggebiet": "Grindelwald",
+    "startplaetze": [
+      {
+        "name": "1 First, 2120 m",
+        "coordinates": "46.6575, 8.0551",
+        "category": "Gleitschirm und Delta",
+        "wind": "Ost-Südwest",
+        "difficulty": "Einfach",
+        "access": "Gondelbahn Grindelwald – First, 5 Minuten zu Fuss ab Bergstation First",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.6575,
+        "lon": 8.0551
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Grund, 950 m",
+        "coordinates": "46.6202, 8.0294",
+        "category": "Gleitschirm",
+        "wind": "",
+        "difficulty": "Einfach, mittel",
+        "access": "Zu Fuss, 5 Minuten bis Bahnhof Grund bzw. 10 Minuten bis Grindelwald",
+        "active": "Ganzjährig",
+        "remarks": "► Zaun beachten ► Bei starkem Talwind Queranflug nicht hinter Strasse ► Keine Landeplatzgebühren",
+        "lat": 46.6202,
+        "lon": 8.0294
+      },
+      {
+        "name": "B Bodmi, 1100 m",
+        "coordinates": "46.6287, 8.0436",
+        "category": "Gleitschirm",
+        "wind": "",
+        "difficulty": "Schwer (Winter, einfach)",
+        "access": "Zu Fuss, 5 Minuten bis Talstation Firstbahn",
+        "active": "Ganzjährig",
+        "remarks": "► Anspruchsvoller, kleiner, kupierter Landeplatz mit zahlreichen Hindernissen (Kabel Firstbahn, Häuser), starke Turbulenzen möglich ► Im Winter Landeplatz unterhalb des Kinderskischulgeländes ► Keine Landeplatzgebühren",
+        "lat": 46.6287,
+        "lon": 8.0436
+      }
+    ]
+  },
+  {
+    "source": "Herlisberg.pdf",
+    "fluggebiet": "Herlisberg",
+    "startplaetze": [
+      {
+        "name": "Herlisberg, 707 m",
+        "coordinates": "47.1983, 8.2335",
+        "category": "Gleitschirm und Delta",
+        "wind": "O-N",
+        "difficulty": "Leicht",
+        "access": "Siehe Detailkarte. Blaue Fläche zum Starten, Landen und Groundhandeln. Immer orange eingezeichneten Weg zum Startplatz benützen.",
+        "active": "Siehe Schild bei der Infotafel (grün = offen, rot = geschlossen)",
+        "remarks": "Fluggebiet befindet sich innerhalb der 5km-Zone des Flugplatzes Beromünster, SHV-Sonderregelung beachten! Kein offizieller zusätzlicher Landeplatz. Nur die rot eingezeichneten Parkplätze nutzen (jene auf der anderen Strassenseite gehören zum Restaurant und sind für dessen Gäste freizuhalten, auf der Wiese ist striktes Parkverbot). Gebühr: CHF 5.– für Starten und Groundhandeln. Bar in der Kasse beim Windsack zu bezahlen oder per Twint an den Landbesitzer Michi Stöckli: 079 741 75 52",
+        "lat": 47.1983,
+        "lon": 8.2335
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "Herlisberg, 707 m",
+        "coordinates": "47.1983, 8.2335",
+        "category": "Gleitschirm und Delta",
+        "wind": "O-N",
+        "difficulty": "Leicht",
+        "access": "Siehe Detailkarte. Blaue Fläche zum Starten, Landen und Groundhandeln. Immer orange eingezeichneten Weg zum Startplatz benützen.",
+        "active": "Siehe Schild bei der Infotafel (grün = offen, rot = geschlossen)",
+        "remarks": "Fluggebiet befindet sich innerhalb der 5km-Zone des Flugplatzes Beromünster, SHV-Sonderregelung beachten! Kein offizieller zusätzlicher Landeplatz. Nur die rot eingezeichneten Parkplätze nutzen (jene auf der anderen Strassenseite gehören zum Restaurant und sind für dessen Gäste freizuhalten, auf der Wiese ist striktes Parkverbot). Gebühr: CHF 5.– für Starten und Groundhandeln. Bar in der Kasse beim Windsack zu bezahlen oder per Twint an den Landbesitzer Michi Stöckli: 079 741 75 52",
+        "lat": 47.1983,
+        "lon": 8.2335
+      }
+    ]
+  },
+  {
+    "source": "Hoch-Ybrig.pdf",
+    "fluggebiet": "Hoch-Ybrig",
+    "startplaetze": [
+      {
+        "name": "1 Grosser Sternen",
+        "category": "Gleitschirm",
+        "coordinates": "46.9996, 8.8000",
+        "access": "Seilbahn und Sessellift ab Talstation Weglosen",
+        "difficulty": "Mittel",
+        "wind": "Nordwest",
+        "remarks": "Hauptstartplatz im Sommer. Der meist gepistete Winterstarplatz befindet sich ca. 50 m in Richtung Seilbahn",
+        "active": "Ganzjährig",
+        "lat": 46.9996,
+        "lon": 8.8
+      },
+      {
+        "name": "2 Tritt",
+        "category": "Gleitschirm",
+        "coordinates": "47.0028, 8.7969",
+        "access": "Seilbahn und Sessellift ab Talstation Weglosen",
+        "difficulty": "Einfach",
+        "wind": "Nordwest",
+        "remarks": "Eignet sich wenn der Grosse Sternen im Nebel liegt",
+        "active": "Ganzjährig",
+        "lat": 47.0028,
+        "lon": 8.7969
+      },
+      {
+        "name": "3 Tisch",
+        "category": "Gleitschirm",
+        "coordinates": "47.0007, 8.8118",
+        "access": "Seilbahn und Sessellift ab Talstation Weglosen 25 min Fussmarsch",
+        "difficulty": "Mittel",
+        "wind": "Nordost bis Nordwest",
+        "remarks": "Besserer Einstieg in die Thermik als Tritt und Grosser Sternen",
+        "active": "Sommer bis Herbst",
+        "lat": 47.0007,
+        "lon": 8.8118
+      },
+      {
+        "name": "4 Forstberg",
+        "category": "Gleitschirm",
+        "coordinates": "47.0014, 8.8226",
+        "access": "Seilbahn und Sessellift ab Talstation Weglosen 1 h 20 min Fussmarsch",
+        "difficulty": "Mittel bis anspruchsvoll",
+        "wind": "West bis Nord-Nordwest",
+        "remarks": "Alpiner Startplatz. Nur für tritt- und startsichere Piloten",
+        "active": "Sommer bis Herbst",
+        "lat": 47.0014,
+        "lon": 8.8226
+      },
+      {
+        "name": "5 Steinhüttli",
+        "category": "Gleitschirm",
+        "coordinates": "47.0095, 8.8175",
+        "access": "Seilbahn und Sessellift ab Talstation Weglosen 50 min Fussmarsch",
+        "difficulty": "Einfach",
+        "wind": "Nordwest",
+        "remarks": "Eignet sich bei tiefer Nebeluntergrenze",
+        "active": "Sommer bis Herbst",
+        "lat": 47.0095,
+        "lon": 8.8175
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Talstation Weglosen",
+        "category": "Gleitschirm",
+        "coordinates": "47.0201, 8.8107",
+        "access": "Talstation Weglosen Direkt neben der Talstation Parkhaus der Luftseilbahn Weglosen-Seebeli",
+        "difficulty": "Einfach",
+        "remarks": "Tragseil der Seilbahn. und Seil nördlich des Landeplatzes beachten. Bei starkem Talwind Rechtsvolte fliegen um die Turbulenzendes Parkhauses der Seilbahn zu vermeiden. Bei Bergwind mit Linksvolte landen",
+        "active": "Ganzjährig. Betriebszeiten von Seilbahn und Sessellift beachten. Informationen unter 055 414 17 56",
+        "lat": 47.0201,
+        "lon": 8.8107
+      }
+    ]
+  },
+  {
+    "source": "Hohwacht.pdf",
+    "fluggebiet": "Hohwacht",
+    "startplaetze": [
+      {
+        "name": "1. Hohwacht , 1055 m",
+        "coordinates": "47.37608 N/7.67352 E",
+        "access": "Ab Lauwil, nur via offizielle Wanderwege (nicht über Wiesen laufen) Zufahrt Ulmethöchi nur für Vereinsmitglie der mit gültiger Fahrkarte",
+        "difficulty": "Mittel",
+        "wind": "Nord-West bis Nord-Ost Wind wird beim Startplatz kanalisiert, um liegende Wetterstationen prüfen",
+        "Zu beachten": "Wetterstation: www.dpch.ch Schulungsbetrieb nur in Absprache mit Vorstand",
+        "remarks": "Der Startplatz Hohwacht befindet sich seit 2025 in einem Naturschutzgebiet (GS 2024.063). Folgende Auflagen sind strikte einzuhalten:",
+        "lat": 47.37608,
+        "lon": 7.67352
+      },
+      {
+        "name": "2. Wasserfallen - Schätti , 1026 m",
+        "coordinates": "47.37405 N/7.70459 E",
+        "access": "Ab Reigoldswil mit der Gondelbahn auf die Wasserfallen, von dort zu Fuss Richtung Seminarhotel Wasserfallen/ Waldweid. Der Startplatz liegt über dem Hof Wasserfallen.",
+        "difficulty": "Schwierig",
+        "wind": "Nord-West Nicht bei Bise: Seitenwind",
+        "Zu beachten": "Nur für erfahrene PilotInnen, welche sich mit den lokalen Bedingungen auskennen",
+        "remarks": "Der Startplatz Hohwacht befindet sich seit 2025 in einem Naturschutzgebiet (GS 2024.063). - der Startplatz ist auf eine Fläche von 30 x 50 m begrenzt - keine Toplandung sowie Aussenlandung in den Weiden unterhalb vom Startplatz - die akustischen Signale vom Vario nicht lauter als nötig",
+        "lat": 47.37405,
+        "lon": 7.70459
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Lauwil 1 , 645 m",
+        "coordinates": "47.38782 N/7.67598 E",
+        "difficulty": "Schwierig",
+        "wind": "West, Nord, Ost",
+        "Zu beachten": "Hauptlandeplatz Abfallende Wiese, südlich von Lauwil Turbulent bei Bise aus Ost Autoparkplatz bei Mehrzweckhalle benützen",
+        "lat": 47.38782,
+        "lon": 7.67598
+      },
+      {
+        "name": "B Lauwil 2 , 629 m",
+        "coordinates": "47.39028 N/7.67937 E",
+        "difficulty": "Mittel",
+        "wind": "West, Süd, Ost Nicht bei starkem Nordwind: Lee",
+        "Zu beachten": "Turbulent bei starkem Nordwind, Autoparkplatz bei Mehrzweckhalle benützen Kontakt Schulungsbetrieb: www.airzone.ch",
+        "lat": 47.39028,
+        "lon": 7.67937
+      },
+      {
+        "name": "C Hoggen , 609 m",
+        "coordinates": "47.39476 N/7.69912 E",
+        "difficulty": "Mittel",
+        "wind": "West, Nord bis Nord-Ost Nicht bei starker Bise: Lee",
+        "Zu beachten": "Südlich des Hofes, Windsack beachten, gemähte Wiesen benützen, parkieren nur bei der Talstation Wasserfallenbahn, kein Groundhandling, genügend Abstand zu Kühen einhalten (Mutterkühe, Stier)",
+        "lat": 47.39476,
+        "lon": 7.69912
+      }
+    ]
+  },
+  {
+    "source": "Hummel.pdf",
+    "fluggebiet": "Hummel",
+    "startplaetze": [
+      {
+        "name": "1 Rotmoos, unterhalb des Waldrandes 1045 m",
+        "coordinates": "47.10318, 8.7743",
+        "category": "Gleitschirm / Delta",
+        "wind": "Bise NO-O",
+        "difficulty": "Mittel",
+        "access": "15 min. zu Fuss ab Parkplatz Schiessstand, keine Zufahrt (Privatstrasse)",
+        "active": "Ganzjährig, bei Bise",
+        "remarks": "Bitte die genau eingezeichneten Startplätze benützen.",
+        "lat": 47.10318,
+        "lon": 8.7743
+      },
+      {
+        "name": "2 Hummel, 1317 m",
+        "coordinates": "47.09851, 8.77263",
+        "category": "Gleitschirm / Delta",
+        "wind": "NW-NO",
+        "difficulty": "Leicht",
+        "access": "60 min. zu Fuss ab Parkplatz Schiessstand, keine Zufahrt (Fahrverbot)",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 47.09851,
+        "lon": 8.77263
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Sportplatz, Wiese bei Sportplatz (hellblaue Fläche), 890 m",
+        "coordinates": "47.10732, 8.77901",
+        "category": "Gleitschirm / Delta",
+        "landing_pattern": "Je nach Wind.",
+        "difficulty": "Mittel",
+        "access": "Parkplatz Schiessstand",
+        "active": "Ganzjährig",
+        "remarks": "Fussballfeld-Zaun beachten. Aussenlandungen sind zu vermeiden, Überflug Wohnsiedlungen in genügend Höhe, offizielle Start- und Landeplätze benützen. Falls nicht anderweitig besetzt, kann das Fussballfeld für Groundhandling benützt werden.",
+        "lat": 47.10732,
+        "lon": 8.77901
+      }
+    ]
+  },
+  {
+    "source": "Interlaken.pdf",
+    "fluggebiet": "Interlaken",
+    "startplaetze": [
+      {
+        "name": "1 Chalet, 1310 m",
+        "coordinates": "46.7010, 7.8196",
+        "category": "Gleitschirm mit Sonderregel siehe «Aktiv»",
+        "wind": "alle",
+        "difficulty": "Leicht",
+        "access": "Postbus bis Waldegg und zu Fuss ca. 20 Min. PW bei Skilift Hohwald parkieren und zu Fuss 5 Min.",
+        "active": "Nur für PGI Tandem und DCI Flugschulen.",
+        "remarks": "",
+        "hazards": "",
+        "lat": 46.701,
+        "lon": 7.8196
+      },
+      {
+        "name": "2 Bergbo, 1290 m",
+        "coordinates": "46.7003, 7.8208",
+        "category": "Gleitschirm",
+        "wind": "alle",
+        "difficulty": "Leicht",
+        "access": "Postbus bis Waldegg und zu Fuss ca. 15 Min. PW bei Skilift Hohwald parkieren und zu Fuss 5 Min.",
+        "active": "Ganzjährig",
+        "remarks": "Ideale Thermikstartzeit Vormittag bis früher Nachmittag.",
+        "hazards": "Bei allen Start- und Landeplätzen: Starke Talwinde bei labilen NW-Lagen ab Mittag möglich.",
+        "lat": 46.7003,
+        "lon": 7.8208
+      },
+      {
+        "name": "3 Amisbühl oben, 1325 m",
+        "coordinates": "46.7025, 7.8222",
+        "category": "Gleitschirm/Delta mit Sonderregel siehe «Aktiv»",
+        "wind": "alle",
+        "difficulty": "Leicht",
+        "access": "Postbus bis Waldegg und zu Fuss ca. 20 Min. PW bei Skilift Hohwald parkieren und zu Fuss 10 Min.",
+        "active": "Fr–So: Vorrang für Solo Gleitschirm auf linker Startbahn; Tandem und Delta auf rechter Startbahn.",
+        "remarks": "Ideale Thermikstartzeit Vormittag bis früher Nachmittag.",
+        "hazards": "Bei allen Start- und Landeplätzen: Starke Talwinde bei labilen NW-Lagen ab Mittag möglich.",
+        "lat": 46.7025,
+        "lon": 7.8222
+      },
+      {
+        "name": "4 Amisbühl unten, 1310 m",
+        "coordinates": "46.7027, 7.8233",
+        "category": "Gleitschirm/Delta",
+        "wind": "alle",
+        "difficulty": "Leicht",
+        "access": "Postbus bis Waldegg und zu Fuss ca. 20 Min. PW bei Skilift Hohwald parkieren und zu Fuss 10 Min.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "hazards": "Bei allen Start- und Landeplätzen: Starke Talwinde bei labilen NW-Lagen ab Mittag möglich.",
+        "lat": 46.7027,
+        "lon": 7.8233
+      },
+      {
+        "name": "5 Hohwald, 1585 m",
+        "coordinates": "46.7138, 7.8238",
+        "category": "Gleitschirm/Delta",
+        "wind": "alle",
+        "difficulty": "Leicht",
+        "access": "Postbus bis Waldegg und zu Fuss ca. 35 Min. Achtung: Parkieren am Startplatz verboten! Parkplatz bei Skilift Hohwald.",
+        "active": "Im Winter wegen Skibetrieb kein Startplatz.",
+        "remarks": "Flacher Startplatz. Mässig gut geschützt vor starken Höhenwinden.",
+        "hazards": "",
+        "lat": 46.7138,
+        "lon": 7.8238
+      },
+      {
+        "name": "6 Luegibrüggli, 1060 m",
+        "coordinates": "46.6910, 7.8104",
+        "category": "Gleitschirm/Delta",
+        "wind": "alle",
+        "difficulty": "Leicht",
+        "access": "Postbus bis Bhendenchehr und zu Fuss ca. 5 Min. Parkplätze in der Kurve beschränkt.",
+        "active": "Ganzjährig",
+        "remarks": "Ideale Startzeit ab Mittag bis Sonnenuntergang.",
+        "hazards": "Bei Bergwind am Landeplatz Lehn ist der Startplatz im Lee = nicht starten!",
+        "lat": 46.691,
+        "lon": 7.8104
+      },
+      {
+        "name": "7 Niederhorn, 1953 m",
+        "coordinates": "46.7111, 7.7777",
+        "category": "Gleitschirm/Delta",
+        "wind": "schwachwindig",
+        "difficulty": "Leicht",
+        "access": "Mit STI Bus Lehn-Beatenbucht, danach mit Standseilbahn und Gondelbahn und zu Fuss 5 Min.",
+        "active": "Ganzjährig Fahrplan Niederhorn beachten: Revision März/April und Nov/Dez",
+        "remarks": "Delta Startplatz bei Antenne. Gleitschirm Startplatz östlich der Bergstation. Flach, oft Abwind bei Thermikbeginn.",
+        "hazards": "Bei NW-Wind ungünstig (turbulent). Allgemein bei starken Höhenwinden ungünstig (Startplatz ist Wind ausgesetzt).",
+        "lat": 46.7111,
+        "lon": 7.7777
+      },
+      {
+        "name": "8 Breitlauenen Kamel, 1580 m",
+        "coordinates": "46.6629, 7.9010",
+        "category": "Gleitschirm/Delta",
+        "wind": "alle",
+        "difficulty": "Leicht",
+        "access": "Schynige Platte Bahn bis Breitlauenen – spezieller Halt auf Verlangen für Gleitschirmpiloten bei Kamel; anschliessend zu Fuss 5 Min.",
+        "active": "Mai–Oktober: Fahrplan Schynige Platte Bahn ab Wilderswil beachten.",
+        "remarks": "Kupierter Startplatz. Ideale Startzeit ab Mittag bis Sonnenuntergang.",
+        "hazards": "Bei starker Bise ist der Startplatz im Lee = nicht starten! Rega: Lufträume und Flugrouten beachten!",
+        "lat": 46.6629,
+        "lon": 7.901
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Lehn, 565 m",
+        "coordinates": "46.6808, 7.8236",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "NEU: Rechtsvolte bei Talwind. Linksvolte bei Bergwind.",
+        "difficulty": "Leicht",
+        "access": "Postbus Haltestelle Schiessstand Lehn. PW: Parkplätze vorhanden.",
+        "active": "Ganzjährig",
+        "remarks": "• Landetaxe für nicht-DCI-Mitglieder: CHF 2.– pro Landung (Twint-Code oben oder Kasse am LP). • Achtung: Turbulenzen bei starkem Talwind möglich. • Achtung: Keine tiefen Überflüge über den Schiessstand und die Schussbahn und keine Landungen in der Schussbahn! Lebensgefahr!",
+        "lat": 46.6808,
+        "lon": 7.8236
+      },
+      {
+        "name": "B Höhematte, 568 m",
+        "coordinates": "46.6858, 7.8586",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Talwind: Linkswolte Bergwind: Rechtsvolte",
+        "difficulty": "Leicht",
+        "access": "10 Min. zu Fuss zu Bahnhöfen Interlaken West und Interlaken Ost.",
+        "active": "Ganzjährig",
+        "remarks": "• Achtung: Starke Turbulenzen bei labiler Luftschichtung oder starkem Talwind. • Landeplatz sofort verlassen; Schirm unter den Bäumen am Höheweg packen. • Kein Groundhandling am Landeplatz.",
+        "lat": 46.6858,
+        "lon": 7.8586
+      },
+      {
+        "name": "C Flugplatz, 575 m",
+        "coordinates": "46.6750, 7.8755",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Notlandeplatz!",
+        "difficulty": "",
+        "access": "",
+        "active": "",
+        "remarks": "• Nur benützen falls eine Landung auf der Höhematte unmöglich ist. • Die Wiese ist markiert mit 4 grossen weissen Punkten. Diese ist zwischen Park & Ride und Hauptpiste. • Abbau nördlich der Piste. • Achtung: Der Landeplatz ist im Sperrgebiet des Heliport Interlaken! • Flugverbot in violetten Lufträumen. Abstand von Flugrouten halten! • Achtung: Turbulenzen durch Talwind und thermische Ablösungen!",
+        "lat": 46.675,
+        "lon": 7.8755
+      }
+    ]
+  },
+  {
+    "source": "Jaman_A4.pdf",
+    "fluggebiet": "Jaman",
+    "startplaetze": [
+      {
+        "category": "Parapente + Delta",
+        "name": "1 Jaman (1758m)",
+        "coordinates": "46°26‘29.8“ / 6°58‘34.4“",
+        "access": "Chemin de fer Montreux-Rochers de Naye",
+        "difficulty": "Facile",
+        "wind": "SW - NW",
+        "remarks": "",
+        "active": "Toute l‘année",
+        "lat": 46.441611,
+        "lon": 6.976222
+      },
+      {
+        "category": "Parapente + Delta",
+        "name": "2 Rochers de Naye (2042m)",
+        "coordinates": "46°25‘54.3“ / 6°58‘31.7“",
+        "access": "Chemin de fer Montreux-Rochers de Naye",
+        "difficulty": "Difficile",
+        "wind": "E (+S Delta)",
+        "remarks": "Dangereux de SW à NW",
+        "active": "Toute l‘année",
+        "lat": 46.43175,
+        "lon": 6.975472
+      },
+      {
+        "category": "Parapente + Delta",
+        "name": "3 Sonchaux (1420m)",
+        "coordinates": "46°25‘06.9“ / 6°57‘03.1“",
+        "access": "Navette / Voiture+300m à pied",
+        "difficulty": "Facile",
+        "wind": "SE - NW",
+        "remarks": "",
+        "active": "Route non dégagée en hiver",
+        "lat": 46.418583,
+        "lon": 6.950861
+      },
+      {
+        "category": "Parapente + Delta",
+        "name": "4 Les Pléiades (1300m)",
+        "coordinates": "46°29‘3.92“ / 6°54‘30.28“",
+        "access": "Chemin de fer Vevey les Pléiades",
+        "difficulty": "Moyen",
+        "wind": "SW - NW",
+        "remarks": "Dangereux de N à E",
+        "active": "Toute l‘année",
+        "lat": 46.484422,
+        "lon": 6.908411
+      }
+    ],
+    "landeplaetze": [
+      {
+        "category": "Parapente + Delta",
+        "name": "A Rennaz (375m)",
+        "coordinates": "46°23‘17.50“ / 6°55‘27.12“",
+        "access": "Parking à proximité",
+        "difficulty": "Facile",
+        "remarks": "Para volte à droite, delta volte à gauche Respecter la zone interdite",
+        "active": "Toute l'année Bienvenue sur le site de vol libre de Jaman YVAN CURDY ] Pilote, tu voles ici sous ta propre responsabilité. Afin de garantir la sécurité de tous, PARAPENTE pense aux règles de priorité. Numéros utiles: Balises: Rochers de Naye : +41 21 963 92 44 Sonchaux : +41 76 202 52 30 Les Pléiades : +41 79 378 28 85 BIPLACES Prévisions météorologiques pour le vol libre: +41 900 162 153 & CHABLAIS",
+        "Case Postale 50 | 1844 Villeneuve | +41 79 688 66": "Secours : 144 Hélicoptères, sauvetage : Rega 1414 Air Glacier 1415",
+        "lat": 46.388194,
+        "lon": 6.9242
+      },
+      {
+        "category": "Parapente + Delta",
+        "name": "B Chailly (450m)",
+        "coordinates": "46°27‘25.89“ / 6°53‘9.41“",
+        "access": "Véhicule",
+        "difficulty": "Moyen",
+        "remarks": "Turbulent par SW - NW",
+        "active": "Toute l'année Bienvenue sur le site de vol libre de Jaman YVAN CURDY ] Pilote, tu voles ici sous ta propre responsabilité. Afin de garantir la sécurité de tous, Rochers de Naye : +41 21 963 92 44 Sonchaux : +41 76 202 52 30 Les Pléiades : +41 79 378 28 85 Prévisions météorologiques pour le vol libre: +41 900 162 153",
+        "Case Postale 50 | 1844 Villeneuve | +41 79 688 66": "Hélicoptères, sauvetage : Rega 1414 Air Glacier 1415",
+        "lat": 46.457192,
+        "lon": 6.885947
+      },
+      {
+        "category": "Parapente",
+        "name": "C Blonay (610m)",
+        "coordinates": "46°28‘7.09“ / 6°53‘33.42“",
+        "access": "Parking à proximité",
+        "difficulty": "Difficile",
+        "remarks": "",
+        "active": "Toute l‘année",
+        "Case Postale 50 | 1844 Villeneuve | +41 79 688 66": "",
+        "lat": 46.468636,
+        "lon": 6.892617
+      }
+    ]
+  },
+  {
+    "source": "Kandersteg_A4.pdf",
+    "fluggebiet": null,
+    "startplaetze": [],
+    "landeplaetze": []
+  },
+  {
+    "source": "Klewenalp.pdf",
+    "fluggebiet": "Klewenalp-Beckenried",
+    "startplaetze": [
+      {
+        "name": "1 Klewenalp, 1599 m",
+        "coordinates": "46.9403, 8.4760",
+        "category": "Gleitschirm / Delta",
+        "wind": "N",
+        "difficulty": "Mittel",
+        "access": "Bergbahn Beckenried-Klewenalp, von der Bergstation zu Fuss.",
+        "active": "Mai-Okt",
+        "remarks": "WC bei der Bahn. Start nur bei Aufwind. Startplatz nur während Sommerbetrieb der Bahn aktiv.",
+        "lat": 46.9403,
+        "lon": 8.476
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Schützenhaus, 485 m",
+        "coordinates": "46.9661, 8.4667",
+        "category": "Gleitschirm/ Delta",
+        "wind": "Alle",
+        "difficulty": "Mittel",
+        "access": "Zu Fuss",
+        "active": "Ganzjährig",
+        "remarks": "Kein Windsystem, thermische Ablösungen bestimmen die Windrichtung.",
+        "lat": 46.9661,
+        "lon": 8.4667
+      },
+      {
+        "name": "B Acro / SiKu, 770 m",
+        "coordinates": "",
+        "category": "",
+        "wind": "",
+        "difficulty": "",
+        "access": "",
+        "active": "",
+        "remarks": "Ausschliesslich für Acro- und SiKu-Piloten.",
+        "lat": null,
+        "lon": null
+      }
+    ]
+  },
+  {
+    "source": "Lenk_low.pdf",
+    "fluggebiet": "Lenk",
+    "startplaetze": [
+      {
+        "name": "1 Betelberg (Mülkerblatten), 1980 m",
+        "coordinates": "7.4143, 46.4348",
+        "wind": "NO-SO",
+        "difficulty": "Mittel",
+        "access": "Gondelbahn Betelberg. Kleiner Fussmarsch.",
+        "active": "Ganzjährig",
+        "remarks": "Ideal am Vormittag",
+        "lat": 46.4348,
+        "lon": 7.4143
+      },
+      {
+        "name": "2 Metschstand, 2100 m",
+        "coordinates": "46.9460, 8.5356",
+        "wind": "W-S",
+        "difficulty": "Leicht",
+        "access": "Gondelbahn Stand-Xpress",
+        "active": "Ganzjährig",
+        "remarks": "Nicht auf Skipiste starten / fliegen",
+        "lat": 46.946,
+        "lon": 8.5356
+      },
+      {
+        "name": "3 Seewlen, 2100 m",
+        "coordinates": "46.9457, 8.5507",
+        "wind": "NW-SW",
+        "difficulty": "Leicht",
+        "access": "Mit Bus ab Bahnhof Lenk bis Laubbärgli. Kleiner Fussmarsch.",
+        "active": "Sommer",
+        "remarks": "Sehr grosser Startplatz",
+        "lat": 46.9457,
+        "lon": 8.5507
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Lenk-Dorf, 1065 m",
+        "coordinates": "46.9579, 8.5171",
+        "restrictions": "Nur im gekennzeichneten Feld landen. Kein Groundhandling. Siehe Plan.",
+        "difficulty": "Leicht",
+        "active": "Ganzjährig",
+        "lat": 46.9579,
+        "lon": 8.5171
+      },
+      {
+        "name": "B Lenk-Metschbahn, 1073 m",
+        "coordinates": "46.9554, 8.5208",
+        "restrictions": "Nur im gekennzeichneten Feld landen. Kein Groundhandling. Im Winter nicht auf Loipe landen.",
+        "difficulty": "Leicht",
+        "active": "Ganzjährig",
+        "lat": 46.9554,
+        "lon": 8.5208
+      }
+    ]
+  },
+  {
+    "source": "Lenzerheide.pdf",
+    "fluggebiet": "Lenzerheide",
+    "startplaetze": [
+      {
+        "name": "1 , 2, 3 Rothorn, 2860 m",
+        "coordinates": "1 Süd Gipfel: 46.7427, 9.6028 2 S üd Starkwind: 46.7419, 9.6019 3 Nord: 46.7437, 9.6001",
+        "category": "Gleitschirm",
+        "wind": "SE-SW, NW-NE",
+        "difficulty": "Mittel",
+        "access": "Gondelbahn Rothorn 1. Sektion > Pendelbahn Rothorn 2. Sektion",
+        "active": "Ganzjährig",
+        "remarks": "Im Winter nicht präpariert. Start auf geöffneter Skipiste verboten. Im Sommer teils anspruchsvoll.",
+        "lat": 46.7427,
+        "lon": 9.6028
+      },
+      {
+        "name": "8, 9 Parpaner Weisshorn, 2580 m",
+        "coordinates": "8 Süd: 46.7562, 9.5973 9 Nord: 46.7579, 9.5978",
+        "category": "Gleitschirm",
+        "wind": "SW, NW",
+        "difficulty": "Leicht",
+        "access": "Gondelbahn Rothorn 1. Sektion > Abstieg ca. 15 Min. > Sesselbahn Weisshorn Speed",
+        "active": "Sommer",
+        "remarks": "Rothornalternative bei viel Wind.",
+        "lat": 46.7562,
+        "lon": 9.5973
+      },
+      {
+        "name": "4, 5, 6, 7 Piz Scalottas, 2300 m",
+        "coordinates": "4 Süd: 46.7199, 9.5098 5 Ost Sommer: 46.7215, 9.5113 6 Ost Winter: 46.7213, 9.5115 7 West: 46.7206, 9.5099",
+        "category": "Gleitschirm/ Delta",
+        "wind": "NE-SE, S-SW, SW-NW",
+        "difficulty": "Leicht (5, 6, 7), Mittel (4)",
+        "access": "Sesselbahn Tgantieni > Sesselbahn Scalottas",
+        "active": "Ganzjährig",
+        "remarks": "4: Start in «Kanonenrohr» Thermik. 6: Präpariert im Winter. Start auf geöffneter Skipiste verboten.",
+        "lat": 46.7199,
+        "lon": 9.5098
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Valbella, 1490 m",
+        "coordinates": "46.7441, 9.5514",
+        "category": "Gleitschirm/Delta",
+        "landing_pattern": "Rechtsvolte (Talwind)/Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Ab Voa Principala über die Voa Davos Lai zum Zürcherhaus. Parkplatz 400m NNW bei Kirche.",
+        "active": "Ganzjährig",
+        "remarks": "Starker Talwind möglich. Bei Starkwind (Lee) oder falls der Fussballplatz belegt ist, bitte östlich des Windsacks landen. Winter: Ausserhalb Loipe/Wanderweg.",
+        "lat": 46.7441,
+        "lon": 9.5514
+      },
+      {
+        "name": "B Parpan, 1495 m",
+        "coordinates": "46.7637, 9.5623",
+        "category": "Gleitschirm / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Ab Hauptstrasse über die Oberbergstrasse bis zum Heimberg Parkplatz.",
+        "active": "Ganzjährig",
+        "remarks": "Auf gemähte Wiese achten. Kein Groundhandling. Faltplatz am Wegrand. Winter: Ausserhalb Loipe/Wanderweg.",
+        "lat": 46.7637,
+        "lon": 9.5623
+      }
+    ]
+  },
+  {
+    "source": "LesDiablerets.pdf",
+    "fluggebiet": "Diablerets",
+    "startplaetze": [
+      {
+        "name": "1 Glacier des Diablerets",
+        "altitude": "2880 m",
+        "category": "Delta / Parapente",
+        "coordinates": "46.3248, 7.2076",
+        "access": "Bus postal, Téléphériques",
+        "difficulty": "Moyen / Difficile (nord)",
+        "wind": "Ouest, sud-ouest, nord",
+        "active": "Toute l‘année",
+        "lat": 46.3248,
+        "lon": 7.2076
+      },
+      {
+        "name": "2 Marnex",
+        "altitude": "1765 m",
+        "category": "Delta / Parapente",
+        "coordinates": "46.3680, 7.1542",
+        "access": "Navettes",
+        "difficulty": "Facile",
+        "wind": "Sud, sud-ouest",
+        "active": "Route non dégagée l‘hiver",
+        "lat": 46.368,
+        "lon": 7.1542
+      },
+      {
+        "name": "3 Meilleret",
+        "altitude": "1949 m",
+        "category": "Parapente",
+        "coordinates": "46.3316, 7.1205",
+        "access": "Télécabine, télésiège",
+        "difficulty": "Facile / Moyen (ouest)",
+        "wind": "Est, ouest",
+        "active": "A ski l‘hiver, à pied l‘été",
+        "lat": 46.3316,
+        "lon": 7.1205
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "Les Diablerets",
+        "altitude": "1160 m",
+        "category": "Parapente",
+        "coordinates": "46.3480, 7.1546",
+        "access": "Parking a proximité",
+        "remarks": "Volte à droite par vent de vallée. Volte à gauche par vent de montagne.",
+        "active": "Attention, piste de ski de fond l‘hiver",
+        "lat": 46.348,
+        "lon": 7.1546
+      }
+    ]
+  },
+  {
+    "source": "Leukerbad (1).pdf",
+    "fluggebiet": "Leukerbad",
+    "startplaetze": [
+      {
+        "name": "1 Rinderhütte, 2332 m",
+        "coordinates": "46.3706, 7.6498",
+        "category": "Gleitschirm",
+        "wind": "NW, SW",
+        "difficulty": "Leicht",
+        "access": "Bergbahn: www.leukerbad.ch/torrent#fahrplan-kontakt",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3706,
+        "lon": 7.6498
+      },
+      {
+        "name": "2 Jeizinen West, 1494 m",
+        "coordinates": "46.3258, 7.7226",
+        "category": "Gleitschirm",
+        "wind": "S",
+        "difficulty": "Mittel",
+        "access": "Bergbahn: www.lgj.ch",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3258,
+        "lon": 7.7226
+      },
+      {
+        "name": "3 Jeizinen Mitte, 1476 m",
+        "coordinates": "46.3262, 7.7260",
+        "category": "Gleitschirm",
+        "wind": "S, SW",
+        "difficulty": "Mittel",
+        "access": "Bergbahn: www.lgj.ch",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3262,
+        "lon": 7.726
+      },
+      {
+        "name": "4 Jeizinen Ost, 1566 m",
+        "coordinates": "46.3290, 7.7296",
+        "category": "Gleitschirm",
+        "wind": "NW, SW",
+        "difficulty": "Leicht",
+        "access": "Bergbahn: www.lgj.ch",
+        "active": "Ganzjährig ausser vor Heuernte.",
+        "remarks": "Ab 1.6. bis zur Heuernte gesperrt. Fermé du 1.6. jusqu’à la fin de la fenaison.",
+        "lat": 46.329,
+        "lon": 7.7296
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Leukerbad, 1443 m",
+        "coordinates": "46.3821, 7.6330",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Haltestelle Leukerbad, Obere Maressen oder Leukerbad Busterminal.",
+        "active": "Ganzjährig",
+        "remarks": "Bei Nordüberdruck und Bisenlagen ist mit starken Turbulenzen zu rechnen.",
+        "lat": 46.3821,
+        "lon": 7.633
+      },
+      {
+        "name": "B Susten, 620 m",
+        "coordinates": "46.3072, 7.6555",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Haltestelle Susten, Abzweigung St. Josef.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3072,
+        "lon": 7.6555
+      },
+      {
+        "name": "C Gampel, 627 m",
+        "coordinates": "46.3114, 7.7370",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Bahnhof Gampel Steg. Anschlissend zu Fuss via Bahnhofstrasse und Grundstrasse zum Landeplatz.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3114,
+        "lon": 7.737
+      }
+    ]
+  },
+  {
+    "source": "Leukerbad (2).pdf",
+    "fluggebiet": "Leukerbad",
+    "startplaetze": [
+      {
+        "name": "1 Rinderhütte, 2332 m",
+        "coordinates": "46.3706, 7.6498",
+        "category": "Gleitschirm",
+        "wind": "NW, SW",
+        "difficulty": "Leicht",
+        "access": "Bergbahn: www.leukerbad.ch/torrent#fahrplan-kontakt",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3706,
+        "lon": 7.6498
+      },
+      {
+        "name": "2 Jeizinen West, 1494 m",
+        "coordinates": "46.3258, 7.7226",
+        "category": "Gleitschirm",
+        "wind": "S",
+        "difficulty": "Mittel",
+        "access": "Bergbahn: www.lgj.ch",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3258,
+        "lon": 7.7226
+      },
+      {
+        "name": "3 Jeizinen Mitte, 1476 m",
+        "coordinates": "46.3262, 7.7260",
+        "category": "Gleitschirm",
+        "wind": "S, SW",
+        "difficulty": "Mittel",
+        "access": "Bergbahn: www.lgj.ch",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3262,
+        "lon": 7.726
+      },
+      {
+        "name": "4 Jeizinen Ost, 1566 m",
+        "coordinates": "46.3290, 7.7296",
+        "category": "Gleitschirm",
+        "wind": "NW, SW",
+        "difficulty": "Leicht",
+        "access": "Bergbahn: www.lgj.ch",
+        "active": "Ganzjährig ausser vor Heuernte.",
+        "remarks": "Ab 1.6. bis zur Heuernte gesperrt. Fermé du 1.6. jusqu’à la fin de la fenaison.",
+        "lat": 46.329,
+        "lon": 7.7296
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Leukerbad, 1443 m",
+        "coordinates": "46.3821, 7.6330",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Haltestelle Leukerbad, Obere Maressen oder Leukerbad Busterminal.",
+        "active": "Ganzjährig",
+        "remarks": "Bei Nordüberdruck und Bisenlagen ist mit starken Turbulenzen zu rechnen.",
+        "lat": 46.3821,
+        "lon": 7.633
+      },
+      {
+        "name": "B Susten, 620 m",
+        "coordinates": "46.3072, 7.6555",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Haltestelle Susten, Abzweigung St. Josef.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3072,
+        "lon": 7.6555
+      },
+      {
+        "name": "C Gampel, 627 m",
+        "coordinates": "46.3114, 7.7370",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Bahnhof Gampel Steg. Anschlissend zu Fuss via Bahnhofstrasse und Grundstrasse zum Landeplatz.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3114,
+        "lon": 7.737
+      }
+    ]
+  },
+  {
+    "source": "Leukerbad.pdf",
+    "fluggebiet": "Leukerbad",
+    "startplaetze": [
+      {
+        "name": "1 Rinderhütte, 2332 m",
+        "coordinates": "46.3706, 7.6498",
+        "category": "Gleitschirm",
+        "wind": "NW, SW",
+        "difficulty": "Leicht",
+        "access": "Bergbahn: www.leukerbad.ch/torrent#fahrplan-kontakt",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3706,
+        "lon": 7.6498
+      },
+      {
+        "name": "2 Jeizinen West, 1494 m",
+        "coordinates": "46.3258, 7.7226",
+        "category": "Gleitschirm",
+        "wind": "S",
+        "difficulty": "Mittel",
+        "access": "Bergbahn: www.lgj.ch",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3258,
+        "lon": 7.7226
+      },
+      {
+        "name": "3 Jeizinen Mitte, 1476 m",
+        "coordinates": "46.3262, 7.7260",
+        "category": "Gleitschirm",
+        "wind": "S, SW",
+        "difficulty": "Mittel",
+        "access": "Bergbahn: www.lgj.ch",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3262,
+        "lon": 7.726
+      },
+      {
+        "name": "4 Jeizinen Ost, 1566 m",
+        "coordinates": "46.3290, 7.7296",
+        "category": "Gleitschirm",
+        "wind": "NW, SW",
+        "difficulty": "Leicht",
+        "access": "Bergbahn: www.lgj.ch",
+        "active": "Ganzjährig ausser vor Heuernte.",
+        "remarks": "Ab 1.6. bis zur Heuernte gesperrt. Fermé du 1.6. jusqu’à la fin de la fenaison.",
+        "lat": 46.329,
+        "lon": 7.7296
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Leukerbad, 1443 m",
+        "coordinates": "46.3821, 7.6330",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Haltestelle Leukerbad, Obere Maressen oder Leukerbad Busterminal.",
+        "active": "Ganzjährig",
+        "remarks": "Bei Nordüberdruck und Bisenlagen ist mit starken Turbulenzen zu rechnen.",
+        "lat": 46.3821,
+        "lon": 7.633
+      },
+      {
+        "name": "B Susten, 620 m",
+        "coordinates": "46.3072, 7.6555",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Haltestelle Susten, Abzweigung St. Josef.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3072,
+        "lon": 7.6555
+      },
+      {
+        "name": "C Gampel, 627 m",
+        "coordinates": "46.3114, 7.7370",
+        "category": "Gleitschrim / Delta",
+        "landing_pattern": "Linksvolte",
+        "difficulty": "Leicht",
+        "access": "Bahnhof Gampel Steg. Anschlissend zu Fuss via Bahnhofstrasse und Grundstrasse zum Landeplatz.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.3114,
+        "lon": 7.737
+      }
+    ]
+  },
+  {
+    "source": "Marbach (1).pdf",
+    "fluggebiet": "Marbach",
+    "startplaetze": [
+      {
+        "name": "1 Nord / 1474 m ü. M.",
+        "category": "Gleitschirm | Parapente",
+        "coordinates": "46.8348, 7.9045",
+        "access": "Bergbahn | Téléphérique",
+        "difficulty": "Mittel | Moyen",
+        "wind": "W NW N | O NO N",
+        "remarks": "Vorsicht vor startenden Deltas | Attention aux deltas qui décollent",
+        "active": "Ganzes Jahr | Toute l’année",
+        "lat": 46.8348,
+        "lon": 7.9045
+      },
+      {
+        "name": "2 Süd / 1450 m ü. M.",
+        "category": "Gleitschirm | Parapente",
+        "coordinates": "46.8324, 7.9021",
+        "access": "Bergbahn | Téléphérique",
+        "difficulty": "Einfach | Facile",
+        "wind": "S SW | S SO",
+        "remarks": "Kein offizieller Landeplatz | Pas d’atterrissage officiel",
+        "active": "Wintermonate | Mois d’hiver",
+        "lat": 46.8324,
+        "lon": 7.9021
+      },
+      {
+        "name": "3 Delta 1474 m ü. M.",
+        "category": "Delta",
+        "coordinates": "46.83515, 7.90576",
+        "access": "Bergbahn | Téléphérique",
+        "difficulty": "Mittel | Moyen",
+        "wind": "W NW N | O NO N",
+        "remarks": "Vorsicht vor Gleitschirmen | Attention aux parapentes",
+        "active": "Ganzes Jahr | Toute l’année",
+        "lat": 46.83515,
+        "lon": 7.90576
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Kirche / 871 m ü. M.",
+        "category": "Gleitschirm | Parapente",
+        "coordinates": "46.8516, 7.8998",
+        "access": "Wanderweg | Chemin de randonnée",
+        "difficulty": "Einfach | Facile",
+        "wind": "Talwind, Bergwind | Vent de vallée, vent de montagne",
+        "remarks": "Bei starkem Talwind entsteht Lee von der Kirche | Si le vent de la vallée est fort, l’église génère des turbulences sous le vent.",
+        "active": "Ganzes Jahr | Toute l’année",
+        "landing_pattern": "Talwind: Linksvolte, Bergwind: Rechtsvolte | Vent de vallée: volte à g. Vent de montagne: volte à d.",
+        "lat": 46.8516,
+        "lon": 7.8998
+      },
+      {
+        "name": "B Bahn / 886 m ü. M.",
+        "category": "Gleitschirm | Parapente",
+        "coordinates": "46.8491, 7.8945",
+        "access": "Strasse | Route",
+        "difficulty": "Mittel | Moyen",
+        "wind": "Talwind, Bergwind | Vent de vallée, vent de montagne",
+        "remarks": "Für geübte Piloten | Pour les pilotes expérimentés",
+        "active": "Ganzes Jahr | Toute l’année",
+        "landing_pattern": "Linksvolte | Volte à gauche",
+        "lat": 46.8491,
+        "lon": 7.8945
+      },
+      {
+        "name": "C Laui / 930 m ü. M.",
+        "category": "Gleitschirm | Parapente",
+        "coordinates": "46.8417, 7.8855",
+        "access": "Wanderweg | Chemin de randonnée",
+        "difficulty": "Einfach | Facile",
+        "wind": "Talwind, Bergwind | Vent de vallée, vent de montagne",
+        "remarks": "Grosser Landeplatz für Starkwind geeignet | Grand terrain adapté par vent fort",
+        "active": "Ganzes Jahr | Toute l’année",
+        "landing_pattern": "Talwind: Rechtsvolte, Bergwind: Linksvolte | Vent de vallée: volte à d. Vent de montagne: volte à g.",
+        "lat": 46.8417,
+        "lon": 7.8855
+      },
+      {
+        "name": "D Delta «Ey» / 835 m ü. M.",
+        "category": "Delta",
+        "coordinates": "46.8662, 7.9045",
+        "access": "Strasse | Route",
+        "difficulty": "Einfach | Facile",
+        "wind": "Talwind, Bergwind | Vent de vallée, vent de montagne",
+        "remarks": "Grosser Landeplatz für Starkwind geeignet | Grand terrain adapté par vent fort",
+        "active": "Ganzes Jahr | Toute l’année",
+        "landing_pattern": "Linksvolte | Volte à gauche",
+        "lat": 46.8662,
+        "lon": 7.9045
+      }
+    ]
+  },
+  {
+    "source": "Marbach.pdf",
+    "fluggebiet": "Marbach",
+    "startplaetze": [
+      {
+        "name": "1 Nord / 1474 m ü. M.",
+        "category": "Gleitschirm | Parapente",
+        "coordinates": "46.8348, 7.9045",
+        "access": "Bergbahn | Téléphérique",
+        "difficulty": "Mittel | Moyen",
+        "wind": "W NW N | O NO N",
+        "remarks": "Vorsicht vor startenden Deltas | Attention aux deltas qui décollent",
+        "active": "Ganzes Jahr | Toute l’année",
+        "lat": 46.8348,
+        "lon": 7.9045
+      },
+      {
+        "name": "2 Süd / 1450 m ü. M.",
+        "category": "Gleitschirm | Parapente",
+        "coordinates": "46.8324, 7.9021",
+        "access": "Bergbahn | Téléphérique",
+        "difficulty": "Einfach | Facile",
+        "wind": "S SW | S SO",
+        "remarks": "Kein offizieller Landeplatz | Pas d’atterrissage officiel",
+        "active": "Wintermonate | Mois d’hiver",
+        "lat": 46.8324,
+        "lon": 7.9021
+      },
+      {
+        "name": "3 Delta 1474 m ü. M.",
+        "category": "Delta",
+        "coordinates": "46.83515, 7.90576",
+        "access": "Bergbahn | Téléphérique",
+        "difficulty": "Mittel | Moyen",
+        "wind": "W NW N | O NO N",
+        "remarks": "Vorsicht vor Gleitschirmen | Attention aux parapentes",
+        "active": "Ganzes Jahr | Toute l’année",
+        "lat": 46.83515,
+        "lon": 7.90576
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Kirche / 871 m ü. M.",
+        "category": "Gleitschirm | Parapente",
+        "coordinates": "46.8516, 7.8998",
+        "access": "Wanderweg | Chemin de randonnée",
+        "difficulty": "Einfach | Facile",
+        "wind": "Talwind, Bergwind | Vent de vallée, vent de montagne",
+        "remarks": "Bei starkem Talwind entsteht Lee von der Kirche | Si le vent de la vallée est fort, l’église génère des turbulences sous le vent.",
+        "active": "Ganzes Jahr | Toute l’année",
+        "landing_pattern": "Talwind: Linksvolte, Bergwind: Rechtsvolte | Vent de vallée: volte à g. Vent de montagne: volte à d.",
+        "lat": 46.8516,
+        "lon": 7.8998
+      },
+      {
+        "name": "B Bahn / 886 m ü. M.",
+        "category": "Gleitschirm | Parapente",
+        "coordinates": "46.8491, 7.8945",
+        "access": "Strasse | Route",
+        "difficulty": "Mittel | Moyen",
+        "wind": "Talwind, Bergwind | Vent de vallée, vent de montagne",
+        "remarks": "Für geübte Piloten | Pour les pilotes expérimentés",
+        "active": "Ganzes Jahr | Toute l’année",
+        "landing_pattern": "Linksvolte | Volte à gauche",
+        "lat": 46.8491,
+        "lon": 7.8945
+      },
+      {
+        "name": "C Laui / 930 m ü. M.",
+        "category": "Gleitschirm | Parapente",
+        "coordinates": "46.8417, 7.8855",
+        "access": "Wanderweg | Chemin de randonnée",
+        "difficulty": "Einfach | Facile",
+        "wind": "Talwind, Bergwind | Vent de vallée, vent de montagne",
+        "remarks": "Grosser Landeplatz für Starkwind geeignet | Grand terrain adapté par vent fort",
+        "active": "Ganzes Jahr | Toute l’année",
+        "landing_pattern": "Talwind: Rechtsvolte, Bergwind: Linksvolte | Vent de vallée: volte à d. Vent de montagne: volte à g.",
+        "lat": 46.8417,
+        "lon": 7.8855
+      },
+      {
+        "name": "D Delta «Ey» / 835 m ü. M.",
+        "category": "Delta",
+        "coordinates": "46.8662, 7.9045",
+        "access": "Strasse | Route",
+        "difficulty": "Einfach | Facile",
+        "wind": "Talwind, Bergwind | Vent de vallée, vent de montagne",
+        "remarks": "Grosser Landeplatz für Starkwind geeignet | Grand terrain adapté par vent fort",
+        "active": "Ganzes Jahr | Toute l’année",
+        "landing_pattern": "Linksvolte | Volte à gauche",
+        "lat": 46.8662,
+        "lon": 7.9045
+      }
+    ]
+  },
+  {
+    "source": "Mauborget_low.pdf",
+    "fluggebiet": "Mauborget",
+    "startplaetze": [
+      {
+        "name": "Mauborget",
+        "altitude": "1180 mètres",
+        "coordinates": "46.8542, 6.6119",
+        "access": "Transports publics depuis Yverdon via Fontaines-sur-Grandson ou parking à 100 mètres",
+        "wind": "Sud, sud-est, est",
+        "remarks": "En cas de forte affluence, respecter les zones de dépliage delta / parapente - Merci de ramasser vos déchets",
+        "lat": 46.8542,
+        "lon": 6.6119
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "Fontaines-sur-Grandson",
+        "altitude": "556 mètres",
+        "coordinates": "46.8325, 6.6166",
+        "access": "Transports publics depuis Yverdon ou en voiture",
+        "wind": "- Eviter de circuler sur le tronçon au nord de la ferme",
+        "remarks": "- Circuler à faible allure sur le chemin d’accès. Donner la priorité aux convois agricoles. - Attention aux enfants sur la route. - Respecter les restrictions de parcage indiquées sur le plan ci-contre. - Ne pénétrer en aucun cas dans les jardins en bordure de la zone de pliage. - Pas de survol du village à basse altitude. - Merci de ramasser vos déchets - Il est possible d‘utiliser les WC publics situés 20m au nord de l‘arrêt de bus dans le village",
+        "lat": 46.8325,
+        "lon": 6.6166
+      }
+    ]
+  },
+  {
+    "source": "Mollis.pdf",
+    "fluggebiet": "Mollis",
+    "startplaetze": [
+      {
+        "name": "1 Froni, 1350 m",
+        "coordinates": "47.0722, 9.0908",
+        "category": "Gleitschirm/Delta",
+        "wind": "NW",
+        "difficulty": "Mittel",
+        "access": "Zwischen Restaurant Naturfreundehaus und Restaurant Fronalpstock, beim Windsack.",
+        "active": "Ganzjährig",
+        "remarks": "Mittelsteiler Grashang, im Sommer ab Mittag rückwärts Aufziehen empfohlen, da oft zügiger Aufwind.",
+        "lat": 47.0722,
+        "lon": 9.0908
+      },
+      {
+        "name": "2 Froni Winter, 1362 m",
+        "coordinates": "47.0724, 9.0937",
+        "category": "Gleitschirm",
+        "wind": "NW",
+        "difficulty": "Leicht",
+        "access": "Zwischen Skihüttli des Skiclubs und Baumgruppe.",
+        "active": "Winter",
+        "remarks": "Darf nur benutzt werden, wenn unterhalb der Strasse kein Zaun steht. Piste nicht während Skibetrieb betreten oder darauf starten (der Startplatz 1 kann auch im Winter benutzt werden).",
+        "lat": 47.0724,
+        "lon": 9.0937
+      },
+      {
+        "name": "3 Kerenzer, 675 m",
+        "coordinates": "47.1089, 9.0837",
+        "category": "Gleitschirm",
+        "wind": "NW",
+        "difficulty": "Schwer (Turbulenzen)",
+        "access": "Ab Bushaltestelle Mollis Chapellenstutz via offizellen Wanderweg oder von der Passstrasse gerade hoch entlang der Baumgruppe.",
+        "active": "Ganzjährig",
+        "remarks": "Beachte Infotafel vor Ort!",
+        "lat": 47.1089,
+        "lon": 9.0837
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Mollis, 443 m",
+        "coordinates": "47.0837, 9.0688",
+        "category": "Gleitschirm/Delta",
+        "landing_pattern": "Talwind: Rechtsvolte, Bergwind: Linksvolte Volten unbedingt einhalten! Achtung: Im Frühling, Sommer und bei Bise kann der Talwind sehr stark und in Bodennähe turbulent sein. Groundhandling verboten.",
+        "difficulty": "Leicht",
+        "access": "Fahrverbot auf der Zugangsstrasse zum Landeplatz. Parkplatz östlich der Hauptstrasse benutzen.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 47.0837,
+        "lon": 9.0688
+      },
+      {
+        "name": "B Kerenzer, 431 m",
+        "coordinates": "47.1106, 9.0688",
+        "category": "Gleitschirm/Delta",
+        "landing_pattern": "",
+        "difficulty": "Leicht",
+        "access": "Fahrverbote auf den Zugangsstrassen beachten.",
+        "active": "Ganzjährig",
+        "remarks": "Immer auf gemähter Wiese beim Windsack landen.",
+        "lat": 47.1106,
+        "lon": 9.0688
+      }
+    ]
+  },
+  {
+    "source": "MonteTamaro_A4.pdf",
+    "fluggebiet": "Monte Tamaro",
+    "startplaetze": [
+      {
+        "name": "1 Alpe Foppa",
+        "category": "Parapendio + Deltaplano Gleitschirm + Delta",
+        "coordinates": "46°07‘00.2“N, 8°53‘39.1“E, 1500m",
+        "access": "Scesi dalla funivia, sotto le scale Ab der Seilbahn die Treppe hinunter",
+        "difficulty": "Facile, Einfach",
+        "wind": "Sud a sud-est; Süd bis Südost",
+        "remarks": "Turbolento il pomeriggio Am Nachmittag turbulent",
+        "active": "Marzo a novembre: www.montetamaro.ch März bis November: www.montetamaro.ch",
+        "lat": 46.116722,
+        "lon": 8.894194
+      },
+      {
+        "name": "2 Vetta Tamaro",
+        "category": "Parapendio Gleitschirm",
+        "coordinates": "46°06‘31.7“N, 8°53‘9.4“E, 1840m",
+        "access": "50 min salita a piedi sino alla capanna 50 Min Fussmarsch zur Hütte",
+        "difficulty": "Medio, Mittel",
+        "wind": "Sud; Süd",
+        "remarks": "Decollo sotto l‘antenna Startplatz ist unter der Antenne",
+        "active": "",
+        "lat": 46.108806,
+        "lon": 8.885944
+      },
+      {
+        "name": "3 Cima di Medeglia",
+        "category": "Parapendio + Deltaplano Gleitschirm + Delta",
+        "coordinates": "46°07‘47.6“N, 8°56‘45.3“E, 1250m",
+        "access": "Per salire al decollo alto, continuare sulla strada Für höheren Startplatz, der Strasse folgen",
+        "difficulty": "Facile, Einfach",
+        "wind": "Sud a sud-ovest; Süd bis Südwest",
+        "remarks": "Possibilità di fare top landings Geeignet für Toplandings",
+        "active": "Tutto l‘anno tranne durante la caccia. Attenzione con la neve! Ganzjährig ausser während der Jagdsaison. Vorsicht bei Schnee!",
+        "lat": 46.129889,
+        "lon": 8.945917
+      },
+      {
+        "name": "4 Decollo Basso",
+        "category": "Parapendio + Deltaplano Gleitschirm + Delta",
+        "coordinates": "46°06‘59.7“N, 8°56‘39.8“E, 840m",
+        "access": "Parcheggiare a Canedo e proseguire a piedi In Canedo parkieren, dann zu Fuss weiter",
+        "difficulty": "Facile, Einfach",
+        "wind": "Sud-ovest; Südwest",
+        "remarks": "",
+        "active": "Tutto l‘anno tranne durante la caccia. Attenzione con la neve! Ganzjährig ausser während der Jagdsaison. Vorsicht bei Schnee!",
+        "lat": 46.116583,
+        "lon": 8.944389
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Bironico",
+        "category": "Parapendio + Deltaplano; Gleitschirm + Delta",
+        "coordinates": "46°´06‘45.2“N, 8°55‘51.4“E, 445m",
+        "access": "Uscita Rivera per Bironico. L‘atterraggio si trova di fronte alla stazione di benzina Ausfahrt Rivera Richtung Bironico. Landeplatz liegt gegenüber der Tankstelle",
+        "difficulty": "Molto facile; Sehr einfach",
+        "remarks": "Senza ostacoli; Ohne Hindernisse",
+        "active": "Tutto l‘anno, ad eccezione di quando c‘è l‘erba alta; Ganzjährig, bei hohem Gras meiden",
+        "lat": 46.112556,
+        "lon": 8.930944
+      }
+    ]
+  },
+  {
+    "source": "Monthey_A4.pdf",
+    "fluggebiet": null,
+    "startplaetze": [],
+    "landeplaetze": []
+  },
+  {
+    "source": "Mornera_A4.pdf",
+    "fluggebiet": "Mornera",
+    "startplaetze": [
+      {
+        "name": "1 Mornera",
+        "category": "Parapendio; Gleitschirm",
+        "coordinates": "46°12‘21.0“N, 8°59‘09.1“E, 1380m",
+        "access": "Funivia da Monte Carasso, 15 min a piedi; Seilbahn ab Monte Carasso, dann 15 Min zu Fuss",
+        "difficulty": "Facile, medio con attività termica, impegnativo con vento laterale; Einfach, mittel bei Start mit Thermik, schwierig bei Seitenwind",
+        "wind": "Sud; Süd",
+        "remarks": "Cross verso Locarno, Mesolcina e Riviera. Attenzione: CTR Locarno-Magadino; Streckenflüge in Richtung Locarno, Misox und Riviera. Achtung CTR Locarno-Magadino!",
+        "active": "Tutto l‘anno, vedi orario funivia; Ganzjährig, siehe Fahrplan der Seilbahn",
+        "lat": 46.205833,
+        "lon": 8.985861
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Bellinzona",
+        "category": "Parapendio + Deltaplano; Gleitschirm + Delta",
+        "coordinates": "46°11´22.8“N, 9°00´34.2“E, 222m",
+        "access": "Auto, non parcheggiare nei prati; Auto, nicht auf Wiese parkieren",
+        "difficulty": "Facile; Einfach",
+        "remarks": "In primavera-estate brezza di valle sostenuta da ovest; Im Frühling bis Sommer kräftiger Talwind aus Westen",
+        "active": "Tutto l‘anno; Ganzjährig",
+        "lat": 46.189667,
+        "lon": 9.0095
+      }
+    ]
+  },
+  {
+    "source": "MteLema_A4.pdf",
+    "fluggebiet": "Monte Lema",
+    "startplaetze": [
+      {
+        "name": "1 Monte Lema",
+        "category": "Parapendio + Deltaplano; Gleitschirm + Delta",
+        "coordinates": "46°02´24.4“N, 8°49´58.7“E, 1615m",
+        "access": "Funivia da Miglieglia, 10 min a piedi; Seilbahn ab Miglieglia, dann 10 Min zu Fuss",
+        "difficulty": "Facile, impegnativo con attività termica, soprattutto in primavera; Einfach, schwierig bei Start mit Thermik, vor allem im Frühling",
+        "wind": "Sud a sud-est; Süd bis Südost",
+        "remarks": "Posizione centrale per cross verso sud (Laveno) e nord (Mte. Tamaro). Attenzione alla CTR aeroporto di Lugano-Agno Zentraler Startplatz für Streckenflüge in richtung Süden (Laveno) und Norden (Mte. Tamaro). Achtung: CTR Lugano-Agno",
+        "active": "Aprile - Novembre, vedi orari www.montelema.ch; April bis November, siehe Fahrplan www.montelema.ch",
+        "lat": 46.040111,
+        "lon": 8.832972
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Miglieglia",
+        "category": "Parapendio; Gleitschirm",
+        "coordinates": "46°01´33.0“N, 8°51´33.6“E, 690m",
+        "access": "A piedi, si trova ai margini del paese; Zu Fuss, liegt am Dorfrand",
+        "difficulty": "Medio; Mittel",
+        "remarks": "Attenzione al cavo del telefono a bordo campo verso montagna e agli alberi. In primavera-estate attività termica Achtung: Telefonkabel am Rande des Landeplatzes in Richtung Bergseite/Bäume. Im Frühling und Sommer thermisch",
+        "active": "Tutto l‘anno; Ganzjährig",
+        "lat": 46.025833,
+        "lon": 8.859333
+      },
+      {
+        "name": "B Sessa",
+        "category": "Parapendio + Deltaplano; Gleitschirm + Delta",
+        "coordinates": "45°59´58.7“N, 8°48´59.2“E, 375m",
+        "access": "Auto da ponte Tresa o da Astano; Mit dem Auto von Ponte Tresa oder Astano",
+        "difficulty": "Facile; Einfach",
+        "remarks": "Attenzione al cavo del telefono a bordo campo lunga la strada Achtung: Telefonkabel am Rand des Landeplatzes, entlang der Strasse",
+        "active": "Tutto l‘anno; Ganzjährig",
+        "lat": 45.999639,
+        "lon": 8.816444
+      }
+    ]
+  },
+  {
+    "source": "Niesen.pdf",
+    "fluggebiet": "Niesen",
+    "startplaetze": [
+      {
+        "name": "Süd",
+        "coordinates": "46.6444, 7.6484",
+        "altitude": "2265m",
+        "wind": "SO-S-SW",
+        "difficulty": "mittel",
+        "remarks": "Der Startplatz Süd liegt 5 Gehminuten von der Niesenbahn entfernt. Er ist über den offiziellen Wanderweg leicht zu erreichen. Ein Windsack ist gut sichtbar angebracht. Das Gelände ist relativ steil, gutes Schuhwerk ist empfehlenswert. Vorsicht bei Nordwind.",
+        "lat": 46.6444,
+        "lon": 7.6484
+      },
+      {
+        "name": "West",
+        "coordinates": "46.6441, 7.6458",
+        "altitude": "2250m",
+        "wind": "SW-W",
+        "difficulty": "mittel",
+        "remarks": "Der Startplatz West liegt 10 Gehminuten von der Niesenbahn entfernt. Er ist über den offiziellen Wanderweg leicht zu erreichen. Ein Windsack ist gut sichtbar angebracht. Das Gelände ist mittel steil, gutes Schuhwerk ist empfehlenswert. Vorsicht bei Nordwind.",
+        "lat": 46.6441,
+        "lon": 7.6458
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "Spiez",
+        "coordinates": "46.6843, 7.6738",
+        "altitude": "665m",
+        "difficulty": "einfach",
+        "remarks": "Der Landeplatz ist eine grosse Wiese zwischen dem Schulhaus",
+        "lat": 46.6843,
+        "lon": 7.6738
+      },
+      {
+        "name": "Niesenflankenhof",
+        "coordinates": "46.6466, 7.6861",
+        "altitude": "726m",
+        "difficulty": "einfach",
+        "remarks": "Um den Landschaden gering zu halten, bitten wir dich, möglichst nahe der Strasse",
+        "lat": 46.6466,
+        "lon": 7.6861
+      },
+      {
+        "name": "Frutigen",
+        "coordinates": "46.5856, 7.6532",
+        "altitude": "780m",
+        "difficulty": "einfach",
+        "remarks": "An thermischen Tagen in der Regel starker Talwind.",
+        "lat": 46.5856,
+        "lon": 7.6532
+      }
+    ]
+  },
+  {
+    "source": "Noville_low.pdf",
+    "fluggebiet": "Noville",
+    "startplaetze": [
+      {
+        "name": "1 Jaman (1758m)",
+        "category": "Parapente + Delta",
+        "coordinates": "46.4416, 6.9762",
+        "access": "Chemin de fer Montreux-Rochers de Naye",
+        "difficulty": "Facile",
+        "wind": "SW - NW",
+        "remarks": "",
+        "active": "Toute l‘année",
+        "lat": 46.4416,
+        "lon": 6.9762
+      },
+      {
+        "name": "2 Rochers de Naye (2042m)",
+        "category": "Parapente + Delta",
+        "coordinates": "46.4314, 6.9787",
+        "access": "Chemin de fer Montreux-Rochers de Naye",
+        "difficulty": "Difficile",
+        "wind": "E (+S Delta)",
+        "remarks": "Dangereux de SW à NW",
+        "active": "Toute l‘année",
+        "lat": 46.4314,
+        "lon": 6.9787
+      },
+      {
+        "name": "3 Sonchaux (1420m)",
+        "category": "Parapente + Delta",
+        "coordinates": "46.4186, 6.9508",
+        "access": "Navette / Voiture+300m à pied",
+        "difficulty": "Facile",
+        "wind": "SE - NW",
+        "remarks": "",
+        "active": "Route non dégagée en hiver",
+        "lat": 46.4186,
+        "lon": 6.9508
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Noville (378 m)",
+        "category": "Parapente + Delta",
+        "coordinates": "46.3895, 6.9176",
+        "access": "Pas de Parking à proximité du terrain, excepté navettes autorisées.",
+        "difficulty": "Parapente moyen/Delta difficile",
+        "remarks": "Zone limite de la réserve naturelle, respecté cet endroit (Déchet, zone de pliage, parking)",
+        "active": "Toute l'année",
+        "lat": 46.3895,
+        "lon": 6.9176
+      },
+      {
+        "name": "B Rennaz (375m)",
+        "category": "Parapente + Delta",
+        "coordinates": "46.3872, 6.9239",
+        "access": "Parking à proximité",
+        "difficulty": "Facile",
+        "remarks": "Para volte à droite, delta volte à gauche Respecter la zone interdite",
+        "active": "Toute l'année",
+        "lat": 46.3872,
+        "lon": 6.9239
+      }
+    ]
+  },
+  {
+    "source": "ObLucken_A4.pdf",
+    "fluggebiet": "Beggingen Ob Lucken",
+    "startplaetze": [
+      {
+        "name": "Ob Lucken",
+        "category": "Delta + Gleitschirm",
+        "coordinates": "47° 45′ 46.58″ N 8° 33′ 20.70″ E 880 m ü. M.",
+        "access": "Parkieren beim Parkplatz Heidenbomm (ab dort 20 Min. zu Fuss zum Startplatz) oder entlang der Strasse beim Landeplatz (ab dort 1 h zu Fuss zum Startplatz). Der Waldweg zum Startplatz darf nur von Mitgliedern des DGCSH mit der Sonderbewilligung zum Ausladen der Fluggeräte befahren werden. Kein Parkieren dort.",
+        "difficulty": "Delta: Mittel Gleitschirm: Schwer, nur für geübte PilotInnen mit sicherem Start geeignet. Leegefahr bei Süd- bis Südwest (Windrichtungsanzeiger der Windmessanlage beachten!)",
+        "wind": "West bis Nordwest",
+        "remarks": "Deltas starten auf der Rampe, Gleitschirme hinter der Rampe.",
+        "active": "Ganzjährig bis 19.00 Uhr",
+        "lat": 47.762939,
+        "lon": 8.55575
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Beggingen",
+        "category": "Delta + Gleitschirm",
+        "coordinates": "47° 45′ 58.07″ N 8° 32′ 39.82″ E, 600 m ü. M.",
+        "access": "Zufahrt von Beggingen, wenige Parkplätze südlich der Strasse",
+        "difficulty": "Einfach, Vorsicht bei Südwind (Lee durch die Baumreihe und durch den Schlossranden!)",
+        "remarks": "Aussenlandungen auf Güterstrassen, Feldrändern oder gemähten Wiesen. Falls bei Aussenlandungen Landschaden entsteht: Tel. +41 79 660 59 01",
+        "active": "Ganzjährig bis 19.00 Uhr",
+        "lat": 47.766131,
+        "lon": 8.544394
+      }
+    ]
+  },
+  {
+    "source": "Oberhasli-Brienz.pdf",
+    "fluggebiet": "Oberhasli-Brienz",
+    "startplaetze": [
+      {
+        "name": "1 Sandhubei Reuti, 1172 m",
+        "coordinates": "46.7379, 8.2057",
+        "category": "Gleitschirm",
+        "wind": "S, SW",
+        "difficulty": "Leicht",
+        "access": "20Min. Marsch ab Hasliberg Reuti Station in Richtung Goldern, 50m nach Brücke Richtung Stützmauer (Wegweiser).",
+        "active": "Ganzjährig",
+        "remarks": "Vorsicht bei starker Bise.",
+        "lat": 46.7379,
+        "lon": 8.2057
+      },
+      {
+        "name": "2 Planplatten, 2229 m",
+        "coordinates": "46.7364, 8.2546",
+        "category": "Gleitschirm, Delta",
+        "wind": "O, SO/SW, W, NW",
+        "difficulty": "Leicht",
+        "access": "Gondelbahn ab Meiringen oder Hasli berg Reuti. Kurzer Fussweg über den Grat Richtung Süden.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 46.7364,
+        "lon": 8.2546
+      },
+      {
+        "name": "3 Hofstetter Gummen, 1590 m",
+        "coordinates": "46.7796, 8.0712",
+        "category": "Gleitschirm",
+        "wind": "S",
+        "difficulty": "Leicht",
+        "access": "Hike&Fly-Startplatz oder Shuttlebus der Flugschule benutzen.",
+        "active": "Sommer und Herbst",
+        "remarks": "Kabel der Transportbahn beachten.",
+        "lat": 46.7796,
+        "lon": 8.0712
+      },
+      {
+        "name": "4 Axalp Schyberg, 1580 m",
+        "coordinates": "46.7164, 8.0348",
+        "category": "Gleitschirm",
+        "wind": "W, NW",
+        "difficulty": "Mittel",
+        "access": "Mit Postauto ab Brienz Bhf oder Aaregg. Mit PKW: Gebührenpflichtiger Parkplatz der Sportbahnen benutzen. Dann 15Min. Marsch auf der Bergstrasse.",
+        "active": "Ganzjährig",
+        "remarks": "Bei starker Bise nicht geeignet.",
+        "lat": 46.7164,
+        "lon": 8.0348
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Du Pont Meiringen, 603 m",
+        "coordinates": "46.7218, 8.1995",
+        "difficulty": "Leicht",
+        "access": "Zu Fuss 15Min. zum Bahnhof Meiringen und zur Gondelstation.",
+        "active": "Ganzjährig",
+        "remarks": "Im gemähten Teil der Wiese landen.",
+        "lat": 46.7218,
+        "lon": 8.1995
+      },
+      {
+        "name": "B Bidmi Hasliberg, 1427 m",
+        "coordinates": "46.7453, 8.2184",
+        "difficulty": "Mittel",
+        "access": "Zu Fuss 1Min. zur Mittelstation Bidmi.",
+        "active": "Ganzjährig",
+        "remarks": "Seilbahnkabel beachten. Im Winter neben der Skipiste landen.",
+        "lat": 46.7453,
+        "lon": 8.2184
+      },
+      {
+        "name": "C lnnertkirchen, 626 m",
+        "coordinates": "46.7050, 8.2250",
+        "difficulty": "Leicht",
+        "access": "Zu Fuss 5Min. zur Haltestelle Grimseltor.",
+        "active": "Ganzjährig",
+        "remarks": "TMA-Untergrenze und Heliport regelung beachten. Talwind-Rotor hinter Aareschlucht.",
+        "lat": 46.705,
+        "lon": 8.225
+      },
+      {
+        "name": "D Aaregg Brienz, 566 m",
+        "coordinates": "46.74080, 8.0501",
+        "difficulty": "Leicht",
+        "access": "Zu Fuss 20Min. zum Bhf Brienz oder mit Postauto ab Haltestelle im Brunnen.",
+        "active": "Ganzjährig",
+        "remarks": "Hochspannungsleitung beachten.",
+        "lat": 46.7408,
+        "lon": 8.0501
+      }
+    ]
+  },
+  {
+    "source": "Oberrieden.pdf",
+    "fluggebiet": "Oberrieden",
+    "startplaetze": [
+      {
+        "name": "1. Oberrieden",
+        "category": "Gleitschirm",
+        "coordinates": "47.2672, 8.5752",
+        "access": "Parkplätze nur auf Teerstrasse oberhalb des Startplatzes. Zufahrt zur Scheune frei halten.",
+        "difficulty": "Start: Schwierig, Landung: Sehr schwierig",
+        "wind": "Nordost, Bisenstartplatz",
+        "remarks": "Nur bei mässiger bis starker Bise geeignet. Der Startplatz ist gleichzeitig auch der Hauptlandeplatz. Luftverkehr vor Start und Landung gut beobachten. Starts und Landungen oberhalb des Feldwegs nur bei gemähter Wiese. Vorsicht Lee: Landeanflug nicht hinter der Scheune. Der Höhenabbau muss unterhalb der Strasse bis deutlich unter(!) die Höhe des Landeplatzes erfolgen. Queranflug zur Strasse, Landeanflug über Strasse und Landung durch Querstellen zum Wind. Aufziehübungen sind während dem Landeanflug von andern Piloten zu unterlassen.",
+        "active": "Ganzjährig",
+        "lat": 47.2672,
+        "lon": 8.5752
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A: Oberrieden Hüenerbüel",
+        "category": "Gleitschirm",
+        "coordinates": "47.2632, 8.5821",
+        "access": "Fussweg zum Startplatz. Zufahrt möglich, keine Parkplätze.",
+        "difficulty": "Schwierig",
+        "remarks": "Die Landung erfolgt in dicht bebautem Gebiet direkt neben der Bahnlinie (Fahrleitungen und Gebäude beachten.)",
+        "active": "Ganzjährig",
+        "lat": 47.2632,
+        "lon": 8.5821
+      },
+      {
+        "name": "B: Hagenberg",
+        "category": "Gleitschirm",
+        "coordinates": "47.2559, 8.5768",
+        "access": "Fussweg zum Startplatz. Zufahrt möglich.",
+        "difficulty": "Mittel",
+        "remarks": "Stromleitung beachten.",
+        "active": "Ganzjährig",
+        "lat": 47.2559,
+        "lon": 8.5768
+      }
+    ]
+  },
+  {
+    "source": "Ollon_A4.pdf",
+    "fluggebiet": null,
+    "startplaetze": [],
+    "landeplaetze": []
+  },
+  {
+    "source": "Parusciana.pdf",
+    "fluggebiet": "Parusciana",
+    "startplaetze": [
+      {
+        "name": "1: Decollo Startplatz Parusciana,1218m",
+        "category": "Parapendio Gleitschirm",
+        "coordinates": "45.2415°/9.0541°",
+        "access": "Funivia, 10min a piedi. Seilbahn, 10min Fussweg.",
+        "difficulty": "Facile/medio dopo le ore 12:00. Einfach/mittel nach 12:00 Uhr.",
+        "wind": "Sud,Sud-Ovest Süd, Süd-West",
+        "remarks": "Effetto dinamico con vento da sud. Ideale per voli serali estivi. Dynamische Südwindströmung. Ideal für Abend- und Sommerflüge.",
+        "active": "Vedi orario funivia. Siehe Fahrplan Seilbahn. (www.funiviapizzodiclaro.ch)",
+        "lat": 45.2415,
+        "lon": 9.0541
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A: Atterraggio Landeplatz Lumino, 245m",
+        "category": "Parapendio + Deltaplano Gleitschirm + Delta",
+        "coordinates": "46.2270°/9.0602°",
+        "access": "Auto Auto",
+        "difficulty": "Facile Einfach",
+        "remarks": "Attenzione: Eliporto San Vittore. Attenzione con forte vento di valle da sud. Vorsicht: Heliport San Vittore. Vorsicht bei starkem Talwind aus Süden.",
+        "active": "Tutto l‘anno Ganzjährig",
+        "lat": 46.227,
+        "lon": 9.0602
+      }
+    ]
+  },
+  {
+    "source": "Pilatus.pdf",
+    "fluggebiet": "Pilatus",
+    "startplaetze": [
+      {
+        "name": "1 Pilatus Kulm, 2059 m",
+        "coordinates": "46.9793, 8.2552",
+        "category": "Gleitschirm (kein Deltatransport durch Pilatusbahn möglich)",
+        "wind": "S, SW, W",
+        "difficulty": "Schwierig",
+        "access": "Mit der Luftseilbahn von Kriens oder mit der Zahnradbahn von Alpnachstad auf den Pilatus. 20 m westlich nach der Halle der Bergstation, Treppe runter, südseitig der Bergstation.",
+        "active": "Ganzjährig, bei Tiefschnee jedoch nicht ideal.",
+        "remarks": "Durch Geländebeschaffenheit und Gebäude bilden sich Rotoren und es herrschen oft turbulente Windverhältnisse. ► Sehr gute Schirmkontrolle nötig – im Zweifelsfall von alternativen Startplätzen starten. ► Prüfe die Windfahnen Esel, Oberhaupt und Startplatz. ► Starts mit Wind sind anspruchsvoll. ► Starts ohne Wind oder mit ganz wenig Wind sind viel einfacher. ► Tipp: Starte nahe der Geländekante oder gar im steilen Gelände stehend.",
+        "lat": 46.9793,
+        "lon": 8.2552
+      },
+      {
+        "name": "2 Klimsen West, 1868 m",
+        "coordinates": "46.9816, 8.2505",
+        "category": "Gleitschirm",
+        "wind": "W, NW",
+        "difficulty": "Mittel",
+        "access": "Mit der Luftseilbahn von Kriens oder mit der Zahnradbahn von Alpnachstad auf den Pilatus. Zu Fuss von Bergstation Pilatus 15 Min. nordseitig zur Klimsen (bei Punkt 1866).",
+        "active": "Weg zum Startplatz offen, wenn kein Schnee liegt.",
+        "remarks": "",
+        "lat": 46.9816,
+        "lon": 8.2505
+      },
+      {
+        "name": "3 Klimsen Ost, 1866 m",
+        "coordinates": "46.9823, 8.2507",
+        "category": "Gleitschirm",
+        "wind": "O",
+        "difficulty": "Mittel",
+        "access": "Mit der Luftseilbahn von Kriens oder mit der Zahnradbahn von Alpnachstad auf den Pilatus. Zu Fuss von Bergstation Pilatus 15 Min. nordseitig zur Klimsen (bei Punkt 1866).",
+        "active": "Weg zum Startplatz offen, wenn kein Schnee liegt.",
+        "remarks": "Klippenstart",
+        "lat": 46.9823,
+        "lon": 8.2507
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Kriens, 502 m",
+        "coordinates": "47.0307, 8.2785",
+        "category": "Gleitschirm",
+        "difficulty": "Leicht / Mit thermischen Ablösungen schwierig.",
+        "access": "Vom Parkplatz Pilatusbahnen her.",
+        "active": "Ganzjährig / Einflug bei aktiver CTR unter 650m ü.M. nur von Osten her.",
+        "remarks": "► Der Landeplatz liegt knapp innerhalb der CTR 1 Emmen und darf deshalb bei aktiver CTR nur für den Landeanflug benutzt werden (auch ohne Flugfunk). ► Erst deutlich unter Höhe Sonnenberg einfliegen. ► Bei thermischen Bedingungen kann der Wind innert Sekunden 180 Grad drehen. ► Tipp: Setze deinen Landepunkt ins erste Drittel der Landewiese, so hast du genügend Platz, auch wenn der Wind während der Landevolte drehen sollte.",
+        "lat": 47.0307,
+        "lon": 8.2785
+      },
+      {
+        "name": "B Luzern Allmend, 455 m",
+        "coordinates": "47.0339, 8.3011",
+        "category": "Gleitschirm/Delta",
+        "difficulty": "Leicht",
+        "access": "",
+        "active": "Ganzjährig",
+        "remarks": "► Der Landeplatz liegt innerhalb der CTR 2 Emmen und darf nur bei deren Inaktivität benutzt werden. ► Achtung: Flutlichtmasten am Rande der Fussballfelder südlich des LP. ► Kein Windsack vorhanden.",
+        "lat": 47.0339,
+        "lon": 8.3011
+      },
+      {
+        "name": "C Alpnachstad, 441 m",
+        "coordinates": "46.9511, 8.2749",
+        "category": "Gleitschirm",
+        "difficulty": "Mittel",
+        "access": "",
+        "active": "Ganzjährig",
+        "remarks": "► Landeplatz liegt innerhalb der CTR Alpnach. Luftraumregelung beachten. ► Parkieren verboten. ► Bei ausgeprägtem Talwind oder Bisenlage können die Windbedingungen stark und turbulent sein. Tipp: Alternativen Landeplatz/ offenes Gelände wählen.",
+        "lat": 46.9511,
+        "lon": 8.2749
+      }
+    ]
+  },
+  {
+    "source": "Pizol.pdf",
+    "fluggebiet": "Pizol",
+    "startplaetze": [
+      {
+        "name": "1 Furt 1470m",
+        "coordinates": "47.0057, 9.4222",
+        "access": "Pizolbahn",
+        "difficulty": "Einfach",
+        "wind": "Nord",
+        "remarks": "Sonderregelung für den tolerierten Einflug in die 5km Zone des Flugplatzes Bad Ragaz: Innerhalb der roten Zone (Sonderregel) darf nicht gelandet werden. Talquerung sind nur ausserhalb der roten Zone oder höher als 1100 m AMSL erlaubt. Der Flugplatz ist erreichbar unter 081 330 13 43 (C-Büro).",
+        "active": "Ganzjährig",
+        "lat": 47.0057,
+        "lon": 9.4222
+      },
+      {
+        "name": "2 Gaffia 1750m",
+        "coordinates": "46.9953, 9.4143",
+        "access": "Pizolbahn",
+        "difficulty": "Einfach",
+        "wind": "Nord",
+        "remarks": "Sonderregelung für den tolerierten Einflug in die 5km Zone des Flugplatzes Bad Ragaz: Innerhalb der roten Zone (Sonderregel) darf nicht gelandet werden. Talquerung sind nur ausserhalb der roten Zone oder höher als 1100 m AMSL erlaubt. Der Flugplatz ist erreichbar unter 081 330 13 43 (C-Büro).",
+        "active": "Sommer",
+        "lat": 46.9953,
+        "lon": 9.4143
+      },
+      {
+        "name": "3 Pizolhütte 2200m",
+        "coordinates": "46.9812, 9.4181",
+        "access": "Pizolbahn",
+        "difficulty": "Mittel",
+        "wind": "Nord",
+        "remarks": "Sonderregelung für den tolerierten Einflug in die 5km Zone des Flugplatzes Bad Ragaz: Innerhalb der roten Zone (Sonderregel) darf nicht gelandet werden. Talquerung sind nur ausserhalb der roten Zone oder höher als 1100 m AMSL erlaubt. Der Flugplatz ist erreichbar unter 081 330 13 43 (C-Büro).",
+        "active": "Ganzjährig",
+        "lat": 46.9812,
+        "lon": 9.4181
+      },
+      {
+        "name": "4 Laufböden 2220m",
+        "coordinates": "46.9794, 9.4363",
+        "access": "Pizolbahn",
+        "difficulty": "Mittel",
+        "wind": "Nord/Süd",
+        "remarks": "Süd: In Pfeilrichtung hoch wegfliegen. Winterflüge möglichst vermeiden. | Sonderregelung für den tolerierten Einflug in die 5km Zone des Flugplatzes Bad Ragaz: Innerhalb der roten Zone (Sonderregel) darf nicht gelandet werden. Talquerung sind nur",
+        "active": "Ganzjährig",
+        "lat": 46.9794,
+        "lon": 9.4363
+      }
+    ],
+    "landeplaetze": []
+  },
+  {
+    "source": "Plaffeien_2014.pdf",
+    "fluggebiet": "Plaffeien-Schwarzsee",
+    "startplaetze": [
+      {
+        "name": "1. Gurli GS/Delta",
+        "coordinates": "588 100 / 173 600 1410 m/M",
+        "access": "PW (Autostopp gut möglich wenn Restaurant Gurli offen)",
+        "difficulty": "Mittel",
+        "wind": "N-NO",
+        "active": "Ganzjährig / Wintersperre Zufahrtsstrasse 16.11.-15.4.",
+        "remarks": "Ev. Startabbruch muss frühzeitig erfolgen, da Gelände steil auf Strasse abfällt. Bei Seitenwind Gefahr von Turbulenzen!",
+        "lat": 46.7135,
+        "lon": 7.28301
+      },
+      {
+        "name": "2. Pfyffe/Hällstett GS/Delta",
+        "coordinates": "591 650 / 175 550 1410 m/M",
+        "access": "PW Privatstrasse darf nur mit Bewilligungskarte des DGCF befahren werden!",
+        "difficulty": "Mittel",
+        "wind": "N-NO",
+        "active": "Ganzjährig (wenn Privattrasse schneefrei)",
+        "remarks": "Bei Seitenwind Gefahr von Turbulenzen!",
+        "lat": 46.73109,
+        "lon": 7.3294
+      },
+      {
+        "name": "3. Riggisalp GS",
+        "coordinates": "588 900 / 167 600 1475 m/M",
+        "access": "Sessellift",
+        "difficulty": "Mittel",
+        "wind": "NW-N und bei Talwind",
+        "active": "Ganzjährig (Fahrplan Sessellift)",
+        "remarks": "Im Winter Start auf Skipiste, Achtung auf Skifahrer! Startschneise begrenzt durch Sessellift und Waldrand",
+        "lat": 46.65954,
+        "lon": 7.29361
+      },
+      {
+        "name": "4 Hohmattli H+F",
+        "coordinates": "590 800 / 168 700 1780 m/M",
+        "access": "Fussmarsch ab Schwarzsee 90 Min Ab Bergstation Riggisalp über Salzmatt 60 Min",
+        "difficulty": "Leicht",
+        "wind": "SW-W-N",
+        "active": "Ganzjährig",
+        "remarks": "Im Sommer: Start auf Kuh- oder Pferdeweide. Bitte Rücksicht auf Tiere und nicht über Pferde fliegen/ soaren!",
+        "lat": 46.66946,
+        "lon": 7.31842
+      },
+      {
+        "name": "5 Schwyberg H+F",
+        "coordinates": "586 500 / 169 550 1615 m/M",
+        "access": "Fussmarsch ab Schwarzsee Gypsera oder Bad 90 Min",
+        "difficulty": "Leicht",
+        "wind": "Alle ausser NW",
+        "active": "Ganzjährig",
+        "remarks": "Diverse Startmöglichkeiten",
+        "lat": 46.67704,
+        "lon": 7.2622
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Plaffeien; Müli GS/Delta",
+        "coordinates": "588 950 / 176 700 852 m/M",
+        "difficulty": "Leicht",
+        "active": "Ganzjährig (Winter kein Windsack)",
+        "remarks": "Parkplatz beim Reitplatz Sellen benützen!",
+        "lat": 46.7414,
+        "lon": 7.29405
+      },
+      {
+        "name": "B Plaffeien; Schrapflisbüel GS",
+        "coordinates": "588 650 / 174 800 950 m/M",
+        "difficulty": "Mittel, Hanglandung",
+        "active": "Ganzjährig (Winter kein Windsack)",
+        "remarks": "Parkplatz 200 m oberhalb Landeplatz, am Waldrand links benützen, keinesfalls auf Wiese!",
+        "lat": 46.7243,
+        "lon": 7.29017
+      },
+      {
+        "name": "C Schwarzsee GS/Delta",
+        "coordinates": "587 900 / 168 600 1047 m/M",
+        "difficulty": "Leicht",
+        "active": "Ganzjährig (Winter kein Windsack)",
+        "remarks": "Genügend Höhe für Seequerung! Im Sommer kann der Talwind stark und turbulent sein.",
+        "lat": 46.66852,
+        "lon": 7.28052
+      }
+    ]
+  },
+  {
+    "source": "Rigi (1).pdf",
+    "fluggebiet": "Rigi",
+    "startplaetze": [
+      {
+        "name": "1 Rigi Kulm",
+        "category": "Separate Startplätze für Delta und Gleitschirme",
+        "coordinates": "47.0555, 8.4866",
+        "access": "Zahnradbahn ab Goldau oder Vitznau bzw. Luftseilbahn Weggis",
+        "difficulty": "Mittel",
+        "wind": "SE und SW",
+        "remarks": "Vorsicht: Rotor an Felskante NE. Bitte um Rücksichtnahme auf Weidetiere, nicht toplanden.",
+        "lat": 47.0555,
+        "lon": 8.4866
+      },
+      {
+        "name": "2 Rigi Staffelhöhe",
+        "category": "Gleitschirm und Delta",
+        "coordinates": "47.0477, 8.4599",
+        "access": "Zahnradbahn Vitznau oder Goldau bis Staffel, dann 10 Min. zu Fuss",
+        "difficulty": "Mittel",
+        "wind": "NW und SW",
+        "remarks": "SW nur benutzen, wenn Verbotstafel abgedeckt ist. Sonderregelung Lufträume beachten (siehe SHV-Website).",
+        "lat": 47.0477,
+        "lon": 8.4599
+      },
+      {
+        "name": "3 Seebodenalp",
+        "category": "Gleitschirm",
+        "coordinates": "47.0622, 8.4575",
+        "access": "Seilbahn ab Küssnacht, dann 10 Min. zu Fuss",
+        "difficulty": "Mittel (Vorsicht vor hohen Bäumen)",
+        "wind": "W – NW",
+        "remarks": "Schulungsgebiet Gleitschirm",
+        "lat": 47.0622,
+        "lon": 8.4575
+      },
+      {
+        "name": "4 Scheidegg",
+        "category": "Gleitschirm",
+        "coordinates": "47.0277, 8.5202",
+        "access": "Seilbahn Kräbel- Scheidegg",
+        "difficulty": "Mittel",
+        "wind": "NE",
+        "remarks": "Abbruchzone sehr steil",
+        "lat": 47.0277,
+        "lon": 8.5202
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Küssnacht",
+        "category": "Delta und Gleitschirme",
+        "coordinates": "47.0675, 8.4355",
+        "access": "Parkplatz bei der Talstation der Luftseilbahn, 10 Min. Fussmarsch",
+        "difficulty": "Einfach",
+        "remarks": "Volte beidseitig, nicht über Strasse fliegen",
+        "lat": 47.0675,
+        "lon": 8.4355
+      },
+      {
+        "name": "B Goldau",
+        "category": "Gleitschirm",
+        "coordinates": "47.0519, 8.5436",
+        "access": "Parkplatz bei der Rigi-Bahn, 10 Min. Fussmarsch",
+        "difficulty": "Mittel; leichte Leerotoren bei Starkwind",
+        "remarks": "Rechtsvolte",
+        "lat": 47.0519,
+        "lon": 8.5436
+      },
+      {
+        "name": "C Weggis",
+        "category": "Gleitschirm",
+        "coordinates": "47.0336, 8.4422",
+        "access": "Parkplatz Seilbahn",
+        "difficulty": "Schwierig; Hanglandung. Nie bei Bise!",
+        "remarks": "Linksvolte",
+        "lat": 47.0336,
+        "lon": 8.4422
+      }
+    ]
+  },
+  {
+    "source": "Rigi.pdf",
+    "fluggebiet": "Rigi",
+    "startplaetze": [
+      {
+        "name": "1 Rigi Kulm",
+        "category": "Separate Startplätze für Delta und Gleitschirme",
+        "coordinates": "47.0555, 8.4866",
+        "access": "Zahnradbahn ab Goldau oder Vitznau bzw. Luftseilbahn Weggis",
+        "difficulty": "Mittel",
+        "wind": "SE und SW",
+        "remarks": "Vorsicht: Rotor an Felskante NE. Bitte um Rücksichtnahme auf Weidetiere, nicht toplanden.",
+        "lat": 47.0555,
+        "lon": 8.4866
+      },
+      {
+        "name": "2 Rigi Staffelhöhe",
+        "category": "Gleitschirm und Delta",
+        "coordinates": "47.0477, 8.4599",
+        "access": "Zahnradbahn Vitznau oder Goldau bis Staffel, dann 10 Min. zu Fuss",
+        "difficulty": "Mittel",
+        "wind": "NW und SW",
+        "remarks": "SW nur benutzen, wenn Verbotstafel abgedeckt ist. Sonderregelung Lufträume beachten (siehe SHV-Website).",
+        "lat": 47.0477,
+        "lon": 8.4599
+      },
+      {
+        "name": "3 Seebodenalp",
+        "category": "Gleitschirm",
+        "coordinates": "47.0622, 8.4575",
+        "access": "Seilbahn ab Küssnacht, dann 10 Min. zu Fuss",
+        "difficulty": "Mittel (Vorsicht vor hohen Bäumen)",
+        "wind": "W – NW",
+        "remarks": "Schulungsgebiet Gleitschirm",
+        "lat": 47.0622,
+        "lon": 8.4575
+      },
+      {
+        "name": "4 Scheidegg",
+        "category": "Gleitschirm",
+        "coordinates": "47.0277, 8.5202",
+        "access": "Seilbahn Kräbel- Scheidegg",
+        "difficulty": "Mittel",
+        "wind": "NE",
+        "remarks": "Abbruchzone sehr steil",
+        "lat": 47.0277,
+        "lon": 8.5202
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Küssnacht",
+        "category": "Delta und Gleitschirme",
+        "coordinates": "47.0675, 8.4355",
+        "access": "Parkplatz bei der Talstation der Luftseilbahn, 10 Min. Fussmarsch",
+        "difficulty": "Einfach",
+        "remarks": "Volte beidseitig, nicht über Strasse fliegen",
+        "lat": 47.0675,
+        "lon": 8.4355
+      },
+      {
+        "name": "B Goldau",
+        "category": "Gleitschirm",
+        "coordinates": "47.0519, 8.5436",
+        "access": "Parkplatz bei der Rigi-Bahn, 10 Min. Fussmarsch",
+        "difficulty": "Mittel; leichte Leerotoren bei Starkwind",
+        "remarks": "Rechtsvolte",
+        "lat": 47.0519,
+        "lon": 8.5436
+      },
+      {
+        "name": "C Weggis",
+        "category": "Gleitschirm",
+        "coordinates": "47.0336, 8.4422",
+        "access": "Parkplatz Seilbahn",
+        "difficulty": "Schwierig; Hanglandung. Nie bei Bise!",
+        "remarks": "Linksvolte",
+        "lat": 47.0336,
+        "lon": 8.4422
+      }
+    ]
+  },
+  {
+    "source": "Rocher_de_Naye.pdf",
+    "fluggebiet": "Rochers de Naye",
+    "startplaetze": [
+      {
+        "name": "1 Jaman (1758m)",
+        "category": "Parapente + Delta",
+        "coordinates": "46.4416, 6.9762",
+        "access": "Chemin de fer Montreux-Rochers de Naye",
+        "difficulty": "Facile",
+        "wind": "SW - NW",
+        "remarks": "",
+        "active": "Toute l‘année",
+        "lat": 46.4416,
+        "lon": 6.9762
+      },
+      {
+        "name": "2 Rochers de Naye (*1980m)",
+        "coordinates": "Parapente + Delta (*Alt. Deco. Sud) 46.4314, 6.9787",
+        "access": "Chemin de fer Montreux-Rochers de Naye",
+        "difficulty": "Moyen",
+        "wind": "Parapente: E - S - SW / Delta S - SW",
+        "remarks": "Dangereux de W à NW",
+        "active": "Toute l‘année",
+        "lat": 46.4314,
+        "lon": 6.9787
+      },
+      {
+        "name": "3 Sonchaux (1420m)",
+        "category": "Parapente + Delta",
+        "coordinates": "46.4185, 6.9508",
+        "access": "Navette / Voiture+300m à pied",
+        "difficulty": "Facile",
+        "wind": "SE - N",
+        "remarks": "",
+        "active": "Route non dégagée en hiver",
+        "lat": 46.4185,
+        "lon": 6.9508
+      },
+      {
+        "name": "4 Les Pléiades (1300m)",
+        "category": "Parapente + Delta",
+        "coordinates": "46.4832, 6.9075",
+        "access": "Chemin de fer Vevey les Pléiades",
+        "difficulty": "Moyen",
+        "wind": "SW - NW",
+        "remarks": "Dangereux de N à E",
+        "active": "Toute l‘année",
+        "lat": 46.4832,
+        "lon": 6.9075
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Villeneuve - Noville (375m)",
+        "category": "Parapente + Delta",
+        "coordinates": "46.3872, 6.9239",
+        "access": "Parking à proximité",
+        "difficulty": "Facile",
+        "remarks": "Para volte à droite, delta volte à gauche Respecter la zone restreinte",
+        "active": "Toute l'année",
+        "lat": 46.3872,
+        "lon": 6.9239
+      },
+      {
+        "name": "B Chailly (450m)",
+        "category": "Parapente + Delta",
+        "coordinates": "46.4556, 6.8856",
+        "access": "Véhicule",
+        "difficulty": "Moyen",
+        "remarks": "Turbulent par SW - NW",
+        "active": "Toute l'année",
+        "lat": 46.4556,
+        "lon": 6.8856
+      },
+      {
+        "name": "C Blonay (610m)",
+        "category": "Parapente",
+        "coordinates": "46.4674, 6.8926",
+        "access": "Parking à proximité",
+        "difficulty": "Difficile",
+        "remarks": "",
+        "active": "Toute l‘année",
+        "lat": 46.4674,
+        "lon": 6.8926
+      }
+    ]
+  },
+  {
+    "source": "Rorschach.pdf",
+    "fluggebiet": "Rorschach",
+    "startplaetze": [
+      {
+        "name": "1 Eggersriet-Grub Büchel, 950 m",
+        "coordinates": "47.4538, 9.5006",
+        "category": "Gleitschirm",
+        "wind": "N, NW",
+        "difficulty": "leicht",
+        "access": "Fahrzeuge können auf der Rossbüchelstrasse abgestellt werden. Der Startplatz kann nur zu Fuss via Büchelstrasse erreicht werden.",
+        "active": "ganzjährig",
+        "remarks": "– Es wird über dicht besiedeltem Gebiet geflogen, deshalb soll immer mit mind. 100 m Geländeabstand geflogen werden! – Um das Fluggebiet zu erhalten, muss mit Respekt, gutem Verhalten und Anstand geflogen werden!",
+        "hazards": "Bei Ostwind besteht eine Leesituation durch den angrenzenden Wald.",
+        "lat": 47.4538,
+        "lon": 9.5006
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Goldach Sulzstrasse, 450 m",
+        "coordinates": "47.4717, 9.4757",
+        "category": "Gleitschirm",
+        "wind": "W, N, O",
+        "difficulty": "mittel (für geübte Piloten)",
+        "access": "Beim Landeplatz und auf dem Rad- und Gehweg darf nicht parkiert werden! Parkplätze stehen beim P+Rail beim SBB Bahnhof Goldach zur Verfügung.",
+        "active": "ganzjährig",
+        "remarks": "– Je nach Ansaht, Bepflanzung oder Grashöhe, soll Landeplatz 1 oder Landeplatz 2 mit dem nördlichen Abbauraum ausgewählt werden. Wenn auf beiden nicht gelandet werden kann, kann einer der beiden Ausweichlandeplätze mit südlichem Abbauraum angeflogen werden! – Beim Verlassen der Wiese sollen bestehende Trampelpfade benutzt werden! – Die Gleitschirme sind an den Rändern der Landeplätze zu falten!",
+        "hazards": "Diverse Hindernisse durch Bäume, Leitungen, Leuchtmasten und Strasse.",
+        "lat": 47.4717,
+        "lon": 9.4757
+      }
+    ]
+  },
+  {
+    "source": "Rotenflue.pdf",
+    "fluggebiet": "Rotenflue",
+    "startplaetze": [
+      {
+        "name": "1. Bergstation",
+        "category": "Gleitschirm",
+        "coordinates": "47.0216, 8.7042, 1550 m ü.M.",
+        "access": "Seilbahn ab Rickenbach oder Fussmarsch ab Ibergeregg, 50 min.",
+        "difficulty": "Schwierig",
+        "wind": "NW-N",
+        "remarks": "Schwieriger, sehr selten benutzter Startplatz mit seitlichen Rotoren an der Geländekante unterhalb des Startplatzes. Betreuung: Gleitschirm Club Rigi-Mythen www.gcrm.ch",
+        "active": "ganzjährig",
+        "lat": 47.0216,
+        "lon": 8.7042
+      },
+      {
+        "name": "2. Südwest",
+        "category": "Gleitschirm",
+        "coordinates": "47.0177, 8.7007, 1510 m ü.M., Schulstartplatz 47.0183, 8.7019, 1550 m ü.M.",
+        "access": "Seilbahn ab Rickenbach plus 10 min. Fussmarsch oder Fussmarsch ab Ibergeregg, 50 min.",
+        "difficulty": "Einfach",
+        "wind": "SO-SW",
+        "remarks": "Schulstartplatz. Bei Westwind und / oder starker Thermik ist mit seitlichen Rotoren im bodennahen Flug zu rechnen. Betreuung: Gleitschirm Club Rigi-Mythen www.gcrm.ch",
+        "active": "ganzjährig",
+        "lat": 47.0177,
+        "lon": 8.7007
+      },
+      {
+        "name": "3. Deltarampe",
+        "category": "Delta",
+        "coordinates": "47.0189, 8.7018, 1560 m ü.M.",
+        "access": "Seilbahn ab Rickenbach plus 10 min. Fussmarsch.",
+        "difficulty": "Mittel",
+        "wind": "W",
+        "remarks": "Bei Bise und Föhn ungeeignet Betreuung: Delta Club Stans www.deltaclub-stans.ch",
+        "active": "Betriebszeiten Rotenfluebahn",
+        "lat": 47.0189,
+        "lon": 8.7018
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A. Rickenbach",
+        "category": "Gleitschirm",
+        "coordinates": "47.0122, 8.6704, 590 m ü.M.",
+        "access": "10 min. zu Fuss ab Parkplatz Talstation Rotenfluebahn",
+        "difficulty": "Einfach",
+        "remarks": "Fahr- und Parkverbot auf der Zugangsstrasse (Perfidenstrasse) Zugang nur über Faltplatz Angrenzende Felder nicht betreten Abfälle bitte mitnehmen Betreuung: Gleitschirm Club Rigi-Mythen www.gcrm.ch",
+        "lat": 47.0122,
+        "lon": 8.6704
+      },
+      {
+        "name": "Steinen Delta (nicht auf Karte)",
+        "category": "Delta",
+        "coordinates": "47.0392, 8.6060, 450 m ü.M.",
+        "access": "Zufahrt ab Steinen, Parkplatz beim Alters- und Pflegezentrum Au (Aazopfweg), Windsack",
+        "difficulty": "Einfach",
+        "remarks": "Betreuung: Delta Club Stans www.deltaclub-stans.ch",
+        "lat": 47.0392,
+        "lon": 8.606
+      }
+    ]
+  },
+  {
+    "source": "Samedan_Pontresina.pdf",
+    "fluggebiet": "Samedan-Pontresina",
+    "startplaetze": [
+      {
+        "name": "1 Muottas Muragl Sommer",
+        "coordinates": "46.5208, 9.9120",
+        "wind": "W – SW – S",
+        "difficulty": "Beim Start müssen alle Windsäcke/Spione Aufwind anzeigen.",
+        "access": "Ab Bergstation 10 min Fussmarsch Richtung Lej Muragl.",
+        "remarks": "Grosse, leicht abfallende Alpweide. Reger Segelflugverkehr vom Frühling bis in den Herbst. In diesem Fluggebiet ist Flarm obligatorisch!",
+        "lat": 46.5208,
+        "lon": 9.912
+      },
+      {
+        "name": "2 Muottas Muragl Winter",
+        "coordinates": "46.5216, 9.9027",
+        "wind": "S",
+        "difficulty": "Bei Malojawind liegt der Startplatz im Lee des Hotelgebäudes!",
+        "access": "Direkt neben der Bergstation.",
+        "remarks": "Flacher, kurzer Startplatz. In diesem Fluggebiet ist Flarm obligatorisch!",
+        "lat": 46.5216,
+        "lon": 9.9027
+      },
+      {
+        "name": "3 Corvatsch Mittelstation (nur Sommer)",
+        "coordinates": "46.4306, 9.8216",
+        "wind": "SW – SO",
+        "difficulty": "",
+        "access": "10 min Fussmarsch Richtung Talstation.",
+        "remarks": "Starten beim Windsack im breiteren/flacheren Bereich. Warten bis alle Spione und der Windsack die gleiche Windrichtung anzeigen.Stromkabel beachten.",
+        "lat": 46.4306,
+        "lon": 9.8216
+      },
+      {
+        "name": "4 Corvatsch Bergstation",
+        "coordinates": "46.4173, 9.8235",
+        "wind": "NO – O (80 – 120 Grad)",
+        "difficulty": "",
+        "access": "5 min Fussmarsch von der Bergstation auf den Gletscher. Im Winter links oder rechts neben der Piste starten.",
+        "remarks": "Flaches Gelände auf Gletscher. Offizieller Gebirgslandeplatz für Helikopter – reger Helikopterverkehr besonders im Winter.",
+        "lat": 46.4173,
+        "lon": 9.8235
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Punt Muragl",
+        "coordinates": "46.5072, 9.8890",
+        "difficulty": "Häufige, erschwerende Verhältnisse: - Starker – böiger Malojawind → Geduld bewahren, Leesituationen (Häuser, Bäume, vorausfliegende Schirme) beachten, nicht unterhalb des Kieswegs landen. - Wechselnde Windrichtung, meist konvergenzbedingt → Landung quer zum Hang.",
+        "remarks": "Grosse, abfallende Wiese, bitte jeweils auf den gemähten Wiesenabschnitten landen.",
+        "lat": 46.5072,
+        "lon": 9.889
+      },
+      {
+        "name": "B Küaböda (Alternativer Landeplatz bei schwierigen Verhältnissen in Punt Muragl)",
+        "coordinates": "46.4705, 9.9277",
+        "difficulty": "Auch hier kann die Windrichtung konvergenzbedingt schwer einzuschätzen sein. Ab Muottas Muragl nicht im Gleitwinkelbereich erreichbar!",
+        "remarks": "Grosse, flache mit grösseren Steinen durchsetzte Alpweide.",
+        "lat": 46.4705,
+        "lon": 9.9277
+      },
+      {
+        "name": "C Surlej",
+        "coordinates": "46.4588, 9.8050",
+        "difficulty": "Zur Einschätzung des Windes Wellen auf dem See beachten. Bei Malojawind: Linksvolte, auf Leegefahren durch Haus am See und Schloss achten. Bei Nordostwind: Rechtsvolte, Leegefahren durch Häuser / Schloss und Seenähe im Auge behalten. Bei Julierwind: Weiter südlich am Ende der Wiese unterhalb des Wasserfalles parallel zum Kiesweglanden oder nach Sils ausweichen.",
+        "remarks": "Auf dem gemähten Abschnitt oder dem Weg landen.",
+        "lat": 46.4588,
+        "lon": 9.805
+      },
+      {
+        "name": "D Sils",
+        "coordinates": "46.4361, 9.7719",
+        "difficulty": "Bei Malojawind Leeverhältnisse beachten (Waldrücken mit Hotel oben drauf /Häuser → nicht bei der Furtschellas Bahn landen). Auch hier kann die Windrichtung konvergenzbedingt schwer einzuschätzen sein.",
+        "remarks": "Grosse Wiese, Windsack am Kiesweg mitten auf der Wiese.",
+        "lat": 46.4361,
+        "lon": 9.7719
+      }
+    ]
+  },
+  {
+    "source": "Santa_Maria.pdf",
+    "fluggebiet": "Santa Maria in Calanca",
+    "startplaetze": [
+      {
+        "name": "1: Decollo Startplatz «Bald» Monti di Santa Maria, 1218m",
+        "category": "Parapendio + Delta Gleitschirm + Delta",
+        "coordinates": "46.2672°/9.1378°",
+        "access": "Strada o Autopostale (Santa Maria) + 20 min. a piedi. Strasse oder Postauto (Santa Maria) + 20 min. zu Fuss.",
+        "difficulty": "Facile/attenzione con forte vento di valle nel pomeriggio. Einfach/Vorsicht mit starkem Talwind am Nachmittag.",
+        "wind": "Sud,Sud-Ovest Süd, Süd-West",
+        "remarks": "Importante: rispettate l‘accesso al terreno, vedi foto. Wichtig: Startplatz Zugangs-Anweisung beachten, siehe Foto.",
+        "active": "Tutto l’anno, in inverno strada innevata da Santa Maria. Ganzjährig, im Winter Strasse nicht befahrbar.",
+        "lat": 46.2672,
+        "lon": 9.1378
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A: Atterraggio Landeplatz Grono, 318m",
+        "category": "Parapendio + Deltaplano Gleitschirm + Delta",
+        "coordinates": "46.24607°/9.15824°",
+        "access": "Auto/parcheggio Auto/Parkplatz",
+        "difficulty": "Facile/difficile con forte vento di valle. Einfach/schwierig mit starkem Talwind.",
+        "remarks": "Attenzione: stand di tiro, verificare orari/avviso di tiro. Achtung: Schiessplatz, Schiesszeitplan kontrollieren.",
+        "lat": 46.24607,
+        "lon": 9.15824
+      }
+    ]
+  },
+  {
+    "source": "Scuol.pdf",
+    "fluggebiet": "Scuol, Motta Naluns",
+    "startplaetze": [
+      {
+        "name": "SP1 Ost Sommer",
+        "category": "Gleitschirm / Delta",
+        "coordinates": "46.8129, 10.2731",
+        "access": "Nach der Bergstation dem Wanderweg Richtung Sent ca. 100 Meter folgen, dann rechts halten zum Windsack.",
+        "difficulty": "Einfach – Mittel",
+        "wind": "Nord-Ost bis Süd-Ost",
+        "altitude": "2173 MüM",
+        "remarks": "Einzäunung beachten, nur Ausserhalb starten bzw. landen. Im Winter Tiefschnee.",
+        "lat": 46.8129,
+        "lon": 10.2731
+      },
+      {
+        "name": "SP2 Süd Sommer und Winter",
+        "category": "Gleitschirm und Delta",
+        "coordinates": "46.8097, 10.2726",
+        "access": "Gleich Unterhalb der Bergstation beim Windsack.",
+        "difficulty": "Einfach",
+        "wind": "Süd / Süd-West",
+        "altitude": "2116 MüM",
+        "remarks": "Start erfolgt parallel zur Bergbahn. Genügend Abstand zu den Seilen einhalten. Einzäunung beachten.",
+        "lat": 46.8097,
+        "lon": 10.2726
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "LP1",
+        "category": "Gleitschirm / Delta",
+        "coordinates": "46.79509, 10.2857",
+        "access": "Am Dorfausgang, neben der Haupstrasse von Scuol nach Ftan.",
+        "difficulty": "Mittel",
+        "landing_pattern": "Ost und West",
+        "altitude": "1310 MüM",
+        "remarks": "Es befinden sich 2 Windsäcke beim Landeplatz. Unbedingt thermische Ablösungen und wechselnde Windrichtungen beachten.",
+        "rules": "Der Schirm wird auf der kleinen Wiese zwischen den Strassen (Via da Ftan und Senda) zusammengelegt (siehe separate Skizze). Landungen im hohen Gras unbedingt vermeiden.",
+        "lat": 46.79509,
+        "lon": 10.2857
+      }
+    ]
+  },
+  {
+    "source": "Stich_A4.pdf",
+    "fluggebiet": "Opfertshofen Stich",
+    "startplaetze": [
+      {
+        "name": "Stich",
+        "category": "Gleitschirm",
+        "coordinates": "47°46‘23.16N 8°39‘18.36E, 650 m ü. M.",
+        "access": "Zufahrt über Neufeldstrasse oder Zollstrasse, Parkplatz in der Mergelgrube. Fahrverbot im oberen Teil der Neufeldstrasse beachten!",
+        "difficulty": "Mittel",
+        "wind": "Nur bei Bise (Nordost) fliegbar. Vorsicht: Lee bei Ostwind!",
+        "remarks": "Bitte Hangflugregeln beachten. Windmessanlage: https://holfuy.com/de/weather/610",
+        "active": "Ganzjährig",
+        "lat": 47.7731,
+        "lon": 8.6551
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "Opfertshofen (inoffiziell)",
+        "category": "Gleitschirm",
+        "coordinates": "47° 46′ 27.28″ N 8° 39′ 22.10″ E, 615 m ü. M.",
+        "access": "Zufahrt über Neufeldstrasse resp. Zollstrasse bei installiertem Skilift",
+        "difficulty": "Einfach",
+        "remarks": "Landung wenn möglich auf Güterstrassen, Feldrändern oder gemähten Wiesen. Falls bei Aussenlandungen Landschaden entsteht: Tel. +41 79 660 59 01",
+        "active": "Ganzjährig",
+        "lat": 47.774244,
+        "lon": 8.656139
+      }
+    ]
+  },
+  {
+    "source": "Stockhorn_A4.pdf",
+    "fluggebiet": "Stockhorn",
+    "startplaetze": [
+      {
+        "name": "1. Stockhorn",
+        "access": "Bahn",
+        "difficulty": "Mittel",
+        "wind": "S/SSW",
+        "active": "Sommer",
+        "remarks": "GS: 5min → Strüssligrat, zur Wiese mit Windspionen. Deltatransport bei Talstation melden. Start diekt ab Rampe.",
+        "lat": null,
+        "lon": null
+      },
+      {
+        "name": "2. Huus",
+        "access": "Ab Erlenbach mit PKW",
+        "difficulty": "Leicht",
+        "wind": "S/SSW",
+        "active": "Sommer-Herbst",
+        "remarks": "PW Gebührenpflichtig",
+        "lat": null,
+        "lon": null
+      },
+      {
+        "name": "3. Nässli",
+        "access": "Ab Oberwil i.S. mit PKW",
+        "difficulty": "Leicht",
+        "wind": "S",
+        "active": "Sommer-Herbst",
+        "remarks": "PW Gebührenpflichtig Im Sommer ab 12:00 oft Rückenwind",
+        "lat": null,
+        "lon": null
+      },
+      {
+        "name": "4. Turnen",
+        "access": "Ab Zwischenflüh mit PKW",
+        "difficulty": "Leicht",
+        "wind": "SO/SW",
+        "active": "Sommer-Herbst",
+        "remarks": "PW Gebührenpflichtig",
+        "lat": null,
+        "lon": null
+      },
+      {
+        "name": "5. Niesen",
+        "access": "Niesenbahn",
+        "difficulty": "Mittel",
+        "wind": "S-NW",
+        "active": "Sommer/Herbst",
+        "remarks": "Nur Gleitschirm",
+        "lat": null,
+        "lon": null
+      },
+      {
+        "name": "6. Gurnigel",
+        "access": "Ab Berghaus Gurnigel",
+        "difficulty": "Leicht",
+        "wind": "S-SO",
+        "active": "Frühling-Herbst",
+        "remarks": "Delta. Für Gleitschirm nur bedingt geeignet. Bei Bise Gleitwinkel beachten!",
+        "lat": null,
+        "lon": null
+      },
+      {
+        "name": "7. Möntschele",
+        "access": "Club-Bus 45 degrees",
+        "difficulty": "Leicht",
+        "wind": "N-NO",
+        "active": "Frühling-Herbst",
+        "remarks": "Nur Gleitschirm. Infos am Landeplatz beachten. Zeitweise Schiessgefahr!",
+        "lat": null,
+        "lon": null
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A. Seewelen",
+        "difficulty": "Leicht",
+        "remarks": "Parkverbot !",
+        "active": "Frühling-Herbst",
+        "lat": null,
+        "lon": null
+      },
+      {
+        "name": "B. Spiezwiler",
+        "difficulty": "Leicht",
+        "remarks": "Windsack auf Silo Landen in gemähter Wiese.",
+        "active": "Frühling-Herbst",
+        "lat": null,
+        "lon": null
+      },
+      {
+        "name": "C. Blumenstein (GS)",
+        "difficulty": "Leicht",
+        "remarks": "Infotafel beachten Zeitweise Schiessbetrieb!",
+        "active": "Frühling-Herbst",
+        "lat": null,
+        "lon": null
+      },
+      {
+        "name": "D. Blumenstein (Delta)",
+        "difficulty": "Leicht",
+        "remarks": "Windsack im Baum",
+        "active": "Frühling-Herbst",
+        "lat": null,
+        "lon": null
+      }
+    ]
+  },
+  {
+    "source": "Studnerberg-Margelchopf.pdf",
+    "fluggebiet": "Studnerberg - Margelchopf",
+    "startplaetze": [
+      {
+        "name": "Startplatz",
+        "coordinates": "47.1667, 9.4237",
+        "wind": "Nord-Ost",
+        "difficulty": "einfach",
+        "Informationen": "Der offizielle Startplatz befindet sich beim „langen Stall“ am Studnerberg. Der Landwirt markiert die zu nutzende Startwiese mit einer weissen Tafel ober- oder unterhalb der Strasse. Zum Ferienhaus oberhalb ist ein Mindestabstand von 20 m einzuhalten, Überflüge sind zu vermeiden. Betriebszeiten: Die Zufahrtsstrassen zum Startplatz werden im Winter nicht unterhalten.",
+        "access": "Via Grabserberg-Schwendiweg Alternativ gelangt man via Studnerbergstrasse und einem kurzen Fussmarsch zum Startplatz (gelb = zu Fuss). ÖV: Mit dem Bus zur Haltestelle Grabserberg Madang und einem ca. 20 minütigen Fussmarsch. Die Anzahl Parkplätze am Startplatz ist beschränkt, nach Möglichkeit Fahrgemeinschaften bilden oder ÖV benutzen.",
+        "lat": 47.1667,
+        "lon": 9.4237
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "Landeplatz",
+        "coordinates": "47.1761, 9.4560",
+        "difficulty": "einfach",
+        "Informationen": "Der Landeplatz befindet sich am Butzifähriweg. Der Windsack ist auf einem Birnbaum befestigt. Zur Wahrung der Privatsphäre der Anwohner sind tiefe Überflüge über das Wohngebiet nördlich und westlich des Landeplatzes zu vermeiden. Es sollte auf dem Streifen gelandet werden, welcher das kürzeste Gras hat, der Faltplatz befindet sich am Weg.",
+        "access": "Aufgrund des Fahrverbots darf die Strasse zum Landeplatz nicht befahren werden, das Parkieren in der Wiese bei Beginn des Fahrverbots ist ebenfalls untersagt.",
+        "Parkplätze": "Parkplätze sind in ausreichender Zahl am Marktplatz oder bei der Kirche in Grabs vorhanden. Das Benutzen des Parkplatzes bei der Firma Etimark ist verboten.",
+        "lat": 47.1761,
+        "lon": 9.456
+      }
+    ]
+  },
+  {
+    "source": "Uetliberg.pdf",
+    "fluggebiet": "Uetliberg",
+    "startplaetze": [
+      {
+        "name": "1 Balderen, 730 m",
+        "coordinates": "47.3226, 8.5008",
+        "category": "Gleitschirm",
+        "wind": "Bisenstartplatz, NNO-O www.meteoschweiz.ch (Uetliberg Turm)",
+        "difficulty": "Schwer, ähnlich einem Klippenstart. Es kann in zwei Reihen ausgelegt werden.",
+        "access": "Von Zürich-Leimbach: Fussweg zur Balderen (ca. 20 Min). Alternativ: Von Adliswil mit der Felseneggbahn, dann den Fussweg entlang der Krete (ca. 15 min) oder von Stallikon den Fussweg zur Balderen (ca. 20 min). Parkplätze: Beim Landeplatz Unterleimbach, sowie in Adliswil bei der Felseneggbahn und dem Schiessstand Büel.",
+        "active": "Ganzjährig",
+        "remarks": "",
+        "lat": 47.3226,
+        "lon": 8.5008
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Unterleimbach, 560 m",
+        "coordinates": "47.3254, 8.5062",
+        "category": "Gleitschirm",
+        "wind": "NNO-O, am Abend phasenweise auch W",
+        "difficulty": "Leicht",
+        "access": "Von Zürich-Leimbach. Parkieren ist nur auf der ausgeschilderten Parkwiese erlaubt, wenn diese trocken und nicht gesperrt ist. Die Strasse muss zu jeder Zeit frei sein, auch für breite Maschinen. Bitte auf umliegende Parkplätze ausweichen, wenn der Parkplatz gesperrt ist.",
+        "active": "Ganzjährig",
+        "remarks": "Faltplatz am Rand der Wiese, Bereich Infotafel.",
+        "lat": 47.3254,
+        "lon": 8.5062
+      }
+    ]
+  },
+  {
+    "source": "Urmiberg.pdf",
+    "fluggebiet": "Urmiberg",
+    "startplaetze": [
+      {
+        "name": "1 Timpel / Urmiberg, 1140 m",
+        "coordinates": "47.0122, 8.5906",
+        "category": "Gleitschirm",
+        "wind": "SO bis SW",
+        "difficulty": "Mittel, steiler südgerichteter Hang",
+        "access": "Fussweg ca. 1 Gehminute von der Bergstation Urmiberg. Der öffentliche Fussweg durch das Restaurant darf benutzt werden.",
+        "active": "Ganzjährig erreichbar per Urmibergbahn oder zu Fuss (ca. 1:25 h). Urmibergbahn im Winter geschlossen (www.urmiberg.ch).",
+        "remarks": "WICHTIG! Auf Weideplätze und Zäune achten. Zäune nach dem Start unbedingt wieder schliessen. Toiletten im Restaurant nur für Gäste – bitte die Toiletten an der Talstation nutzen.",
+        "lat": 47.0122,
+        "lon": 8.5906
+      },
+      {
+        "name": "2 Alp Schwand / Urmiberg, 1233 m",
+        "coordinates": "47.0136, 8.5856",
+        "category": "Gleitschirm",
+        "wind": "NW-N-NO",
+        "difficulty": "Leicht",
+        "access": "Ca. 20 Gehminuten von der Bergstation Urmiberg.",
+        "active": "Ganzjährig erreichbar per Urmibergbahn oder zu Fuss (ca. 1:45 h). Urmibergbahn im Winter geschlossen (www.urmiberg.ch).",
+        "remarks": "Beliebter Bisen-Startplatz. Flüge über Rigi Hochflue – Rigi Scheidegg bis Rigi Kulm möglich. Landung in Goldau möglich. Achtung: Turbulenzen bei starkem Bisenwind. Der Landeplatz in Brunnen ist auch bei schwachem Bisenwind erreichbar. Startplatz Alp Schwand ist zeitweise gesperrt – bitte die Tafel an der Talstation Urmiberg beachten! Startplatz Gottertli und Landeplatz Kiener bleiben gesperrt.",
+        "lat": 47.0136,
+        "lon": 8.5856
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Brunnen, Bristenstrasse, 435 m",
+        "coordinates": "46.9979, 8.5957",
+        "category": "Gleitschirm / Delta",
+        "wind": "Linksvolte bei West-Seewind. Rechtsvolte bei Ostwind.",
+        "difficulty": "Leicht",
+        "access": "5 Gehminuten bis zur Busstation und Talstation Urmiberg.",
+        "active": "Ganzjährig",
+        "remarks": "Faltplatz südlich vom roten Hydranten nutzen! Trottoir freihalten. ► Lärmbelastung minimieren – Funkgeräte ausschalten, leise Gespräche führen. ► Schatten der gegenüberliegenden Häuser nicht als Aufenthaltsbereich nutzen. ► Keine Autos am Landeplatz! Auch nicht zum Abholen von Ausrüstung. ► Naturschutzgebiet Hopfräben: Landeverbot! Dient auch als Landeplatz für das Fluggebiet Fronalpstock (-> Infotafel Fronalpstock).",
+        "lat": 46.9979,
+        "lon": 8.5957
+      }
+    ]
+  },
+  {
+    "source": "V2_49_Infotafel_Loveresse.pdf",
+    "fluggebiet": "Loveresse",
+    "startplaetze": [
+      {
+        "name": "Loveresse",
+        "altitude": "1127 m",
+        "category": "Delta (Parapente difficile)",
+        "coordinates": "47.2510, 7.2409",
+        "access": "De Loveresse, la montée dans la forêt par le chemin en gravier est relativement raide. De Saules, prendre la route pour la Montagne de Saules. A la sortie de la forêt, prendre le chemin pour la Bergerie de Loveresse, se parquer au grand virage à gauche puis emprunter le petit sentier pour se rendre au décollage en contrebas.",
+        "difficulty": "Difficile",
+        "wind": "Sud",
+        "remarks": "Décollage falaise étroit et court. Pour deltiste standard mais pour parapentiste expérimenté. Pas de survol de la zone des faucons pendant le mois de juin",
+        "active": "Annuel",
+        "lat": 47.251,
+        "lon": 7.2409
+      }
+    ],
+    "landeplaetze": []
+  },
+  {
+    "source": "V4b_49_Infotafel_Raimeux.pdf",
+    "fluggebiet": "Raimeux de Grandval",
+    "startplaetze": [
+      {
+        "name": "1 Raimeux nord",
+        "altitude": "1260 m",
+        "category": "Parapente + Delta",
+        "coordinates": "47.3075, 7.4263",
+        "access": "En haut, à la place de parc à côté du Club Montagne Jura. En montant, prière de ne pas rouler trop vite près des habitations. Attention de ne pas empiéter dans les champs, seuls les deltistes ont l‘autorisation de déposer leur matériel au déco et doivent ensuite ramener la voiture au parc.",
+        "difficulty": "Facile",
+        "wind": "N, NW",
+        "remarks": "",
+        "Feu": "",
+        "lat": 47.3075,
+        "lon": 7.4263
+      },
+      {
+        "name": "2 Raimeux sud (Combe des Geais)",
+        "altitude": "1245 m",
+        "category": "Parapente + Delta",
+        "coordinates": "47.2998, 7.4246",
+        "access": "En haut, à la place de parc à côté du Club Montagne Jura. En montant, prière de ne pas rouler trop vite près des habitations. Attention de ne pas empiéter dans les champs, seuls les deltistes ont l‘autorisation de parquer provisoirement leur véhicule au virage en épingle à la hauteur du décollage, le temps d‘amener leur matériel près de la rampe. Ils doivent ensuite amener leur véhicule à la place de parc à côté du Club Montagne Jura.",
+        "difficulty": "Exigeant",
+        "wind": "S",
+        "remarks": "Rampe à levage hydraulique pour les deltistes. Décollage à éviter par vent de SW. Le décollage est fermé pendant le mois de septembre.",
+        "Feu": "Il est strictement interdit d‘allumer un feu dans les environs du site de décollage.",
+        "lat": 47.2998,
+        "lon": 7.4246
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "Parapentes : choisir un champ fauché entre Rebeuvelier et la plaine de Courroux en fonction des conditions et du plané.",
+        "altitude": "447 m",
+        "category": "Parapente + Delta",
+        "coordinates": "47.3429, 7.3920",
+        "difficulty": "Facile",
+        "wind": "W-E",
+        "lat": 47.3429,
+        "lon": 7.392
+      },
+      {
+        "name": "Pas d’atterrissage officiel, choisir un champ fauché entre Belprahon et Moutier",
+        "altitude": "",
+        "category": "Parapente + Delta",
+        "coordinates": "",
+        "difficulty": "",
+        "wind": "",
+        "lat": null,
+        "lon": null
+      }
+    ]
+  },
+  {
+    "source": "ValDeBagnes (1).pdf",
+    "fluggebiet": "Val de Bagnes et Val d'Entremont",
+    "startplaetze": [
+      {
+        "name": "1 La Croix de Cœur, 2164 m",
+        "coordinates": "46.1212, 7.2331",
+        "category": "Parapente/Delta",
+        "wind": "SE – SO",
+        "difficulty": "Moyen",
+        "access": "Parking au restaurant de La Croix de Cœur – ou 20 min de marche depuis le sommet de la télécabine de Savoleyres.",
+        "remarks": "Respect des priorités. Pas de décollage devant le restaurant.",
+        "lat": 46.1212,
+        "lon": 7.2331
+      },
+      {
+        "name": "2 Baby déco, 2137 m",
+        "coordinates": "46.1204, 7.2295",
+        "category": "Parapente/Delta",
+        "wind": "SE – SO",
+        "difficulty": "Facile",
+        "access": "150 m avant le Col de La Croix de Cœur, parking au restaurant de La Croix de Cœur.",
+        "remarks": "Décollage très fréquenté par les écoles.",
+        "lat": 46.1204,
+        "lon": 7.2295
+      },
+      {
+        "name": "3 Col de La Marlène/ La Tournelle, 2359 m",
+        "coordinates": "46.1197, 7.2099",
+        "category": "Parapente",
+        "wind": "S",
+        "difficulty": "Facile",
+        "access": "15mn de marche depuis le sommet de la télécabine de Savoleyres.",
+        "remarks": "Sous le vent par vent d’ouest. Ligne à haute tension.",
+        "lat": 46.1197,
+        "lon": 7.2099
+      },
+      {
+        "name": "4 Les Ruinettes, 2164 m",
+        "coordinates": "46.0901, 7.2516",
+        "category": "Parapente/Delta",
+        "wind": "O",
+        "difficulty": "Facile",
+        "access": "Télécabine des Ruinettes, navette www.Ldelta.ch (pas d’accès privé).",
+        "remarks": "Câbles des remontées mécaniques. Pas de décollage sur la piste de ski lorsqu’elle est ouverte.",
+        "lat": 46.0901,
+        "lon": 7.2516
+      },
+      {
+        "name": "5 Les Attelas, 2673 m",
+        "coordinates": "46.1014, 7.2669",
+        "category": "Parapente",
+        "wind": "O",
+        "difficulty": "Difficile",
+        "access": "Télécabine des Attelas.",
+        "remarks": "Accès alpin (arrête rocheuse, hors piste). Pas de décollage sur la piste de ski orientée Nord- Est lorsqu’elle est ouverte.",
+        "lat": 46.1014,
+        "lon": 7.2669
+      },
+      {
+        "name": "6 Les Mayens de Sarreyer, 1598 m",
+        "coordinates": "46.0663, 7.2583",
+        "category": "Parapente/Delta",
+        "wind": "S",
+        "difficulty": "Moyen",
+        "access": "A pied ou en voiture.",
+        "remarks": "Sous le vent du vent de vallée. Respecter le travail des agriculteurs.",
+        "lat": 46.0663,
+        "lon": 7.2583
+      },
+      {
+        "name": "7 La Breya 1, 2192 m",
+        "coordinates": "46.0204, 7.1021",
+        "category": "Parapente",
+        "wind": "E",
+        "difficulty": "Difficile",
+        "access": "Télésiège de La Breya.",
+        "remarks": "Site thermique. Filets pareavalanche. Sous le vent du vent de vallée et soumis au foehn.",
+        "lat": 46.0204,
+        "lon": 7.1021
+      },
+      {
+        "name": "8 La Breya 2, 2189 m",
+        "coordinates": "46.0212, 7.1027",
+        "category": "Parapente",
+        "wind": "NO",
+        "difficulty": "Difficile",
+        "access": "Télésiège de La Breya.",
+        "remarks": "Site thermique. Filets pareavalanche. Sous le vent du vent de vallée et soumis au foehn.",
+        "lat": 46.0212,
+        "lon": 7.1027
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Champsec, 934 m",
+        "coordinates": "46.0593, 7.2363",
+        "category": "Parapente/Delta",
+        "difficulty": "Facile",
+        "access": "Parking 300 m en aval.",
+        "active": "Toute l’année",
+        "remarks": "Sous le vent de la ferme.",
+        "lat": 46.0593,
+        "lon": 7.2363
+      },
+      {
+        "name": "B Versegères, 922 m",
+        "coordinates": "46.0627, 7.2324",
+        "category": "Parapente",
+        "difficulty": "Facile",
+        "access": "Pas de parking en bordure de terrain. Privilégier la marche ou les parkings officiels.",
+        "active": "Toute l’année",
+        "remarks": "Terrain en légère pente.",
+        "lat": 46.0627,
+        "lon": 7.2324
+      },
+      {
+        "name": "C Montagnier, 862 m",
+        "coordinates": "46.0720, 7.2264",
+        "category": "Parapente",
+        "difficulty": "Facile",
+        "access": "Pas de parking en bordure de terrain. Privilégier la marche ou les parkings officiels.",
+        "active": "Toute l’année",
+        "remarks": "Turbulent par vent de vallée. Vent de vallée soutenu en été.",
+        "lat": 46.072,
+        "lon": 7.2264
+      },
+      {
+        "name": "D Le Châble, 888 m",
+        "coordinates": "46.0797, 7.2196",
+        "category": "Parapente",
+        "difficulty": "Facile",
+        "access": "Pas de parking en bordure de terrain. Privilégier la marche ou les parkings officiels.",
+        "active": "Uniquement du 1.12 au 15.4 (interdit en été)",
+        "remarks": "Turbulent par vent de vallée.",
+        "lat": 46.0797,
+        "lon": 7.2196
+      },
+      {
+        "name": "E Som La Proz, 947 m",
+        "coordinates": "46.0209, 7.1368",
+        "category": "Parapente",
+        "difficulty": "Moyen",
+        "access": "Pas de parking en bordure de terrain. Privilégier la marche ou les parkings officiels.",
+        "active": "Toute l’année",
+        "remarks": "Turbulent par vent de vallée. Fort vent de vallée en été. Terrain en légère pente.",
+        "lat": 46.0209,
+        "lon": 7.1368
+      }
+    ]
+  },
+  {
+    "source": "ValDeBagnes.pdf",
+    "fluggebiet": "Val de Bagnes et Val d'Entremont",
+    "startplaetze": [
+      {
+        "name": "1 La Croix de Cœur, 2164 m",
+        "coordinates": "46.1212, 7.2331",
+        "category": "Parapente/Delta",
+        "wind": "SE – SO",
+        "difficulty": "Moyen",
+        "access": "Parking au restaurant de La Croix de Cœur – ou 20 min de marche depuis le sommet de la télécabine de Savoleyres.",
+        "remarks": "Respect des priorités. Pas de décollage devant le restaurant.",
+        "lat": 46.1212,
+        "lon": 7.2331
+      },
+      {
+        "name": "2 Baby déco, 2137 m",
+        "coordinates": "46.1204, 7.2295",
+        "category": "Parapente/Delta",
+        "wind": "SE – SO",
+        "difficulty": "Facile",
+        "access": "150 m avant le Col de La Croix de Cœur, parking au restaurant de La Croix de Cœur.",
+        "remarks": "Décollage très fréquenté par les écoles.",
+        "lat": 46.1204,
+        "lon": 7.2295
+      },
+      {
+        "name": "3 Col de La Marlène/ La Tournelle, 2359 m",
+        "coordinates": "46.1197, 7.2099",
+        "category": "Parapente",
+        "wind": "S",
+        "difficulty": "Facile",
+        "access": "15mn de marche depuis le sommet de la télécabine de Savoleyres.",
+        "remarks": "Sous le vent par vent d’ouest. Ligne à haute tension.",
+        "lat": 46.1197,
+        "lon": 7.2099
+      },
+      {
+        "name": "4 Les Ruinettes, 2164 m",
+        "coordinates": "46.0901, 7.2516",
+        "category": "Parapente/Delta",
+        "wind": "O",
+        "difficulty": "Facile",
+        "access": "Télécabine des Ruinettes, navette www.Ldelta.ch (pas d’accès privé).",
+        "remarks": "Câbles des remontées mécaniques. Pas de décollage sur la piste de ski lorsqu’elle est ouverte.",
+        "lat": 46.0901,
+        "lon": 7.2516
+      },
+      {
+        "name": "5 Les Attelas, 2673 m",
+        "coordinates": "46.1014, 7.2669",
+        "category": "Parapente",
+        "wind": "O",
+        "difficulty": "Difficile",
+        "access": "Télécabine des Attelas.",
+        "remarks": "Accès alpin (arrête rocheuse, hors piste). Pas de décollage sur la piste de ski orientée Nord- Est lorsqu’elle est ouverte.",
+        "lat": 46.1014,
+        "lon": 7.2669
+      },
+      {
+        "name": "6 Les Mayens de Sarreyer, 1598 m",
+        "coordinates": "46.0663, 7.2583",
+        "category": "Parapente/Delta",
+        "wind": "S",
+        "difficulty": "Moyen",
+        "access": "A pied ou en voiture.",
+        "remarks": "Sous le vent du vent de vallée. Respecter le travail des agriculteurs.",
+        "lat": 46.0663,
+        "lon": 7.2583
+      },
+      {
+        "name": "7 La Breya 1, 2192 m",
+        "coordinates": "46.0204, 7.1021",
+        "category": "Parapente",
+        "wind": "E",
+        "difficulty": "Difficile",
+        "access": "Télésiège de La Breya.",
+        "remarks": "Site thermique. Filets pareavalanche. Sous le vent du vent de vallée et soumis au foehn.",
+        "lat": 46.0204,
+        "lon": 7.1021
+      },
+      {
+        "name": "8 La Breya 2, 2189 m",
+        "coordinates": "46.0212, 7.1027",
+        "category": "Parapente",
+        "wind": "NO",
+        "difficulty": "Difficile",
+        "access": "Télésiège de La Breya.",
+        "remarks": "Site thermique. Filets pareavalanche. Sous le vent du vent de vallée et soumis au foehn.",
+        "lat": 46.0212,
+        "lon": 7.1027
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Champsec, 934 m",
+        "coordinates": "46.0593, 7.2363",
+        "category": "Parapente/Delta",
+        "difficulty": "Facile",
+        "access": "Parking 300 m en aval.",
+        "active": "Toute l’année",
+        "remarks": "Sous le vent de la ferme.",
+        "lat": 46.0593,
+        "lon": 7.2363
+      },
+      {
+        "name": "B Versegères, 922 m",
+        "coordinates": "46.0627, 7.2324",
+        "category": "Parapente",
+        "difficulty": "Facile",
+        "access": "Pas de parking en bordure de terrain. Privilégier la marche ou les parkings officiels.",
+        "active": "Toute l’année",
+        "remarks": "Terrain en légère pente.",
+        "lat": 46.0627,
+        "lon": 7.2324
+      },
+      {
+        "name": "C Montagnier, 862 m",
+        "coordinates": "46.0720, 7.2264",
+        "category": "Parapente",
+        "difficulty": "Facile",
+        "access": "Pas de parking en bordure de terrain. Privilégier la marche ou les parkings officiels.",
+        "active": "Toute l’année",
+        "remarks": "Turbulent par vent de vallée. Vent de vallée soutenu en été.",
+        "lat": 46.072,
+        "lon": 7.2264
+      },
+      {
+        "name": "D Le Châble, 888 m",
+        "coordinates": "46.0797, 7.2196",
+        "category": "Parapente",
+        "difficulty": "Facile",
+        "access": "Pas de parking en bordure de terrain. Privilégier la marche ou les parkings officiels.",
+        "active": "Uniquement du 1.12 au 15.4 (interdit en été)",
+        "remarks": "Turbulent par vent de vallée.",
+        "lat": 46.0797,
+        "lon": 7.2196
+      },
+      {
+        "name": "E Som La Proz, 947 m",
+        "coordinates": "46.0209, 7.1368",
+        "category": "Parapente",
+        "difficulty": "Moyen",
+        "access": "Pas de parking en bordure de terrain. Privilégier la marche ou les parkings officiels.",
+        "active": "Toute l’année",
+        "remarks": "Turbulent par vent de vallée. Fort vent de vallée en été. Terrain en légère pente.",
+        "lat": 46.0209,
+        "lon": 7.1368
+      }
+    ]
+  },
+  {
+    "source": "Zugerberg_2016_low.pdf",
+    "fluggebiet": "Zug",
+    "startplaetze": [
+      {
+        "name": "1 Zugerberg",
+        "category": "Gleitschirm + Delta",
+        "coordinates": "47°8‘52.55N, 8°32‘8.9E, 947m",
+        "access": "Vom Parkplatz mit Bergbahn oder Zufahrt via Blasenberg oder Allenwinde",
+        "difficulty": "Einfach bei Westwind, Mittel bei Nordwest oder Südwestwind",
+        "wind": "Südwest bis Nordwest",
+        "remarks": "Vorsicht bei Nordwest oder Südwestwind. Wird beim Start der Zaun umgerissen, muss dieser repariert werden!",
+        "active": "Ganzjährig",
+        "lat": 47.147931,
+        "lon": 8.535806
+      },
+      {
+        "name": "2 Ramenegg",
+        "category": "Gleitschirm + Delta",
+        "coordinates": "47°6‘7N, 8°36‘51.5E, 1137m",
+        "access": "Parkplatz 100m nördlich des Restaurants Ramenegg. Nicht beim Restaurant parkieren.",
+        "difficulty": "Einfach",
+        "wind": "Nordost bis Ost. Achtung: Lee bei Wind aus nördlicher Richtung!",
+        "remarks": "Idealer Bisenstartplatz",
+        "active": "Frühling bis Herbst, sofern schneefrei.",
+        "lat": 47.101944,
+        "lon": 8.614306
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "1 Bröchli",
+        "category": "Gleitschirm + Delta",
+        "coordinates": "47°8‘57.55N, 8°30‘48.86E, 412m",
+        "access": "Parkplätze in Oberwil. Nicht am Landplatz parkieren.",
+        "difficulty": "Einfach",
+        "remarks": "Massgeblich ist die Position des Windsacks",
+        "active": "Ganzjährig",
+        "lat": 47.149319,
+        "lon": 8.513572
+      },
+      {
+        "name": "2 Naas",
+        "category": "Gleitschirm + Delta",
+        "coordinates": "47°6‘9.18N, 8°38‘19.8E, 724m",
+        "access": "Parkplatz beim Restaurant Morgarten, direkt an der Strasse.",
+        "difficulty": "Einfach",
+        "remarks": "Landen ist nur beim Windsack erlaubt.",
+        "active": "Ganzjährig",
+        "lat": 47.10255,
+        "lon": 8.638833
+      }
+    ]
+  },
+  {
+    "source": "Zweisimmen_low.pdf",
+    "fluggebiet": "Zweisimmen",
+    "startplaetze": [
+      {
+        "name": "1 Rinderberg",
+        "coordinates": "7.3586, 46.5080",
+        "wind": "Nord bis Südwest",
+        "access": "Gondelbahn",
+        "difficulty": "Mittel",
+        "remarks": "5km-Zone St. Stephan beachten!",
+        "active": "Ganzjährig",
+        "lat": 46.508,
+        "lon": 7.3586
+      },
+      {
+        "name": "2 Danielsweid",
+        "coordinates": "7.4001, 46.5546",
+        "wind": "Nordwest bis Südwest",
+        "access": "Auto",
+        "difficulty": "Mittel",
+        "remarks": "Abendfluggebiet",
+        "active": "Sommer",
+        "lat": 46.5546,
+        "lon": 7.4001
+      }
+    ],
+    "landeplaetze": [
+      {
+        "name": "A Flugplatz",
+        "coordinates": "7.3798, 46.5499",
+        "landing_pattern": "- Einhalten der Vorgaben zum Landeanflug! Variometer/Höhenmeter ist ein Muss! - Anflug von Danielsweid: Runway in der Mitte rechtwinklig auf einer Höhe von 1300 – 1100 m ü. M. queren. - Anflug vom Rinderberg: Ab Mittelstation westlich der Gondelbahn bleiben auf einer Höhe von 1300 – 1100 m ü. M. - Abbauraum: Im Gebiet über dem Fussballplatz und der Talstation Gondelbahn - Nur im kurzen Gras landen!",
+        "difficulty": "Schwierig",
+        "active": "Ganzjährig",
+        "lat": 46.5499,
+        "lon": 7.3798
+      }
+    ]
+  }
+]
