@@ -1,0 +1,3211 @@
+===== PAGE 1 =====
+                        Department of Informatics
+
+
+
+
+ Prompt Engineering: Innovation through Generative AI
+Prof. Dr. Thiemo Wambsganss
+09 October 2026
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss
+===== PAGE 2 =====
+ Prof. Dr. Thiemo Wambsganss
+ 10+ years of expertise in human-centered          Full Professor for Human-Computer
+ innovation, natural language processing,          Interaction and Artificial Intelligence, Bern
+ machine learning, and educational tool design.    University of Applied Sciences, CH
+ I strive to understand how humans perceive,
+ interact, and learn with intelligent (AI-based)   Director Human AI Learning Systems Lab,
+ tools.                                            Bern, CH
+
+                                                   Visiting Professor, Korean Advanced Institut of
+                                                   Science and Technology (KAIST), ROK
+
+                                                      Lecturer for Prompt Engineering, Business
+                                                      Process Intelligence
+                                                      University of Zürich, HSG and University of Kassel
+
+                                                              PostDoc
+                                                              Machine Learning for Education Lab, EPFL
+
+                                                                  Dr. oec. (HSG) Business Innovation
+                                                                  University of St.Gallen (HSG)
+
+                                                                  Research at Carnegie Mellon University and
+                                                                  University of Cambridge
+                                                                  Master and Bachelor in Industrial
+    thiemowa.github.io                                            Engineering and Management
+   thiemo.wambsganss@bfh.ch                                       Karlsruhe Institute of Technology, GER
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                                  2
+===== PAGE 3 =====
+                                Jeffrey   Momoka
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 4 =====
+    Research Focus
+                                                                                 Human-Centered Information
+                                                                                 Systems
+                                                                                 • Intelligent Writing Support
+                                                                                 • Conversational Agents
+Modeling of human skills with                                                    • User-Centered Design:
+NLP & ML                                                                            iterative design processes
+• Leveraging Natural                                                                focusing on user feedback
+   Language Processing and                                                          and UX research.
+                                   Modeling of human            Human-Centered
+   Machine Learning.               skills with NLP &            Information
+• Building novel AI-based          ML                           Systems
+   systems focused on human
+   needs.
+• Investigating cognitive                                                        Ethical Design with Bias & Trust
+   aspects of AI-based writing                                                   • Ensuring fairness,
+   support.                                     Ethical Design with                 transparency, and
+• Developing systems that                       Bias, Trust & Reliance              unbiasedness in AI.
+   align with human cognitive                                                    • Conducting research to
+   processes.                                                                       address ethical issues in AI
+                                                                                    development.
+                                                                                 • Incorporating human values
+                                                                                    into AI system design.
+                                                                                 • Ensuring AI systems align
+                                                                                    with societal norms and
+                                                                                    values.
+   © Prof. Dr. Thiemo Wambsganss                                                                                    4
+===== PAGE 5 =====
+Research Focus
+
+
+
+
+  Interactive Writing Support     Conversational Agents            Human-Centered NLP Use             Ethics and Bias in AI
+
+ • We design and develop AI-    • We deliver top-notch service,   • To build and study novel      • We are committed to ensuring
+   based writing support          and handle requests with          human-centered AI-based         that our AI-based systems are
+   systems, e.g., to enable       expertise, ensuring your          systems, we draw on Natural     fair, transparent, and unbiased,
+   humans to receive adaptive     journey is smooth and hassle-     Language Processing and         and we conduct research to
+   feedback on their logical      free.                             Machine Learning.               understand and address ethical
+   argumentation.                                                                                   issues in AI.
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                                                  5
+===== PAGE 6 =====
+Prototypes: Custom-Developed AI-Based Educational Tools
+
+
+
+
+                                                                                           Eva
+                                                                                                                     Hermine
+                ArgueLearn                                                        a chatbot for personal
+                                                     ArgueTutor                                              a chatbot for frequently-
+     an adaptive argumentation writing                                            course evaluations in
+                                                a chatbot for individual                                     asked questions in large-
+       support tool based on artificial                                          large-scale or distance-
+                                             argumentation tutoring (Info)                                        scale scenarios
+             intelligence (Info)                                                learning scenarios (Info)
+
+
+
+
+                    Elea
+    an adaptive empathy writing support                ArgumentFeedback                                     Vira
+     tool based on artificial intelligence          a Google Docs Add-on for                    generative peer review writing
+© Prof. Dr. Thiemo Wambsganss                    argumentative writing support on                         feedback                 6
+                                                 business or project pitches (Info)
+===== PAGE 7 =====
+Prototypes: Custom-Developed AI-Based Educational Tools
+
+
+
+
+               LegalWriter                            Emma
+     an intelligent writing support       conversational empathy learning                   MindBuddy
+          tool for legal writing                                                    reflective writing assistant
+
+
+
+
+            PitchPerfect                                          Reviewriter
+                                         MindMate               generative review           CaseCoach
+     business pitch feedback tool
+                                      reflective writing        writing assistant   reflective writing assistant
+
+© Prof. Dr. Thiemo Wambsganss                                                                                      7
+===== PAGE 8 =====
+ Yeyang Liu
+ Teaching Assistant
+ Prompt Engineering                         M.Sc. student in Informatics
+                                            University of Zurich
+                                            Major: Artificial Intelligence
+                                            Minor: Data Science
+
+
+
+                                          Interests
+                                          • Information Retrieval & Information Extraction
+                                          • Large Language Models
+                                          • Recommender Systems
+
+
+                                          Kaggle Competition Expert
+
+                                          B.Sc. in Computer Science (AI)
+            yeyang.liu@uzh.ch
+                                          Universiti Malaya
+ https://www.linkedin.com/in/yeyangliu/
+    https://www.kaggle.com/yyleaves
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                8
+===== PAGE 9 =====
+Students: Who are you and why did you take this course?
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss
+9
+===== PAGE 10 =====
+Teaching Contract
+
+                                 “Learning is a Co-Creation Process!“
+
+
+
+                        Our value                                   Your value
+                         promise                                    promise
+
+
+
+  • Support through lecturer                         • Continuous learning during the
+                                                       seminar
+  • Knowledge transfer based on learning
+    objectives                                       • Active participation and preparation
+  • Comprehensive learning materials for             • Conscientious preparation of sessions
+    supporting the learning process
+1© Prof. Dr. Thiemo Wambsganss
+0
+===== PAGE 11 =====
+   Three main learning outcomes of this course
+
+               1.     You can explain the fundamentals of Natural
+                      Language Processing and Large Language
+                      Models.
+               2.     You can apply, analyze and evaluate methods
+                      and mechanisms of prompt engineering for
+                      business innovation.
+               3.     You can explain the opportunities and risks
+                      of generative AI for different business use
+                      cases.
+
+© Prof. Dr. Thiemo Wambsganss                                       11
+===== PAGE 12 =====
+Adoption Rate: Bandwagon Effect at Work
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                        12
+                                          Source: https://twitter.com/kylelf_ (Feb 16, 2023)
+===== PAGE 13 =====
+Potentials of Generative AI: Signals,Headlines, Expectations
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                  13
+===== PAGE 14 =====
+Potentials of Generative AI: Signals, Headlines, Expectations
+
+
+         Adoption                                   Investment                                   Workforce                                Barriers & Risks
+•   72% of companies                         •   Average annual AI                       •    40% of GDP in                           •   73% cite data
+    adopted in at least                          investment:                                  sectors with high                           quality as the biggest
+    one business function                        6.5 trillion USD                             GenAI task exposure                         challenge
+
+•   65% of organizations                     •   Leadership priorities:                  •    Mid- to high-earning                    •   45% cite data
+    worldwide are already                    -   82% of C-suite                               jobs most affected                          integration &
+    using                                        leaders: scaling AI is                                                                   pipelines as #1 AI
+                                                 a top priority                          •    67% of jobs now                             readiness issue
+•   87% of large                             -   46% of CIOs: AI &                            require AI skills in AI-
+    enterprises have                             automation is #1                             mature firms
+    implemented AI                               strategic imperative
+
+
+
+
+Sources: Statista (2024); McKinsey Global Institute (2023); MIT Technology Review Insights (2024); Second Talent (2025); Penn Wharton Budget Model (2025)
+© Prof. Dr. Thiemo Wambsganss                                                                                                                                  14
+===== PAGE 15 =====
+What Actually Data Shows: You’re not alone
+
+
+
+                                                                     80%
+                                       70%
+           60%
+      of organizations              of executives are          of AI investments at
+     believe Gen AI will be     optimistic about GenAI’s     leading firms target core
+    a game changer within               potential,           business transformation,
+           two years            yet unsure how to scale it     not just productivity
+
+
+                                                                Sources: Boston Consulting Group (2025).   16
+© Prof. Dr. Thiemo Wambsganss                                   NTT DATA (2025).
+===== PAGE 16 =====
+Definition of Generative AI
+
+“Generative AI (GenAI) is a class of machine learning algorithms that
+can learn from content such as text, images, and audio in order
+to generate new content.”
+
+        Data                                                 Tasks
+         Text                                          Question Answering
+                                      Transformer
+
+                           Training
+       Images                            Model         Sentiment Analysis
+                                        (Neural
+       Speech                          Network)          Info Extraction
+ Structured Data                                        Image Captioning
+     3D Signals                                        Object Recognition
+
+
+© Prof. Dr. Thiemo Wambsganss                                               18
+===== PAGE 17 =====
+Bringing GenAI in the Context of AI
+                                          ARTIFICIAL INTELLIGENCE (AI)
+
+
+
+
+                                MACHINE LEARNING (ML)
+
+
+
+
+                                   DEEP                             NATURAL LANGUAGE
+                                   LEARNING (DL)                    PROCESSING (NLP)
+
+
+
+
+                                                         LARGE LANGUAGE
+                                                         MODELS (LLM)
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                          Sources: Muehmel (2023)   20
+===== PAGE 18 =====
+Tremendous Shift in Time to Ship AI Models
+
+
+                                  Get               Train the
+                                                                        Deploy and Call
+Supervised Learning             labeled             Model on
+                                                                          the Model
+                                  Data                Data
+
+                                2 Month             3 Month             3 Month
+
+
+
+                                          Specify               Deploy and Call
+Prompt-based AI
+                                          Prompt                  the Model
+
+                                    Minutes/Hours               Hours/Days
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                             22
+===== PAGE 19 =====
+What is new? Shift from Rule-Based to Open Domain Dialogs
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                           23
+===== PAGE 20 =====
+Anticipated Job Impact: Labor Displacement
+              Rate of Labor Displacement in 10 years
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                          Source: Goldman Sachs Research (2023)   24
+===== PAGE 21 =====
+Will Gen AI Make Us Unemployed?
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss     25
+===== PAGE 22 =====
+   Three main learning outcomes of this course
+
+               1.     You can explain the fundamentals of Natural
+                      Language Processing and Large Language
+                      Models.
+               2.     You can apply, analyze and evaluate methods
+                      and mechanisms of prompt engineering for
+                      business innovation.
+               3.     You can explain the opportunities and risks
+                      of generative AI for different business use
+                      cases.
+
+© Prof. Dr. Thiemo Wambsganss                                       26
+===== PAGE 23 =====
+The House of Innovation through generative AI
+
+
+
+                                                                   Business Innovation
+
+
+
+                                Fundamentals of NLP                                            Practical Use Case and
+
+
+                                                                          Prompt Engineering
+                                     and LLMS                                                        Application
+
+                                                       Legal, Ethics and Bias of GenAI
+
+© Prof. Dr. Thiemo    Wambsganss
+            Prompt Engineering: Innovation through Generative AI                                                        27
+===== PAGE 24 =====
+Course Overview
+
+
+
+
+                                      Fo u nd a t i on a l                P i tc h S essi o n       Me t h od Se s si o n          F i n a l P r e s e n t at i o n
+   KIC K-OFF                              S ession
+                      GRO UP
+                  A L L OC AT I O N
+       1
+    18 .09.                               09 .10.                             30 .10.                        13 .11.                   20 .11 /11. 12              13 .01. 27 EOD
+                                                                                                                                                                      P a pe r a nd
+15 :00 - 16 :00                       14 :00 – 18 :00                    14 :00 – 18 :00                 14 :00 – 18 :00               14 :00 – 18 :00                 C ha p te r s
+                                                                                                                                                                   S ub mi ss i o n i n
+                                       BIM-4-03 3                          BIM-4-03 3                     BIM-4-03 3                      BIM-4-03 3              c o rr ec t Fo r ma t
+
+
+                  Meth o d s                                          G ro u p P ro j e c t s                          Fin a liza tio n
+
+    Goals:                                                   Goals:                                          Goals:
+    • Students understand the principles                     •   Using LLM to solve practical problems       •   Present the final outcomes and
+      of generative AI and prompt                                using cutting-edge research and                 write a scientific paper describing
+      engineering.                                               practice insights                               the development process, the
+                                                                                                                 literature and the experimentation
+                                                                                                                 within it.
+ © Prof. Dr. Thiemo Wambsganss                                                                                                                                                     28
+===== PAGE 25 =====
+     Semester Outline Prompt Engineering Course
+                                                                                                                  PRAC TI CAL          CHAL LENG E/
+C AL EN D AR               FO R M ( B I N - 2 . A. 1 0 )   TO PI C
+                                                                                                                  ASS IG N ME NT       TASK
+
+LS1
+Fri, 18.09 13:00 - 14:00
+                           On Campus Session               Introduction & Organizational Matters
+
+                                                           DeepLearning.AI Online Course: AI for Everyone:        AI Intro Online
+OC                         Learning Cycle 1 (optional)
+                                                           https://www.deeplearning.ai/courses/ai-for-everyone/   Course
+
+LS2                                                                                                                                    1: Problem
+Fri, 09.10 14:00 - 18:00
+                           On Campus Session               Key Concept of GenAI and Foundations of NLP/LLMs                            understanding
+                                                                                                                                       2: Solution
+OC                         Learning Cycle 2                Foundations of NLP and LLM                             Paper reading
+                                                                                                                                       Understanding
+LS3                                                                                                                                    3: Prompt
+Fri, 30.10 14:00 - 18:00
+                           On Campus Session               NLP and LLM                                            Campus Pitch 2 min   Engineering
+
+                                                           DeepLearning.AI Online Course: Prompt Engineering /    Prompt Engineering   4: Prompt
+OC                         Learning Cycle 3                                                                                            Evaluation
+                                                           Working on your challenge                              Course
+
+LC4                                                                                                                                    5: Iteration &
+Fri, 13.11 14:00 - 18:00
+                           On Campus Session               Coaching                                                                    Refinement
+                                                                                                                                       6: Prototype
+OC                         Learning Cycle 4                Working on your challenge                              Work on project
+                                                                                                                                       deployment
+                                                           Prompt Engineering, Security, Legal, Bias & Final
+LC5
+Fri, 20.11 14:00 - 18:00
+                           On Campus Session               Presentation
+
+
+                                                                                                                  13.01.27 EOD
+                           On Campus Session
+Fri, ©
+                                                           Final Presentation                                     Paper and Chapter    Presentation     29
+        Prof.
+     11.12    Dr.
+           14:00    Thiemo Wambsganss
+                 - 18:00
+                                                                                                                  Submission
+===== PAGE 26 =====
+LC2: Paper Reading
+
+Read the following papers:
+▶ Brown, T. B., et al. (2020). Language models are few-shot learners. *Advances in Neural
+  Information Processing Systems, 33*.
+  https://proceedings.neurips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-
+  Abstract.html
+▶ Guo, B., et al. (2023). How close is ChatGPT to human experts? Comparison corpus,
+  evaluation, and detection. *arXiv*. https://doi.org/10.48550/arXiv.2301.07597
+▶ Madaan, A., et al. (2023). Self-refine: Iterative refinement with self-feedback. *Advances in
+  Neural Information Processing Systems, 36*.
+  https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f
+  6c0ff3-Abstract-Conference.html
+▶ Ouyang, L., et al. (2022). Training language models to follow instructions with human
+  feedback. *Advances in Neural Information Processing Systems, 35*.
+  https://doi.org/10.52202/068431-2011
+▶ Phoenix, J., & Taylor, M. (2024). *Prompt engineering for generative AI*. O’Reilly Media.
+  https://www.oreilly.com/library/view/prompt-engineering-for/9781098153427/
+
+© Prof. Dr. Thiemo Wambsganss                                                                     30
+===== PAGE 27 =====
+LC2: Paper Reading
+
+Read the following articles and reports:
+▶ Schulhoff, S., et al. (2024). The prompt report: A systematic survey of prompt engineering techniques. *arXiv*.
+  https://doi.org/10.48550/arXiv.2406.06608
+▶ Stiennon, N., et al. (2020). Learning to summarize with human feedback. *Advances in Neural Information Processing
+  Systems, 33*. https://proceedings.neurips.cc/paper/2020/hash/1f89885d556929e98d3ef9b86448f951-Abstract.html
+▶ Sundberg, L., & Holmström, J. (2024). Innovating by prompting: How to facilitate innovation in the age of generative AI.
+  *Business Horizons, 67*(5), 561–570. https://doi.org/10.1016/j.bushor.2024.04.014
+▶ White, J., et al. (2023). A prompt pattern catalog to enhance prompt engineering with ChatGPT. *arXiv*.
+  https://doi.org/10.48550/arXiv.2302.11382
+▶ Yao, S., et al. (2023). ReAct: Synergizing reasoning and acting in language models. *International Conference on Learning
+  Representations*. https://openreview.net/forum?id=WE_vluYUL-X
+▶ Zamfirescu-Pereira, J. D., et al. (2023). Why Johnny can’t prompt: How non-AI experts try (and fail) to design LLM prompts.
+  *Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems*.
+  https://doi.org/10.1145/3544548.3581388
+▶ Zhuo, J., et al. (2024). ProSA: Assessing and understanding the prompt sensitivity of LLMs. *Findings of the Association
+  for Computational Linguistics: EMNLP 2024*, 1950–1976. https://doi.org/10.18653/v1/2024.findings-emnlp.108
+▶ Ziegler, D. M., et al. (2019). Fine-tuning language models from human preferences. *arXiv*.
+  https://doi.org/10.48550/arXiv.1909.08593
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                                                   31
+===== PAGE 28 =====
+LC3: Prompting Course
+
+     Complete the prompt engineering course by Andrew Ng:
+     https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-
+     developers/
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                    32
+===== PAGE 29 =====
+   Human-Centered Prompting
+       Steps                          Key questions                                       Goal                              Methods / Task                                  Outcome
+1–                   Who is the user group?                                Define and understand the problem          Conduct at least 6-8 initial user      1. Insights into user needs, pain points,
+Problem              What is the user’s main goal?                         from a human-centered perspective       interviews to understand their tasks,                  and challenges
+understanding        What is the main challenge in reaching the goal for                                                   goals, and challenges             2. Corpus of human input text (at least
+                     users?                                                                                                                                          10 real world examples)
+                     What is the user input?
+2–                   Who are the experts for solving the problem?          Define the ideal solution outcomes     Conduct sketching sessions to visualize     1. Defined gold standard and solution
+Solution             How would the ideal expert help users achieve                 and gold standard                  ideal outcomes with users and           goals as well as the ideal help/ support
+Understanding        their goal?                                                                                          interviews with experts                           for the user
+                     What is the ideal outcome?                                                                                                               2. Collection of gold standard (10 ideal
+                                                                                                                                                                  solutions from human experts)
+3–                   What different prompting techniques can be used?      Generate initial prompts to address    Use various prompting techniques with       1. Initial set of prompts and generated
+Prompt Engineering   How do different models and parameters affect the     the problem (step 1) to produce an      different models and parameters with                         outputs
+                     output?                                                      ideal solution (step 2)           user texts from step 1 to artificially     2. Comprehensive report on prompt
+                     What does the initial output look like?                                                          produce ideal solutions (step 2).             effectiveness and techniques
+                     What techniques were used, and why?                                                          Document the techniques used, models,             3. Hypothesis-based testing
+                     How effective were the prompts?                                                                      parameters, and results.
+                     How did the model choice and parameters
+                     influence the output?
+4–                   How closely do the outputs match the gold                Evaluate generated solutions        Compare outputs with the gold standard      1. Identification of the best-performing
+Prompt Evaluation    standard?                                                 against the gold standard                        from Step 2                                    prompts
+                     What feedback did users provide?                           Test prompts with users           User-centric: Use prompts and test with             2. Choose final prompts
+                     Which prompts performed best?                                                                  real users when solving the task (at
+                                                                                                                                  least 6-8)
+                                                                                                                      Metric-centric: define metric and
+                                                                                                                            compare the output
+5–                   What changes were made to the prompts?                  Refine prompts and solutions             Iteratively adjust prompts and         1. Improved prompt outputs closer to the
+Iteration &          How did these changes affect the output?                     based on feedback                  techniques based on evaluations                      gold standard
+Refinement           How much closer is the output to the ideal
+                     solution?
+6–                   How can the app/prototype be developed?               Deploy the final solution in a small    Develop and deploy the solution using     1. A functional GPT app or prototype that
+Prototype            How does it solve the original problem?                  GPT-powered app/prototype                   selected best prompts                     solves the original problem
+deployment           How well does it meet user needs and
+                     expectations?
+
+
+  © Prof. Dr. Thiemo Wambsganss                                                                                                                                                                  34
+===== PAGE 30 =====
+Group Innovation project (70%):
+ Creation and evaluation of a prototype (20%): Students will in small teams develop and evaluate a prompt-
+  engineering-based prototype that addresses a user-centered innovation. Both the technical and conceptual
+  aspects of the prototype will be assessed.
+ Composition of a scientific paper (30%): Each team will write an 8–12-page scientific paper in ACM format
+  documenting the development process, technical implementation, evaluation, and user-centered design of the
+  prototype.
+ Mid-term pitch and final presentation and discussion of the paper and prototype (20%): Each team will
+  present the main contribution, implementation, and evaluation of the project and respond to questions.
+
+
+Individual Assessment (30%):
+   Individual handbook chapter: Each student will independently author a research-based handbook chapter of
+    approximately 2,500–3,500 words on a topic related to the seminar. The topics will be given and distributed at
+    the beginning of the seminar. The chapter should synthesize relevant scientific literature, include concrete
+    examples or an evaluation, and critically discuss limitations and responsible-use considerations. The chapter
+    will be assessed individually and should be organized according to the given template.
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                                   35
+===== PAGE 31 =====
+Evaluation criteria of the presentation
+
+
+
+  C ri t e r i a f o r c o n t e n t
+• Presented idea is innovative
+• Logical structure of the presentation: structure is clearly recognizable and goal-oriented
+• Content of the presentation > Content points are sensibly weighted
+• Literature treatment: Selection and presentation of literature is evidence of a careful presentation of the topic
+• Hypothesis is well-founded and can be empirically tested
+• Research design and procedure are scientifically sound, correct and suitable for investigating the to investigate
+  the present context
+
+
+  L an g u ag e a n d f o r m a l i t i e s :
+• Clarity, volume, intelligibility
+• Time keeping
+• Page number and references on the slides
+• Visualizations and other media used sensibly
+
+© Prof. Dr. Thiemo Wambsganss                                                                                     36
+===== PAGE 32 =====
+Evaluation criteria of developed prototype
+
+
+    Te ch nic a l Ex e cu t ion:
+•     The tool must effectively integrate generative AI and clearly demonstrate prompt engineering techniques.
+•     The prototype should be functional and effectively demonstrate the core features and requirements of the
+      users.
+•     The code should be well-organized and documented and follow best practices in software development. The
+      use of relevant libraries and frameworks should be justified and optimized (add a requirements.txt with all
+      packages and version numbers)
+
+     U s e r E x p er i e n c e :
+•     The tool should have an intuitive user interface, allowing users to interact with the AI effectively without
+      unnecessary complexity.
+•     The UI/UX design should be clean, professional, and aligned with the tool’s purpose. Attention should be paid
+      to visual design, navigation, and user feedback mechanisms.
+
+
+
+
+    © Prof. Dr. Thiemo Wambsganss                                                                                37
+===== PAGE 33 =====
+Evaluation criteria of the written group work
+
+
+
+    C ri t e r i a f o r c o n t e n t
+•   Built upon the structure of a typical scientific paper: introduction/motivation, literature review/theoretical
+    background, derivation of hypotheses, description and justification of the methodological approach,
+    presentation of results, discussion of central results linked to existing literature, main contributions and
+    implications for theory and practice and limitations
+
+
+    L an g u ag e a n d f o r m a l i t i e s :
+•     Logical structure
+•     Conceptual precision, central terms are defined and explained
+•     Literature selection and presentation
+•     Correctness of data analysis and comprehensibility of presentation of results
+•     In-depth discussion of results and limitations
+
+    © Prof. Dr. Thiemo Wambsganss                                                                                    38
+===== PAGE 34 =====
+Evaluation criteria of the individual chapter
+    For detailed guidance on the Individual Assessment and handbook
+    chapter requirements, kindly refer to [Overleaf link]
+
+
+    C ri t e r i a f o r c o n t e n t
+•   Built upon the structure of a handbook chapter: introduction, background and key concepts, student-defined
+    explanatory sections, limitations and responsible use, summary, questions and tasks, answers and solutions,
+    critical thinking question, GenAI use statement and references.
+
+
+    L an g u ag e a n d f o r m a l i t i e s :
+•    Logical structure
+•    Conceptual precision, central terms are defined and explained
+•    Literature selection and presentation
+•    Concrete examples or evaluation and sensible use of figures, tables, questions, tasks and references
+•    Readable textbook style and in-depth discussion of limitations and responsible-use considerations
+
+
+
+    © Prof. Dr. Thiemo Wambsganss                                                                                 39
+===== PAGE 35 =====
+Questions?
+
+
+
+
+             40
+===== PAGE 36 =====
+                        Department of Informatics
+
+
+
+
+ Prompt Engineering: Innovation through Generative AI
+Prof. Dr. Thiemo Wambsganss
+09 October 2026
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss
+===== PAGE 37 =====
+                        Department of Informatics
+
+
+
+
+ Prompt Engineering: Innovation through Generative AI
+Prof. Dr. Thiemo Wambsganss
+09 October 2026
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss
+===== PAGE 38 =====
+Course Overview
+
+
+
+
+                                      Fo u nd a t i on a l                P i tc h S essi o n       Me t h od Se s si o n          F i n a l P r e s e n t at i o n
+   KIC K-OFF                              S ession
+                      GRO UP
+                  A L L OC AT I O N
+       1
+    18 .09.                               09 .10.                             30 .10.                        13 .11.                   20 .11 /11. 12              13 .01. 27 EOD
+                                                                                                                                                                      P a pe r a nd
+15 :00 - 16 :00                       14 :00 – 18 :00                    14 :00 – 18 :00                 14 :00 – 18 :00               14 :00 – 18 :00                 C ha p te r s
+                                                                                                                                                                   S ub mi ss i o n i n
+                                       BIM-4-03 3                          BIM-4-03 3                     BIM-4-03 3                      BIM-4-03 3              c o rr ec t Fo r ma t
+
+
+                  Meth o d s                                          G ro u p P ro j e c t s                          Fin a liza tio n
+
+    Goals:                                                   Goals:                                          Goals:
+    • Students understand the principles                     •   Using LLM to solve practical problems       •   Present the final outcomes and
+      of generative AI and prompt                                using cutting-edge research and                 write a scientific paper describing
+      engineering.                                               practice insights                               the development process, the
+                                                                                                                 literature and the experimentation
+                                                                                                                 within it.
+ © Prof. Dr. Thiemo Wambsganss                                                                                                                                                     43
+===== PAGE 39 =====
+     Semester Outline Prompt Engineering Course
+                                                                                                                  PRAC TI CAL          CHAL LENG E/
+C AL EN D AR               FO R M ( B I N - 2 . A. 1 0 )   TO PI C
+                                                                                                                  ASS IG N ME NT       TASK
+
+LS1
+Fri, 18.09 13:00 - 14:00
+                           On Campus Session               Introduction & Organizational Matters
+
+                                                           DeepLearning.AI Online Course: AI for Everyone:        AI Intro Online
+OC                         Learning Cycle 1 (optional)
+                                                           https://www.deeplearning.ai/courses/ai-for-everyone/   Course
+
+LS2                                                                                                                                    1: Problem
+Fri, 09.10 14:00 - 18:00
+                           On Campus Session               Key Concept of GenAI and Foundations of NLP/LLMs                            understanding
+                                                                                                                                       2: Solution
+OC                         Learning Cycle 2                Foundations of NLP and LLM                             Paper reading
+                                                                                                                                       Understanding
+LS3                                                                                                                                    3: Prompt
+Fri, 30.10 14:00 - 18:00
+                           On Campus Session               NLP and LLM                                            Campus Pitch 2 min   Engineering
+
+                                                           DeepLearning.AI Online Course: Prompt Engineering /    Prompt Engineering   4: Prompt
+OC                         Learning Cycle 3                                                                                            Evaluation
+                                                           Working on your challenge                              Course
+
+LC4                                                                                                                                    5: Iteration &
+Fri, 13.11 14:00 - 18:00
+                           On Campus Session               Coaching                                                                    Refinement
+                                                                                                                                       6: Prototype
+OC                         Learning Cycle 4                Working on your challenge                              Work on project
+                                                                                                                                       deployment
+                                                           Prompt Engineering, Security, Legal, Bias & Final
+LC5
+Fri, 20.11 14:00 - 18:00
+                           On Campus Session               Presentation
+
+
+                                                                                                                  13.01.27 EOD
+                           On Campus Session
+Fri, ©
+                                                           Final Presentation                                     Paper and Chapter    Presentation     44
+        Prof.
+     11.12    Dr.
+           14:00    Thiemo Wambsganss
+                 - 18:00
+                                                                                                                  Submission
+===== PAGE 40 =====
+The House of Innovation through Generative AI
+
+                                           Business Innovation
+
+
+
+
+                                                    Prompt Engineering
+                      Fundamentals of                                    Practical Use Case
+
+
+
+                       NLP and LLMS                                       and Application
+
+                                        Legal, Ethics and Bias of AI
+
+© Prof. Dr. Thiemo Wambsganss                                                                 46
+===== PAGE 41 =====
+What’s your biggest opportunity or
+ concern with GenAI right now?
+===== PAGE 42 =====
+The Generative AI Landscape
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss   Source: SEQUOIA Capital (2022)   49
+===== PAGE 43 =====
+Three Dimensions of Integrating GenAI in Corporations
+                                                                                 GenAI
+                                                                                Enabled
+                                                                                Business
+                       User /
+                      Consumer
+
+
+
+
+                        External Focus
+                                                  Products &
+                                                   Services
+
+
+                         (Frontstage)                                      50
+
+
+
+
+                                         Internal Focus          Digital
+                 Starting Point                                Processes
+                                           (Backstage)
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 44 =====
+The case of: Shein
+
+ Founder: Chris Xu (formerly Yangtian
+  Xu)
+ Founded: October 2008
+ Headquarters: Guangzhou,
+  Guangdong, China
+ Industry: E-commerce / Fast Fashion
+ App Users: ~43.7 million (estimated)
+ Company Valuation: ~$100 billion
+ Total Funding: ~$2.1 billion
+
+
+
+
+Statista (2025); Apptunix (2025); Untaylored (2024); Sustainability Magazine (2025).
+
+
+© Prof. Dr. Thiemo Wambsganss                                                          51
+===== PAGE 45 =====
+Shein at a Glance: How it Works
+ Business model
+   Digital-first, direct-to-consumer fast fashion
+   On-demand production: tiny test batches, scale
+    only proven sellers
+   Heavy use of real-time data from app & website
+    to spot micro-trends
+   Expanded into a marketplace model (private
+    labels + third-party sellers)
+ Offer & customers
+   Ultra-low-price, trend-driven fashion (clothing,
+    accessories, beauty, home)
+   Core audience: Gen Z & Millennials, highly
+    price-sensitive
+   Personalized feeds, constant newness,
+    discounts, gamification
+   Influencer collaborations and social-media-led
+    growth
+
+Sources: Apptunix (2025); Untaylored (2024); Statista (2025).
+
+© Prof. Dr. Thiemo Wambsganss                                   52
+===== PAGE 46 =====
+Shein: Working Mechanism
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss   53
+===== PAGE 47 =====
+Shein: What makes them different
+
+ Extreme example of data-driven
+  speed, automation, and demand
+  sensing
+ At the same time: growing scrutiny
+  over sustainability, labor, and
+  regulation
+
+
+
+
+Business & Human Rights ResourcSources: Greenpeace (2025); e Centre (2024);
+Sustainability Magazine (2025).
+
+© Prof. Dr. Thiemo Wambsganss                                                 54
+===== PAGE 48 =====
+The Impact of LLMs on Business Models: Shein
+
+
+
+
+Real-time trend                 Micro-batch   Algorithmic task   Extreme speed,
+  detection                     production     orchestration         minimal
+                                                                    inventory
+
+
+© Prof. Dr. Thiemo Wambsganss                                                 55
+===== PAGE 49 =====
+The Impact of ChatGPT on Business Models: Stack Overflow
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                              56
+===== PAGE 50 =====
+Where in Your Business Could GenAI
+     Create the Most Impact?
+
+                                     57 - © Dr.
+===== PAGE 51 =====
+ Potential Use-Cases for GenAI
+
+Improve Customer Acquisition        Customer
+                                     Support
+      24/7 customer support
+                                                                             Personalization to user
+
+
+
+
+                                   Customer Focus
+                                                                             Lead generation through gathering
+                                                                             user preferences.
+                                                           GenAI in/as
+                                                           the Product
+
+
+                                    (frontstage)                                                       Automation
+                                                                                                       Reduce manual work
+                                                                            Process
+                                                    Internal focus       Optimization &
+                               Starting point                                                          Automated routing
+                                                     (backstage)         Automatization
+
+  © Prof. Dr. Thiemo Wambsganss                                                                                        58
+===== PAGE 52 =====
+ Customer Support
+
+Improve Customer Acquisition        Customer
+                                     Support
+      24/7 customer support
+                                                                             Personalization to user
+
+
+
+
+                                   Customer Focus
+                                                                             Lead generation through gathering
+                                                                             user preferences.
+                                                           GenAI in/as
+                                                           the Product
+
+
+                                    (frontstage)                                                       Automation
+                                                                                                       Reduce manual work
+                                                                            Process
+                                                    Internal focus       Optimization &
+                               Starting point                                                          Automated routing
+                                                     (backstage)         Automatization
+
+  © Prof. Dr. Thiemo Wambsganss                                                                                        59
+===== PAGE 53 =====
+GenAI for Business Innnovation @ Customer Service
+
+     Generative AI allows to
+•      Improve existing businesses
+•      Enable new businesses
+•      Impact on service delivery
+
+
+
+
+     (examples: google cloud solutions)
+
+                                                    60
+    © Prof. Dr. Thiemo Wambsganss
+===== PAGE 54 =====
+GenAI Transforms Customer Service
+
+
+
+
+                                    https://www.bcg.com/publications/2023/how-generative-ai-transforms-customer-service
+
+                                                                                                                     61
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 55 =====
+GenAI Powered Customer Service
+  Preempt         Self-heal     Self-service                                  Support Response
+                                                                                                             Continuous
+                                                   Receive query      Review query       Resolve query      Improvement
+
+ Survey and customer review                                               Case             Query           Performance
+                                    Conversational interface
+          analytics                                                   classification    summarization      management
+
+                Workflow
+ Sentiment                                                             Contextual      In-call sentiment   Personal real-
+               analysis and              Text translation
+  analysis                                                              routing             analysis       time coaching
+                 insights
+
+                                Next-generation interactive voice                      Next-best-action
+                                           response                                    recommendation
+
+
+                                                                                           Response
+                                               Knowledge management
+                                                                                            drafting
+
+                                Contextual                                                Automated
+                                   help                                                    follow-up
+                                 creation                                               communication
+                                                                             Capacity planning
+                                                                            Demand forecasting
+                                                                                                                       62
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 56 =====
+ Process Optimization & Automatization
+
+Improve Customer Acquisition        Customer
+                                     Support
+      24/7 customer support
+                                                                             Personalization to user
+
+
+
+
+                                   Customer Focus
+                                                                             Lead generation through gathering
+                                                                             user preferences.
+                                                           GenAI in/as
+                                                           the Product
+
+
+                                    (frontstage)                                                       Automation
+                                                                                                       Reduce manual work
+                                                                            Process
+                                                    Internal focus       Optimization &
+                               Starting point                                                          Automated routing
+                                                     (backstage)         Automatization
+
+  © Prof. Dr. Thiemo Wambsganss                                                                                        63
+===== PAGE 57 =====
+Three Interesting Human Cases with AI
+                  Coding                                       Writing                                     Reading
+
+
+
+
+•     Copying code is normal and accepted       •   Copying is considered plagiarism         •   AI used as a support tool
+      practice                                  •   Tools check grammar and style, but:      •   Helps users:
+•     Compilers check syntax, semantics,              •  No strict syntax validation               •  Understand complex texts
+      and execution                                   •  No guaranteed fact-checking               •  Summarize, rephrase, explain
+•     If it runs correctly, it’s                •   Risk of producing text you don’t fully   •   Less about replacement, more
+      considered “correct”, even if not fully       understand                                   about augmentation of
+      understood
+                                                                                                 understanding
+•     AI fits smoothly into this workflow
+
+    © Prof. Dr. Thiemo Wambsganss                                                                                                    65
+===== PAGE 58 =====
+Generative AI in Software Engineering
+
+
+ Example: Augmented Coding
+   Coding: Can generate code from
+    natural-language prompts.
+  • Efficiency: Reduces time on code
+    drafts, correction, refactoring, and
+    design.
+  • Impact: Could enhance productivity
+    by 20-45% of annual function
+    spending.
+
+                                           Try creating landing page: https://contentbot.ai/app/ai-landing-pages
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                           66
+===== PAGE 59 =====
+GenAI Automated Software Development Process
+
+
+
+
+                                       https://github.com/geekan/MetaGPT
+
+© Prof. Dr. Thiemo Wambsganss                                              67
+===== PAGE 60 =====
+The impact of technology on writing
+
+
+
+
+             Papyrus               Paper invented in China      Rosetta Stone
+    (Ancient Egypt, 3000 BCE)   (105 CE, enabled mass writing     (196 BCE)
+                                  and storage of information)
+
+       Effects: Spread of literacy, faster knowledge sharing and
+               preservation, formalization of languages.
+                                                                    Sampson (1985)   68
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 61 =====
+The impact of technology on human writing
+ How technologies shaped access, collaboration, and the culture of writing
+
+          Papyrus                  Printing Press with           Hardware-based              Software-based                 AI-Human writing
+       (Ancient Egypt,             Removable Letters                 Writing                     Writing                     (2020-Present)
+          3000 BC)                      (1440 AD)                 (1960s-1980)              (1990 – Present)
+
+    Early writing material         Changed the speed of            (Digital) word          Collaborative writing          Writing with predictive
+      enabled portable              printing from 1 year      processing standardized      and writing support              tools and machine-
+           records                 of a bible to 2 weeks        the writing process              systems                  generated suggestions
+
+
+
+
+   Book of the Dead', Papyrus of       Gutenberg’s Printing       Robotron EC 1835, 1990    GoogleDocs & Overleaf, 2025     ArgueLearn, ArguTutor
+    Ani, Ancient Egypt, 1250 BC          Press, 1440 AD
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 62 =====
+Example Automatization: Service Ticket Management Engine
+
+
+                                Telephone
+                                             Visits     Agent
+
+
+
+
+                                  Chat
+   Customer                                 Payments    Agent
+
+
+
+
+                                 E-Mail
+                                            Contracts   Agent
+
+
+© Prof. Dr. Thiemo Wambsganss                                   70
+===== PAGE 63 =====
+Automatic Triage of Tickets
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss   71
+===== PAGE 64 =====
+ Customer Support
+
+Improve Customer Acquisition        Customer
+                                     Support
+      24/7 customer support
+                                                                             Personalization to user
+
+
+
+
+                                   Customer Focus
+                                                                             Lead generation through gathering
+                                                                             user preferences.
+                                                           GenAI in/as
+                                                           the Product
+
+
+                                    (frontstage)                                                       Automation
+                                                                                                       Reduce manual work
+                                                                            Process
+                                                    Internal focus       Optimization &
+                               Starting point                                                          Automated routing
+                                                     (backstage)         Automatization
+
+  © Prof. Dr. Thiemo Wambsganss                                                                                        72
+===== PAGE 65 =====
+GenAI as an Assistant or for Predictive Maintenance
+
+
+
+
+Analyze a large amount of log files   ChatGPT as a personal assistant
+Create summaries and analysis
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 66 =====
+Creativity is essential for innovation by deriving the ideas
+that are later implemented
+                                                Innovation Process
+
+
+
+                     Conception                    Implementation                      Exploitation
+
+
+➢ Requirement Analysis            ▪ Development / Construction       ▪ Production
+
+➢ Idea Generation                 ▪ Prototype Development            ▪ Market Launch and Penetration
+
+➢ Idea Refinement                 ▪ Pilot Application
+
+➢ Idea Evaluation                 ▪ Testing
+
+➢ Project Planning
+
+
+
+
+                                                                               Kohli and Melville (2019), OECD (2005)
+
+© Prof. Dr. Thiemo Wambsganss                                                                                       74
+===== PAGE 67 =====
+Creative process theory suggests that idea refinement is an
+alternation of divergent and convergent creative processes
+
+
+
+                       Divergent Creativity                                Convergent Creativity
+
+
+
+
+        Initial Idea                                                                                  Final Idea
+
+
+
+
+                   Help exploring the                                      Help selecting the best
+                                              Help improving the idea(s)
+                         idea(s)                                           idea(s)
+
+                                                                                      Guilford (1956) , Rhodes (1961), Clegg et al. (2022), Kornish and Ulrich (2014)
+
+
+
+
+                                                                                                                                                                        75
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 68 =====
+AI Trends: Multimodal
+ Generative AI is moving towards models that
+  handle multiple data types (multimodal).
+ Text-to-image and speech-to-text models already
+  exist, latest multimodal models can combine
+  multiple modalities within a single interaction.
+ New models can handle tasks across different
+  modalities, including text, vision, audio, and
+  video.
+Benefits:
+  • More intuitive and versatile AI applications.  Lumiere can generate videos based on text or images.
+
+  • Enriched training data leading to better
+    understanding for AI models.
+  • Video data offers a more holistic learning
+    experience for AI.
+
+© Prof. Dr. Thiemo Wambsganss                                                     Source: IBM (2024)      77
+===== PAGE 69 =====
+© Prof. Dr. Thiemo Wambsganss   78
+===== PAGE 70 =====
+What’s your AI use case in the next 90
+        days and how to do it?
+===== PAGE 71 =====
+ Human-Centered Prompting
+1st
+                                                                 (1) Human                                                 (1) Golden
+                                                                 generated                                                  Standard
+                                                                    inputs                                                 (2) Human
+                        Problem                                 (2) Insight in                   Solution
+                                                                                                                           generated
+                      understanding                             needs, pains,                  understanding
+                                                                                                                            solutions
+                                                                  and gains
+
+
+
+
+2nd
+                                            (1) Report of
+                                               prompts                                                                                             (1) Best
+                                                                                                      (1) Final
+                      Prompt                effectiveness                                                                  Iteration and          performing
+                                                                           Prompt Evaluation          prompts
+                    Engineering            (2) Initial set of                                                               Refinement             prompt
+                                               prompts
+
+
+
+
+ 3nd
+                                                                                                                                                                         List with
+                                                                                                                                      Finished                          weaknesse
+       Testing of                  Test                                                   Test
+                                                                                                                                     protoypeag                            s and
+       technical                  report                  Testing with                   report                Completion of                             Continuously
+                                                             users                                                                       ent             improvement    improveme
+        aspects                                                                                                  prototype
+                                                                                                                                                                             nt
+
+
+
+  © Prof. Dr. Thiemo Wambsganss
+===== PAGE 72 =====
+Human-Centered Prompting Cycle
+
+
+                                    Step 1: Problem             Step 2: Solution
+                                     understanding               understanding
+
+
+
+
+                                 Step 6:
+                                Prototype                          Step 3: Prompt
+                                                                    Engineering
+
+
+                                                                   Step 4: Prompt
+                                                                     Evaluation
+
+
+                                            Step 5: Iteration
+                                             & Refinement
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                       81
+===== PAGE 73 =====
+First Phase: Human-centered approach to solution development
+
+                         Key Questions                             Key Questions
+
+                         •   Who is the user group?                •   Who are the experts for
+                         •   What is the user’s main goal?             solving the problem?
+                                                                   •   How would the ideal expert
+                         •   What is the main challenge in
+                             reaching the goal for users?              help users achieve their goal?
+                         •   What is the user input?                   What is the ideal outcome?
+
+
+
+
+      1st
+                                                   (1) Human                                 (1) Golden
+                                                   generated                                  Standard
+                                                      inputs                                 (2) Human
+                        Problem                   (2) Insight in     Solution
+                                                                                             generated
+                      understanding               needs, pains,    understanding
+                                                                                              solutions
+                                                    and gains
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                             82
+===== PAGE 74 =====
+Step 1: Problem Understanding
+
+                 •   Clear understanding of the use case
+                 •   Exactly according to the requirements of the users
+                 •   Function of the bot can be rather basic, such as searching for something on the web, or
+                     more specific, like scheduling a sales meeting between an employee and client
+
+
+
+                 •   Collect information about the end users (interviews)
+                      •   What is the task users need to accomplish?
+                      •   Where do they face challenges? Pain points?
+                      •   What do you need to accomplish the task?
+
+
+
+
+                 •   Is the use case suitable for conducting a dialogue?
+                 •   This is done with the "Conversation Fit" features
+
+                                                                               For more tips on conducting user interviews: here
+                                                                               Example for an interview manual: here
+
+© Prof. Dr. Thiemo Wambsganss                                                                                                      83
+===== PAGE 75 =====
+Step 2: Solution Understanding
+
+               Solution from an expert-perspective
+               − Conduct interviews with experts to understand how a solution for
+                  the problem is structured
+               − Use user interviews to guide your questions for expert interviews
+               − Develop a task for expert to collect solution examples
+
+
+               Solution from a user-perspective
+               − Conduct sketching session with users
+               − What should an ideal solution look like?
+               − What are their expectations from a solution?
+
+
+              Bring together the insights from both groups to define the rules for your gold standard
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                           84
+===== PAGE 76 =====
+  Second Phase: Prompt development
+                  Key Questions                                Key Questions                            Key Questions
+
+                  • What different prompting techniques        • How closely do the outputs match the   • What changes were made to the
+                    can be used?                                 gold standard?                           prompts?
+                  • How do different models and                • What feedback did users provide?       • How did these changes affect the
+                    parameters affect the output?              • Which prompts performed best?            output?
+                  • What does the initial output look like?                                             • How much closer is the output to the
+                  • What techniques were used, and why?                                                   ideal solution?
+                  • How effective were the prompts?
+                  • How did the model choice and
+                    parameters influence the output?
+
+
+
+
+    2nd
+                                          (1) Report of
+                                             prompts                                                                              (1) Best
+                                                                                         (1) Final
+                     Prompt               effectiveness                                                  Iteration and           performing
+                                                              Prompt Evaluation          prompts
+                   Engineering           (2) Initial set of                                               Refinement              prompt
+                                             prompts
+
+
+
+
+                                                                                                                                                 85
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 77 =====
+Step 3: Prompt Engineering
+
+           Develop an initial set of prompts                  Build a report based on the hypotheses
+
+
+
+       • Test the prompts with different                     • Models and models’ parameters
+          • Input text                                         used
+          • Models                                              • Prompt conditions
+          • Model parameters                                    • Text examples
+                                                                • Combinations that were tested;
+       • Use a hypothesis-based testing                           e.g. gpt-4o+ prompt 1 + text 2 /
+         approach                                                 gpt-4o + prompt 1 + text 3 / …
+
+
+                Start with a short prompt and work your way up
+                Shorter is better; try to keep your prompt concise
+                Test your prompt with “bad” inputs: how does the output of the model look like for bad inputs?
+
+© Prof. Dr. Thiemo Wambsganss                                                                                    86
+===== PAGE 78 =====
+Hypothesis-based testing
+
+
+
+
+ •   The element that is changed         •   Predicted result                    •   Which assumptions are proven
+ •   Isolating the variable for an A/B   •   Use data to determine the size of       false in a drawn or lost
+     test (=testing two different            the effect                              experiment?
+     versions)
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                                       87
+===== PAGE 79 =====
+Hypothesis Testing
+
+                                                Hypothesis: confirmed                                             Reason for H2                          Metrics
+
+          Variable                If the evaluation bot uses limited emojis                                  Split opinion from survey          Appealing use; Sympathy
+                                                    instead                                                                 1                       (likeability scale)
+                                              of many emojis, ...
+              Result               ... users find this more appealing, ...                                    Implementation in Bots                   Requirement
+        Rationale                 ... as this does not make the survey lose                                       A: Few Emojis             •     20% more rather/very
+                                                                                                                                                  appealing (at A);
+                                  its seriousness and still brings a certain                                      B: Many Emojis
+                                                                                                                                            •      at least 70% likeability
+                                           looseness and interaction.
+
+                                             .
+           I found the use of emojis during interaction with the chatbot appealing.                                  Sympathy                   Specific implementation
+                  0%   10%        20%    30%     40%        50%     60%   70%       80%         90%   100%         (Likeability)1
+                                                                                                                                                 Emojis should only be
+     A: Wenige 0              4                         4                               5                                                   used a little, because with
+                                                                                                                  73%
+                                                                                                                                                a lead of 33% and a total
+    +33%
+                                                                                                                Chatbot A                   of 69%, chatbot A with few
+       B: Viele        2                 2                   3            1                 3                                    65%
+                                                                                                                                            emojis performs massively
+             Stimme überhaupt nicht zu       Stimme eher nicht zu             Neutral                                           Chatbot B         better compared to
+             Stimme eher zu                  Stimme voll und ganz zu                                                                              chatbot B with many
+                                                                                                                                                         emojis.
+© Prof. Dr. Thiemo Wambsganss                                                                                                                                                 88
+===== PAGE 80 =====
+Step 4: Prompt Evaluation
+                                •     Develop a task for users to interact with your prompts
+                                •     Methods:
+                                    •   Open Answer Feedback, User Interviews (post-use), Direct Comparison,
+                                        (Quasi-) Experimental Evaluation, Field (A/B-tests with actual users),
+                                        Online Experiment (recruited users), Lab Experiment (control additional
+ User-centric approach                  influences)
+
+
+                                Evaluate the prompts‘ output from a technical perspective
+                                    • Response accuracy
+                                    • Completion time
+                                    • Consistency
+                                    • Satisfaction
+                                    • ...
+ Metric-centric approach        • Evaluation |         Langchain (specifically for agents)
+                                • SuperGLUE Benchmark (for more traditional natural language processing tasks)
+
+
+                  Prioritize the feedback: what are major deficiencies that need to be addressed to fit the
+                  gold standard?
+
+© Prof. Dr. Thiemo Wambsganss                                                                                    89
+===== PAGE 81 =====
+Evaluation: A/B Testing
+
+     Target                                                                     Procedure A/B Testing
+     • Quantitative survey to confirm assumptions
+     • Testing unclear trends from the first survey
+     • Counteract the lack of specificity in the implementation to
+                                                                        Develop                          Develop
+       date                                                            Chatbot A                        Chatbot B
+
+     Setting
+                                                                       Survey A:                       Survey B:
+     • About 35 possible users
+                                                                     13 Participants     10min/
+                                                                                                    11 Participants
+     • Online survey via Google Forms with two different surveys
+                                                                                         Survey
+
+
+
+
+     Aspects queried                                                            Evaluation and analysis of
+                                                                                  the results with Excel
+     • Demographic questions
+     • Querying 7 predefined hypotheses
+     • Polling of general scales and questions to tighten up the
+                                                                                  Implementation of the
+       design principles                                                         learnings in the chatbot
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                                         90
+===== PAGE 82 =====
+Research in Information Systems
+
+
+   Principles:
+   1. Accuracy
+   2. Falsification
+   3. Research questions and hypotheses
+   4. Systematic approach:
+       • Quantitative methods
+       • Qualitative Methods
+       • Design Science Research
+
+
+
+
+                                          Recker, J. (2012): Scientific Research in Information Systems: A Beginner’s Guide. Springer,
+                                          Heidelberg, Germany.
+© Prof. Dr. Thiemo Wambsganss                                                                                                            91
+===== PAGE 83 =====
+Quantitative Methods
+
+  Hypothesis
+  The empirical formulation of a proposition characterized as a testable relationship
+   between two or more variables.
+  Must specify the variables involved and specify a directional/causal relationship.
+  Must allow for the collection of meaningful data to evaluate the hypothesis - principle
+   of falsification.
+
+  Approach
+     Generation of models, theories and hypotheses
+     Development of instruments and methods for measurement
+     Collection of empirical data, in part through experimental control and manipulation
+      of variables
+     Modeling and analysis of data
+     Evaluation of the results
+                                       + or -
+                           Construct                      Construct
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                            92
+===== PAGE 84 =====
+Step 5: Iteration & Refinement
+Refine of best-performing prompts
+Identify what is missing in the outputs and figure out how you can instruct the model to address it
+
+Try other prompting techniques:
+   incorporate a step-by-step structure
+   zero-shot prompting
+   few-shot prompting
+
+
+Add details for relevance:
+        „a story for kids“ vs. „a story for kids aged 4-7“
+
+Contextualize and define the role of the model as an expert role
+        „you are an excellent expert with 10 years of experience“
+
+                 Reformulate instead of adding new instructions – keep it concise
+                 Use edge-cases / bad input examples
+
+© Prof. Dr. Thiemo Wambsganss                                                                         93
+===== PAGE 85 =====
+      Third Phase: Technical Implementation
+      Key Questions Activity           Key Questions Activity
+                                                                       Key Questions Activity         Key Questions Activity
+      − How is the technical testing   − How is the user testing
+                                                                       − What does it take to         − How do we improve the
+        done?       (inhouse       /     done?
+                                                                         complete prototype?            agent?
+        outsourcing)                   − How do we get honest
+                                                                       − When are we satisfied with   − How do we solve the
+      − What aspects are tested?         responses?
+                                                                         the development?               problems that could not be
+      − How do we test these           − Will the user make use of
+                                                                       − How many loops will we         solved?
+        aspects?                         the conversational agent in
+                                                                         make?                        − How does the
+                                         the way it was designed?
+                                                                                                        conversational agent learn
+                                                                                                        through NLP and AI?
+
+
+
+
+3nd
+                                                                                                                        List with
+                           Test                             Test                          Finished                     weaknesse
+        Testing of
+                          report       Testing with        report                         protoype    Continuously        s and
+        technical                                                      Completion of
+         aspects                          users
+                                                                         protoype                     improvement      improveme
+                                                                                                                            nt
+
+
+
+
+ © Prof. Dr. Thiemo Wambsganss                                                                                                  94
+===== PAGE 86 =====
+Decision about Development Platform
+
+                       Low-Code                                               Code
+
+
+
+
+     Platform   Several add-ons to langchain:
+                - FlowiseAI                               Platform   Python or Javascript
+
+                - Langflow
+
+
+          Pro   + Drag & Drop
+                + Preselection of workable chains
+                                                              Pro    + Daily updated SOTA
+                + Easier transfer to business scenarios              + Modifiability
+                  without coders                                     + Easier to build a novel solution
+
+
+       Contra   - Dependence on small developer teams
+                - Rigid                                    Contra    - Necessitates coding skill
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                             95
+===== PAGE 87 =====
+    Human-Centered Prompting
+       Steps                          Key questions                                       Goal                              Methods / Task                                  Outcome
+1–                   Who is the user group?                                Define and understand the problem          Conduct at least 6-8 initial user      1. Insights into user needs, pain points,
+Problem              What is the user’s main goal?                         from a human-centered perspective       interviews to understand their tasks,                  and challenges
+understanding        What is the main challenge in reaching the goal for                                                   goals, and challenges             2. Corpus of human input text (at least
+                     users?                                                                                                                                          10 real world examples)
+                     What is the user input?
+2–                   Who are the experts for solving the problem?          Define the ideal solution outcomes     Conduct sketching sessions to visualize     1. Defined gold standard and solution
+Solution             How would the ideal expert help users achieve                 and gold standard                  ideal outcomes with users and           goals as well as the ideal help/ support
+Understanding        their goal?                                                                                          interviews with experts                           for the user
+                     What is the ideal outcome?                                                                                                               2. Collection of gold standard (10 ideal
+                                                                                                                                                                  solutions from human experts)
+3–                   What different prompting techniques can be used?      Generate initial prompts to address    Use various prompting techniques with       1. Initial set of prompts and generated
+Prompt Engineering   How do different models and parameters affect the     the problem (step 1) to produce an      different models and parameters with                         outputs
+                     output?                                                      ideal solution (step 2)           user texts from step 1 to artificially     2. Comprehensive report on prompt
+                     What does the initial output look like?                                                          produce ideal solutions (step 2).             effectiveness and techniques
+                     What techniques were used, and why?                                                          Document the techniques used, models,             3. Hypothesis-based testing
+                     How effective were the prompts?                                                                      parameters, and results.
+                     How did the model choice and parameters
+                     influence the output?
+4–                   How closely do the outputs match the gold                Evaluate generated solutions        Compare outputs with the gold standard      1. Identification of the best-performing
+Prompt Evaluation    standard?                                                 against the gold standard                         from Step 2                                   prompts
+                     What feedback did users provide?                           Test prompts with users           User-centric: Use prompts and test with             2. Choose final prompts
+                     Which prompts performed best?                                                                  real users when solving the task (at
+                                                                                                                                  least 6-8)
+                                                                                                                      Metric-centric: define metric and
+                                                                                                                            compare the output
+5–                   What changes were made to the prompts?                Refine prompts and solutions based         Iteratively adjust prompts and         1. Improved prompt outputs closer to the
+Iteration &          How did these changes affect the output?                         on feedback                    techniques based on evaluations                      gold standard
+Refinement           How much closer is the output to the ideal
+                     solution?
+6–                   How can the app/prototype be developed?               Deploy the final solution in a small    Develop and deploy the solution using     1. A functional GPT app or prototype that
+Prototype            How does it solve the original problem?                  GPT-powered app/prototype                   selected best prompts                     solves the original problem
+deployment           How well does it meet user needs and
+                     expectations?
+
+
+  © Prof. Dr. Thiemo Wambsganss                                                                                                                                                                  96
+===== PAGE 88 =====
+Task Area 1 – Intelligent Writing Assistant
+
+
+Motivation:
+Develop an intelligent writing assistant that helps humans write their text more effectively.
+For that, choose a specific text domain (e.g., motivation letter, essay writing, peer feedback,
+sales email, CV, creative writing) and iterate with users according to our human-centered
+prompting method on how to provide them with helpful and intelligent writing support.
+Focus instead on a smaller text domain (maybe writing around 300-500 words will be easier)
+and on one specific feedback/ outcome dimension you help the user with.
+
+Target group: General users who write these types of texts.
+
+Expert group: Experienced writers
+Key Literature to include: A Design Space for Intelligent and Interactive Writing
+Assistants /https://dl.acm.org/doi/10.1145/3613904.3642697), A Cognitive Process
+Theory of Writing (https://www.jstor.org/stable/356600)
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 89 =====
+Task Area 2– Intelligent Tutoring Tools
+
+ Motivation: Develop an intelligent tutoring tool that helps students receive personalized
+ learning support (e.g., individual instructions, questions, summary generator,
+ recommendations, feedback, etc). The tutoring tool should provide the targeted user group
+ (students) with natural support either pre-, during, or post a learning exercise/ lecture.
+ Rather choose one specific subject/ lecture and one concrete support (e.g., adaptive
+ feedback on students' task, learning process of self-regulated learning),
+
+ Target group: Students.
+
+ Expert group: Students/ Lecturer
+
+ Key Literature to include: , The Power of Feedback
+ https://www.jstor.org/stable/4624888)
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 90 =====
+Task Area 3 – Generative User Interfaces
+
+ Motivation: AI-driven systems allow us to personalise content for users; however,
+ generative user interfaces have the potential to not only tailor content to users' needs, but
+ also the graphical representation of content.
+ The projects should investigate the potential, benefits and challenges of generative user
+ interfaces, with a particular focus on their applications in an educational context.
+
+ Target group: Students.
+
+ Expert group: Students/ Lecturer
+
+ Key Literature to include:
+ Kyungho Lee. 2025. Towards a Working Definition of Designing Generative User Interfaces.
+ Companion Publication of the 2025 ACM Designing Interactive Systems Conference.
+ Association for Computing Machinery, New York, NY, USA, 489–495.
+ https://doi.org/10.1145/3715668.3736365
+
+ https://medium.com/design-bootcamp/generative-ui-the-future-of-dynamic-user-
+ experiences-880b1781fcf4
+ https://uxdesign.cc/an-introduction-to-generative-uis-01dcf6bca808
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 91 =====
+Task Area 4 - Open
+
+Motivation: Choose a problem area that interests you. We are interested in creative
+solutions; however, you are responsible for determining if the task aligns with our human-
+centered prompting method. You will have access to conduct at least 5-8 user interviews
+and gather information from experts.
+
+Target group: Try to find a user group that you have easy access to
+
+Expert group: Try to find a expert group that you have easy access to
+
+Key Literature to include embed your solution in at least 2-3 key papers
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                           100
+===== PAGE 92 =====
+               Ecosystem                                                  Writing stage (e.g., prewriting, writing, revision)
+                                                            Task          Writing style (e.g., academic, creative, technical)
+                                                                          Purpose (e.g., expository, narrative, descriptive)
+                                                                          Specificity (e.g., general direction, detailed requirements)
+                                                                          Audience (e.g., friends, language learners, anyone)
+
+                                                                                    Interaction
+                                                                                                                                                                 Learning problem
+                                                             User - Steering the system (e.g., implicit, explicit)
+                                                                                                                                                  (e.g., classification, regression)
+                                                             User - Integrating system output (e.g., select, inspire)
+                                                                                                                                                                     Dataset - Label
+   Demographic profile                                                                                                                          (e.g., unlabeled, human-labeled)
+   (e.g., age, gender, race)                                                                                                                                           Dataset - Size
+   System output preference                                                                                                                           (e.g., small, medium, large)
+   (e.g., coherence, diversity)                                UI - Interaction metaphor (e.g., agent, tool, hybrid)                                            Model architecture
+   Relationship to system                                      UI - Layout (e.g., writing area, separated, input UI)                                (e.g., rule-based, deep neural
+   (e.g., agency, ownership)                                   UI - Interface paradigm (e.g., text editor, chat)                                   networks, foundation models)
+   User capabilities                                           UI - Visual differentiation (e.g., formatting, location)                                            Training method
+   (e.g., writing expertise,                                                                                                                     (e.g., supervised, unsupervised)
+                                                                                                                               Technology
+   efficiency, confidence)             User                                                                                                                               Evaluation
+                                                                                                                                                        (e.g., automatic, machine-
+                                                             System - Data access (e.g., user text, limited)
+                                                             System - Output type (e.g., analysis, generation)                                                               learned)
+                                                             System - Generation type (e.g., deterministic, curated)                                                       Scalability
+                                                             System - Trigger type (e.g., automatic, continuous)                                                 (e.g., cost, latency)
+                                                             System - Trigger timing (e.g., before/during/after writing)
+
+
+
+    • Digital ecosystem (e.g., usability consistency, technical interoperability)              • Access model (e.g., free and open-source software, commercialization)
+    • Social ecosystem (e.g., designers’ engagement with stakeholders)                         • Norms & Rules (e.g., laws, roles, conventions)
+    • Physical environment (e.g., classroom, office, home)                                     • Change over time (e.g., change in AI-writing fluency/technology/regulation)
+© Prof. Dr. Thiemo Wambsganss                                                                                                                                                        101
+                                                                                                                                                            Lee, et al (2023)
+===== PAGE 93 =====
+Form groups
+
+Please now form groups, think about a task area, and discuss
+ideas on which problem you would like to tackle.
+
+Present the result in 2 min
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                             102
+===== PAGE 94 =====
+     Semester Outline Prompt Engineering Course
+                                                                                                                  PRAC TI CAL          CHAL LENG E/
+C AL EN D AR               FO R M ( B I N - 2 . A. 1 0 )   TO PI C
+                                                                                                                  ASS IG N ME NT       TASK
+
+LS1
+Fri, 18.09 13:00 - 14:00
+                           On Campus Session               Introduction & Organizational Matters
+
+                                                           DeepLearning.AI Online Course: AI for Everyone:        AI Intro Online
+OC                         Learning Cycle 1 (optional)
+                                                           https://www.deeplearning.ai/courses/ai-for-everyone/   Course
+
+LS2                                                                                                                                    1: Problem
+Fri, 09.10 14:00 - 18:00
+                           On Campus Session               Key Concept of GenAI and Foundations of NLP/LLMs                            understanding
+                                                                                                                                       2: Solution
+OC                         Learning Cycle 2                Foundations of NLP and LLM                             Paper reading
+                                                                                                                                       Understanding
+LS3                                                                                                                                    3: Prompt
+Fri, 30.10 14:00 - 18:00
+                           On Campus Session               NLP and LLM                                            Campus Pitch 2 min   Engineering
+
+                                                           DeepLearning.AI Online Course: Prompt Engineering /    Prompt Engineering   4: Prompt
+OC                         Learning Cycle 3                                                                                            Evaluation
+                                                           Working on your challenge                              Course
+
+LC4                                                                                                                                    5: Iteration &
+Fri, 13.11 14:00 - 18:00
+                           On Campus Session               Coaching                                                                    Refinement
+                                                                                                                                       6: Prototype
+OC                         Learning Cycle 4                Working on your challenge                              Work on project
+                                                                                                                                       deployment
+                                                           Prompt Engineering, Security, Legal, Bias & Final
+LC5
+Fri, 20.11 14:00 - 18:00
+                           On Campus Session               Presentation
+
+
+                                                                                                                  13.01.27 EOD
+                           On Campus Session
+Fri, ©
+                                                           Final Presentation                                     Paper and Chapter    Presentation     104
+        Prof.
+     11.12    Dr.
+           14:00    Thiemo Wambsganss
+                 - 18:00
+                                                                                                                  Submission
+===== PAGE 95 =====
+                        Department of Informatics
+
+
+
+
+ Prompt Engineering: Innovation through Generative AI
+Prof. Dr. Thiemo Wambsganss
+09 October 2026
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss
+===== PAGE 96 =====
+                        Department of Informatics
+
+
+
+
+ Prompt Engineering: Innovation through Generative AI
+Prof. Dr. Thiemo Wambsganss
+09 October 2026
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss
+===== PAGE 97 =====
+     Semester Outline Prompt Engineering Course
+                                                                                                                  PRAC TI CAL          CHAL LENG E/
+C AL EN D AR               FO R M ( B I N - 2 . A. 1 0 )   TO PI C
+                                                                                                                  ASS IG N ME NT       TASK
+
+LS1
+Fri, 18.09 13:00 - 14:00
+                           On Campus Session               Introduction & Organizational Matters
+
+                                                           DeepLearning.AI Online Course: AI for Everyone:        AI Intro Online
+OC                         Learning Cycle 1 (optional)
+                                                           https://www.deeplearning.ai/courses/ai-for-everyone/   Course
+
+LS2                                                                                                                                    1: Problem
+Fri, 09.10 14:00 - 18:00
+                           On Campus Session               Key Concept of GenAI and Foundations of NLP/LLMs                            understanding
+                                                                                                                                       2: Solution
+OC                         Learning Cycle 2                Foundations of NLP and LLM                             Paper reading
+                                                                                                                                       Understanding
+LS3                                                                                                                                    3: Prompt
+Fri, 30.10 14:00 - 18:00
+                           On Campus Session               NLP and LLM                                            Campus Pitch 2 min   Engineering
+
+                                                           DeepLearning.AI Online Course: Prompt Engineering /    Prompt Engineering   4: Prompt
+OC                         Learning Cycle 3                                                                                            Evaluation
+                                                           Working on your challenge                              Course
+
+LC4                                                                                                                                    5: Iteration &
+Fri, 13.11 14:00 - 18:00
+                           On Campus Session               Coaching                                                                    Refinement
+                                                                                                                                       6: Prototype
+OC                         Learning Cycle 4                Working on your challenge                              Work on project
+                                                                                                                                       deployment
+                                                           Prompt Engineering, Security, Legal, Bias & Final
+LC5
+Fri, 20.11 14:00 - 18:00
+                           On Campus Session               Presentation
+
+
+                                                                                                                  13.01.27 EOD
+                           On Campus Session
+Fri, ©
+                                                           Final Presentation                                     Paper and Chapter    Presentation     108
+        Prof.
+     11.12    Dr.
+           14:00    Thiemo Wambsganss
+                 - 18:00
+                                                                                                                  Submission
+===== PAGE 98 =====
+Overview of Lead questions
+ #          DA Y           TOPIC                                                      L EA D QU E S T I O N
+
+
+ LC1                       Introduction and Perspective of GenAI                      What’s your biggest opportunity or concern with AI right now?
+
+
+ LC1                       Dimensions of Business Innovation with GenAI               Where in your business could AI create the most impact?
+
+
+ LC1                       Human-Centered Prompting                                   What’s your AI use case in the next 90 days and how to get started?
+
+
+                           Foundations of Natural Language Processing and Machine     What do you/ your employees need to understand about AI to make
+ LC2
+                           Learning                                                   better decisions?
+
+
+ LC2                       Large Language Models                                      What would change your mind about using LLMs in your organization?
+
+
+ LC3                       Prompt Engineering: Zero-Shot & Few-Shot Prompting         How do/ will your teams actually use GenAI tools?
+
+
+                           Prompt Engineering: Chain-of-Thought Prompting & Agentic   How much should AI decide on its own? How to organize AI pipelines
+ LC3
+                           Frameworks                                                 with traditional data science?
+
+
+ LC4                       Agentic AI                                                 What is Agentic AI?
+
+
+                                                                                      How to built AI use-cases with novel agentic frameworks? How to
+ LC4                       Defining and building AI Agents
+                                                                                      define agents?
+
+ LC5                       Bias, Ethics and Legal of AI                               What could go wrong with AI, and who is responsible?
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                                                                         109
+===== PAGE 99 =====
+The House of Innovation through Generative AI
+
+
+
+                                           Business Innovation
+
+
+
+
+                                                    Prompt Engineering
+                      Fundamentals of                                    Practical Use Case
+
+
+
+                       NLP and LLMS                                       and Application
+
+                                        Legal, Ethics and Bias of AI
+
+© Prof. Dr. Thiemo Wambsganss                                                                 110
+===== PAGE 100 =====
+When Innovation Runs Ahead of Readiness, Emotions
+Take Over
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss          Source: Ipsos AI Monitor   111
+===== PAGE 101 =====
+The House of Innovation through Generative AI
+
+
+
+                                           Business Innovation
+
+
+
+
+                                                    Prompt Engineering
+                      Fundamentals of                                    Practical Use Case
+
+
+
+                       NLP and LLMS                                       and Application
+
+                                        Legal, Ethics and Bias of AI
+
+© Prof. Dr. Thiemo Wambsganss                                                                 112
+===== PAGE 102 =====
+What do you/ your employees need to understand
+       about AI to make better decisions?
+===== PAGE 103 =====
+The Evolutionary Journey of Natural Language Processing (NLP)
+
+    1950s - early 1990s             1990s - late 2000s            2000-2010            2010s - Present
+
+
+   Rule-Based Systems             Machine Learning           Word Vectors            Deep Learning
+     Hand-written rules             Early statistical          Latent Semantic         Word2vec
+      for grammar                     models                      Analysis (LSA)          Recurrent Neural
+     Required extensive             Learning from data         Reduction of             Networks (RNNs)
+      effort to craft                Early machine               dimensions of a         Long Short-Term
+      grammar rules                   translation                 term-document            Memory (LSTM)
+     Not scalable for                                            matrix to capture
+                                     Reduced reliance on                                 Transformers (like
+      complex language                                            the underlying
+                                      hard-coded rules                                     BERT)
+      understanding                                               structure and
+                                                                  identify patterns in    Understanding
+
+                                                                  word usage               contextual nuances
+                                                                 Representing words
+                                                                  in a semantic space
+                                                                 Word embeddings
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                                   114
+===== PAGE 104 =====
+NLP Tasks from Easiest to Hardest
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss       Source: Vajjale (2023)   115
+===== PAGE 105 =====
+Tasks of NLP
+
+ Syntactic analysis, also known as parsing or syntax analysis, identifies the
+ syntactic structure of a text and the dependency relationships between words,
+ represented on a diagram called a parse tree.
+
+ Semantic analysis focuses on identifying the meaning of language. However,
+ since language is polysemic and ambiguous, semantics is considered one of the
+ most challenging areas in NLP.
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                    117
+===== PAGE 106 =====
+                                     Simple      Difficult      Very Difficult
+                                    NLP Tasks   NLP Tasks        NLP Tasks
+       Interdisciplinary
+       combination                               Named Entity
+                                                  Recognition
+       of linguistics and
+       computer science                                               Automatic
+                            →                                       Summarization
+
+       computational linguistics                                 Text Simplification
+
+                                                                    Text Generation
+                                                                (including source code)
+       NLP is implemented through
+       “tasks,” smaller or larger                                Machine Translation
+
+       units of work                                                  Chatbots /
+                                                                  Dialogue Systems
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss
+118
+===== PAGE 107 =====
+  50-dimensional vector of the
+  word “king” (based on a         Vectorized words enable
+  GloVe vector trained on         comparisons and pattern recognition:
+  Wikipedia):
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss
+119
+===== PAGE 108 =====
+Word Embeddings: Vector Representations of Language
+
+   Core idea distributional hypothesis
+   Words appear in similar contexts tend to have similar meanings.
+
+
+
+
+                                                                     https://medium.com/@hari4om/word-embedding-d816f643140
+
+© Prof. Dr. Thiemo Wambsganss                                                                                      120
+===== PAGE 109 =====
+© Prof. Dr. Thiemo Wambsganss   121
+===== PAGE 110 =====
+© Prof. Dr. Thiemo Wambsganss   122
+===== PAGE 111 =====
+© Prof. Dr. Thiemo Wambsganss                                      123
+                                https://projector.tensorflow.org
+===== PAGE 112 =====
+Data Pollution of LLMs has direct impact on NLP research
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                              124
+===== PAGE 113 =====
+Some Definitions
+Natural Language Processing (NLP) is a subfield of artificial intelligence that
+focuses on the interaction between computers and humans through natural
+languages
+
+Deep learning allows computational models that are composed of multiple
+processing layers to learn representations of data with multiple levels of
+abstraction.
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                     125
+===== PAGE 114 =====
+The Magic of Embeddings: Measuring Similarity and
+Distance
+
+
+       dog                                             Bern
+
+                 cat                                  - Switzerland
+                                                    + Germany
+       0.23                                                           Berlin
+
+                                car
+      0.78
+
+    Cosine distance between vectors   Mathematical operations on vectors
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                  126
+===== PAGE 115 =====
+A simple classification task: Is a following term a swiss
+company name?
+Foundation of classification models (supervised learning)
+
+                         Text/ Input         Label
+                         Transgourmet        1
+                         Helvetia            1
+                         Thiemo Wambsganss   0
+                         SBB                 1
+                         Jennifer Hehn       0
+                         …
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 116 =====
+The role of large data for NLP and Neural Networks
+                                    Build
+                                   corpora
+
+                    1) Training
+                       label
+                                                           machine
+                                    feature                learning
+                                   extraction
+                                                features
+                   input
+
+                   2) Prediction
+
+
+                                    feature
+                                   extraction
+                                                           Classifier   label
+                                                features
+                   New Input
+
+                                                                                based on Bird et al. 2009, page 222
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 117 =====
+The role of large data for NLP and Neural Networks
+                                                                                        Decision Tree
+
+
+
+                    1) Training
+                                                                                  Number of words
+
+                       label
+                                                           machine                             Specificity
+
+                                    feature                learning
+                                   extraction                                      Readability
+
+                                                features
+                   input                                                                 Number spelling errors
+
+
+
+                   2) Prediction
+
+
+                                    feature
+                                   extraction
+                                                           Classifier   label
+                                                features
+                   New Input
+
+                                                                                based on Bird et al. 2009, page 222
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 118 =====
+The role of large data for NLP and Neural Networks
+
+                                                           Neural Networks
+
+
+
+
+                    1) Training
+                       label
+                                                                             machine
+                                    feature                                  learning
+                                   extraction
+                                                features
+                   input
+
+                   2) Prediction
+
+
+                                    feature
+                                   extraction
+                                                                         Classifier     label
+                                                features
+                   New Input
+
+                                                                                                based on Bird et al. 2009, page 222
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 119 =====
+Introduction of Transformers: Attention is All You Need
+
+                                 Unlike traditional methods, Transformers
+                                  consider context and relationships
+                                  between words.
+                                 Instead of relying solely on sequence
+                                  position, they capture intricate
+                                  connections, facilitating a deeper
+                                  understanding of language.
+                                 A major development is BERT
+                                  (Bidirectional Encoder Representations
+                                  from Transformers).
+                                 The bidirectional nature allows them to
+                                  grasp the full context, enhancing
+                                  accuracy.
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                               131
+===== PAGE 120 =====
+Introduction of Transformers: Attention is All You Need
+The Transformer is a neural network architecture tailored for sequence-to-sequence
+tasks, notably in machine translation. Distinct from traditional recurrent models, which
+process data sequentially (using repetitive loops), the Transformer leverages "attention
+mechanisms" to simultaneously weigh and consider various parts of an input sequence.
+
+
+
+
+        Encoder- Decoder                                                 Decoder only
+
+
+−   Map input to an output                                     −   Creation of diverse and novel
+−   Understand the input                                           content
+−   Create the output                                          −   Model has learned the structure
+                                                                   and patterns from the data
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                    132
+===== PAGE 121 =====
+Foundation of Large Language Models: Masked Training
+                                                   Text/ Input                     Label
+Example Zürich
+                                                   Zurich is the largest           Zurich
+Zurich is the largest                     city in Switzerland and the capital of
+city in Switzerland and the capital of    the canton of Zurich
+
+the canton of Zurich. It is in north-
+central Switzerland, at the northwestern
+tip of Lake Zurich. As of December        Zurich is the largest                    is
+                                          city in Switzerland and the capital of
+2024, the municipality had 448,664        the canton of Zurich
+inhabitants. The urban area was home
+to 1.45 million people (2020), while
+the Zurich metropolitan area had a total …                                         …
+population of 2.1 million (2020). Zurich
+                                          Both Zurich Airport and Zurich's main    country
+is a hub for railways, roads, and air     railway station are the largest and
+traffic. Both Zurich Airport and Zurich's busiest in the country.
+main railway station are the largest and
+busiest in the country.
+
+ © Prof. Dr. Thiemo Wambsganss                                                               Sources: Wikipedia
+===== PAGE 122 =====
+Pretraining: Data Collection
+Trained a large amount of publicly available data
+
+
+
+
+                                             [Training data mixture used in Meta’s LLaMA
+                                             model]
+
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 123 =====
+How It‘s Going:
+Large Language Models Becoming Very Large
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 124 =====
+Common Crawl: Das World Wide Web (WWW) als Download
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                         137
+===== PAGE 125 =====
+The race for compute power continues
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss          138
+===== PAGE 126 =====
+And with it the energy demand of AI
+
+
+
+
+                                         New study in Aug 25 by Google:
+
+       -A median text prompt consumed approximately 0.24 watt-hours, around the
+           amount of energy that a television screen consumes over 9 seconds.
+
+          -The median prompt consumed 0.26 milliliters of water, about five drops.
+
+     -Each median prompt generated about 0.03 grams of greenhouse gases, roughly
+                  the amount emittedhttps://www.marketwatch.com/story/ai-could-demand-a-shocking-amount-of-electricity-check-out-this-chart-
+                                      when loading a single webpage.
+                                    e91e306d
+
+© Prof. Dr. Thiemo Wambsganss                                                                                                                  139
+===== PAGE 127 =====
+New Large Language Models (LLM) in summer 2026
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss
+                                     Source: https://lifearchitect.ai/models-table/   141
+===== PAGE 128 =====
+Overview of model performance summer 2026
+
+                                GPQA                HLE
+
+
+
+
+                                       Source: https://lifearchitect.ai/models-table/
+© Prof. Dr. Thiemo Wambsganss            Source:  https://lifearchitect.ai/models-table/
+                                             Source:  https://lifearchitect.ai/models-table/
+                                            Source: https://lifearchitect.ai/models-table/
+===== PAGE 129 =====
+Quality level of LLMs are surpassing human-level
+Performance in most tasks
+
+
+
+
+                                https://www.gov.uk/government/publications/international-ai-safety-report-2025
+
+© Prof. Dr. Thiemo Wambsganss                                                                                    144
+===== PAGE 130 =====
+Overview of Open Source and proletary models
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                  145
+===== PAGE 131 =====
+                                Talk of Lewis Tunstall, Hugging Face, 7. May 2025: https://www.ch-open.ch/open-source-ai-conference-2025/
+
+© Prof. Dr. Thiemo Wambsganss                                                                                                               146
+===== PAGE 132 =====
+© Prof. Dr. Thiemo Wambsganss   147
+===== PAGE 133 =====
+    Apertus: A Fully Open Swiss Language Model
+       Apertus is a Swiss language model developed by ETH Zurich, EPFL and CSCS, launched
+       in 2025 with open weights, code, and training resources. Version 1.5 (2026) adds image and
+       audio understanding.
+                                                           v1.5 evaluation
+         Fully Open: public weights, code and
+                                                           Overall average across 44 text benchmarks
+         training recipes support inspection,
+         adaptation and self-hosting.
+         Training data: v1 used 15T tokens across
+         1,800+ languages. v1.5 continues training
+         with multimodal data.
+         Swiss multilingual focus: support for
+         European and Swiss languages, including
+         Swiss German and Romansh.
+         New in v1.5: image/audio inputs, tool use,
+         optional thinking mode and contexts up to
+         262,144 tokens.
+
+
+
+                                                                                 Source: https://huggingface.co/swiss-ai/Apertus-v1.5-70B
+     © Prof. Dr. Thiemo Wambsganss                                                                                                 78
+© Prof. Dr. Thiemo Wambsganss
+===== PAGE 134 =====
+Masked Language Models
+Language model used in natural language processing (NLP) tasks. MLMs are trained to
+predict masked words or tokens in each input sequence, given the context provided by
+the surrounding words
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                          149
+===== PAGE 135 =====
+Benefits of Masked Language Models
+
+    Improved context        −   MLMs can capture bidirectional context, which helps them better
+     understanding              understand the relationships between words in a sentence.
+
+
+
+
+                            −   MLMs can be pre-trained on large text corpora, allowing them to learn
+   Pre-training and fine-       general language representations. They can then be fine-tuned on
+           tuning               specific tasks, resulting in better performance compared to training
+                                from scratch.
+
+
+
+
+                            −   The pre-trained MLMs can be used as a starting point for various NLP
+     Transfer learning          tasks, enabling quick adaptation to new tasks and reducing the need
+                                for large labeled datasets
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                           150
+===== PAGE 136 =====
+                        Department of Informatics
+
+
+
+
+ Prompt Engineering: Innovation through Generative AI
+Prof. Dr. Thiemo Wambsganss
+09 October 2026
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss
+===== PAGE 137 =====
+     Semester Outline Prompt Engineering Course
+                                                                                                                  PRAC TI CAL          CHAL LENG E/
+C AL EN D AR               FO R M ( B I N - 2 . A. 1 0 )   TO PI C
+                                                                                                                  ASS IG N ME NT       TASK
+
+LS1
+Fri, 18.09 13:00 - 14:00
+                           On Campus Session               Introduction & Organizational Matters
+
+                                                           DeepLearning.AI Online Course: AI for Everyone:        AI Intro Online
+OC                         Learning Cycle 1 (optional)
+                                                           https://www.deeplearning.ai/courses/ai-for-everyone/   Course
+
+LS2                                                                                                                                    1: Problem
+Fri, 09.10 14:00 - 18:00
+                           On Campus Session               Key Concept of GenAI and Foundations of NLP/LLMs                            understanding
+                                                                                                                                       2: Solution
+OC                         Learning Cycle 2                Foundations of NLP and LLM                             Paper reading
+                                                                                                                                       Understanding
+LS3                                                                                                                                    3: Prompt
+Fri, 30.10 14:00 - 18:00
+                           On Campus Session               NLP and LLM                                            Campus Pitch 2 min   Engineering
+
+                                                           DeepLearning.AI Online Course: Prompt Engineering /    Prompt Engineering   4: Prompt
+OC                         Learning Cycle 3                                                                                            Evaluation
+                                                           Working on your challenge                              Course
+
+LC4                                                                                                                                    5: Iteration &
+Fri, 13.11 14:00 - 18:00
+                           On Campus Session               Coaching                                                                    Refinement
+                                                                                                                                       6: Prototype
+OC                         Learning Cycle 4                Working on your challenge                              Work on project
+                                                                                                                                       deployment
+                                                           Prompt Engineering, Security, Legal, Bias & Final
+LC5
+Fri, 20.11 14:00 - 18:00
+                           On Campus Session               Presentation
+
+
+                                                                                                                  13.01.27 EOD
+                           On Campus Session
+Fri, ©
+                                                           Final Presentation                                     Paper and Chapter    Presentation     154
+        Prof.
+     11.12    Dr.
+           14:00    Thiemo Wambsganss
+                 - 18:00
+                                                                                                                  Submission
+===== PAGE 138 =====
+The House of Innovation through Generative AI
+
+
+
+                                           Business Innovation
+
+
+
+
+                                                    Prompt Engineering
+                      Fundamentals of                                    Practical Use Case
+
+
+
+                       NLP and LLMS                                       and Application
+
+                                        Legal, Ethics and Bias of AI
+
+© Prof. Dr. Thiemo Wambsganss                                                                 155
+===== PAGE 139 =====
+The House of Innovation through Generative AI
+
+
+
+                                           Business Innovation
+
+
+
+
+                                                    Prompt Engineering
+                      Fundamentals of                                    Practical Use Case
+
+
+
+                       NLP and LLMS                                       and Application
+
+                                        Legal, Ethics and Bias of AI
+
+© Prof. Dr. Thiemo Wambsganss                                                                 164
+===== PAGE 140 =====
+GPT Definition
+
+                               Generative          Predicting next word (language model)
+
+
+                               Pre-trained         Previously trained on large amounts of data
+
+
+                              Transformer          Encoder-decoder based neural network
+
+
+
+
+            Conversations                                                                   Variation
+                                             Text appears in real time,
+ It can maintain a conversation like a                                            Same questions get different
+                                             giving thefeeling of a real
+    human (remember the context)                                                   answers (random sampling)
+                                                    conversation
+
+
+
+
+                      ChatGPT has been designed to provide a human experience and please us.
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                                    165
+===== PAGE 141 =====
+  LLM Training Pipeline
+   Stage         Pretraining
+
+
+ Dataset
+
+
+
+
+Algorithm
+
+
+
+
+   Model
+
+   Notes
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss   166
+===== PAGE 142 =====
+Pretraining: Tokenization
+Transform all text into one very long list of integers
+                                                         Raw text
+ Typical numbers:
+ ~10-100K possible tokens
+ 1 token ~= 0.75 of word
+
+
+ Typical algorithm:
+ Byte Pair Encoding (openAI),                           Tokens
+ SentencePiece Byte-Pair Encoding tokenizer (llama 2)
+
+
+   Why needed?
+−    Simplification
+−    Efficient processing
+                                                         Integers
+−    Handling large vocabulary
+−    Flexibility with granularity
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                       167
+===== PAGE 143 =====
+Two Example Models
+
+                   GPT-3 (2020)                                     LLaMA (2023)
+
+•   50,257 vocabulary size                        •   32,000 vocabulary size
+•   2048 context length                           •   2048 context length
+•   Trained on 175B parameters                    •   65B parameters
+•   300B tokens                                   •   Trained on 1-1.4T tokens
+
+
+
+
+•   Training: (rough order of magnitude to have
+                                                  •   Training for 65B model:
+    in mind, estimates)
+                                                  •   2,048 A100 GPUs
+•   1,000 - 10,000 V100 GPUs
+                                                  •   21 days of training
+•   One month of training
+                                                  •   $5M
+•   1-10$M
+
+© Prof. Dr. Thiemo Wambsganss                                             Source: OpenAI, 2020; Meta AI, 2023 168
+===== PAGE 144 =====
+Large Language Models: Scaling Generative Models for
+Superior Performance
+
+
+Why a high number of parameters?
+    Richer Representations: More
+     parameters enable a nuanced
+     understanding of words and concepts.
+    Better Generalization: Diverse training
+     data helps tackle various tasks without
+     task-specific training.
+    Few-Shot Learning: GPT-3 performs
+     tasks with minimal examples using
+     context comprehension.
+
+Challenges of scaling include high computational costs and potential bias amplification
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                          169
+===== PAGE 145 =====
+Example Prediction
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss   17
+                                 0
+===== PAGE 146 =====
+Pretraining: Base Model
+
+                                Step 1:
+                                Model “pretraining” on large
+                                unsupervised dataset
+
+                                Step 2:
+                                model “finetuning” on small
+                                supervised dataset
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                  173
+===== PAGE 147 =====
+Base models are NOT trained for Dialogs
+                                            Make your model look like a document
+
+•     Base model does not answer
+      questions it only wants to complete
+      internet documents
+•     Often responds to questions with
+      more questions, etc.:
+
+
+
+
+                                                                   GPT-2 is “tricked” into
+                                                                   performing a task by
+                                                                   completing the document
+
+
+
+
+    © Prof. Dr. Thiemo Wambsganss                                                       174
+===== PAGE 148 =====
+  LLM Training Pipeline
+   Stage         Pretraining      Supervised Finetuning
+
+
+ Dataset
+
+
+
+
+Algorithm
+
+
+
+
+   Model
+
+   Notes
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss                           175
+===== PAGE 149 =====
+Supervised Finetuning Dataset: Instruction Tuning
+Tuples of (task instruction, input, ground truth output)
+
+                                                                        Labeling
+      Prompt:
+      "Can you write a short introduction about the relevance of the
+      term "monopsony" in economics? Please use examples related to
+      potential monopsonies in the labour market and cite relevant      instructions
+      research.”
+
+      Response:
+      ""Monopsony" refers to a market structure where there is only
+      one buyer for a particular good or service. In economics, this
+                                                                        e.g.
+      term is particularly relevant in the labor market, where a
+      monopsony employer has significant power over the wages and
+                                                                        Be helpful
+      working conditions of their employees. The presence of a
+      monopsony can result in lower wages and reduced employment
+                                                                        Be truthful
+      opportunities for workers, as the employer has little incentive
+      to increase wages or provide better working conditions. Recent
+                                                                        Be harmless
+      research has identified potential monopsonies in industries
+      such as retail and fast food, where a few large companies
+      control a significant portion of the market (Bivens & Mishel,
+      2013). In these industries, workers often face low wages,
+      limited benefits, and reduced bargaining power, leading to a
+      situation where they are dependent on the employer for their
+      livelihood. This dependence can result in further suppression
+      of wages and a decline in working conditions. Overall, the
+      concept of monopsony is essential to understanding the dynamics
+      of labor markets and the impact of market power on workers.
+      Further research is needed to understand the extent and impact
+      of monopsonies on the economy and to develop policies to
+      address this issue. References: Bivens, J., & Mishel, L.
+      (2013). The Pay of Corporate Executives and Financial
+      Professionals as Evidence of Rents in Top 1 Percent Incomes.
+      Journal of Economic Perspectives, 27(3), 57-78."
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                          176
+===== PAGE 150 =====
+  LLM Training Pipeline
+                 Pretraining      Supervised Finetuning   Reward Modeling
+   Stage
+
+
+ Dataset
+
+
+
+
+Algorithm
+
+
+
+                                                                177
+
+   Model
+
+   Notes
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss                                             177
+===== PAGE 151 =====
+RLHF: Fine-tuning AI Models with Human Insight
+
+
+
+
+     Reward Modeling
+            +
+      Reinforcement
+         Learning
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                    178
+===== PAGE 152 =====
+Reward Model: Comparisons Dataset
+
+                                3   1   2
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss               179
+===== PAGE 153 =====
+Reward Model Training
+                                                                                          0.2
+
+                                                                                                             -1.2
+ Blue are the prompt tokens, identical across rows                                                   1.0
+ Yellow are completion tokens, different in each row
+ Green is the special <|reward|> token “readout”
+                                                                   loss function
+                                                                  measures the
+   Only the outputs at the green cells is used, the rest              predicted
+    are ignored                                                         rewards’
+                                                                     consistency
+                                                                with the labeled
+                                                                        ordering
+
+
+
+                                                                                                                     T
+
+                                prompt                  completion 1                            <|reward|>
+
+
+                                prompt                  completion 2                                           <|reward|>
+
+
+                          B     prompt                  completion 3               <|reward|>
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                                         180
+===== PAGE 154 =====
+  LLM Training Pipeline                                   Reinforcement Learning with Human Feedback (RLHF)
+
+
+                 Pretraining      Supervised Finetuning    Reward Modeling          Reinforcement
+   Stage                                                                            Learning
+
+
+ Dataset
+
+
+
+
+Algorithm
+
+
+
+                                                                   181
+
+   Model
+
+   Notes
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss                                                                               181
+===== PAGE 155 =====
+Why RHLF works: It is easier to discriminate than to
+generate.
+ Simple example:
+ it’s much easier to spot a good review than it is to
+  generate one.
+
+ Nuanced Learning: traditional supervised learning leads
+  to a “middle response”
+ Adaptive reward signals through iteration
+ Reward modeling reduces inappropriate responses and
+  hallucinations
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss                               183
+===== PAGE 156 =====
+                                  LLM Training Pipeline
+                                                                             Reinforcement
+   Stage         Pretraining       Supervised Finetuning   Reward Modeling
+                                                                             Learning
+
+
+ Dataset
+
+
+
+
+Algorithm
+
+
+
+                                                                 184
+
+   Model
+
+   Notes
+
+
+
+
+  © Prof. Dr. Thiemo Wambsganss                                                              184
+===== PAGE 157 =====
+Two Worlds of Generative AI: Closed Source vs. Open Source
+
+
+                 Closed Source                        Open Source
+Models: OpenAI GPT, Anthropic Claude,   Models: LLaMA, Mistral, Qwen, DeepSeek,
+Grok, Gemini ...                        Kimi, EuroLLM
+
+
+
+Properties:                             Properties:
+• Direct use through API                • Highly adaptive
+• No control                            • Customizable
+• Very limited customization            • Finetuning possible
+• Fully managed                         • Data can stay within the enterprise
+• Data leaves enterprise
+
+                                                                           (Fiddler, 2023)
+
+© Prof. Dr. Thiemo Wambsganss                                                                18
+                                                                                              6
+===== PAGE 158 =====
+Limitations
+
+
+
+
+© Prof. Dr. Thiemo Wambsganss   188
+===== PAGE 159 =====
+Comparing Different LLMs
+     Feature/Model
+                                             GPT-4                           LLaMA 3.1                            Claude
+      Parameters
+                                WebText-like corpus, books, code, WebText-like corpus, books, code, Filtered internet data, books,
+        Training Data
+                                   publicly available datasets            research papers          code, dialogues, aligned for safety
+                                                                                                            Emphasis on safety and
+                                Multimodal capabilities, improved      High performance on fewer
+                                                                                                          alignment, conversational
+       Special Features         contextual understanding, ability       parameters, safety-focused
+                                                                                                        abilities, optimized for human
+                                 to handle complex instructions      alignment, efficient fine-tuning
+                                                                                                                    interaction
+                                                                    Via API, downloadable weights for   Via Anthropic API, partnerships
+                                 Via OpenAI API, Azure, Microsoft
+        How to Access                                                  research, accessible through     with Google Cloud, customized
+                                  products (e.g., Office Copilot)
+                                                                              Meta’s platform                 enterprise solutions
+        Released By                          OpenAI                              Meta AI                           Anthropic
+   Multimodal Capabilities           Yes (text, code, images)                     No                                  No
+                                Text generation, code completion, Research, low-resource language          Customer support, safe
+      Primary Use Cases            content creation, research,      tasks, specialized use-cases          conversational AI, content
+                                     interactive applications         requiring high efficiency         moderation, ethical applications
+        Parameter Size            Estimated 1.5 Trillion+       70 Billion+ (efficient architecture)           52 Billion
+                                 High emphasis on safety,
+                                                                Focused on alignment and safety, Strong focus on ethical alignment,
+       Safety Measures         moderation, factual accuracy
+                                                                       enhanced robustness           minimizing harmful outputs
+                                           checks
+                             Versatility, multimodal, broad API Efficiency with fewer parameters,    Highly aligned with ethical AI
+      Unique Strengths         integrations, high contextual    focus on safe and domain-specific principles, optimized for natural
+                                          awareness                        applications                      conversations
+         Open
+© Prof. Dr.    Source
+            Thiemo  Wambsganss               No                                  Yes                              No                189
+===== PAGE 160 =====
+How to compare LLMs
+        Dimension                     Unit                                Example
+                                 Parameters (in
+ Model Size and Complexity                           GPT3 has 175 billion parameters.
+                                    billions)
+       Training Data Volume     Terabytes (TB), PB   A model might be trained on 2 PB of textual data.
+
+                                                     An LLM might achieve a score of 85 on the GLUE
+Performance and Capability         Score or %
+                                                     benchmark.
+
+                                                     GPT3 handles tasks from translation to content
+                   Generality       Task list
+                                                     generation.
+
+                                                     GPT3 uses unsupervised pretraining followed by
+      Training Methodology            Type
+                                                     supervised finetuning.
+        Architectural Design      Model types        GPT3 is based on the Transformer architecture.
+
+     Resource Consumption          FLOPs, kWh        An LLM might require 500 petaFLOPs for training.
+             Ethical and Bias      Qualitative
+                                                     An LLM might display gender bias in specific tasks.
+              Considerations      assessments
+        Intended Application
+                                    Domains          An LLM might be designed for medical diagnoses.
+                      Domain
+                                                                           Arena battle of LLMS: https://chat.lmsys.org/?leaderboard
+
+© Prof. Dr. Thiemo Wambsganss                                                                                                     19
+                                                                                                                                   0
+===== PAGE 161 =====
+Key Terms
+          Term                                  Definition                        When used
+    Natural Language        − A subfield of AI focused on the computational      Fundamentals
+    Processing (NLP):         processing of human language.                         of NLP
+              Testing /     − Compare outputs with a gold standard, user            Prompt
+            Evaluation:       feedback, or a defined metric.                       Evaluation
+
+      Data Collection:      − Gathering data from sources such as interviews,    Before training
+                              records, or websites.                                or testing
+
+   Syntactic Analysis:      − Identifies the grammatical structure of text and    NLP analysis
+                              the relationships between words.
+
+   Semantic Analysis:       − Focuses on identifying the meaning of language.     NLP analysis
+
+        Data Crawling:      − Automatically browsing the Web to collect           Pretraining
+                              website content.                                       data
+
+
+
+© Prof. Dr. Thiemo Wambsganss                                                                      19
+                                                                                                    2
+===== PAGE 162 =====
+Key Terms
+          Term                                   Definition                       When used
+            Supervised      − Training a model on labeled examples, so it can     Model training
+             Learning:        predict labels for new examples.
+         Unsupervised       − Training a model to find patterns in data without   Model training
+            Learning:         explicit labels.
+
+       Parameter Size:      − Number of parameters in the model; usually             Model
+                              measured in millions or billions.                    comparison
+
+      Large Language        − A language model with a large number of              Training &
+         Model (LLM):         parameters, trained on a large quantity of text.     inference
+
+                            − Base models initial pre-trained models trained on
+          Base Models:        large corpus of text data                            Pre Training
+                            − Capture wide range of knowledge but may not
+                              specialize in specific tasks (not chat)
+           Pretraining:     − Initial training on large text data.                 Pre Training
+
+© Prof. Dr. Thiemo Wambsganss                                                                      19
+                                                                                                    3
+===== PAGE 163 =====
+Key Terms
+          Term                                  Definition                          When used
+                            − Train pre-trained model (base model) further on
+           Fine-tuning:       a smaller, specific dataset to adapt to particular   Post Training
+                              task
+                            − Model fine-tuned on a narrow dataset with
+  Instruction Tuning:         explicit instructions in prompts                     Post Training
+                            − Guiding model's behavior during inference
+             Inference:     − Use a trained model to predict or generate           During runtime
+                              outputs based on new, unseen data
+      Reinforcement         − Humans rank the model‘s predictions
+       Learning with        − Model fine-tuned using Proximal Policy               Post Training
+    Human Feedback:           Optimization to produce better outputs
+
+               Prompt       − Designing and refining inputs to guide a
+                              language model in producing specific, desired        During runtime
+          Engineering:        outputs.
+
+            Prompting:      − Guide language model behavior by adding some         During runtime
+                              input text specific to a task                                         19
+© Prof. Dr. Thiemo Wambsganss
+                                                                                                     4
+

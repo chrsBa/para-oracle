@@ -1,0 +1,461 @@
+===== PAGE 1 =====
+ Exploring the Use of Large Language Model-Driven Chatbots in
+        Virtual Reality to Train Autistic Individuals in Job
+                      Communication Skills
+                                      Ziming Li                                                             Pinaki Prasanna Babar
+                         zl1398@rit.edu                                                                        pb6435@rit.edu
+     School of Information, Rochester Institute of Technology                              School of Information, Rochester Institute of Technology
+                    Rochester, New York, USA                                                              Rochester, New York, USA
+
+                                     Mike Barry                                                                   Roshan L Peiris
+                  mbarry@heritagechristianservices.org                                                      roshan.peiris@rit.edu
+                      Heritage Christian Services                                          School of Information, Rochester Institute of Technology
+                       Rochester, New York, USA                                                           Rochester, New York, USA
+
+
+
+
+Figure 1: An overview of the VR chatbot application’s setup. (a) The setup of the VR chatbot application for communication
+skills training. (b) A screenshot of a scenario where the virtual character is interacting with a trainee.
+ABSTRACT                                                                                    participants were asked to interact with the application in two
+Autistic individuals commonly encounter challenges in communi-                              scenarios involving customer interactions. Our fndings indicate
+cating with others which can lead to difculties in obtaining and                            that our application shows promise for training job communica-
+maintaining jobs. Thus, job training programs have emphasized                               tion. Furthermore, we discuss its user experience aspects from the
+training the communication skills of autistic individuals to improve                        trainees’ and job coaches’ perspectives.
+their employability. Hence, we developed a virtual reality applica-
+tion that features avatars as chatbots powered by Large Language                            CCS CONCEPTS
+Models (LLMs), such as GPT-3.5 Turbo, and employs speech-based                              • Human-centered computing → Empirical studies in acces-
+interactions with users. The use of LLM-driven chatbots allows                              sibility; User studies.
+job coaches to create training scenarios for trainees using text
+prompts. We conducted a preliminary study with three autistic                               KEYWORDS
+trainees and two job coaches to gather early-stage feedback on the
+                                                                                           Accessibility, Autism Spectrum Disorder, Virtual Reality, Job-related
+application’s usability and user experience. In the study, the trainee
+                                                                                           Soft Skill, Communication Skill Training, Generative AI
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed      ACM Reference Format:
+for proft or commercial advantage and that copies bear this notice and the full citation   Ziming Li, Pinaki Prasanna Babar, Mike Barry, and Roshan L Peiris. 2024.
+on the frst page. Copyrights for third-party components of this work must be honored.      Exploring the Use of Large Language Model-Driven Chatbots in Virtual Re-
+For all other uses, contact the owner/author(s).
+                                                                                           ality to Train Autistic Individuals in Job Communication Skills. In Extended
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+© 2024 Copyright held by the owner/author(s).
+                                                                                           Abstracts of the CHI Conference on Human Factors in Computing Systems
+ACM ISBN 979-8-4007-0331-7/24/05                                                           (CHI EA ’24), May 11–16, 2024, Honolulu, HI, USA. ACM, New York, NY, USA,
+https://doi.org/10.1145/3613905.3651996                                                    7 pages. https://doi.org/10.1145/3613905.3651996
+===== PAGE 2 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                   Li, Babar, Barry and Peiris
+
+
+1    INTRODUCTION                                                        item returns in a shop. Meanwhile, the job coach participants were
+Autism is a lifelong neurodevelopmental condition that signif-           asked to evaluate the trainees’ experience and discuss how this tech-
+cantly impacts individuals in various aspects of life [36]. Autistic     nique could be further improved and integrated into the job training
+individuals commonly encounter challenges in social interactions,        practices. Here, we posed two research questions: RQ1: “What is the
+communication, and learning, which can manifest in distinct char-        user experience of the VR chatbot application in job communication
+acteristics and challenges [25]. These unique traits and challenges      skill training?” and RQ2: “What are the job coaches’ perspectives
+associated with autism have been found to contribute to a range of       on using the VR chatbot application for job communication skills
+educational and employment obstacles faced by individuals on the         training?”
+spectrum [14, 24, 28, 29].                                                  Our contributions of this work are:
+   To improve the employability of autistic people, various edu-            1) We developed a VR chatbot application powered by the GPT-
+cational and vocational rehabilitation programs have been devel-         3.5 Turbo model that allows job coaches to create job training
+oped focusing on job-training autistic people with the help of job       scenarios that can simulate an immersive service provider-customer
+coaches [13]. While many of these programs focus on training             communication experience.
+the hands-on skills of autistic trainees, job coaches in these pro-         2) We conducted a preliminary study to assess the user experi-
+grams (people who train them for employment) also emphasize the          ence of our application in two job communication training scenarios
+importance of training the communication skills of their autistic        from the perspectives of three autistic trainees and two job coaches
+trainees such as communicating with customers, confdently facing         who work with people with disabilities.
+interviews, etc. [2, 14, 29]. To train the communication skills of an
+autistic trainee, job coaches employ a variety of methods primarily      2     VR CHATBOT APPLICATION
+involving simulated one-on-one practice “chat” sessions for dif-         To facilitate training communication skills of autistic trainees, we
+ferent scenarios. However, developing new social communication           developed a VR chatbot application powered by GPT-3.5 Turbo. The
+scenarios, continuously conducting practice sessions, etc., can be       main goals of this application were to allow the job coaches to fex-
+taxing for a job coach and a trainee will always require a partner       ibly and efciently create scenarios and for trainees to immersively
+to practice such scenarios.                                              train their communication skills.
+   Recent research has begun exploring novel approaches that in-
+tegrated Artifcial Intelligence (AI)-powered chatbots with Virtual       2.1     Application
+Reality (VR) [1, 3, 5, 23, 31] to ofer more personalized training op-    The VR chatbot application was developed using the Unity Platform
+portunities in job training. In these works, the AI-powered chatbots     version 2022.3.7f1 and Oculus Integration Package version 54.1. This
+simulate communication experiences in various settings including         application runs on a Windows laptop and is viewed on a Meta VR
+virtual role-play for job interview simulations [30, 32], training       headset through Meta Quest Link.
+assistance [33, 35], and emotional support [4, 8, 21, 22]. Here, while      A scene in the application consists of a virtual character and a
+VR can provide an immersive and customizable environment for             virtual environment (Figure 1(a)). The virtual character, developed
+trainees to use and practice independently [5], training AI models       using the Meta Avatars SDK1 , which supports using a mock-up
+and adapting the models for custom scenarios has been a challeng-        output to generate life-like facial expressions and eye movements,
+ing task [39]. However, the recent introduction of pre-trained Large     aims to deliver an engaging experience to autistic individuals [6,
+Language Models (LLMs) has enabled more dynamic chatbot appli-           10, 20]. Additionally, it uses Oculus Lipsync for Unity2 to generate
+cations, such as ChatGPT [26], that simulate natural conversations       virtual characters’ lip movements based on the input speech sound.
+based on text based instructions called ‘prompts’. Thus, to address      The virtual environment is presented using a 360-degree photo
+the above challenge, we developed a chatbot application driven by        captured from the real world to simplify the scenario setup for job
+an LLM (the GPT-3.5 Turbo model) to assist autistic individuals in       coaches while providing users with an immersive experience.
+practicing communication skills in VR (Figure 1(b)).                        To ofer autistic individuals a realistic communication experi-
+   Additionally, while many studies present the perspectives of          ence with the virtual characters [20], the application only accepts
+the autistic trainees, limited studies have assessed the views of        voice-based interactions as the input, as shown in Figure 1(a). Users
+the job coaches who work with the autistic individuals to under-         initiate this speech interaction by pressing a button on the VR
+stand their perspectives on using LLM-driven chatbots in VR for          headset controller. Once the user’s speech is recorded, the applica-
+job communication skills training. Inspired by the previous works,       tion transcribes the voice input using Meta Voice SDK’s Dictation
+our approach aims to fll this gap by focusing on gathering feedback      feature3 . Next, the transcript is sent as text strings to the GPT
+from both autistic trainees and job coaches across diferent virtual      model through OpenAI APIs4 . We used the GPT model as it is a
+service provider-customer interaction scenarios. To gather early-        natural language generation engine that can also simulate conver-
+stage feedback on our approach and how it can assist job coaches         sations [34]. Meanwhile, it allows implementing diferent scenarios
+in training autistic individuals of their job-related communication      easily through initial text prompts (system prompts) [12, 37] where
+skills, we conducted a preliminary study involving three autistic        the virtual character’s dialog characteristics can be infuenced based
+trainees and two job coaches. In this study, the trainee participants
+were asked to interact with avatars in VR environments to explore        1 https://developer.oculus.com/documentation/unity/meta-avatars-overview/
+this technique’s socializing and communication experience in two         2 https://developer.oculus.com/documentation/unity/audio-ovrlipsync-unity/
+
+job scenarios: taking orders in a cafe and handling complaints about     3 https://developer.oculus.com/documentation/unity/voice-sdk-dictation/
+                                                                         4 https://openai.com/blog/openai-api
+===== PAGE 3 =====
+VR Chatbot for Communication Skills Training of Autistic People                                           CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+
+
+Figure 2: The in-app views of the two scenarios within the VR chatbot application. (a) Scenario 1: Users act as cofee shop
+owners and take orders from customers. (b) Scenario 2: Users act as jewelry store owners and handle customer complaints
+regarding item returns.
+
+
+on the instructions of the prompt text. In the current application           as a customer. The expected ending criteria for this scenario are
+version, the initial prompt that sets the scenario is stored in an           that the participant can ask for the ordered items, accept money,
+editable text fle within the application folder (see Sec 2.2). We            and hand over the prepared order to the customer.
+used the “gpt-3.5-turbo-16k-0613” model developed by OpenAI for                  In Scenario 2 (see Figure 2(b)), the user takes on the role of a
+our study. This version of GPT model was selected based on its               jewelry store owner and handles a complaint from a virtual cus-
+availability at the time the study was conducted, its immediate              tomer who wishes to return a necklace without a receipt. In this
+response time, excellent natural language understanding and gener-           scenario, we expected the participant to listen to the customer’s
+ation capabilities, and high maximum token capacity [18]. To assist          request, comfort the customer, or address the customer’s concern.
+the model in understanding and remembering the dialog context,                   To set up these two scenarios, we have built two distinct scenes
+previous conversation dialogues are sent to the GPT model along              in our VR chatbot application: a cofee shop and a market. In both
+with the transcript of the user’s latest speech input.                       scenes, a virtual character stands at the center, facing the user, and
+   Next, the response message obtained from the GPT model is                 is surrounded by a 360-degree photo that serves as the environment.
+converted to speech using Meta Voice SDK’s Text-to-Speech (TTS)              What diferentiates the two scenes are the initial prompts, the
+feature, which is powered by a Wit.ai-based service5 . Especially            virtual character’s appearance and voice, as well as the background
+during the coaching process, the dialogues from either the user              image. The initial prompts for both scenarios were refned through
+or the virtual character are displayed as captions on the screen.            trial and error.
+This allows job coaches who observe the application’s view from                  Scenario 1 used a virtual character with a preset speech voice
+an external screen to understand the conversations more clearly,             named “Prospector” from the Voice SDK’s TTS feature. Its backdrop
+thereby enhancing the coaching experience. For records and analy-            was a 360-degree image of a cofee shop interior. We defned its
+sis, the conversations are saved on a local text fle on the PC. Due to       initial prompt as “Act as a cafe customer. You are ordering something
+the 20-second maximum audio length limit of Wit.ai’s TTS feature,            from a cofee shop. Make your sentence as oral as possible. Do not
+we determined through trial and error that a safe maximum text               exceed 180 characters. Now let’s start acting.”
+string length for the virtual character would be approximately 180               Scenario 2 used a virtual character with a preset character speech
+characters. This limitation is included as part of the initial prompt        voice named “Rebecca” from the TTS feature. Its backdrop was a
+as a response restriction.                                                   360-degree image of a marketplace with small stalls. We set its
+                                                                             initial prompt as “Act as a complaining customer. You are returning
+2.2     Scenarios                                                            a necklace without a receipt. Make your sentence as oral as possible.
+For this preliminary study (Sec 3), we designed two scenarios to             Do not exceed 180 characters. Now let’s start acting.”
+simulate communication experiences in real-world service provider-
+customer interaction scenarios. These scenarios were proposed and
+designed during prior discussions with job coaches from a local job
+training organization.
+                                                                             3   METHODOLOGY
+   In Scenario 1 (see Figure 2(a)), the user assumes the role of a
+cofee shop owner and takes orders from a virtual character posing            To explore and evaluate the user experience of our approach, we
+                                                                             conducted a preliminary study that involved autistic trainees and
+5 https://developer.oculus.com/documentation/unity/voice-sdk-tts-overview/   job coaches.
+===== PAGE 4 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                          Li, Babar, Barry and Peiris
+
+
+3.1     Participants                                                     the trainee. Here, the trainees were asked to “communicate” with
+We recruited three job trainees (TP1-TP3) aged 26 to 63 (Mean =          the customers similar to a typical practice session during their
+38.67, SD = 21.08. 3 males) and two job coaches (JCP1, JCP2) with a      communication training. Thus, the job coaches were able to stand
+mean age of 47 (SD = 8.49. 1 male and 1 female), as the participants     near their trainees, watch trainees’ views within the application
+of this study through word of mouth from a local job training or-        as projected on the television, and provide verbal instructions to
+ganization that works with people with disabilities. One job coach       them. There was a 5-minute break after experiencing each scenario.
+worked with two trainees for six months, while another worked            Next, a focus group study was conducted among all the trainees.
+with the third trainee for the same period, providing training for       Here, we aimed to collect feedback on three key aspects: the quali-
+their employment. All three trainee participants were diagnosed          tative user experience with the VR chatbot application, suggestions
+with autism and they all can communicate, read, comprehend in-           for improving the VR chatbot application, and their expectations
+terview questions, and perform the required training tasks using         for using the VR chatbot application in job communication skills
+our proposed VR application. Among the trainee participants, TP3         training. Overall, the trainees’ study session took no more than 60
+was the only one who reported previous experience with VR, as            minutes to complete.
+well as having prior job and job training experience. Regarding             The study session for job coaches included four components: a
+the two job coach participants, JCP1 has been working as a job           pre-study survey, observation during the trainee’s VR experience
+coach for 15 years and has coached 15 individuals with intellectual      study, observation during the trainee’s focus group study, and a
+disabilities. JCP2 has been working as a job coach for 2 years and       post-study interview. Similar to the trainee’s session, after giving
+has experience with 8 individuals with intellectual disabilities. Each   an introduction and having the job coach participants sign the
+participant was compensated with 30 USD for their participation.         informed consent form, they were asked to complete a survey to
+                                                                         collect their demographic information and their expectations about
+3.2     Apparatus                                                        communication skills training via chatbots in VR. Subsequently, as
+                                                                         stated above, job coach participants joined the experiment session
+The study was conducted in a meeting room at the job training            to observe and guide the trainee participants. Then, they partici-
+organization. To minimize the risk of VR-related motion sickness,        pated in a focus group, where they listened to the trainee partici-
+participants were advised to remain seated during the VR experi-         pants’ responses. After all the trainees fnished their study sessions,
+ence. The equipment used included a Meta Quest headset, a 15-inch        we conducted a semi-structured post-test interview with the job
+Windows 11 laptop, and a 55-inch television. The previously de-          coaches. Before the interview started, the job coaches had the op-
+scribed scenarios were employed throughout the study. During             tion to personally experience the two virtual customer interaction
+the sessions, the VR headset was connected to the laptop, which          scenarios in VR, to better understand the simulation experience.
+mirrored the headset’s view. This view was also projected onto the       During the interview session, the job coaches were asked to pro-
+television, allowing job coaches to closely monitor and guide the        vide feedback on several areas: the job training experience of the
+trainee’s experience. The laptop’s screen was video-recorded and         trainees with intellectual disabilities, suggested improvements for
+participants’ conversations were voice-recorded. Additionally, tran-     the current application, and their visions for using this approach
+scripts of conversations between participants and chatbots were          in future communication skills training programs. The interview
+documented and stored on the laptop.                                     took less than 30 minutes to complete.
+
+3.3     Study Procedure
+The study was approved by the ethics review board of the authors’        4     FINDINGS
+institution. All fve participants (trainees and job coaches) partici-    We conducted a thematic analysis [11] of the conversation tran-
+pated in the same initial study session (pre-study questionnaires        scripts between the chatbot application and the participants, the
+and VR experiences), followed by a focus group session with the          observations recorded during the study, as well as of the feedback
+trainees and an interview with the job coaches. This format was          collected from the participants. By analyzing these data, we iden-
+adopted to allow job coaches to assist and instruct the trainees as      tifed several themes refecting the participants’ experiences with
+required.                                                                this approach.
+   The trainees’ study session contained a pre-study survey, a VR
+experience study, and a focus group. After giving an introduction
+and having the participant sign the informed consent form, we
+                                                                         4.1    Role-Playing Simulations Using the VR
+asked the participants to complete the pre-study questionnaire,                 Chatbot Application
+which inquired about trainees’ demographic information, profes-          According to our analysis of the transcripts, our application that
+sional background, and previous user experience with VR. Next,           leverages LLM-driven chatbots demonstrated abilities in under-
+we had the trainees sequentially experience two virtual customer         standing the context, proposing creative conversations based on
+interaction scenarios in VR, starting with Scenario 1 followed by        the scenario, and keeping the conversation going. These abilities
+Scenario 2. This order was chosen based on the complexity, starting      beneft the performance of the job training-oriented role-playing
+with the simpler scenario featuring fxed processes, and progress-        simulations of our study. For example, in Scenario 1, the chatbot ap-
+ing to the more complex one without specifc handling procedures.         plication can propose a specifc order request, “Can I get a medium
+When each trainee participants was experiencing a scenario, both         latte to go with almond milk, please? Oh, and a blueberry mufn too,
+job coaches also stayed in the meeting room to observe and guide         if you have any left!” This was in response to our initial prompt that
+===== PAGE 5 =====
+VR Chatbot for Communication Skills Training of Autistic People                                        CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+instructed without being given much context (See Sec 2.2). In Sce-        4.3    Expectations of Job Coaches and Proposed
+nario 2, the chatbot application showed it could adapt the scenarios             Improvements
+in response to user inputs. When TP2 tried to verify if the item
+                                                                          In discussing the application’s setup, JCP1 emphasized the need
+was brought from their store, the chatbot application could adapt
+                                                                          for simplifcation to accommodate job coaches who may not be
+to the context to keep the conversation going: “Yes, I’m positive! I
+                                                                          tech-savvy. JCP1 suggested that implementing a more user-friendly
+remember the salesperson recommending it to me. But now it’s broken
+                                                                          scenario setup, perhaps through a PC-based integrated app, would
+and I want my money back, even without a receipt!”
+                                                                          be benefcial. This would enable coaches to develop and evaluate
+   Despite its creativity, the chatbots can generate emotionally
+                                                                          training scenarios without the need to interact directly with a VR
+charged responses, aiming to create conversations that more closely
+                                                                          device. JCP1 stated, “I hope that we, as job coaches, could develop
+resemble real-world interactions. This was particularly evident in
+                                                                          a training scenario easily using this tool, even for those who are
+Scenario 2. When TP1 mentioned their “manager” was too busy to
+                                                                          unfamiliar with VR and specifc text-based instructions (like GPT
+ofer assistance, the virtual avatar responded in an agitated manner:
+                                                                          prompts).”
+“Of course, your manager is ‘busy’. This is just adding to the terrible
+                                                                             Meanwhile, the job coaches highlighted the training process
+service I’ve received. I will be taking my business elsewhere from now
+                                                                          with the application could be optimized. For instance, in Scenario
+on.”
+                                                                          2, it was observed that when TP2 and TP3 were undergoing the
+                                                                          scenario, the “customers” consistently complained about their shop-
+                                                                          ping experience. This led to their conversations deviating from the
+                                                                          intended direction until the job coaches stepped in to guide the
+                                                                          trainees. Thus, we propose incorporating specifc ending criteria
+4.2     User Experience and Efectiveness of Using                         when designing scenarios using initial text prompts. For example, in
+        the Application for Communication Skills                          Scenario 2, an appropriate ending criterion could be the “customers”
+        Training                                                          successfully returning their products.
+In our study, the trainee participants found their overall experience
+with the VR chatbot application engaging and comfortable. They            5     DISCUSSION
+reported not feeling severe motion sickness during and after their        To answer RQ1, as indicated by the trainee participants, the VR
+experience with the application, which might be attributed to the         chatbot application creates a sense of presence in the given job envi-
+fact that participants interacted with the chatbots while seated.         ronment. It also simulates a realistic and engaging service provider-
+Additionally, they were impressed by the level of immersion in the        customer communication experience in the scenarios. These com-
+scenario environments. “I felt like being in the store,” said TP1.        ments might be related to the adoption of LLM-driven chatbots and
+   During the focus group, participants gave positive feedback re-        VR in the application. Additionally, job coach participants noted
+garding the clarity of the conversations with the virtual character       that VR helps autistic trainees focus better on the training tasks,
+and how the training process with the application could promote           as the autistic individuals are often easily distracted by their sur-
+thinking and enhance communication skills. Here, the trainee par-         roundings in typical training process [7].
+ticipants noted the ability to pause between conversation turns              Meanwhile, the trainee participants also agreed on the applica-
+allows them to think carefully before responding to “customers”,          tion’s efectiveness in practicing communication skills. They found
+ofering a unique training experience compared to real-world com-          the ability to pause and think about their responses to the vir-
+munication scenarios. As TP3 put it, “I was trying to handle the          tual character, who acted as a “customer,” to be benefcial for their
+situation, in terms of what I was going to talk to her (the chatbot)”,    communication skills training as it can assist in promoting them
+explaining his pause before replying to the customer.                     thinking.
+   Feedback from job coaches afrmed the efectiveness of the VR               To answer RQ2, according to feedback from job coaches, there
+chatbot application. Both job coaches were enthusiastic about in-         are inherent difculties in traditional communication skills training.
+corporating this technology into their training sessions. Especially,     One of the signifcant challenges is coaching trainees to handle
+JCP2 noted the inherent challenges of communication skills training       the various situations that arise in a job scenario. In this context,
+and the promise of the VR chatbot application in the skills training,     the adoption of LLM-driven chatbots in the application could be
+stating that “As every situation is very diferent, so it is difcult to    particularly benefcial. It can dynamically generate virtual customer
+handle these situations like diverting to a manager or what else can      responses and reactions based on a trainee’s input and the given
+be done. In the real world, you have to be on your toes, so the dynamic   scenario design prompt, which can simplify the communication
+nature of this tool is going to be very helpful.”                         training setup and process for job coaches.
+   Additionally, JCP1 noted that this application enabled trainees to        Moreover, job coaches expressed expectations to enhance the
+independently practice their communication skills. He emphasized          coaching experience with our application. In addition to the desire
+that the VR environment assists the autistic trainees in concen-          to simplify the setup process for VR training, which was also noted
+trating more efectively, by reducing distractions from their sur-         in previous studies in similar and other contexts [9, 17, 27], our
+roundings. Both job coaches agreed that generating transcripts or         observation and job coaches’ feedback highlighted the importance
+recording sessions during the training process were useful, as it         of specifying prompts in scenarios design. In our practice in this
+allowed for a more efective evaluation of the trainees’ progress          preliminary study, two simple prompts are used for setting up the
+and outcomes.                                                             two job scenarios. This approach aimed to provide more exploration
+===== PAGE 6 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                         Li, Babar, Barry and Peiris
+
+
+space for using the application in job communication training and          training process. Here, we aim to enable job coaches to guide the
+to gather insights from autistic trainees and job coaches. However,        chatbot’s behaviors and eliminate unrealistic responses in subse-
+due to the natural language generation characteristics of the LLM-         quent interactions by sending assistant prompts to the GPT models.
+driven chatbots, a prompt without specifed context might be more           This proposed feature could also be benefcial in other scenarios of
+likely to generate unrealistic responses based on the trainees’ input      communication skills training, such as interview training.
+and fail to fulfll the intended purpose of a training scenario [16, 19].
+This issue was particularly evident during Scenario 2, which had           7    CONCLUSION
+ambiguous requirements in its prompt design. Therefore, when us-
+                                                                           In this work, we developed a speech-based VR application, which
+ing LLM-driven chatbots in job communication training, especially
+                                                                           leverages virtual characters as chatbots powered by LLMs, specif-
+with autistic individuals, it is necessary for job coaches to use more
+                                                                           cally using the GPT-3.5 Turbo model. With this tool, job coaches can
+explicit prompts [37]. These should include clear requirements and
+                                                                           easily create scenarios to train job-related communication skills for
+specifc ending criteria to achieve better training outcomes.
+                                                                           autistic individuals. To evaluate its user experience, we conducted
+   Additionally, although this study was conducted in a controlled
+                                                                           a preliminary study involving three autistic trainees and two job
+environment, where job coaches were present to observe and guide
+                                                                           coaches. In this study, the trainee participants interacted with the
+the trainee participants, we did not have specifc restrictions on
+                                                                           VR chatbot application in two scenarios: taking orders in a cofee
+the agents’ behaviors. This was mainly because prior to our study,
+                                                                           shop and handling item return complaints in a market. Concur-
+the job coaches expressed their interests in exploring everyday
+                                                                           rently, the job coach participants observed and guided the trainees’
+service provider-customer interactions through this simulation.
+                                                                           experience. Based on observation and participants’ feedback, our
+However, the job coaches highlighted that, when these chatbots
+                                                                           results suggest the potential and challenges of the VR chatbot ap-
+are used in more independent training sessions, they may need to
+                                                                           plication in job communication skills training. Furthermore, we
+guide trainees in managing those unrealistic responses (which often
+                                                                           identifed the current utility and areas for future enhancement to
+referred to as “hallucination”) from the LLMs [16]. Meanwhile, it is
+                                                                           optimize its job training experience.
+also crucial for them to protect trainees from potential ethical issues
+and ensure their overall well-being during the training process [15,
+38].                                                                       REFERENCES
+                                                                            [1] Ashwaq Zaini Amat, Michael Breen, Spencer Hunt, Devon Wilson, Yousaf Khaliq,
+                                                                                Nathan Byrnes, Daniel J. Cox, Steven Czarnecki, Cameron L. Justice, Deven A.
+                                                                                Kennedy, Tristan C. Lotivio, Hunter K. McGee, Derrick M. Reckers, Justin W.
+6    LIMITATIONS AND FUTURE WORK                                                Wade, Medha Sarkar, and Nilanjan Sarkar. 2021. Collaborative Virtual Envi-
+                                                                                ronment to Encourage Teamwork in Autistic Adults in Workplace Settings.
+This preliminary study included only three trainee participants                 In Universal Access in Human-Computer Interaction. Design Methods and User
+and two job coaches, as several other participants withdrew due                 Experience (Lecture Notes in Computer Science), Margherita Antona and Con-
+to personal reasons. Furthermore, recruiting participants of this               stantine Stephanidis (Eds.). Springer International Publishing, Cham, 339–348.
+                                                                                https://doi.org/10.1007/978-3-030-78092-0_22
+particular demographic (autistic trainees and job coaches who work          [2] Pinaki Prasanna Babar, Mike Barry, and Roshan L Peiris. 2023. Understanding
+with them) has been challenging due to similar personal constraints.            Job Coaches’ Perspectives on Using Virtual Reality as a Job Training Tool for
+To address this, we plan to collaborate with more local job training            Training People with Intellectual Disabilities. In Extended Abstracts of the 2023
+                                                                                CHI Conference on Human Factors in Computing Systems (Hamburg, Germany)
+organizations, thereby enlarging our participant pool.                          (CHI EA ’23). Association for Computing Machinery, New York, NY, USA, Article
+   Meanwhile, this study was conducted in a controlled environ-                 300, 7 pages. https://doi.org/10.1145/3544549.3585915
+                                                                            [3] Morris D. Bell and Andrea Weinstein. 2011. Simulated Job Interview Skill Training
+ment over a two-hour session. To further explore the efects of our              for People with Psychiatric Disability: Feasibility and Tolerability of Virtual
+approach, we plan to conduct longitudinal studies. These future                 Reality Training. Schizophrenia bulletin 37 (09 2011), S91–S97. Issue suppl 2.
+studies will primarily involve job coaches creating scenarios tai-              https://doi.org/10.1093/schbul/sbr061
+                                                                            [4] Jackylyn Beredo, Carlo Migel Bautista, Macario Cordel, and Ethel Ong. 2021.
+lored to their needs using our system and integrating this technique            Generating Empathetic Responses with a Pre-trained Conversational Model. In
+into regular communication skill training sessions. These future                Text, Speech, and Dialogue, Kamil Ekštein, František Pártl, and Miloslav Konopík
+studies will enable us to gather more comprehensive feedback.                   (Eds.). Springer International Publishing, Cham, 147–158. https://doi.org/10.
+                                                                                1007/978-3-030-83527-9_13
+   In terms of experience with avatars, currently, the avatars can          [5] Lal Bozgeyikli, Evren Bozgeyikli, Andrew Raij, Redwan Alqasemi, Srinivas
+converse robustly with participants, but their physical expressions             Katkoori, and Rajiv Dubey. 2017. Vocational Rehabilitation of Individuals with
+                                                                                Autism Spectrum Disorder with Virtual Reality. ACM Transactions on Accessible
+are limited to lip movements and blinking. Therefore, our future                Computing 10, 2 (April 2017), 5:1–5:25. https://doi.org/10.1145/3046786
+research will aim to investigate the integration of body language           [6] Lal "Lila" Bozgeyikli, Evren Bozgeyikli, Srinivas Katkoori, Andrew Raij, and
+expressions and interactions with the virtual environment, among                Redwan Alqasemi. 2018. Efects of Virtual Reality Properties on User Experience
+                                                                                of Individuals with Autism. ACM Trans. Access. Comput. 11, 4, Article 22 (nov
+other aspects, to enable more immersive experiences for partici-                2018), 27 pages. https://doi.org/10.1145/3267340
+pants. We believe these enhancements will also beneft trainees by           [7] Federica Caruso, Sara Peretti, Vita Santa Barletta, Maria Chiara Pino, and Tania Di
+helping them learn to identify other non-verbal expressions and                 Mascio. 2023. Recommendations for Developing Immersive Virtual Reality Seri-
+                                                                                ous Game for Autism: Insights From a Systematic Literature Review. IEEE Access
+interactions of individuals.                                                    11 (2023), 74898–74913. https://doi.org/10.1109/ACCESS.2023.3296882
+   As a major future research direction, based on our observation           [8] Jacky Casas, Timo Spring, Karl Daher, Elena Mugellini, Omar Abou Khaled, and
+                                                                                Philippe Cudré-Mauroux. 2021. Enhancing Conversational Agents with Empathic
+and insights from this study, we are considering further incorporat-            Abilities. In Proceedings of the 21st ACM International Conference on Intelligent
+ing the role of job coaches into the communication skills training              Virtual Agents (Virtual Event, Japan) (IVA ’21). Association for Computing Ma-
+program facilitated by the application. This aims to develop tools              chinery, New York, NY, USA, 41–47. https://doi.org/10.1145/3472306.3478344
+                                                                            [9] Vanny Chao and Roshan Peiris. 2022. College Students’ and Campus Counselors’
+for job coaches to intervene in the training experience, in addi-               Attitudes Toward Teletherapy and Adopting Virtual Reality (Preliminary Explo-
+tion to their role in observing and instructing trainees during the             ration) for Campus Counseling Services. In Proceedings of the 24th International
+===== PAGE 7 =====
+VR Chatbot for Communication Skills Training of Autistic People                                                                CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+     ACM SIGACCESS Conference on Computers and Accessibility (, Athens, Greece,)               of the 2023 CHI Conference on Human Factors in Computing Systems (, Hamburg,
+     (ASSETS ’22). Association for Computing Machinery, New York, NY, USA, Article             Germany,) (CHI ’23). Association for Computing Machinery, New York, NY, USA,
+     75, 4 pages. https://doi.org/10.1145/3517428.3550378                                      Article 503, 20 pages. https://doi.org/10.1145/3544548.3581306
+[10] Yufang Cheng and Jun Ye. 2010. Exploring the social competence of students           [28] Anne M. Roux, Paul T. Shattuck, Jessica E. Rast, Julianna A. Rava, and Kristy A.
+     with autism spectrum conditions in a collaborative virtual learning environment           Anderson. 2015. National Autism Indicators Report: Transition into Young Adult-
+     – The pilot study. Computers & Education 54, 4 (2010), 1068–1077. https://doi.            hood. Philadelphia, PA: Life Course Outcomes Research Program, A. J.
+     org/10.1016/j.compedu.2009.10.011                                                    [29] Melissa Scott, Ben Milbourn, Marita Falkmer, Melissa Black, Sven Bölte, Aly-
+[11] Victoria Clarke and Virginia Braun. 2017. Thematic analysis. The journal of               cia Halladay, Matthew Lerner, Julie Lounds Taylor, and Sonya Girdler. 2019.
+     positive psychology 12, 3 (2017), 297–298.                                                Factors impacting employment for people with autism spectrum disorder: A
+[12] Yubing Gao, Wei Tong, Edmond Q. Wu, Wei Chen, GuangYu Zhu, and Fei-Yue                    scoping review. Autism 23, 4 (May 2019), 869–901. https://doi.org/10.1177/
+     Wang. 2023. Chat With ChatGPT on Interactive Engines for Intelligent Driving.             1362361318787789 Publisher: SAGE Publications Ltd.
+     IEEE Transactions on Intelligent Vehicles 8, 3 (March 2023), 2034–2036. https:       [30] Matthew J Smith, Emily J Ginger, Katherine Wright, Michael A Wright,
+     //doi.org/10.1109/TIV.2023.3252571 Conference Name: IEEE Transactions on                  Julie Lounds Taylor, Laura Boteler Humm, Dale E Olsen, Morris D Bell, and
+     Intelligent Vehicles.                                                                     Michael F Fleming. 2014. Virtual reality job interview training in adults with
+[13] Darren Hedley, Mirko Uljarević, Lauren Cameron, Santoshi Halder, Amanda                   autism spectrum disorder. Journal of autism and developmental disorders 44 (2014),
+     Richdale, and Cheryl Dissanayake. 2017. Employment programmes and inter-                  2450–2463.
+     ventions targeting adults with autism spectrum disorder: A systematic review         [31] Matthew J. Smith, Emily J. Ginger, Michael Wright, Katherine Wright,
+     of the literature. Autism 21, 8 (Nov. 2017), 929–941. https://doi.org/10.1177/            Laura Boteler Humm, Dale Olsen, Morris D. Bell, and Michael F. Fleming. 2014.
+     1362361316661855 Publisher: SAGE Publications Ltd.                                        Virtual Reality Job Interview Training for Individuals with Psychiatric Disabil-
+[14] Dawn Hendricks. 2010. Employment and adults with autism spectrum disorders:               ities. The Journal of nervous and mental disease 202, 9 (Sept. 2014), 659–667.
+     Challenges and strategies for success. Journal of Vocational Rehabilitation 32,           https://doi.org/10.1097/NMD.0000000000000187
+     2 (Jan. 2010), 125–134. https://doi.org/10.3233/JVR-2010-0502 Publisher: IOS         [32] Iulia Stanica, Maria-Iuliana Dascalu, Constanta Nicoleta Bodea, and Alin Dragos
+     Press.                                                                                    Bogdan Moldoveanu. 2018. VR Job Interview Simulator: Where Virtual Reality
+[15] Madhan Jeyaraman, Swaminathan Ramasubramanian, Sangeetha Balaji, Naveen                   Meets Artifcial Intelligence for Education. In 2018 Zooming Innovation in Con-
+     Jeyaraman, Arulkumar Nallakumarasamy, and Shilpa Sharma. 2023. ChatGPT in                 sumer Technologies Conference (ZINC). 9–12. https://doi.org/10.1109/ZINC.2018.
+     action: Harnessing artifcial intelligence potential and addressing ethical chal-          8448645
+     lenges in medicine, education, and scientifc research. World Journal of Method-      [33] Natalia Stewart Rosenfeld, Kathleen Lamkin, Jennifer Re, Kendra Day, LouAnne
+     ology 13, 4 (Sept. 2023), 170–178. https://doi.org/10.5662/wjm.v13.i4.170                 Boyd, and Erik Linstead. 2019. A virtual reality system for practicing conversation
+[16] Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii,            skills for children with autism. Multimodal Technologies and Interaction 3, 2 (2019),
+     Ye Jin Bang, Andrea Madotto, and Pascale Fung. 2023. Survey of Hallucination in           28.
+     Natural Language Generation. ACM Comput. Surv. 55, 12, Article 248 (mar 2023),       [34] Viriya Taecharungroj. 2023. “What Can ChatGPT Do?” Analyzing Early Reactions
+     38 pages. https://doi.org/10.1145/3571730                                                 to the Innovative AI Chatbot on Twitter. Big Data and Cognitive Computing 7
+[17] Qiao Jin, Yu Liu, Svetlana Yarosh, Bo Han, and Feng Qian. 2022. How Will                  (02 2023), 35. https://doi.org/10.3390/bdcc7010035
+     VR Enter University Classrooms? Multi-stakeholders Investigation of VR in            [35] Cheryl Y Trepagnier, Dale E Olsen, Laura Boteler, and Corinne A Bell. 2011.
+     Higher Education. In Proceedings of the 2022 CHI Conference on Human Fac-                 Virtual conversation partner for adults with autism. Cyberpsychology, Behavior,
+     tors in Computing Systems (, New Orleans, LA, USA,) (CHI ’22). Association                and Social Networking 14, 1-2 (2011), 21–27.
+     for Computing Machinery, New York, NY, USA, Article 563, 17 pages. https:            [36] Paul Whiteley, Kevin Carr, and Paul Shattock. 2019. Is Autism Inborn And
+     //doi.org/10.1145/3491102.3517542                                                         Lifelong For Everyone? Neuropsychiatric Disease and Treatment 15 (Oct. 2019),
+[18] Katikapalli Subramanyam Kalyan. 2024. A survey of GPT-3 family large language             2885–2891. https://doi.org/10.2147/NDT.S221901
+     models including ChatGPT and GPT-4. Natural Language Processing Journal 6            [37] J.D. Zamfrescu-Pereira, Richmond Y. Wong, Bjoern Hartmann, and Qian Yang.
+     (2024), 100048. https://doi.org/10.1016/j.nlp.2023.100048                                 2023. Why Johnny Can’t Prompt: How Non-AI Experts Try (and Fail) to Design
+[19] Enkelejda Kasneci, Kathrin Sessler, Stefan Küchemann, Maria Bannert, Daryna               LLM Prompts. In Proceedings of the 2023 CHI Conference on Human Factors in
+     Dementieva, Frank Fischer, Urs Gasser, Georg Groh, Stephan Günnemann, Eyke                Computing Systems (CHI ’23). Association for Computing Machinery, New York,
+     Hüllermeier, Stephan Krusche, Gitta Kutyniok, Tilman Michaeli, Claudia Nerdel,            NY, USA, 1–21. https://doi.org/10.1145/3544548.3581388
+     Jürgen Pfefer, Oleksandra Poquet, Michael Sailer, Albrecht Schmidt, Tina Seidel,     [38] Jianlong Zhou, Heimo Müller, Andreas Holzinger, and Fang Chen. 2023. Ethical
+     Matthias Stadler, Jochen Weller, Jochen Kuhn, and Gjergji Kasneci. 2023. ChatGPT          ChatGPT: Concerns, Challenges, and Commandments. arXiv:2305.10646 [cs.AI]
+     for good? On opportunities and challenges of large language models for education.    [39] Yue-ting Zhuang, Fei Wu, Chun Chen, and Yun-he Pan. 2017. Challenges and
+     Learning and Individual Diferences 103 (2023), 102274. https://doi.org/10.1016/j.         opportunities: from big data to knowledge in AI 2.0. Frontiers of Information
+     lindif.2023.102274                                                                        Technology & Electronic Engineering 18, 1 (Jan. 2017), 3–14. https://doi.org/10.
+[20] Evdokimos I. Konstantinidis, Magda Hitoglou-Antoniadou, Andrej Luneski, Pana-             1631/FITEE.1601883
+     giotis D. Bamidis, and Maria M. Nikolaidou. 2009. Using afective avatars and
+     rich multimedia content for education of children with autism. In Proceedings
+     of the 2nd International Conference on PErvasive Technologies Related to Assistive
+     Environments (Corfu, Greece) (PETRA ’09). Association for Computing Machinery,
+     New York, NY, USA, Article 58, 6 pages. https://doi.org/10.1145/1579114.1579172
+[21] Aislyn PC Lin, Charles V Trappey, Chi-Cheng Luan, Amy JC Trappey, and
+     Kevin LK Tu. 2021. A Test Platform for Managing School Stress Using a Virtual
+     Reality Group Chatbot Counseling System. Applied Sciences 11, 19 (2021), 9071.
+[22] Atsuko Matsumoto, Takeshi Kamita, Yukari Tawaratsumida, Ayako Nakamura,
+     Harumi Fukuchimoto, Yuko Mitamura, Hiroko Suzuki, Tsunetsugu Munakata,
+     and Tomoo Inoue. 2021. Combined Use of Virtual Reality and a Chatbot Reduces
+     Emotional Stress More Than Using Them Separately. JUCS - Journal of Universal
+     Computer Science 27 (12 2021), 1371–1389. https://doi.org/10.3897/jucs.77237
+[23] Stefan Michalski, Caroline Ellison, Ancret Szpak, and Tobias Loetscher. 2021.
+     Vocational Training in Virtual Environments for People With Neurodevelop-
+     mental Disorders: A Systematic Review. Frontiers in Psychology 12 (07 2021).
+     https://doi.org/10.3389/fpsyg.2021.627301
+[24] Christopher A. Morgan and Byron Wine. 2018. Evaluation of Behavior Skills
+     Training for Teaching Work Skills to a Student with Autism Spectrum Disorder.
+     Education and Treatment of Children 41, 2 (2018), 223–232. https://www.jstor.
+     org/stable/26535265 Publisher: [West Virginia University Press, Springer].
+[25] National Center on Birth Defects and Developmental Disabilities (NCBDDD) and
+     Centers for Disease Control and Prevention (CDC). 2023. Signs & Symptoms
+     | Autism Spectrum Disorder (ASD) | NCBDDD | CDC. https://www.cdc.gov/
+     ncbddd/autism/signs.html
+[26] OpenAI. 2022. Introducing ChatGPT. https://openai.com/blog/chatgpt
+[27] Hyanghee Park, Daehwan Ahn, and Joonhwan Lee. 2023. Towards a Metaverse
+     Workspace: Opportunities, Challenges, and Design Implications. In Proceedings
+

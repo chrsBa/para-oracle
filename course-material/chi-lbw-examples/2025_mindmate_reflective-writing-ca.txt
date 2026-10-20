@@ -1,0 +1,555 @@
+===== PAGE 1 =====
+      MindMate: Exploring the Effect of Conversational Agents on
+                         Reflective Writing
+                             Seyed Parsa Neshaei                                                                Thiemo Wambsganss
+                                       EPFL                                                   Institute for Digital Technology Management, Bern
+                               Lausanne, Switzerland                                                     University of Applied Sciences
+                               seyed.neshaei@epfl.ch                                                            Bern, Switzerland
+                                                                                                          thiemo.wambsganss@bfh.ch
+
+                               Hind El Bouchrifi                                                                       Tanja Käser
+                                      EPFL                                                                                 EPFL
+                              Lausanne, Switzerland                                                               Lausanne, Switzerland
+                             hind.elbouchrifi@epfl.ch                                                              tanja.kaeser@epfl.ch
+
+
+
+
+Figure 1: An overview of MindMate, our reflective writing tool, consisting of two conversational agents to help learners in the
+reflective writing guidance (A) and writing (B) phases.
+Abstract                                                                                    works have also acknowledged downsides of using them for certain
+Reflective writing is known to be effective in improving students’                          scenarios, e.g., due to cognitive overload or reduced sense of owner-
+learning process. However, learners often encounter difficulties                            ship. To investigate these potential effects, we designed MindMate,
+when reflecting, struggling to formulate their thoughts construc-                           a conversational agent (CA) for reflective writing. We conducted
+tively. While conversational agents have been shown to be ben-                              a field experiment with 55 students to gain early insights on two
+eficial in terms of learning gains across multiple domains, prior                           design versions of MindMate against a static tool, by manipulating
+                                                                                            the user interface. We found a higher reflective writing quality, in-
+                                                                                            tention to use, and interactional enjoyment in the group not using
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed       a CA for the writing phase. Our results pave the way for further
+for profit or commercial advantage and that copies bear this notice and the full citation   exploration of the effects and risks of using CAs in supporting
+on the first page. Copyrights for third-party components of this work must be honored.      reflective writing of learners.1
+For all other uses, contact the owner/author(s).
+CHI EA ’25, Yokohama, Japan
+© 2025 Copyright held by the owner/author(s).
+                                                                                            1 The supplementary material for this paper can be found in our GitHub repository:
+ACM ISBN 979-8-4007-1395-8/25/04
+https://doi.org/10.1145/3706599.3720029                                                     https://github.com/epfl-ml4ed/mindmate
+===== PAGE 2 =====
+CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan                                                                                       Seyed Parsa Neshaei et al.
+
+
+CCS Concepts                                                                  a CA for reflective writing positively affects the learners and in-
+• Human-centered computing → Natural language interfaces;                     creases their reflection competence. As another example, Kim et al.
+Field studies.                                                                [24] designed a reflection CA for the mental health domain and con-
+                                                                              ducted a qualitative study, finding that the CA was able to support
+                                                                              patients in improving their daily record writing.
+Keywords
+                                                                                  With that said, the literature suggests that embedding intelligent
+conversational agents, reflective writing, intelligent writing assis-         support may not always be beneficial for learners, as it may cause
+tants, natural language processing                                            cognitive overload under certain conditions [18] or decrease the
+                                                                              sense of ownership over writings [27]. They have also mentioned
+ACM Reference Format:
+Seyed Parsa Neshaei, Thiemo Wambsganss, Hind El Bouchrifi, and Tanja          challenges including limitations in addressing complex questions
+Käser. 2025. MindMate: Exploring the Effect of Conversational Agents on       [32] and an observed lack of humane connection [23], possibly
+Reflective Writing. In Extended Abstracts of the CHI Conference on Human      leading users to prefer interaction with real humans [52]. Thus,
+Factors in Computing Systems (CHI EA ’25), April 26–May 01, 2025, Yokohama,   there is no guarantee that embedding a CA at any given step of an
+Japan. ACM, New York, NY, USA, 9 pages. https://doi.org/10.1145/3706599.      ITS necessarily helps learners. Hence, deeper design studies that
+3720029                                                                       explore the effects of embedding CAs in each stage of reflective
+                                                                              writing assistants are still lacking. We aim to move in the direction
+                                                                              of tackling this research gap by answering the following research
+1    Introduction and Related Work                                            questions: RQ1) How does providing a CA interface for the task
+Reflective writing is a process in which individuals express their            of reflective writing help learners write higher-quality reflective
+thoughts, experiences, and insights on particular events [70]. It             texts? RQ2) What are the effects of embedding reflective writing
+helps humans analyze past experiences to gain a deeper under-                 support into CA user interfaces on learners’ experience2 with such
+standing of their skills and values, hence enhancing learning and             tools?
+personal growth [14]. Reflective writing is also known to improve                 To find the answer to our research questions, we designed Mind-
+students’ metacognition [47], which is of big interest to educators           Mate, an assistant for writing reflective texts. We used the Gibbs
+and has become an important part of the learning process [49],                reflective cycle framework [16], known for its usefulness and help-
+specifically in vocational schools [11, 12, 19, 40]. With that said,          fulness in a structured reflection approach [1, 3, 7, 36], in our tool
+writing reflective texts is not an easy endeavor, especially for novice       (the classes of the Gibbs cycle can be seen in Table 1). We designed
+learners. Research has shown that humans in general struggle with             MindMate around two main conversational components, corre-
+how to use reflective models to formulate their thoughts and emo-             sponding to two phases of writing assistants extracted from the
+tions constructively [1, 41, 51].                                             literature: 1) a CA for the guidance phase [43, 44, 76], initially guid-
+   Previous studies, especially in the areas of educational tech-             ing and educating users on the significance of reflective writing and
+nology and human-computer interaction (HCI), explored different               the Gibbs model, and 2) a CA for the writing phase [29, 35, 56], facili-
+writing assistants and intelligent tutoring systems (ITS) [6, 26].            tating interactive creation of reflective texts through back-and-forth
+These systems utilize automated, computational approaches to help             conversation according to the Gibbs reflective cycle.
+students in their writing task (e.g. reflective writing). Such sys-               Our single-intervention field experiment to find early insights
+tems are usually supported by machine learning (ML) models, e.g.,             into the effects of CA in reflective writing involved three study
+Magooda et al. [35] used RoBERTa and DistilBERT to model the                  groups. The first group used the full MindMate (version 𝑉1 ). The
+reflection quality of student texts, or Alrashidi et al. [5] provided         second group used MindMate (version 𝑉2 ) with a CA for the guid-
+a reflective writing rubric for computational assessment by ML                ance phase, but used traditional non-conversational text boxes for
+models.                                                                       the writing phase. Finally, the control group (𝐶𝐺) did not use the
+   With that said, another solution avenue for the design and imple-          CA or any intelligent support for any of the two phases, resembling
+mentation of natural language processing-based ITS for reflection             the standard way and interface of how the students in our study
+writing, which is the focus of this work, could be embedding a con-           usually wrote their reflective texts. We conducted our experiment
+versational agent (CA). CAs (a.k.a. chatbots) [37] are systems that           in a vocational school with 55 nursing and caring apprentices. We
+interact with users in a dialog-based way, thus offering adaptivity           asked the students to reflect on a real experience from their practi-
+and flexibility in an anthropomorphized style. CAs have been widely           cal work and provided them with different interaction paradigms
+used in education and HCI [21, 71], such as to support language-              based on the group they belonged to. After the reflection writing,
+learning [20], teach mathematics [69], and improve argumentation              we conducted a post-survey to capture user experience. We also
+skills [61, 65]. Specifically, when embedded in pedagogical scenar-           asked them open questions to find out what they did or did not
+ios, CAs can emulate human instructors by providing instructions              like in our tool. Then, we analyzed the reflective writing quality of
+or asking clarifying questions [66]. This approach fosters personal-          students according to the Gibbs framework.
+ized interactions with students, contributing to improved learning                Our results indicate that using 𝑉2 (utilizing a CA for guidance,
+experiences and higher interactional enjoyment [61], which is also            without the constraint of a back-and-forth conversational interface
+supported by theories such as the ICAP framework [13]. Also, re-              during the reflection writing phase) yielded a higher reflective text
+searchers have been building up on conversational user interaction            2We use the term experience interchangeably with perception in our paper. We specifi-
+to improve reflective writing [24, 25], e.g., for apprentices [73, 75].       cally measure experience in terms of a set of constructs selected from prior works, as
+Wolfbauer et al. [74] found first indications that repeated use of            can be seen in Figure 2.
+===== PAGE 3 =====
+MindMate: Exploring the Effect of Conversational Agents on Reflective Writing                                 CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan
+
+
+                              Table 1: The description of the six components of the Gibbs reflection cycle [16].
+
+
+                           Component          Details
+                           Description        This section includes a presentation of the event the learner is reflecting on.
+                                              This section includes any feelings the learners had before, at the time of, and
+                           Feelings
+                                              after the event, as well as their thoughts when they were in the situation.
+                                              This section includes an honest opinion on the positive or negative points of
+                           Evaluation
+                                              the response the learner provided at the time of the event.
+                                              This section includes possible reasons for the points mentioned in the
+                           Analysis           Evaluation section. Learners may refer to references supporting the
+                                              provided causes and include them in their writing in this section.
+                                              This section aims to summarize what happened and what the learner
+                           Conclusions
+                                              had gained from the event.
+                                              This section includes opinions on what the learner would do differently in the
+                           Action Plan
+                                              next time they are faced with a similar situation.
+
+
+quality than the control group, according to the Gibbs framework.                ideas on what can make them uncomfortable with communicating
+Participants using 𝑉2 also reported a significantly higher intention             experiences with an AI agent, how a chatbot might be able to help
+to use and interactional enjoyment compared to those using 𝑉1 .                  individuals undertake better reflections compared to human conver-
+We also clustered participants’ responses to open-ended questions,               sations, what characteristics they expect from the tool to provide
+highlighting positive feedback for MindMate and their suggestions                them with a better experience, and how a tool giving tutoring on
+for improvement. Our early findings and insights shed light on the               their reflection skills should look like.
+possible design directions and important areas of focus in future                   This small-scale user interview process revealed that the users
+CAs for reflective writing support, and pave the way for studies                 wished for an easy-to-use and intuitive interface for reflective writ-
+exploring the benefits and risks of embedding automated feedback                 ing. Moreover, they expected the tool to provide the necessary
+tools in the form of CAs in various phases of educational writing                guidance and tutoring about reflection theory and how to effec-
+assistants.                                                                      tively write self-reflections with clear and diverse content. Also,
+                                                                                 they wished the tool would provide learners with an interactive
+                                                                                 experience, where they are guided through their reflection process.
+2    MindMate: Design and Implementation of a                                    Finally, they mentioned the necessity of providing trust-enhancing
+     CA for Reflective Writing                                                   components to ensure data privacy.
+We designed MindMate around two CA interfaces, inspired by pre-                     Interaction Design. Based on the design interview insights, we
+vious works [61, 65, 75]: 1) a CA in the guidance phase, which                   developed MindMate as an online web application using HTML,
+generally guides learners on the importance of reflective writing,               CSS, and JavaScript for the front-end and the Python Flask frame-
+reflection theory, reflection framework, and how to undertake re-                work for the back-end. When using MindMate, users first see a page
+flection better and more efficiently (part A in Figure 1), and 2) a              including data privacy information, and afterward, use the guidance
+CA in the writing phase, which iteratively helps the learner to                  phase CA (part A, Figure 1) that provides general guidance on the
+form a reflective text based on the reflection framework through                 importance of reflective writing and the Gibbs framework.
+back-and-forth conversation with the learner (part B in Figure 1).                  We used an open-source Python library called Chatomatic3 for
+   User Interviews. To inform our design for MindMate, we con-                   developing the core of our CA. Two researchers, who were experts
+ducted user interviews of approximately 15 minutes with ten stu-                 in the Gibbs reflection cycle framework, prepared a list of intents
+dents (3 identified as female and 7 as male, all from 19 to 24 years             (out of which 16 different intents were directly related to instructing
+old). All interviewees were selected from two Western European                   the learners on reflective writing) to be used as the data source
+universities and were master’s or bachelor’s students recruited                  of the Chatomatic library to be able to provide accurate replies in
+through our contacts on campus. All of them had conducted reflec-                our CA. Using an intent-based approach, similar to how previous
+tion before.                                                                     HCI research on CAs have incorporated it [4, 58, 61], enabled the
+   To design our interview guidelines, we chose an approach sim-                 users of MindMate to be able to actively interact with our CA by
+ilar to what Wambsganss et al. [64] conducted, and adapted it to                 asking questions and receiving relevant answers by matching the
+our reflective writing problem space. We specifically asked ques-                most relevant intent in our back-end. The contents of the intents
+tions on their prior experience with reflection, their motivations,              we used were inspired and guided by the reflection prompts used in
+what they consider as a good reflection, if they think reflection can            the literature [50] and finalized by two researchers collaboratively.
+improve learning, and what skill or assistance type can help them
+in assessing learning quality. Then, we asked them to provide their              3 https://github.com/spneshaei/Chatomatic
+===== PAGE 4 =====
+CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan                                                                                                Seyed Parsa Neshaei et al.
+
+
+This approach is different from directly using a large language                           Reflective Writing Task. After answering the pre-survey, the
+model (LLM) to generate the responses, as it retrieves the responses                   participants were instructed to write a reflective writing essay about
+from a database, rather than generating tokens of the responses on                     a past experience. They composed a reflective essay using either
+the fly. We did not use generative LLMs as domain-independent                          version 𝑉1 or 𝑉2 of our tool, or the static tool (for those in 𝐶𝐺),
+models, to have more control over what the system presents to the                      focusing on a particular experience they encountered while caring
+user so that no user of a minority or specific condition would be                      for patients at their nursing center during their work.
+harmed, as well as to reduce the possibility of biases [34, 63, 68, 77]                   Post-survey. The experiment ended with a post-survey measur-
+or hallucinations [24, 42, 45, 78]4 .                                                  ing the users’ perception of our tool and whether they would prefer
+   Afterward, for 𝑉1 , users would enter another CA which asks                         to continue using it in their educational environment. Following
+questions on different sections in the Gibbs framework to form the                     the previously-used perception measurements capturing the expe-
+reflection step-by-step iteratively (part B, Figure 1), but in 𝑉2 , they               riences of learners in the literature, we used four constructs for
+would enter a static page when they can write their reflective text                    this paper, which are also used in previous works on user-centric
+inside traditional text boxes. Finally, at the end of the intervention                 systems6 [54, 59, 62] and conversational agents [61, 67]: 1) intention
+for each version of MindMate, the users got access to a writing                        to use (e.g., “Assuming the reflection tool was available for a next
+feedback dashboard delivering domain-independent objectivity and                       course, I would use it again”), 2) perceived usefulness (e.g., “I find
+sentiment metrics. The dashboard was inspired by similar writing                       using the reflection tool useful for writing reflective texts”), 3) per-
+assistant works [30, 39, 48, 57, 60, 62] and was developed using                       ceived ease of use (e.g., “I find the reflection tool to be easy to interact
+the third-party code scripts available in the Spacy and NLTK code                      with”), and 4) interactional enjoyment (e.g., “The reflection tool is
+libraries5 .                                                                           fun and enjoyable to interact with”). Finally, the post-survey also
+                                                                                       contained three open questions, capturing 1) what the participants
+3     Experimental In-Class Evaluation                                                 specifically liked about MindMate, 2) how MindMate affected their
+To find early insights into how a CA interface helps learners in the                   reflection process, and 3) what they thought could be improved.
+quality of their reflective writings (RQ1) and how it affects user
+experience and perception (RQ2), we conducted an experimental                          3.3      Reflective Writing Quality Measures
+classroom field study. A summary of the experimental setup can be                      We measured the quality of the reflective texts we collected from
+seen in Figure 2.                                                                      the learners as an indirect proxy for learning outcomes7 , in line
+                                                                                       with studies that show the correlations between reflective writing
+3.1     Participants                                                                   and learning gains [10, 15, 22, 38]. We specifically focused on the
+We conducted an in-person field experiment of 60 to 90 minutes                         adherence of the writings to the employed reflection framework
+(in a similar fashion to Winkler et al. [72]) on 60 students, doing                    (Gibbs reflective cycle), guided by similar approaches in previous
+their apprenticeship in the domain of nursing and caring, across                       works [31, 33, 50, 55]. Two learning sciences researchers annotated
+three classes in a Western European vocational school. The students                    a random sample of 15% of all the reflective writings in two rounds.
+were randomly allocated into the three classes at the beginning of                     The annotators identified whether each sentence belongs to which
+the semester. Five students did not complete the study, leading to                     of the six classes of Gibbs cycle (see Section 1), by color coding the
+a final count of 55 students. We asked the students to reflect on                      sentences. After finishing the first 15%, we compared their annota-
+a previous experience and provided them with different kinds of                        tions and found a 92% agreement. After resolving the disagreements
+interaction paradigms for reflection writing, based on their assigned                  collaboratively in a workshop, each independently annotated half of
+experiment group (𝑉1 , 𝑉2 , or 𝐶𝐺). Table 3 in the Appendix presents                   the remaining texts. The two independent measurements assigned
+the counts and demographics of the groups.                                             to each text were the following: A) Reflection structure (out of
+                                                                                       6) as an indicator of the reflection structure and how much the
+3.2     Study Design                                                                   reflective text adheres to the Gibbs framework, granting one point
+Pre-survey. In the pre-survey, we controlled the effectiveness of the                  for each of the six sections of the Gibbs reflective cycle, if they were
+randomization using two different constructs: information technol-                     present, and B) Reflection quality (out of 5) as an indicator of the
+ogy usage model (e.g., “If I heard about a new information technology,                 quality of the reflective texts with regards to the Gibbs reflective
+I would look for ways to experiment with it”) [2], and feedback-seeking                cycle framework, assigned to the texts directly after annotating
+(e.g., “It is important for me to receive feedback on my progress and                  each of them. The meanings of the quality score points, collabora-
+learning potential”) [8]. These two pre-survey constructs have also                    tively decided by the two annotator researchers in a workshop, are
+been used in previous works on user-centric systems [54, 59, 62]                       described in Table 2 in the Appendix.
+and conversational agents [61] to ensure valid randomization for
+their studies. Additionally, we asked questions on their perception                    4       Results
+towards challenging tasks (e.g., “I like challenging and difficult tasks               We first compared the pre-survey measures, to ensure valid random-
+where I can learn new skills”).                                                        ization, and did not find any difference among groups. For all items
+4We call for future work to integrate LLMs, e.g., the GPT family of models, into the   in this section, we first checked normality (Shapiro-Wilk test) and
+conversational agent to see if the more natural and human-like responses of such
+models have any effects on the outcomes of our study.                                  6We leave exploring other constructs for future work.
+5 The users did not use the CA again, after receiving feedback in the dashboard. We    7We leave investigating the learning outcomes directly (e.g., using a test) for future
+leave exploring the possible effects of the feedback module for future work.           work.
+===== PAGE 5 =====
+MindMate: Exploring the Effect of Conversational Agents on Reflective Writing                           CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan
+
+
+
+
+Figure 2: A summary of the experimental setup we conducted for MindMate. Participants answered the pre-survey questions,
+then interacted with a version of our tool based on their group, and then answered the post-survey constructs. Results indicate
+significant changes in the reflection quality between 𝐶𝐺 and 𝑉2 , as well as in two of the post-survey constructs between 𝑉1 and
+𝑉2 .
+
+
+homogeneity of variance (Levene’s test). If both assumptions were               full results of pairwise comparisons can be seen in Table 4 in the
+met, we conducted ANOVA with post-hoc Tukey’s test. Otherwise,                  Appendix.
+we used the Kruskal-Wallis test, followed by Dunn’s post-hoc test
+where applicable.
+                                                                                4.2    RQ2: User Perception and Experience
+                                                                                We found higher mean values for 𝑉2 across all four post-survey
+                                                                                metrics. Our analysis revealed 𝑝 < .05 for the intention to use and
+4.1     RQ1: Reflection Text Structure and Quality                              interactional enjoyment metrics, and post-hoc tests showed 𝑝 < .05
+We found that in both metrics (reflection structure and reflection              when comparing 𝑉1 and 𝑉2 . The full results of pairwise comparisons
+quality), the mean score for those using 𝑉2 is higher than both                 can be seen in Table 5 in the Appendix.
+the other groups. We found a significant difference in terms of
+reflection quality (𝑝 < .05) between the three groups, and a trend
+to significance (𝑝 = .08 < .10) for reflection structure. The post-hoc          4.3    Qualitative Analysis of Open Questions
+pairwise Dunn tests revealed that the reflective writings from 𝑉2               We also conducted a deductive thematic qualitative analysis of
+exhibited a significantly higher quality than 𝐶𝐺 (𝑝 < .05). The                 the answers the participants provided to our open questions after
+===== PAGE 6 =====
+CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan                                                                                     Seyed Parsa Neshaei et al.
+
+
+using MindMate in the treatment groups, and extracted three main          have undermined the users’ sense of autonomy and competence
+clusters from their responses:                                            when conducting the focused activity of reflective writing, which
+   Ease of use and interactional enjoyment. 18.92% of the par-            are key components of motivation based on the self-determination
+ticipants specifically mentioned the ease of use and the quick re-        theory [53] and could have possibly affected the behavioral mea-
+sponses as positive aspects of working with MindMate. However,            sures captured in the post-survey constructs. Previous works have
+some participants (8.11%) thought MindMate was confusing and              acknowledged that interactions with intelligent agents may reduce
+did not fully understand its functionalities. Interestingly, we found     the sense of ownership over texts [27] and increase cognitive over-
+five participants in 𝑉2 indicating they enjoyed the interaction, liked    load [18], potentially explaining the open responses as well as the
+the tool, or in the case of one participant, wouldn’t change a thing      reduced intention to use and interactional enjoyment among those
+about MindMate, versus only two participants in 𝑉1 , in line with         using 𝑉1 .
+the higher interactional enjoyment in 𝑉2 .                                   Limitations. Nevertheless, our study comes with a set of limi-
+   Guiding through reflective writing. 32.43% of the participants         tations. Our field experiment was conducted in a single German-
+mentioned they considered their reflective writing process with the       language school with a gender-imbalanced sample; we call for fu-
+help of MindMate as positive, indicated that MindMate made them           ture work to also replicate our experiment in more linguistically and
+think about the situation and make the reflections more precise,          regionally diverse environments. We also call for future researchers
+and also, believed that they were not worried about what to write         to explore feedback support based on automated reflection analysis
+next.                                                                     methods (e.g., [17, 46]) or to integrate generative AI models (e.g.,
+   Less personal interaction compared to humans. While par-               GPT) to provide more human-like interaction in the CA, possibly
+ticipants generally enjoyed their interaction with MindMate (based        changing users’ perception towards the conversational interface.
+on the interactional enjoyment metric), some of them (10.81%) men-        Finally, in future work, we aim to conduct a longitudinal study
+tioned working with such a CA was superficial and that they would         spanning an entire semester, incorporating more frequent use of
+have preferred a personal interaction. Interestingly, all of the par-     MindMate to gather comprehensive insights on user behavior and
+ticipants mentioning this issue belonged to 𝑉1 , suggesting that this     learning effects.
+effect was mostly observed after introducing the CA in the writing
+phase.                                                                    6    Conclusion
+                                                                          While reflective writing is a beneficial metacognitive activity, many
+5    Discussion                                                           learners struggle to reflect effectively. CAs have shown promise
+                                                                          in enhancing learning across domains, but risk cognitive overload
+Drawing from the success of CAs in pedagogical settings [9, 28,
+                                                                          and reduced sense of ownership. In a classroom study of Mind-
+58, 61] and reflective writing [24, 25, 73], one can expect the use
+                                                                          Mate, our reflective writing assistant, students who used a CA for
+of CAs in our reflection scenario to enhance learner engagement
+                                                                          guidance but not writing showed higher reflective writing quality,
+and help them write higher-quality reflective texts. However, prior
+                                                                          intention to use, and interactional enjoyment. Our findings highlight
+works have also highlighted the disadvantages of using CAs in
+                                                                          the impacts of CAs on reflective writing practices, emphasizing
+certain pedagogical scenarios (e.g. having less humane connection
+                                                                          careful consideration for embedding them in the writing phase.
+or higher cognitive overload) [18, 52], rendering them less effective.
+                                                                          Our research lays the foundation for future studies into the advan-
+Our early insights suggest that using a CA might be most effective
+                                                                          tages and challenges of integrating CAs into different stages of
+if merely incorporated in the guidance phase when learners are
+                                                                          educational writing support systems.
+tutored on reflection theory and the Gibbs cycle. We found that
+entering text in traditional non-conversational text boxes in the
+writing phase resulted in a high reflective writing quality, intention    Acknowledgments
+to use, and interactional enjoyment. We specifically examined learn-      This project was substantially financed by the Swiss State Secre-
+ers’ open-ended responses to justify our quantitative findings. We        tariat for Education, Research, and Innovation (SERI).
+found that only learners who were exposed to a CA also in the
+writing phase provided comments on less humane interaction and            References
+how they found using such a system strange. Also, five participants        [1] Ikin Syamsudin Adeani, R Bunga Febriani, and Syafryadin Syafryadin. 2020.
+among those using the CA only in the guidance phase mentioned                  Using GIBBS’reflective cycle in making reflections of literary analysis. Indonesian
+they enjoyed interacting with the tool, versus only two among those            EFL Journal 6, 2 (2020), 139–148.
+                                                                           [2] Ritu Agarwal and Elena Karahanna. 2000. Time flies when you’re having fun:
+using the CA in both phases. Thus, our early results suggest that              Cognitive absorption and beliefs about information technology usage. MIS
+embedding a CA in the guidance phase can potentially be helpful                quarterly (2000), 665–694. Publisher: JSTOR.
+for learners; however, utilizing them for back-and-forth conversa-         [3] Abdelhamid M Ahmed. 2019. Students’ reflective journaling: An impactful
+                                                                               strategy that informs instructional practices in an EFL writing university context
+tion for forming a text may be less effective than traditional text            in Qatar. Reflective Practice 20, 4 (2019), 483–500. Publisher: Taylor & Francis.
+boxes. Additionally, we believe the nature of interaction with a CA        [4] Haritha Akkineni, PVS Lakshmi, and Lasya Sarada. 2022. Design and development
+                                                                               of retrieval-based chatbot using sentence similarity. In IoT and analytics for sensor
+plays a role in our results. The CA sequentially poses the ques-               networks: Proceedings of ICWSNUCA 2021. Springer, 477–487.
+tions, restricting the ability of the users to revisit and adjust their    [5] Huda Alrashidi, Nouf Almujally, Methaq Kadhum, Thomas Daniel Ullmann, and
+writings as they move forward. While acceptable for the guidance               Mike Joy. 2022. Evaluating an automated analysis using machine learning and
+                                                                               natural language processing approaches to classify computer science students’
+phase (as there is no writing task there), this limits users’ control          reflective writing. In Pervasive computing and social networking: Proceedings of
+over their final text in the writing phase. As a result, the CA might          ICPCSN 2022. Springer, 463–477.
+===== PAGE 7 =====
+MindMate: Exploring the Effect of Conversational Agents on Reflective Writing                                               CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan
+
+
+ [6] John R Anderson, C Franklin Boyle, and Brian J Reiser. 1985. Intelligent tutoring      [29] Chenchen Liu, Jierui Hou, Yun-Fang Tu, Youmei Wang, and Gwo-Jen Hwang.
+     systems. Science (New York, N.Y.) 228, 4698 (1985), 456–462. Publisher: American            2021. Incorporating a reflective thinking promoting mechanism into artificial
+     Association for the Advancement of Science.                                                 intelligence-supported English writing environments. Interactive Learning Envi-
+ [7] Siti Noor Aneeis Hashim, Aizan Yaacob, Ina Suryani, Ratnawati Mohd Asraf,                   ronments (2021), 1–19. Publisher: Taylor & Francis.
+     Zolkefli Bahador, and Nadya Supian. 2023. Exploring the use of gibbs’ reflective       [30] Chengzhong Liu, Shixu Zhou, Dingdong Liu, Junze Li, Zeyu Huang, and Xiaojuan
+     model in enhancing in-service ESL teachers’ reflective writing. Arab World                  Ma. 2023. CoArgue: Fostering lurkers’ contribution to collective arguments in
+     English Journal (AWEJ) Volume 14 (2023).                                                    community-based QA platforms. In Proceedings of the 2023 CHI conference on
+ [8] Susan J Ashford. 1986. Feedback-seeking in individual adaptation: A resource                human factors in computing systems. 1–17.
+     perspective. Academy of Management journal 29, 3 (1986), 465–487. Publisher:           [31] Ming Liu, Simon Buckingham Shum, Efi Mantzourani, and Cherie Lucas. 2019.
+     Academy of Management Briarcliff Manor, NY 10510.                                           Evaluating machine learning approaches to classify pharmacy students’ reflective
+ [9] Daniel Bailey. 2019. Chatbots as conversational agents in the context of language           statements. In Artificial Intelligence in Education: 20th international conference,
+     learning. Proceedings of the fourth industrial revolution and education (2019),             AIED 2019, Chicago, IL, USA, June 25-29, 2019, Proceedings, Part I 20. Springer,
+     32–41.                                                                                      220–230.
+[10] Kirsten Berthold, Matthias Nückles, and Alexander Renkl. 2007. Do learning             [32] Terrance Lopez and Meer Qamber. 2022. The benefits and drawbacks of imple-
+     protocols support learning strategies and outcomes? The role of cognitive and               menting chatbots in higher education: A case study for international students at
+     metacognitive prompts. Learning and Instruction 17, 5 (2007), 564–577. Publisher:           Jönköping University.
+     Elsevier.                                                                              [33] Cherie Lucas, Sinthia Bosnic-Anticevich, Carl R Schneider, Kathryn Bartimote-
+[11] Alberto Cattaneo and Elena Boldrini. 2016. Individual and collaborative writing-            Aufflick, Mark McEntee, and Lorraine Smith. 2017. Inter-rater reliability of a
+     to-learn activities in vocational education: An overview of different instructional         reflective rubric to assess pharmacy students’ reflective thinking. Currents in
+     strategies. Writing for professional development (2016), 188–208. Publisher: Brill.         Pharmacy Teaching and Learning 9, 6 (2017), 989–995. Publisher: Elsevier.
+[12] Alberto AP Cattaneo and Elisa Motta. 2021. “I reflect, therefore I am. . . a good      [34] Li Lucy and David Bamman. 2021. Gender and representation bias in GPT-3
+     professional”. On the relationship between reflection-on-action, reflection-in-             generated stories. In Proceedings of the third workshop on narrative understanding.
+     action and professional performance in vocational education. Vocations and                  48–55.
+     Learning 14, 2 (2021), 185–204. Publisher: Springer.                                   [35] Ahmed Magooda, Diane Litman, Ahmed Ashraf, and Muhsin Menekse. 2022.
+[13] Michelene TH Chi and Ruth Wylie. 2014. The ICAP framework: Linking cognitive                Improving the quality of students’ written reflections using natural language
+     engagement to active learning outcomes. Educational psychologist 49, 4 (2014),              processing: model design and classroom evaluation. In International conference
+     219–243. Publisher: Taylor & Francis.                                                       on artificial intelligence in education. Springer, 519–525.
+[14] Jordi Colomer, Teresa Serra, Dolors Cañabate, and Remigijus Bubnys. 2020. Re-          [36] Pihla Markkanen, Maritta Välimäki, Minna Anttila, and Marko Kuuskorpi. 2020.
+     flective learning in higher education: Active methodologies for transformative              A reflective cycle: Understanding challenging situations in a school setting. Edu-
+     practices. Sustainability (2020). Issue: 9 Pages: 3827 Volume: 12.                          cational Research 62, 1 (2020), 46–62. Publisher: Taylor & Francis.
+[15] Kristie R Dukewich and Deborah P Vossen. 2015. Toward accuracy, depth and              [37] Dominic W Massaro, Michael M Cohen, Sharon Daniel, and Ronald A Cole. 1999.
+     insight: how reflective writing assignments can be used to address multiple                 Developing and evaluating conversational agents. In Human performance and
+     learning objectives in small and large courses. Collected Essays on Learning and            ergonomics. Elsevier, 173–194.
+     Teaching 8 (2015), 97–110.                                                             [38] Pamela A McKinney and Barbara A Sen. 2012. Reflection for learning: under-
+[16] Graham Gibbs. 1988. Learning by doing: A guide to teaching and learning                     standing the value of reflective writing for information literacy development.
+     methods. Further Education Unit (1988). Publisher: Oxford Polytechnic.                      Journal of Information Literacy 6, 2 (2012), 110–129. Publisher: Chartered Institute
+[17] Andrew Gibson, Lance De Vine, Miguel Canizares, and Jill Willis. 2023. Reflexive            of Library and Information Professionals.
+     expressions: Towards the analysis of reflexive capability from reflective text. In     [39] Paola Mejia-Domenzain, Jibril Frej, Seyed Parsa Neshaei, Luca Mouchel, Tanya
+     International conference on artificial intelligence in education. Springer, 353–364.        Nazaretsky, Thiemo Wambsganss, Antoine Bosselut, and Tanja Käser. 2024. En-
+[18] Songhee Han and Min Kyung Lee. 2022. FAQ chatbot and inclusive learning                     hancing procedural writing through personalized example retrieval: a case study
+     in massive open online courses. Computers & Education 179 (2022), 104395.                   on cooking recipes. International Journal of Artificial Intelligence in Education
+     Publisher: Elsevier.                                                                        (2024), 1–37. Publisher: Springer.
+[19] Mandy Hommel, Bärbel Fürstenau, and Regina H Mulder. 2023. Reflection at               [40] Paola Mejia-Domenzain, Mirko Marras, Christian Giang, Alberto Cattaneo, and
+     work–A conceptual model and the meaning of its components in the domain of                  Tanja Käser. 2022. Evolutionary clustering of apprentices’ self-regulated learning
+     VET teachers. Frontiers in Psychology 13 (2023), 923888. Publisher: Frontiers.              behavior in learning journals. IEEE Transactions on Learning Technologies 15, 5
+[20] Weijiao Huang, Khe Foon Hew, and Luke K Fryer. 2022. Chatbots for language                  (2022), 579–593. Publisher: IEEE.
+     learning—Are they really useful? A systematic review of chatbot-supported              [41] Rebekkah Middleton. 2017. Critical reflection: the struggle of a practice developer.
+     language learning. Journal of Computer Assisted Learning 38, 1 (2022), 237–257.             International Practice Development Journal (2017).
+     Publisher: Wiley Online Library.                                                       [42] Sewon Min, Kalpesh Krishna, Xinxi Lyu, Mike Lewis, Wen-tau Yih, Pang Wei
+[21] Gwo-Jen Hwang and Ching-Yi Chang. 2021. A review of opportunities and                       Koh, Mohit Iyyer, Luke Zettlemoyer, and Hannaneh Hajishirzi. 2023. FActScore:
+     challenges of chatbots in education. Interactive Learning Environments (2021),              Fine-grained atomic evaluation of factual precision in long form text generation.
+     1–14. Publisher: Taylor & Francis.                                                          arXiv preprint arXiv:2305.14251 (2023).
+[22] Sandra Hübner, Matthias Nückles, and Alexander Renkl. 2010. Writing learning           [43] Anita D Misra-Hebert, J Harry Isaacson, Martin Kohn, Alan L Hull, Moham-
+     journals: Instructional support to overcome learning-strategy deficits. Learning            madreza Hojat, Klara K Papp, and Leonard Calabrese. 2012. Improving empathy
+     and Instruction 20, 1 (2010), 18–29. Publisher: Elsevier.                                   of physicians through guided reflective writing. Department of Psychiatry and Hu-
+[23] Augustine Osamor Ifelebuegu, Peace Kulume, and Perpetua Cherukut. 2023.                     man Behavior Faculty Papers. Paper 51 (2012). https://jdc.jefferson.edu/phbfp/51
+     Chatbots and AI in Education (AIEd) tools: The good, the bad, and the ugly.            [44] Jase Moussa-Inaty. 2015. Reflective writing through the use of guiding questions.
+     Journal of Applied Learning and Teaching 6, 2 (2023).                                       International Journal of Teaching and Learning in Higher Education 27, 1 (2015),
+[24] Taewan Kim, Seolyeong Bae, Hyun Ah Kim, Su-woo Lee, Hwajung Hong, Chanmo                    104–113. Publisher: ERIC.
+     Yang, and Young-Ho Kim. 2024. MindfulDiary: Harnessing large language model            [45] Dor Muhlgay, Ori Ram, Inbal Magar, Yoav Levine, Nir Ratner, Yonatan Belinkov,
+     to support psychiatric patients’ journaling. In Proceedings of the CHI conference           Omri Abend, Kevin Leyton-Brown, Amnon Shashua, and Yoav Shoham. 2024.
+     on human factors in computing systems. 1–20.                                                Generating benchmarks for factuality evaluation of language models. In Pro-
+[25] Rafal Kocielnik, Lillian Xiao, Daniel Avrahami, and Gary Hsieh. 2018. Reflection            ceedings of the 18th conference of the european chapter of the association for
+     companion: a conversational system for engaging users in reflection on physical             computational linguistics (volume 1: Long papers), Yvette Graham and Matthew
+     activity. Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous            Purver (Eds.). Association for Computational Linguistics, St. Julian’s, Malta, 49–66.
+     Technologies 2, 2 (2018), 1–26. Publisher: ACM New York, NY, USA.                           https://aclanthology.org/2024.eacl-long.4/
+[26] Mina Lee, Katy Ilonka Gero, John Joon Young Chung, Simon Buckingham Shum,              [46] Jan Nehyba and Michal Štefánik. 2023. Applications of deep language models for
+     Vipul Raheja, Hua Shen, Subhashini Venugopalan, Thiemo Wambsganss, David                    reflective writings. Education and Information Technologies 28, 3 (2023), 2961–2999.
+     Zhou, Emad A Alghamdi, and others. 2024. A design space for intelligent and                 Publisher: Springer.
+     interactive writing assistants. In Proceedings of the CHI conference on human          [47] Valerie Dean O’Loughlin and Lauren Miller Griffith. 2020. Developing stu-
+     factors in computing systems. 1–35.                                                         dent metacognition through reflective writing in an upper level undergraduate
+[27] Mina Lee, Percy Liang, and Qian Yang. 2022. CoAuthor: Designing a human-                    anatomy course. Anatomical Sciences Education 13, 6 (2020), 680–693. Publisher:
+     AI collaborative writing dataset for exploring language model capabilities. In              Wiley Online Library.
+     Proceedings of the 2022 CHI conference on human factors in computing systems.          [48] Zhenhui Peng, Qingyu Guo, Ka Wing Tsang, and Xiaojuan Ma. 2020. Exploring
+     1–19.                                                                                       the effects of technological writing assistance for support providers in online
+[28] Haiying Li and Arthur C Graesser. 2021. The impact of conversational agents’                mental health community. In Proceedings of the 2020 CHI conference on human
+     language on summary writing. Journal of Research on Technology in Education                 factors in computing systems. 1–15.
+     53, 1 (2021), 44–66. Publisher: Taylor & Francis.
+===== PAGE 8 =====
+CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan                                                                                                       Seyed Parsa Neshaei et al.
+
+
+[49] John Perry, David Lundie, and Gill Golder. 2019. Metacognition in schools: what         [70] Kate Williams, Mary Woolliams, and Jane Spiro. 2020. Reflective writing. Blooms-
+     does the literature suggest about the effectiveness of teaching metacognition in             bury Publishing.
+     schools? Educational Review 71, 4 (2019), 483–500. Publisher: Taylor & Francis.         [71] Rainer Winkler and Matthias Söllner. 2018. Unleashing the potential of chatbots
+[50] Martin Pieper, Julian Roelle, Rudolf vom Hofe, Alexander Salle, and Kirsten                  in education: A state-of-the-art analysis. In Academy of management proceedings,
+     Berthold. 2021. Feedback in reflective journals fosters reflection skills of student         Vol. 2018. Academy of Management Briarcliff Manor, NY 10510, 15903. Issue: 1.
+     teachers. Psychology Learning & Teaching 20, 1 (2021), 107–127. Publisher: SAGE         [72] Rainer Winkler, Matthias Söllner, and Jan Marco Leimeister. 2021. Enhancing
+     Publications Sage UK: London, England.                                                       problem-solving skills with smart personal assistant technology. Computers &
+[51] Julia Prior, Samuel Ferguson, and John Leaney. 2016. Reflection is hard: teach-              Education 165 (2021), 104148. Publisher: Elsevier.
+     ing and learning reflective practice in a software studio. In Proceedings of the        [73] Irmtraud Wolfbauer, Mia Magdalena Bangerl, Katharina Maitz, and Viktoria
+     Australasian Computer Science Week Multiconference. 1–8.                                     Pammer-Schindler. 2023. Rebo at work: Reflecting on working, learning, and
+[52] Rajat Roy and Vik Naidoo. 2021. Enhancing chatbot effectiveness: The role of                 learning goals with the reflection guidance chatbot for apprentices. In Extended
+     anthropomorphic conversational styles and time orientation. Journal of Business              abstracts of the 2023 CHI conference on human factors in computing systems. 1–7.
+     Research 126 (2021), 23–34. Publisher: Elsevier.                                        [74] Irmtraud Wolfbauer, Viktoria Pammer-Schindler, Katharina Maitz, and Carolyn P
+[53] Richard M Ryan and Edward L Deci. 2000. Self-determination theory and the                    Rosé. 2022. A script for conversational reflection guidance: A field study on
+     facilitation of intrinsic motivation, social development, and well-being. American           developing reflection competence with apprentices. IEEE Transactions on Learning
+     psychologist 55, 1 (2000), 68. Publisher: American Psychological Association.                Technologies 15, 5 (2022), 554–566. Publisher: IEEE.
+[54] Xiaotian Su, Thiemo Wambsganss, Roman Rietsche, Seyed Parsa Neshaei, and                [75] Irmtraud Wolfbauer, Viktoria Pammer-Schindler, and C Rosé. 2020. Rebo junior:
+     Tanja Käser. 2023. Reviewriter: AI-Generated instructions for peer review writ-              analysis of dialogue structure quality for a reflection guidance chatbot. In EC-TEL
+     ing. In Proceedings of the 18th workshop on innovative use of NLP for building               impact paper proceedings 2020: 15th European conference on technology enhanced
+     educational applications (BEA 2023). 57–71.                                                  learning.
+[55] Cherie Tsingos, Sinthia Bosnic-Anticevich, John M Lonie, and Lorraine Smith.            [76] Yeou Min Wong, Rosnidar Mansor, and Syakirah Samsudin. 2016. The use of
+     2015. A model for assessing reflective practices in pharmacy education. American             critical reflection manual in writing reflective journal: A case study of Malaysian
+     journal of pharmaceutical education 79, 8 (2015). Publisher: American Journal of             student teachers’ perceptions. Geografia 12, 1 (2016). Publisher: Universiti
+     Pharmaceutical Education.                                                                    Kebangsaan Malaysia.
+[56] Thomas Daniel Ullmann. 2019. Automated analysis of reflection in writing: Vali-         [77] Travis Zack, Eric Lehman, Mirac Suzgun, Jorge A Rodriguez, Leo Anthony Celi,
+     dating machine learning approaches. International Journal of Artificial Intelligence         Judy Gichoya, Dan Jurafsky, Peter Szolovits, David W Bates, Raja-Elie E Ab-
+     in Education 29, 2 (2019), 217–257. Publisher: Springer.                                     dulnour, and others. 2023. Coding inequity: Assessing GPT-4’s potential for
+[57] Thiemo Wambsganss, Andrew Caines, and Paula Buttery. 2022. ALEN app:                         perpetuating racial and gender biases in healthcare. medRxiv : the preprint server
+     argumentative writing support to foster English language learning. In Proceedings            for health sciences (2023), 2023–07. Publisher: Cold Spring Harbor Laboratory
+     of the 17th workshop on innovative use of NLP for building educational applications          Press.
+     (BEA 2022). 134–140.                                                                    [78] Yue Zhang, Yafu Li, Leyang Cui, Deng Cai, Lemao Liu, Tingchen Fu, Xinting
+[58] Thiemo Wambsganss, Sebastian Guggisberg, and Matthias Söllner. 2021. Argue-                  Huang, Enbo Zhao, Yu Zhang, Yulong Chen, and others. 2023. Siren’s song in
+     bot: A conversational agent for adaptive argumentation feedback. In Innovation               the AI ocean: A survey on hallucination in large language models. arXiv preprint
+     through information systems: Volume II: A collection of latest research on technology        arXiv:2309.01219 (2023).
+     issues. Springer, 267–282.
+[59] Thiemo Wambsganss, Andreas Janson, Tanja Käser, and Jan Marco Leimeister.
+     2022. Improving students argumentation learning with adaptive self-evaluation           Appendix
+     nudging. Proceedings of the ACM on Human-Computer Interaction 6, CSCW2
+     (2022), 1–31. Publisher: ACM New York, NY, USA.
+[60] Thiemo Wambsganss, Andreas Janson, and Jan Marco Leimeister. 2022. En-
+     hancing argumentative writing with automated feedback and social comparison
+     nudging. Computers & Education 191 (2022), 104644. Publisher: Elsevier.
+[61] Thiemo Wambsganss, Tobias Kueng, Matthias Soellner, and Jan Marco Leimeister.
+     2021. ArgueTutor: An adaptive dialog-based learning system for argumentation
+     skills. In Proceedings of the 2021 CHI conference on human factors in computing
+     systems. 1–13.
+[62] Thiemo Wambsganss, Christina Niklaus, Matthias Cetto, Matthias Söllner,
+     Siegfried Handschuh, and Jan Marco Leimeister. 2020. AL: An adaptive learning
+     support system for argumentation skills. In Proceedings of the 2020 CHI conference
+     on human factors in computing systems. 1–14.
+[63] Thiemo Wambsganss, Xiaotian Su, Vinitra Swamy, Seyed Parsa Neshaei, Roman
+     Rietsche, and Tanja Käser. 2023. Unraveling downstream gender bias from large
+     language models: A study on AI educational writing assistance. arXiv preprint
+     arXiv:2311.03311 (2023).
+[64] Thiemo Wambsganss, Matthias Söllner, Kenneth R Koedinger, and Jan Marco
+     Leimeister. 2022. Adaptive empathy learning support in peer review scenarios.
+     In Proceedings of the 2022 CHI conference on human factors in computing systems.
+     1–17.
+[65] Thiemo Wambsganss, Matthias Söllner, and Jan Marco Leimeister. 2020. Design
+     and evaluation of an adaptive dialog-based tutoring system for argumentation
+     skills. In International conference on information systems (ICIS).-Hyderabad, india.
+[66] Thiemo Wambsganss, Rainer Winkler, Matthias Söllner, and Jan Marco Leimeister.
+     2020. A conversational agent to improve response quality in course evaluations.
+     In Extended Abstracts of the 2020 CHI conference on human factors in computing
+     systems. 1–9.
+[67] Thiemo Wambsganss, Naim Zierau, Matthias Söllner, Tanja Käser, Kenneth R
+     Koedinger, and Jan Marco Leimeister. 2022. Designing conversational evaluation
+     tools: A comparison of text and voice modalities to improve response quality in
+     course evaluations. Proceedings of the ACM on Human-Computer Interaction 6,
+     CSCW2 (2022), 1–27. Publisher: ACM New York, NY, USA.
+[68] Yixin Wan, George Pu, Jiao Sun, Aparna Garimella, Kai-Wei Chang, and Nanyun
+     Peng. 2023. " Kelly is a Warm Person, Joseph is a Role Model": Gender biases in
+     LLM-Generated reference letters. arXiv preprint arXiv:2310.09219 (2023).
+[69] Yousef Wardat, Mohammad A Tashtoush, Rommel AlAli, and Adeeb M Jarrah.
+     2023. ChatGPT: A revolutionary tool for teaching and learning mathematics.
+     Eurasia Journal of Mathematics, Science and Technology Education 19, 7 (2023),
+     em2286. Publisher: Modestum.
+===== PAGE 9 =====
+MindMate: Exploring the Effect of Conversational Agents on Reflective Writing                                            CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan
+
+
+       Table 2: The meaning of each of the score points for the reflection quality measure according to the Gibbs model.
+
+
+                Score      Meaning                  Description
+                                                    This score is granted when there are less than three out of six elements the text
+                1          Not well reflected
+                                                    has complied with.
+                           Almost not well          This score is granted when there are at least four out of six elements present, but
+                2
+                           reflected                there is no conclusion or action plan.
+                                                    This score is granted when there are at least four out of six elements present, as
+                3          Medium
+                                                    well as conclusion or action plan.
+                           Almost well              This score is granted when there are at least four out of six elements present, as
+                4
+                           reflected                well as conclusion, action plan, detailed description, and detailed analysis.
+                                                    This score is granted when all elements out of six are present in the reflective text
+                5          Well reflected
+                                                    and there is a strong focus on the action plan.
+
+
+Table 3: The demographics of the groups in our experimental evaluation. The Did Not Finish column indicates participants
+who did not complete the study correctly, failing to answer all questions or submit their reflective text.
+
+                            Group         Tool Used             Demographics              Average Age       SD Age         Did Not Finish
+                               V1       MindMate 𝑉1           17 females, 3 males            26.50            9.57                  1
+                               V2       MindMate 𝑉2           19 females, 1 male             21.90            4.81                  2
+                                                              17 females, 2 males,
+                              CG          Static tool                                        22.45            3.24                  2
+                                                                  1 non-binary
+
+
+Table 4: The mean, standard deviations, and the results of conducting post-hoc tests on the reflective text quality measures. 𝑝 =
+p-value; 𝑑 = Cohen’s 𝑑.
+
+
+                                                         CG                  V1                V2                p-value and effect size
+                       Metric / Construct
+                                                      Mean SD             Mean SD           Mean SD           CG vs V1 CG vs V2 V1 vs V2
+                                                                                                              𝑝 = .59          𝑝 = .09        𝑝 = .14
+                    Reflection structure (1-6)         3.83      1.50     3.95     1.75     4.89     0.83
+                                                                                                              𝑑 = .07          𝑑 = .87        𝑑 = .69
+                                                                                                              𝑝 = .51          𝑝 < .05        𝑝 = .09
+                     Reflection quality (1-5)          2.61      1.24     2.79     1.18     3.50     0.71
+                                                                                                              𝑑 = .15          𝑑 = .88        𝑑 = .73
+
+
+Table 5: The mean, standard deviations, and the results of conducting statistical post-hoc tests on the post-survey constructs. For
+the perceived usefulness and perceived ease of use constructs, the Kruskal-Wallis tests did not identify any significant difference,
+so no results of post-hoc tests or effect sizes were calculated. 𝑝 = p-value; 𝑑 = Cohen’s 𝑑.
+
+                                                           CG                 V1                V2                p-value and effect size
+                       Metric / Construct
+                                                        Mean SD            Mean SD           Mean SD           CG vs V1 CG vs V2 V1 vs V2
+                                                                                                                𝑝 = .23           𝑝 = .23       𝑝 < .05
+                      Intention to use (1-7)             4.61      1.14     3.93     1.47     5.09     0.91
+                                                                                                                𝑑 = .52           𝑑 = .46       𝑑 = .95
+                    Perceived usefulness (1-7)           4.69      1.28     3.84     1.54     4.94     0.76          -                  -           -
+                    Perceived ease of use (1-7)          4.67      1.23     4.95     1.20     5.15     0.62          -                  -           -
+                                                                                                                𝑝 = .88           𝑝 = .14       𝑝 < .05
+                 Interactional enjoyment (1-7)           4.08      1.15     3.91     1.34     4.79     0.70
+                                                                                                                𝑑 = .14           𝑑 = .74       𝑑 = .82
+

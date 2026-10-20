@@ -1,0 +1,503 @@
+===== PAGE 1 =====
+ User-centric Reflective Writing Assistance: Leveraging RAG for
+                Enhanced Personalized Support
+             Seyed Parsa Neshaei∗                                          Matea Tashkovska∗                                 Paola Mejia-Domenzain
+                       EPFL                                                        EPFL                                                   EPFL
+               Lausanne, Switzerland                                      Lausanne, Switzerland                                   Lausanne, Switzerland
+               seyed.neshaei@epfl.ch                                     matea.tashkovska@epfl.ch                                  paola.mejia@epfl.ch
+
+                                           Thiemo Wambsganss                                              Tanja Käser
+                                      Institute for Digital Technology                                       EPFL
+                                      Management, Bern University of                                Lausanne, Switzerland
+                                              Applied Sciences                                       tanja.kaeser@epfl.ch
+                                              Bern, Switzerland
+                                        thiemo.wambsganss@bfh.ch
+
+
+
+
+                                         (a)                                                                                     (b)
+
+Figure 1: An overview of the primary interface of Memoire, our intelligent assistant for reflective writing. Learners start by
+viewing their past written reflections (a) and then write new reflections with the support of intelligent, context-aware, and
+personalized suggestions generated using a RAG-based pipeline, related to both their most similar previous reflections and
+their current text (b). We have translated an imaginary user profile from German into English to present in this paper.
+Abstract                                                                                    yet to be fully evaluated for reflective writing. In this late-breaking
+Reflective writing, a valuable educational practice, helps learners                         work, we introduce Memoire, a reflective writing assistant using
+analyze their thoughts and experiences. However, learners often                             RAG to provide learners with personalized suggestions. We evaluate
+struggle to translate their experiences and thoughts into written                           the effectiveness of our tool on 100 students in a classroom study,
+form. Recent advancements in large language models (LLMs) have                              comparing three types of suggestions identified in prior research.
+demonstrated their potential for writing assistance and learning                            Our study provides early insights into the potential of RAG-based
+support, but they lack personalization, as their responses are not                          methods to support reflective writing among students.1
+typically grounded in the personal experiences and prior knowledge
+states of individual learners. Retrieval-augmented generation (RAG)                         CCS Concepts
+offers the potential to enable LLMs to incorporate learners’ past                           • Human-centered computing → Natural language interfaces;
+data to provide personalized support. Despite potential, RAG has                            Field studies.
+∗ Both authors contributed equally to this research.
+
+
+Permission to make digital or hard copies of all or part of this work for personal or       Keywords
+classroom use is granted without fee provided that copies are not made or distributed       reflective writing, intelligent writing assistants, retrieval-augmented
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for third-party components of this work must be honored.      generation, large language models
+For all other uses, contact the owner/author(s).
+CHI EA ’25, Yokohama, Japan
+© 2025 Copyright held by the owner/author(s).
+                                                                                            1 This work is an extension of our previous work-in-progress paper in the Second Inter-
+ACM ISBN 979-8-4007-1395-8/25/04
+https://doi.org/10.1145/3706599.3719899                                                     national Workshop on Generative AI for Learning Analytics (GenAI-LA) at LAK 2025.
+===== PAGE 2 =====
+CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan                                                                         Seyed Parsa Neshaei et al.
+
+
+ACM Reference Format:                                                      retrieved from relevant data sources, thereby providing sugges-
+Seyed Parsa Neshaei, Matea Tashkovska, Paola Mejia-Domenzain, Thiemo       tions aligned with each learner’s unique experiences. RAG-based
+Wambsganss, and Tanja Käser. 2025. User-centric Reflective Writing As-     approaches not only enable LLMs with smaller context windows to
+sistance: Leveraging RAG for Enhanced Personalized Support. In Extended    incorporate external information, but also mitigate the diminished
+Abstracts of the CHI Conference on Human Factors in Computing Systems      focus on relevant information, when used with LLMs bearing larger
+(CHI EA ’25), April 26–May 01, 2025, Yokohama, Japan. ACM, New York, NY,
+                                                                           context windows [39]. Although prior works in education, such
+USA, 8 pages. https://doi.org/10.1145/3706599.3719899
+                                                                           as comprehension of scientific texts [8, 30], have utilized RAG, its
+                                                                           application in reflective writing and metacognition tools to enhance
+1    Introduction and Related Work                                         personalized support remains underexplored. Moreover, there is a
+Reflective writing is a metacognitive practice that encourages learn-      lack of work on exploring which support modalities and suggestion
+ers to analyze and document their thoughts, feelings, and insights         types are most effective for writing assistants to assist with re-
+about events or experiences. It is widely recognized in prior work         flective writing. Specifically, questions remain about how different
+as an effective approach to enhance self-regulation, deepen under-         types of suggestions impact learners’ ability to reflect deeply and
+standing, and foster critical thinking [18, 35]. Reflective writing        improve their writing quality. This highlights the need for research
+has demonstrated significant benefits across educational and pro-          into identifying the most impactful approaches to support learners
+fessional contexts, including improving learning outcomes [18],            in reflective writing. To address these research gaps, we propose
+supporting professional development [6], and helping individuals           integrating a RAG-based pipeline into a writing assistant for reflec-
+adapt their future behavior in similar situations [24]. In some ed-        tive writing. Specifically, we aim to answer the following research
+ucational settings, such as vocational education, which combines           question: (RQ) How do learners perceive the usefulness and effec-
+theoretical learning with practical workplace experiences, reflec-         tiveness of a reflective writing assistant that provides personalized
+tive writing is particularly important for bridging the gap between        RAG-based suggestions?
+classroom concepts and hands-on application [5, 25].                          To answer our research question, we introduce Memoire, our
+   Despite its proven benefits, reflective writing presents challenges     intelligent RAG-based reflective writing assistant. Memoire lever-
+for many learners, particularly those new to this practice. Research       ages a RAG-based approach to deliver adaptive and personalized
+shows that inexperienced writers often struggle to produce coher-          suggestions for improving and expanding the learner’s current
+ent and meaningful reflections and find it difficult to synthesize         reflection, based on their prior reflections. Specifically, our sys-
+their emotions, beliefs, and experiences into structured texts [1, 17].    tem incorporates three types of support inspired by prior research:
+Moreover, a common challenge faced by student writers, even those          critical questions [16, 26], autocomplete suggestions [13, 28], and
+with satisfactory grammar and spelling skills, is writer’s block,          summarizing feedback [7, 36], with the aim of identifying the most
+which limits their ability to convey ideas coherently [20]. To ad-         effective modality to assist learners in reflective writing. To eval-
+dress the challenges of effective writing support, human-computer          uate Memoire, we conducted a classroom study with 100 students
+interaction (HCI) researchers have proposed intelligent writing            from a Western European vocational school, where we collected
+assistants [13]. While these tools hold promise, most existing so-         both quantitative and qualitative feedback on comparing sugges-
+lutions focus on providing generic feedback and fail to offer per-         tion type, as well as their overall perceptions of the system. Our
+sonalized support tailored to individual learners’ prior experiences       initial evaluation revealed a high perceived ease of use and use-
+and knowledge, especially in the domains of metacognition and              fulness among students, with participants recognizing Memoire’s
+reflective writing. Personalization is crucial, as students learn more     potential to support their reflective writing. Notably, students found
+effectively when new concepts are contextualized within their own          the critical question suggestions most helpful, as they encouraged
+experiences and knowledge base. Although prior studies have ex-            deeper thinking and facilitated meaningful reflection. In contrast,
+plored writing assistants for reflective writing [12, 37], there is a      summarizing feedback was often considered less relevant and less
+notable gap in leveraging learners’ prior reflective entries and per-      effective in improving their writing. Participants also valued the
+sonal knowledge [22] to deliver tailored, intelligent support. The         system’s ability to connect their prior experiences to current re-
+emergence of large language models (LLMs) has brought significant          flections, which they found particularly meaningful. These results
+advancements in writing assistance, offering intelligent feedback          highlight the potential of RAG-based methods to make reflective
+across diverse domains such as academic writing [9], story writing         writing tools more context-aware and personalized, and further
+[38], and text summarization [7]. However, despite their potential,        support their integration into educational settings.
+LLM-based tools also face limitations, particularly a lack of person-         Our work introduces several key contributions to the research
+alization [3]. Most LLM-driven approaches focus on analyzing and           direction of integrating intelligent writing assistants into reflective
+providing feedback solely on the current piece of writing [10, 33, 34],    learning processes. Firstly, we introduced a novel application of
+neglecting the opportunity to incorporate learners’ prior entries          RAG for reflective writing tasks, addressing the challenge of pro-
+as a foundation for generating more meaningful and personalized            viding personalized and context-aware suggestions by leveraging
+suggestions.                                                               learners’ prior written reflections. Secondly, we implemented and
+   A promising approach to mitigate these issues, which we employ          compared three distinct RAG-based suggestion types to identify the
+in our study, is Retrieval-Augmented Generation (RAG), a method            most effective approaches for enhancing reflective writing and user
+that enhances LLM outputs by incorporating external data in the            engagement. Lastly, we integrated our RAG pipeline and suggestion
+generation process [14]. Incorporating RAG into a writing assis-           types into Memoire, our RAG-based reflective writing assistant, and
+tant enhances the accuracy of outputs by using user-specific data          evaluated its impact through a single-intervention classroom study
+===== PAGE 3 =====
+Leveraging RAG for Enhanced Personalized Reflective Writing Support                                  CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan
+
+
+with vocational students, providing early insights into its usability       reflective tone in their writing. The questions were presented in
+and the perceived effectiveness of the different suggestion types           a numbered list and were tailored to align with the content that
+in a real-world educational setting. Our work paves the way for a           the users had already written. The goal of the critical questions
+larger-scale study of Memoire among vocational school students,             is to inspire users to engage more deeply with their reflections
+e.g., a longitudinal study across a semester, to compare the benefits       and explore their thoughts more comprehensively, rather than just
+of using Memoire on learning gains and reflective writing quality           provide direct answers. This approach aligns with the principles of
+versus not receiving any RAG-based AI support.                              reflective writing, which emphasize examining thoughts, emotions,
+                                                                            and actions to gain deeper insights [35].
+2     Memoire: Implementing RAG into Reflective                                 2) Autocomplete Suggestions: Giving ideas to help writers
+      Writing Assistance                                                    complete their text has been explored in the literature before [13,
+                                                                            23, 28]. The autocomplete suggestion provides users with a single
+Our system, Memoire, is designed to assist users in reflective writing
+                                                                            sentence to assist them in continuing their writing. The sentence
+by providing suggestions based on their previous reflections. In
+                                                                            is generated based on the context of the text users have already
+the following section, we describe the design, functionalities, and
+                                                                            written and their most similar previous reflection, to ensure that the
+implementation of Memoire.
+                                                                            suggestion is coherent and meaningful. The goal of this suggestion
+                                                                            is to reduce the cognitive load on users by offering a sentence they
+2.1     Interaction Design of Memoire
+                                                                            can build upon, helping them overcome potential writing blocks.
+The main interface of Memoire, developed using the React frame-             This type of assistance is particularly beneficial in situations where
+work and inspired by previous works in writing assistance [13], can         users may struggle to formulate their next thoughts or organize
+be seen in Figure 1. Users first see their latest 15 written reflections,   them cohesively.
+which they can open and re-read (Figure 1-a). These reflections also            3) Summary Feedback: Finally, Memoire includes a module
+form each user’s data source for the RAG component of Memoire               for summarizing feedback, as explored in prior research [7, 36].
+(described in Section 2.3). Then, users enter the writing page (Figure      This type of suggestion provides feedback on the current text by
+1-b), where they can write their new reflection in the text field on        summarizing content from prior reflections that are contextually
+the left side (F1). We added a caption (F2) below the text area that        aligned with the current writing. The generated summary focuses
+shows the live number of words typed in the text area, following a          on key ideas, insights, and lessons from the most relevant past
+range of prior writing assistants [19, 34] and allowing us to impose        reflections, enabling learners to draw inspiration from their earlier
+a minimum word count in the experimental study. After writing               work and integrate past experiences into their current reflection.
+their reflection, users receive suggestions (F3) from one of the three      This process aims to help learners connect new insights with their
+suggestion types (described in Section 2.2). These suggestions are          prior knowledge.
+relevant to the context of their currently written text and their
+most similar prior reflection provided by the RAG pipeline. We
+followed the standards established in prior writing assistants [13]         2.3    RAG Implementation
+to implement the suggestions in our design. Learners can continue           Memoire leverages RAG to provide contextually relevant sugges-
+editing their text based on the received suggestions and can also get       tions to the users. RAG enhances language model outputs by ref-
+additional suggestions on their updated text until they are satisfied       erencing an external knowledge base, which in this case consists
+with their writing.                                                         of the user’s prior reflections, to ensure that the suggestions are
+                                                                            accurate, reliable, and grounded in their previous reflections. The
+2.2     Suggestion Types                                                    RAG system consists of two primary components:
+To determine the types of suggestions to present to users in Memoire,          Retriever. This component in our RAG system was designed
+we explored the literature on HCI, learning sciences, and writing           to efficiently select past reflections that are most relevant to the
+assistants. Our objective was to identify suggestion types that have        student’s current writing. To achieve this, we used OpenAI’s text-
+been effectively utilized and validated in previous works to en-            embedding-3-small model, chosen for its optimization for low la-
+hance the writing process. By integrating these suggestion types            tency and its ability to handle inputs up to 8,191 tokens. This en-
+into Memoire, we aim to provide users with contextually relevant            abled us to process longer reflections while ensuring the system
+and meaningful feedback that can improve the quality of their               remains responsive. We considered every prior reflection of a user
+reflections. Moreover, these suggestions are specifically designed          as a document available for retrieval. Each past reflection was con-
+to address common challenges faced during reflective writing, in-           verted into a 1536-dimensional embedding vector, creating a vector
+cluding generating ideas, overcoming writer’s block, improving              database of semantically meaningful representations. This data-
+clarity, and fostering deeper engagement with their thoughts. More          base serves as the foundation for our retrieval system. Every time
+precisely, we selected three distinct types of suggestions that are         the student is writing a reflection, the current text is embedded
+particularly well-suited to support reflective writing:                     using the same model and treated as the query. To measure the rel-
+   1) Critical Questions: Previous works have considered ask-               evance between the query and each past reflection, we used cosine
+ing questions as a method to stimulate critical thinking and have           similarity.
+shown that this approach improves students’ learning outcomes                  Generator. For the generator component, we experimented with
+[11, 16, 26]. Inspired by these findings, users were presented with         the latest versions of both LLaMA [31] and GPT [21] models. While
+three questions designed to help them maintain a thoughtful and             LLaMA offered the advantage of being open-source, we ultimately
+===== PAGE 4 =====
+CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan                                                                                  Seyed Parsa Neshaei et al.
+
+
+chose the GPT-4o model provided by OpenAI due to its faster re-                     for the subsequent pages. After receiving each suggestion, users
+sponse time with respect to our resources, as well as the higher                    adapted their initial text by adding at least 25 words and had the
+accuracy of its generated outputs in our task, as observed during                   chance to request more suggestions if needed. Finally, after each
+development. This model is consistently used by researchers for the                 suggestion type, users were asked four 1-5 Likert-scale questions to
+quality of its outputs and is also adopted in existing intelligent assis-           enable comparison of different suggestion types later on: “I like the
+tants [29]. Each time the student writes a reflection, the generator                suggestions above,” “The suggestions above are relevant to my text,”
+uses the embedded query and the retrieved past reflections, along                   “The suggestions above are helpful,” and “The suggestions above are
+with the prompt, to produce a concise and contextually relevant                     accurate.”
+response. To refine and evaluate the quality of the prompts, we con-                   Post-survey: In the final phase, students ranked the three sug-
+ducted a human evaluation process involving three researchers in                    gestion types from most to least preferred using a drag-and-drop
+HCI and AI for education. These researchers assessed the relevance,                 interface and provided written explanations of their reasoning. They
+coherence, and overall quality of the outputs. This process allowed                 also responded to a set of perception constructs, used in writing
+us to ensure the system consistently delivers high-quality sugges-                  assistance research to assess the system’s effectiveness and us-
+tions that are tailored to the users’ needs. The best-performing                    ability [19, 32], namely technology acceptance, perceived usefulness,
+prompts for each suggestion type can be found in the Appendix.                      perceived ease of use, perceived improvement in writing, perceived
+                                                                                    improvement in writing in the long run, correctness of the suggestions,
+3     Classroom Experimental Evaluation                                             and excitement after interaction. All constructs were measured on
+To gain early insights on how learners perceive a reflective writing                a 1- to 7-point Likert scale. Finally, participants were also asked
+assistant with RAG-based suggestions personalized to their prior                    to share open-ended feedback, enabling us to gain deeper insights
+experiences, we conducted a classroom evaluation of Memoire in six                  into their experiences with Memoire.
+nursing and caring apprenticeship classrooms among 100 students
+(88 female, 12 male2 , average age = 23.28, 𝑆𝐷 = 4.80) at a German-
+                                                                                    4    Results
+speaking vocational school in a Western European country. All
+students provided informed consent to participate in our research.                  Perception towards Memoire. We found a general positive senti-
+They all regularly participated in reflective writing throughout the                ment toward Memoire based on the post-survey metrics (signified
+semester using a data recording web application without AI support,                 by means higher than the neutral value of 4 in the 1-7 Likert scale).
+with an average of 26.96 reflections (𝑆𝐷 = 13.30) per student. The                  The distribution of responses for each construct is shown in Figure
+prior reflections of students written during the semester were used                 3, illustrating that most participants selected options on the positive
+as the data source for our RAG pipeline.                                            end of the Likert scale. The observed mean and SD per construct
+                                                                                    can be seen in the Appendix.
+3.1     Study Design                                                                    We also analyzed open-ended responses to gain deeper insights
+                                                                                    into student perception. Many shared a positive experience with
+Our study consisted of a pre-survey, the writing task, and a post-
+                                                                                    Memoire, with 21 participants praising its intuitive interface and
+survey. Students were instructed to spend a maximum of 60 minutes
+                                                                                    user-friendly design. Students described it as "simple and intuitive"
+on the study. An overview of the study design can be seen in Fig-
+                                                                                    and "well-structured," showing its ease of use. Also, 19 participants
+ure 2.
+                                                                                    recognized its potential to improve reflection, noting that it encour-
+   Pre-survey. In the pre-survey, we first collected the gender and
+                                                                                    aged further thinking and linked theories to situations. Participants
+age of the users. Then, we asked questions on two behavioral con-
+                                                                                    also valued its support for reflective writing, mentioning its ability
+structs from prior works [2, 4, 19, 32] measured in 1-7 Likert scale to
+                                                                                    to help "write detailed reflections" and "enhance reflective and pre-
+ensure proper randomization: 1) information technology usage model
+                                                                                    cise writing." Twelve respondents noted the potential of Memoire
+(e.g., “If I heard about a new information technology, I would look
+                                                                                    to provide "long-term benefits for reflective writing." While most
+for ways to experiment with it”), and 2) feedback-seeking behavior
+                                                                                    participants found Memoire effective, they highlighted areas for
+(e.g., “It is important for me to receive feedback on my performance”).
+                                                                                    improvement, such as repetitive feedback and occasional irrele-
+These constructs were originally explored in prior research [2, 4]
+                                                                                    vance in suggestions. Despite these challenges, the overall feedback
+and have been applied in writing assistant contexts in recent studies
+                                                                                    suggests the promise of Memoire as a valuable tool for reflective
+[19, 32]. We also asked them about their previous participation in
+                                                                                    writing. Many students expressed interest in exploring its features
+reflective writing. Our study did not find any significant difference
+                                                                                    and future improvements, including one student who requested to
+in any pre-survey construct among users receiving different orders
+                                                                                    have the tool available for further use throughout the semester.
+of writing tasks, ensuring correct randomization.
+                                                                                        Finding the effective suggestion types. We analyzed par-
+   Writing Task. After the pre-survey, users entered the writing
+                                                                                    ticipants’ scores for each suggestion type, in terms of liking, rele-
+interface to write a new reflection. The interface displayed sug-
+                                                                                    vance, helpfulness, and accuracy. A repeated-measures ANOVA with
+gestions from each of the three suggested types (see Section 2.2)
+                                                                                    Benjamini-Hochberg correction revealed no statistically significant
+across three consecutive pages, in a randomized order for each
+                                                                                    differences in any metric (𝑝 > .05). Thus, we found no clear evidence
+user. Before receiving any suggestions, users wrote an initial re-
+                                                                                    that participants consistently rated one suggestion type as more
+flection of at least 50 words, which was saved as a starting point
+                                                                                    preferred, across the evaluated criteria. Therefore, we conducted
+2 This was consistent with the general gender distribution of the students in the   a deeper analysis of students’ comparative ranking of suggestion
+vocational school.                                                                  types in the post-survey to gain insights into their preferences. Our
+===== PAGE 5 =====
+Leveraging RAG for Enhanced Personalized Reflective Writing Support                              CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan
+
+
+
+
+Figure 2: An overview of the study design of Memoire, consisting of a pre-survey to ensure randomization, a writing task
+encompassing the three suggestion types, and a post-survey to collect perception metrics.
+
+
+
+
+         Figure 3: Distribution of participant responses across perception constructs measured on a 7-point Likert scale.
+
+
+analysis revealed statistically significant differences, as indicated   4 participants found that the questions led to repetitive writing.
+by the Friedman test (𝜒 2 (2) = 9.62, 𝑝 = .008). Critical questions     Autocomplete suggestions was found to provide new ideas when
+were the most preferred suggestion type, ranked first by 44 partic-     students were unsure of what to write next. Students believed that
+ipants. Autocomplete ranked second with 31 participants, while          these suggestions "filled gaps" in reflections, offered meaningful
+summary was the least favored, with only 25 participants ranking        expansions, and "revealed additional aspects." However, 11 partici-
+them first and 49 ranking them third. Pairwise comparisons using        pants found them less helpful or contextually relevant, limiting their
+the Wilcoxon test (with p-values corrected using the Benjamini-         impact. Summaries were the least favored. 19 participants found
+Hochberg procedure) showed significant differences between criti-       them unhelpful due to redundancy, irrelevance, or inaccuracies.
+cal questions and summary (𝑝 = .021) and a marginally significant       When summaries didn’t align with the text, they felt confusing
+difference between autocomplete and summary (𝑝 = .050), with            or misleading. Despite these criticisms, students acknowledged
+summary being less preferred in both cases. This highlights a pref-     summaries could be beneficial for "reviewing ideas," recalling past
+erence for critical questions over other types, especially compared     writing, and making connections to past experiences.
+to summary suggestions.
+   To justify this finding, we explored participants’ answers to the
+open-ended question about their rankings. The critical questions
+suggestions were found helpful for encouraging thought and reflec-      5   Discussion and Conclusion
+tion. 33 students mentioned they "helped them engage in deeper          By integrating RAG into reflective writing, Memoire, our reflective
+reflection" or "stimulated deeper thinking". The questions were         writing assistant, addresses common challenges including writer’s
+also found to enhance writing flow by suggesting areas for explo-       block and connecting new ideas to past experiences. Our class-
+ration. This aligns with the goals of reflective writing. However,      room study showed positive perceptions of Memoire as a valuable
+===== PAGE 6 =====
+CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan                                                                                    Seyed Parsa Neshaei et al.
+
+
+educational tool. Students found it easy to use and useful, support-      provide suggestions can have any kind of an echo chamber effect
+ing research showing that perceived ease of use and usefulness            on students, limiting novel or meaningful reflective writings.
+influence AI application adoption [15]. Students appreciated the             We also note the differences between supporting the reflective
+system’s ability to connect current reflections with past entries,        process of students (i.e., the cognitive process within learners), ver-
+enabling them to build on past experiences and knowledge. They            sus merely generating better reflective writings (i.e., the external
+also acknowledged Memoire’s potential to enhance their reflective         output). While using LLMs can reduce the mental efforts of learn-
+writing skills. They noticed immediate improvement and expected           ers, they have been shown to compromise the depth of conceptual
+even greater long-term improvement with continued use, based on           engagement with the content [27], possibly limiting their applica-
+the responses to the post-survey constructs.                              bility in reflection. We thus call for future researchers to explore
+   We also found that critical questions were the most preferred          the risks of employing LLMs in the context of reflective writing.
+suggestion type among participants, as they encouraged deeper             Finally, we also call for future work to extend upon the technical
+thinking and offered new perspectives for reflection. This aligns         implementation of Memoire, particularly comparing the RAG-based
+with reflective writing goals, which emphasize critically examining       pipeline with a baseline of LLMs without RAG, to provide insights
+experiences for insights and connecting them to broader learning          into how RAG-based approaches can provide additional value for
+contexts. In contrast, summary suggestions were often seen as less        personalization in reflective writing settings.
+helpful, possibly due to the limited relevance of summarized prior           Conclusion. In this work, we introduced Memoire, an intelli-
+reflections. We believe this happened because some similar past           gent reflective writing assistant that provides personalized RAG-
+reflections might not align closely enough with the current writing       based suggestions to enhance learners’ reflective writing. Memoire
+to provide useful suggestions. This limitation underscores the need       incorporates critical questions, autocomplete suggestions, and sum-
+for a larger dataset of prior reflections to fully realize the poten-     marizing feedback as three suggestion types. A classroom study
+tial of RAG-based systems. Future implementations of Memoire              with 100 vocational school students showed that Memoire effec-
+could benefit from incorporating more frequent and longer-term            tively promotes meaningful support in reflective writing, with par-
+reflections to improve suggestion quality and relevance.                  ticipants valuing critical questions as most effective for fostering
+   Overall, our study provides initial evidence supporting the use        deeper reflection. Our research contributes insights into designing
+of RAG and demonstrating its ability to address common issues in          and implementing RAG-based systems in education, emphasizing
+reflective writing. By connecting current reflections with past expe-     personalization and context-aware suggestions. As generative AI
+riences and offering personalized support, Memoire fosters deeper,        advances, Memoire serves as a promising step in exploring how
+more meaningful engagement in the reflective writing process.             adaptive AI-based tools can support learners in reflective writing
+   Limitations and Future Work. Nevertheless, our study comes             and promote critical thinking and metacognitive skills.
+with several limitations. First, the short duration and single-use
+interaction restrict assessing the long-term impact of Memoire on         Acknowledgments
+students’ reflective writing, metacognitive development, and learn-
+                                                                          This project was substantially financed by the Swiss State Secre-
+ing outcomes. We plan to conduct a longer study over a semester or
+                                                                          tariat for Education, Research, and Innovation (SERI).
+academic year in future work, with more frequent use of Memoire
+to derive more robust insights. Moreover, we believe that reflective
+writing practices vary based on subject matter, culture, and educa-       References
+                                                                           [1] Ikin Syamsudin Adeani, R Bunga Febriani, and Syafryadin Syafryadin. 2020.
+tional environment. In specialized or underexplored domains, the               Using GIBBS’reflective cycle in making reflections of literary analysis. Indonesian
+LLM might struggle to provide meaningful or accurate suggestions.              EFL Journal 6, 2 (2020), 139–148.
+   Building on this study’s findings, we propose several future            [2] Ritu Agarwal and Elena Karahanna. 2000. Time flies when you’re having fun:
+                                                                               Cognitive absorption and beliefs about information technology usage. MIS
+research directions. Analyzing students’ text at each step and ex-             quarterly (2000), 665–694. Publisher: JSTOR.
+amining how the learners integrated the suggestions into their             [3] Ashraf Alam. 2023. The secret sauce of student success: Cracking the code
+texts could reveal insights into the tool’s effectiveness. Also, mo-           by navigating the path to personalized learning with educational data mining.
+                                                                               In 2023 2nd international conference on smart technologies and systems for next
+tivated by participants’ feedback that summary suggestions were                generation computing (ICSTSN). IEEE, 1–8.
+less helpful due to insufficient past relevant reflections, future work    [4] Susan J Ashford. 1986. Feedback-seeking in individual adaptation: A resource
+                                                                               perspective. Academy of Management journal 29, 3 (1986), 465–487. Publisher:
+could explore if the preferred suggestion type correlates with the             Academy of Management Briarcliff Manor, NY 10510.
+similarity between the current reflection and the most similar past        [5] Alberto AP Cattaneo and Elisa Motta. 2021. “I reflect, therefore I am. . . a good
+reflection retrieved by the RAG pipeline. This analysis could refine           professional”. On the relationship between reflection-on-action, reflection-in-
+                                                                               action and professional performance in vocational education. Vocations and
+suggestion mechanisms to better align with user preferences and                Learning 14, 2 (2021), 185–204. Publisher: Springer.
+enhance the overall personalization of our tool. Additionally, future      [6] Marilyn Cochran-Smith. 2005. Studying teacher education: What we know and
+work can explore how writing assistants similar to Memoire affect              need to know. Issue: 4 Pages: 301–306 Volume: 56.
+                                                                           [7] Hai Dang, Karim Benharrak, Florian Lehmann, and Daniel Buschek. 2022. Beyond
+the structure and writing quality of the reflections, as opposed to            text generation: Supporting writers with continuous automatic text summaries.
+merely measuring user preference metrics. A more in-depth anal-                In Proceedings of the 35th annual ACM symposium on user interface software and
+                                                                               technology. 1–13.
+ysis of how each suggestion type is applied to the texts can also          [8] Michael Galarnyk, Rutwik Routu, Kosha Bheda, Priyanshu Mehta, Agam Shah,
+uncover insights on the balance between streamlining the writing               and Sudheer Chava. 2024. ACL ready: RAG based assistant for the ACL checklist.
+process and deep engagement with prior experiences. Also, we                   arXiv preprint arXiv:2408.04675 (2024).
+                                                                           [9] Katy Ilonka Gero, Vivian Liu, and Lydia Chilton. 2022. Sparks: Inspiration for
+call for future researchers to explore if using prior reflections to           science writing using language models. In Proceedings of the 2022 ACM designing
+                                                                               interactive systems conference. 1002–1019.
+===== PAGE 7 =====
+Leveraging RAG for Enhanced Personalized Reflective Writing Support                                                          CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan
+
+
+[10] Andreas Göldi, Thiemo Wambsganss, Seyed Parsa Neshaei, and Roman Rietsche.                  for German legal case solutions. In Findings of the association for computational
+     2024. Intelligent support engages writers through relevant cognitive processes.             linguistics: ACL 2023. 2296–2313.
+     In Proceedings of the CHI conference on human factors in computing systems. 1–12.      [34] Florian Weber, Thiemo Wambsganss, Seyed Parsa Neshaei, and Matthias Soellner.
+[11] Yueh-Ren Ho, Bao-Yu Chen, and Chien-Ming Li. 2023. Thinking more wisely:                    2024. LegalWriter: An intelligent writing support system for structured and
+     using the Socratic method to develop critical thinking skills amongst healthcare            persuasive legal case writing for novice law students. In Proceedings of the CHI
+     students. BMC medical education 23, 1 (2023), 173. Publisher: Springer.                     conference on human factors in computing systems. 1–23.
+[12] Taewan Kim, Seolyeong Bae, Hyun Ah Kim, Su-woo Lee, Hwajung Hong, Chanmo               [35] Kate Williams, Mary Woolliams, and Jane Spiro. 2020. Reflective writing. Blooms-
+     Yang, and Young-Ho Kim. 2024. MindfulDiary: Harnessing large language model                 bury Publishing.
+     to support psychiatric patients’ journaling. In Proceedings of the CHI conference      [36] Anke Wischgoll. 2017. Improving undergraduates’ and postgraduates’ academic
+     on human factors in computing systems. 1–20.                                                writing skills with strategy training and feedback. In Frontiers in education, Vol. 2.
+[13] Mina Lee, Katy Ilonka Gero, John Joon Young Chung, Simon Buckingham Shum,                   Frontiers Media SA, 33.
+     Vipul Raheja, Hua Shen, Subhashini Venugopalan, Thiemo Wambsganss, David               [37] Irmtraud Wolfbauer, Mia Magdalena Bangerl, Katharina Maitz, and Viktoria
+     Zhou, Emad A Alghamdi, and others. 2024. A design space for intelligent and                 Pammer-Schindler. 2023. Rebo at work: Reflecting on working, learning, and
+     interactive writing assistants. In Proceedings of the CHI conference on human               learning goals with the reflection guidance chatbot for apprentices. In Extended
+     factors in computing systems. 1–35.                                                         abstracts of the 2023 CHI conference on human factors in computing systems. 1–7.
+[14] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin,      [38] Daijin Yang, Yanpeng Zhou, Zhiyuan Zhang, Toby Jia-Jun Li, and Ray LC. 2022.
+     Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, and                AI as an Active Writer: Interaction strategies with generated text in human-
+     others. 2020. Retrieval-augmented generation for knowledge-intensive NLP tasks.             AI collaborative fiction writing. In Joint proceedings of the ACM IUI workshops,
+     Advances in Neural Information Processing Systems 33 (2020), 9459–9474.                     Vol. 10. CEUR-WS Team, 1–11.
+[15] Reena Malik, Ambuj Shrama, Sonal Trivedi, and Rikkee Mishra. 2021. Adoption of         [39] Tan Yu, Anbang Xu, and Rama Akkiraju. 2024. In defense of RAG in the era of
+     chatbots for learning among university students: Role of perceived convenience              long-context language models. arXiv preprint arXiv:2409.01666 (2024).
+     and enhanced performance. International Journal of Emerging Technologies in
+     Learning (iJET) 16, 18 (2021), 200–212. Publisher: International Journal of
+     Emerging Technology in Learning.
+[16] Katia Martha. 2023. Improving critical thinking in written assignments: Human
+     vs. ChatGPT tutor in socratic questioning intervention. (2023).
+[17] Rebekkah Middleton. 2017. Critical reflection: the struggle of a practice developer.
+     (2017).
+[18] Jennifer A Moon. 2013. Reflection in learning and professional development:
+     Theory and practice. (2013). Publisher: Routledge.
+[19] Seyed Parsa Neshaei, Roman Rietsche, Xiaotian Su, and Thiemo Wambsganss.
+     2024. Enhancing peer review with AI-powered suggestion generation assis-
+     tance: Investigating the design dynamics. In Proceedings of the 29th international
+     conference on intelligent user interfaces. 88–102.
+[20] Lawrence J Oliver. 1982. Helping students overcome writer’s block. Journal of
+     Reading 26, 2 (1982), 162–168. Publisher: JSTOR.
+[21] OpenAI. 2023. GPT-4 technical report. arXiv preprint arXiv:2303.08774 (2023).
+     https://arxiv.org/abs/2303.08774
+[22] Viktoria Pammer-Schindler and Michael Prilla. 2021. The reflection object: An
+     activity-theory informed concept for designing for reflection. Interacting with
+     Computers 33, 3 (2021), 295–310. Publisher: OUP.
+[23] Sourav Prosad, Viswa Datha Polavarapu, and Shrutendra Harsola. 2023. An
+     ensemble approach to personalized real time predictive writing for experts. arXiv
+     preprint arXiv:2308.13576 (2023).
+[24] Mary Ryan and Michael Ryan. 2013. Theorising a model for teaching and as-
+     sessing reflective learning in higher education. Higher Education Research &
+     Development 32, 2 (2013), 244–257. Publisher: Taylor & Francis.
+[25] Beat A Schwendimann, Alberto AP Cattaneo, Jessica Dehler Zufferey, Jean-Luc
+     Gurtner, Mireille Bétrancourt, and Pierre Dillenbourg. 2015. The ‘Erfahrraum’: A
+     pedagogical model for designing educational technologies in dual vocational sys-
+     tems. Journal of Vocational Education & Training 67, 3 (2015), 367–396. Publisher:
+     Taylor & Francis.
+[26] Kumar Shridhar, Jakub Macina, Mennatallah El-Assady, Tanmay Sinha, Manu Ka-
+     pur, and Mrinmaya Sachan. 2022. Automatic generation of socratic subquestions
+     for teaching math word problems. arXiv preprint arXiv:2211.12835 (2022).
+[27] Matthias Stadler, Maria Bannert, and Michael Sailer. 2024. Cognitive ease at
+     a cost: LLMs reduce mental effort but compromise depth in student scientific
+     inquiry. Computers in Human Behavior 160 (2024), 108386. Publisher: Elsevier.
+[28] Xiaotian Su, Thiemo Wambsganss, Roman Rietsche, Seyed Parsa Neshaei, and
+     Tanja Käser. 2023. Reviewriter: AI-Generated instructions for peer review writ-
+     ing. In Proceedings of the 18th workshop on innovative use of NLP for building
+     educational applications (BEA 2023). 57–71.
+[29] Surendrabikram Thapa and Surabhi Adhikari. 2024. GPT-4o and multimodal
+     large language models as companions for mental wellbeing. Asian Journal of
+     Psychiatry 99 (2024), 104157. Publisher: Elsevier.
+[30] Dominik Thüs, Sarah Malone, and Roland Brünken. 2024. Exploring generative AI
+     in higher education: a RAG system to enhance student engagement with scientific
+     literature. Frontiers in Psychology 15 (2024), 1474892. Publisher: Frontiers Media
+     SA.
+[31] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne
+     Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal
+     Azhar, and others. 2023. Llama: Open and efficient foundation language models.
+     arXiv preprint arXiv:2302.13971 (2023).
+[32] Thiemo Wambsganss, Andreas Janson, and Jan Marco Leimeister. 2022. En-
+     hancing argumentative writing with automated feedback and social comparison
+     nudging. Computers & Education 191 (2022), 104644. Publisher: Elsevier.
+[33] Florian Weber, Thiemo Wambsganss, Seyed Parsa Neshaei, and Matthias Soellner.
+     2023. Structured persuasive writing support in legal education: A model and tool
+===== PAGE 8 =====
+CHI EA ’25, April 26–May 01, 2025, Yokohama, Japan                                                                  Seyed Parsa Neshaei et al.
+
+
+Appendix                                                              Prompt Used: Summary.
+Prompts Used in Memoire                                               [System]
+                                                                      Help a student recall insights from past reflections for their
+                                                                      current writing. Respond in the same language that the user uses.
+Prompt Used: Critical Questions.                                      Provide a brief summary of the most relevant past reflection,
+ [System]                                                             focusing on key ideas, insights, or lessons to inspire writing their
+ You are assisting a student in writing a reflection based on         current reflection.
+ their previous reflections. Based on the reflections retrieved and
+ what the student has written so far, formulate three questions       [User]
+ for the student to use to reflect, to ensure coherence, and to       Here is the current reflection the student is writing:
+ maintain a thoughtful and reflective tone. Respond in the same
+ language that the user uses. Do not write anything other than        {current text}
+ the questions. Provide your answer in a numerated list with one
+ \n character between each question.                                  Here is the key reflection that is relevant to their current
+                                                                      reflection:
+ [User]
+ Here is the current reflection the student is writing:               {prior reflection}
+
+ {current text}                                                       Please provide a summary of the past reflection to help
+                                                                      the student remember its key points.
+ Here is the key reflection that is relevant to their current
+ reflection:
+                                                                      Results Obtained for Post-survey Constructs
+ {prior reflection}
+                                                                         • Technology Acceptance (𝑀1 = 4.68, 𝑆𝐷 1 = 1.48)
+                                                                         • Perceived Usefulness (𝑀2 = 4.87, 𝑆𝐷 2 = 1.06)
+Prompt Used: Autocomplete Suggestions.                                   • Perceived Ease of Use (𝑀3 = 4.85, 𝑆𝐷 3 = 1.06)
+                                                                         • Perceived Improvement in Writing (𝑀4 = 4.26, 𝑆𝐷 4 = 1.16)
+ [System]                                                                • Perceived Improvement in Writing in the Long Run (𝑀5 =
+ You are assisting a student by generating the next sentence in            4.90, 𝑆𝐷 5 = 1.13)
+ their writing, drawing on insights and lessons from their past          • Correctness of the Suggestions (𝑀6 = 4.92, 𝑆𝐷 6 = 1.08)
+ written reflections. Review the relevant past reflection, focus         • Excitement After Interaction (𝑀7 = 4.51, 𝑆𝐷 7 = 1.05)
+ on overall ideas, and provide a continuation that is coherent
+ and thoughtful. Respond in the same language that the user
+ uses. Only output a single sentence that naturally continues the
+ student’s current writing.
+
+ [User]
+ Here is the current reflection the student is writing:
+
+ {current text}
+
+ Here is the key reflection that is relevant to their current
+ reflection:
+
+ {prior reflection}
+
+ Please provide the next sentence for the student’s writing.
+

@@ -1,0 +1,1226 @@
+===== PAGE 1 =====
+                                         S PREADSHEET LLM: Encoding Spreadsheets for Large Language Models
+
+
+                                                     Yuzhang Tian* † , Jianbo Zhao* † , Haoyu Dong‡ , Junyu Xiong† , Shiyu Xia† ,
+                                                   Mengyu Zhou, Yun Lin† , José Cambronero, Yeye He, Shi Han, Dongmei Zhang
+                                                                               Microsoft Corporation
+
+
+
+
+                                                                   Abstract
+                                                 Spreadsheets are characterized by their exten-
+                                                 sive two-dimensional grids, flexible layouts,
+                                                 and varied formatting options, which pose sig-
+
+
+
+
+arXiv:2407.09025v1 [cs.AI] 12 Jul 2024
+                                                 nificant challenges for large language models
+                                                 (LLMs). In response, we introduce S PREAD -
+                                                 SHEET LLM, pioneering an efficient encod-
+                                                 ing method designed to unleash and optimize
+                                                 LLMs’ powerful understanding and reason-
+                                                 ing capability on spreadsheets. Initially, we
+                                                 propose a vanilla serialization approach that
+                                                 incorporates cell addresses, values, and for-
+                                                                                                              Figure 1: The S PREADSHEET LLM pipeline.
+                                                 mats. However, this approach was limited
+                                                 by LLMs’ token constraints, making it im-
+                                                 practical for most applications. To tackle this          ing spreadsheet layout and structure (Dong et al.,
+                                                 challenge, we develop S HEET C OMPRESSOR,                2019b; Gol et al., 2019; Hulsebos et al., 2019; Dou
+                                                 an innovative encoding framework that com-               et al., 2018; Wang et al., 2021; Deng et al., 2022;
+                                                 presses spreadsheets effectively for LLMs. It            Chen and Cafarella, 2014), a longstanding chal-
+                                                 comprises three modules: structural-anchor-              lenge for traditional models, is crucial for effective
+                                                 based compression, inverse index translation,
+                                                                                                          data analysis and intelligent user interaction. Re-
+                                                 and data-format-aware aggregation. It signif-
+                                                 icantly improves performance in spreadsheet
+                                                                                                          cently, the rapid development of Large Language
+                                                 table detection task, outperforming the vanilla          Models (LLMs) has opened new frontiers in table
+                                                 approach by 25.6% in GPT4’s in-context learn-            processing (Li et al., 2023b) and reasoning (Cheng
+                                                 ing setting. Moreover, fine-tuned LLM with               et al., 2022). However, spreadsheets pose unique
+                                                 S HEET C OMPRESSOR has an average compres-               challenges for LLMs due to their expansive grids
+                                                 sion ratio of 25×, but achieves a state-of-the-art       that usually exceed the token limitations of popular
+                                                 78.9% F1 score, surpassing the best existing             LLMs, as well as their inherent two-dimensional
+                                                 models by 12.3%. Finally, we propose Chain
+                                                                                                          layouts and structures, which are poorly suited to
+                                                 of Spreadsheet for downstream tasks of spread-
+                                                 sheet understanding and validate in a new and            linear and sequential input. Furthermore, LLMs of-
+                                                 demanding spreadsheet QA task. We methodi-               ten struggle with spreadsheet-specific features such
+                                                 cally leverage the inherent layout and structure         as cell addresses and formats, complicating their
+                                                 of spreadsheets, demonstrating that S PREAD -            ability to effectively parse and utilize spreadsheet
+                                                 SHEET LLM is highly effective across a variety           data, as detailed in Appendix A.
+                                                 of spreadsheet tasks.
+                                                                                                             In this paper, we introduce S PREADSHEET LLM,
+                                                                                                          a pioneering framework to unleash and maximize
+                                         1       Introduction                                             the potential of LLMs for spreadsheet understand-
+                                         Spreadsheets are ubiquitous for data management                  ing and reasoning. We initially propose a vanilla
+                                         and extensively utilized within platforms like Mi-               encoding method to serialize spreadsheets into
+                                         crosoft Excel and Google Sheets. Understand-                     sequences, augmenting the Markdown encoding
+                                             *
+                                                                                                          method by including essential cell addresses and
+                                               Equal contribution.
+                                             †
+                                               Work during internship at Microsoft.                       (optional) formats. Furthermore, large spreadsheets
+                                             ‡
+                                               Corresponding author.                                      that exceed the token limits of LLMs not only limit
+
+                                                                                                      1
+===== PAGE 2 =====
+their processing but also, as observed in prior stud-       (CoT) methodology (Zheng et al., 2023; Jiang et al.,
+ies, degrade accuracy performance as the size in-           2023b), we propose Chain of Spreadsheet (CoS)
+creases (Liu et al., 2024). To address this chal-           to decompose spreadsheet reasoning into a table
+lenge, we propose S HEET C OMPRESSOR, featur-               detection-match-reasoning pipeline. It significantly
+ing a novel encoding framework comprising three             outperformed existing SOTA methods for table
+portable modules:                                           QA (Herzig et al., 2020; Cheng et al., 2022). Our
+   1) Structural Anchors for Efficient Layout               primary contributions are summarized as follows:
+Understanding: Observations indicate that large                • We propose S PREADSHEET LLM, the first
+spreadsheets often contain numerous homogeneous                  work that substantially leverage LLMs for un-
+rows or columns, which contribute minimally to un-               derstanding and analyzing spreadsheet data.
+derstanding the layout and structure (see left panel             To address challenges in scale, diversity,
+in Figure 2 (a)). To address this, we identify struc-            and complexity of spreadsheets, we propose
+tural anchors—heterogeneous rows and columns at                  S HEET C OMPRESSOR, an innovative encod-
+possible table boundaries that offer substantial lay-            ing framework to compress spreadsheets for
+out insights, as depicted in Figure 2 (b). Then we               LLMs with efficient encoding.
+remove distant, homogeneous rows and columns,                  • We fine-tune a variety of cutting-edge LLMs
+producing a condensed "skeleton" version of the                  to achieve optimal performance on spread-
+spreadsheet, as illustrated in Figure 2 (c).                     sheet table detection, and demonstrate the
+   2) Inverted-Index Translation for Token Ef-                   high effectiveness of S PREADSHEET LLM
+ficiency: The vanilla encoding method becomes                    in accurately understanding complex spread-
+token-consuming when handling spreadsheets with                  sheet layouts and structures.
+numerous empty cells and repetitive values, as
+                                                               • In order to extend the horizontal capabilities
+shown in Figure 2 (c). To improve efficiency, we
+                                                                 of S PREADSHEET LLM to a wide range of
+depart from traditional row-by-row and column-by-
+                                                                 downstream tasks, we propose CoS and verify
+column serialization and employ a lossless inverted-
+                                                                 it on Spreadsheet QA, highlighting its poten-
+index translation in JSON format. This method cre-
+                                                                 tial for intelligent user interaction.
+ates a dictionary that indexes non-empty cell texts
+and merges addresses with identical text, optimiz-          2   Related Work
+ing token usage while preserving data integrity.
+   3) Data Format Aggregation for Numerical                 Spreadsheet Representation Spreadsheet repre-
+Cells: Adjacent numerical cells often share similar         sentation involves converting the spreadsheets into
+number formats. Recognizing that exact numeri-              specific representations for different models. There
+cal values are less crucial for grasping spreadsheet        are various methods for spreadsheet (table) repre-
+structure, we extract number format strings and             sentation. (Dong et al., 2019a,b) enhance Mask-
+data types from these cells. Then adjacent cells            RCNN to leverage spatial and visual information
+with the same formats or types are clustered to-            in spreadsheets, and (Deng et al., 2024) explores
+gether. This method is visualized in the right exam-        the usage of LLMs to evaluate image tables, but it
+ple of Figure 2, where rectangular regions are rep-         doesn’t work well for spreadsheet images as input
+resented by uniform format strings and data types,          to VLMs (Xia et al., 2024). To capture sequential
+streamlining the understanding of numerical data            semantics in rows and columns, LSTMs are further
+distribution without excessive token expenditure.           adopted (Nishida et al., 2017; Gol et al., 2019) in
+   We conducted a comprehensive evaluation of our           row&column directions. Pre-trained LMs (Dong
+method on a variety of LLMs. Our experiments                et al., 2022) are then proposed to understand spread-
+show that S HEET C OMPRESSOR significantly re-              sheets (Wang et al., 2021). Recent studies (Zhang
+duces token usage for spreadsheet encoding by               et al., 2023; Li et al., 2023b; Sui et al., 2023)
+96%. Moreover, S PREADSHEET LLM has shown                   have explored the efficacy of using Markdown and
+exceptional performance in spreadsheet table de-            HTML for table representation. However, they are
+tection, the foundational task of spreadsheet under-        not well suited to spreadsheets due to their single
+standing, surpassing the previous SOTA method               table input, as experiments show in Appendix B.
+by 12.3% (Dong et al., 2019b). We also applied              Spreadsheet Understanding While most table
+S PREADSHEET LLM to a representative spread-                LLMs are restricted to single table settings, spread-
+sheet QA task. Inspired by the Chain of Thought             sheets with multiple tables typically exceed token
+
+                                                        2
+===== PAGE 3 =====
+                                                               coordinate rearrangement
+                                                                                                                 Sub Region      A1        F1            Sub Region      A1         F1
+
+                                                                                                                  Atlantis       A2      A7     …         Atlantis        A2        A7   …
+                                                                                                                    …                                       …
+                                                                                                                QuantumMind        B2:B4        …       QuantumMind         B2:B4        …
+                                                                                                                    …                                       …
+                                                                                                                  20-Aug           D2:D18       …          yy-mm           D2:D18        …
+
+                                                                                                                 1,064,955        C2                      IntNum            C2:C4
+                                                                                                                    …
+                                                                                                                                                                           C6:C12        …
+             Propose                        Remove
+                                                                                                                 19,700,822      G16
+            candidate                     rows/cols
+            boundary                      that are k                                                                                                     Percentage         H5:H6
+                as                         row/cols                                                                9.13%          H5
+            structural
+             anchors
+                                           Lyonesse
+                                             away
+                                             from
+                                                                                                                    …                                                       H8:H9        …
+                                           anchors                    (c)                                         100.00%        H16
+
+
+                                                                                                               Encoding:
+                                                   Encoding:                                                   {                                       Encoding:
+                                                   ...                                                           “Sub Region”: A1,                     {
+                                                   |A4, El Dorado|B4, QuantumMind|C4, 1,172,295|D4, 20-Aug|      “Atlantis”: A2,A7,F5,A10,...            “Sub Region”: A1,F1,
+     (a)                 (b)                       |E4, |F4, QuantumMind|G4, |H4, |\n                            “QuantumMind”: B2:B4,F4,                “QuantumMind”: B2:B4,F4,
+                                                   |A5, Lemuria|B5, DreamSculpt|C5, |D5, 20-Aug|                 “20-Aug”: D2:D18,D21:D23,               “yy-mm”: D2:D18,D21:D23,
+                                                   |E5, |F5, Atlantis|G5, 1,797,915|H5, 9.13%|\n                 “1064955”: C2,                          “IntNum”: C2:C4,C6:C12,...
+                                                   |A6, Lyonesse |B6, DreamSculpt|C6, 1,573|D5, 20-Aug|          “19700822”: G16,                        “Percentage”: H5:H6,H8:H9,...
+                                                   |E6, |F6, Lyonesse|G6, 579,299|H6, 2.94%|\n                   “9.13%”: H5,                            ...
+                                                   …                                                             “100.00%”: H16, ...                   }
+                                                                                                               }
+
+                               1. Structural-anchor-based Extraction                                          2. Inverted-index Translation         3. Data-format-aware Aggregation
+                         15
+
+
+
+
+Figure 2: Illustration of the S HEET C OMPRESSOR framework. The original spreadsheet contains two tables, featuring
+numerous data entries or hierarchical headers, which can be viewed in the supplementary materials. The completed
+spreadsheet consists of 576 rows and 23 columns, with an vanilla encoding of 61,240 tokens. Initially, we first
+extract cells using structural anchors, rearranging them into a smaller 24×8 sheet. Subsequently, we perform
+index-invert, removing empty cells. Finally, we aggregate cells based one data formats, achieving an extremely
+compact representation of the spreadsheet, which contains only 708 tokens.
+
+
+limits. Moreover, the diversity in multi-table layout                                         cantly with long contexts (Liu et al., 2024; Xu
+and structure significantly confounds the problem.                                            et al., 2023). Efforts to improve model performance
+Spreadsheet table detection (Dong et al., 2019b;                                              and reduce costs have led to the development of
+Christodoulakis et al., 2020; Doush and Pontelli,                                             compression techniques for long prompts. Some
+2010; Vitagliano et al., 2022) aims at identifying                                            researchers employ information-theory metrics to
+all tables on a given sheet and determining their re-                                         filter out redundant information (Li, 2023; Jiang
+spective ranges. As a fundamental task for spread-                                            et al., 2023a). Additionally, specialized models
+sheet understanding, this task triggers hundreds                                              have been proposed to optimize prompt compres-
+of millions of daily average usage in commercial                                              sion (Pan et al., 2024). However, these strategies
+spreadsheet tools (Zhang et al., 2024), and the accu-                                         primarily address natural language prompts and
+racy still urges improvements due to the flexibility                                          may not suit tabular data, potentially leading to
+and complexity of spreadsheets.                                                               considerable structure and data information loss.
+Spreadsheet Downstream Tasks Spreadsheet                                                      DBCopilot (Wang et al., 2023) enables text-to-
+understanding is enabling for a series of spread-                                             SQL conversion on large databases through schema
+sheet tasks, such as table question answering anal-                                           routing. However, due to LLMs’ insufficient abil-
+ysis (He et al., 2024; Cheng et al., 2021b, 2022;                                             ity in understanding inherent multi-table layouts
+Jiang et al., 2022; Herzig et al., 2020), table ex-                                           and complex table structures that cannot execute
+traction (Chen and Cafarella, 2013, 2014; Li et al.,                                          queries similar to SQL, schema routing is imprac-
+2024), formula or code generation (Chen et al.,                                               tical, restricting the broader application of cutting-
+2021; Cheng et al., 2021a; Joshi et al., 2024; Chen                                           edge tabular works (Cheng et al., 2022; Li et al.,
+et al., 2024; Li et al., 2023a), error detection (Wang                                        2023b; Sui et al., 2024) on spreadsheet data.
+and He, 2019; Dou et al., 2016), etc. In this pa-
+per, we choose spreadsheet QA, one of the most                                                3    Method
+demanded spreadsheet analysis tasks. It is an ex-                                             We propose a novel spreadsheet encoding frame-
+tension of the Table QA task in spreadsheet data,                                             work in a Markdown-like style as text. To achieve
+with the additional complexity of detecting and                                               a more compact and efficient representation, we
+matching multiple tables within a spreadsheet.                                                introduce three independent yet combinable mod-
+LLMs’ Token Efficiency Related work suggests                                                  ules: structural-anchor-based extraction, inverted-
+that the performance of LLMs degrades signifi-                                                index translation, and data-format-aware aggrega-
+
+                                                                                          3
+===== PAGE 4 =====
+tion, which enable efficient data compression and               rows and columns that are located more than k units
+enhance performance on downstream tasks.                        away from any anchor point, because they rarely
+                                                                serve as table boundaries. The parameter k serves
+3.1     Vanilla Spreadsheet Encoding with Cell                  as a threshold to control the scope of neighborhood
+        Value, Address, and Format                              retention, effectively eliminating areas predomi-
+Due to the absence of standardized practices in                 nantly filled with homogeneous data that do not
+spreadsheet encoding for LLMs, we first explore                 contribute to an understanding of the spreadsheet’s
+traditional spreadsheet encoding methods. Ap-                   layout and structure. We explored the effects of
+pendix B presents a comparison of different main-               different k values in an ablation study, as detailed
+stream tabular data encoding methods, including                 in Appendix D.1.
+HTML, XML, and Markdown. Based on the en-                          The extracted rows and columns can be ex-
+coding length and performance on spreadsheet un-                pressed as:
+derstanding tasks, we use a Markdown-like style                                   
+representation:                                                            A+ = rp+ , cq+ p+ ∈m,q+ ∈n ,          (4)
+                S = {Celli,j }i∈m,j∈n ,              (1)
+                                                                where the extracted "skeletons" are defined
+  T = markdown {encode (Celli,j )}                              as: rp+ = {Celli,j }|i−p|≤k,j∈n and cq+ =
+      : = “|Addressi,j , Valuei,j , Format|... \n”,             {Celli,j }i∈m,|j−q|≤k . Then we obtain the extracted
+                                                  (2)           compact spreadsheet:
+
+where S ∈ Rm,n denotes the spreadsheet, T ∈ R1                   Se = extract(S) = address_map(rp+ ∩ cq+ ).
+denotes the text representation of a cell, and i, j,                                                      (5)
+m, n respectively represent the row and column in-              Based on the compressed spreadsheet Se , we can
+dex of the cell and the row and column range of S.              obtain extremely shorter text representation Te .
+We also explored the inclusion of cell format infor-            Furthermore, after extraction, we perform a co-
+mation (such as background color, bold font, bor-               ordinate re-mapping to ensure continuity in cell
+ders, etc.) into each cell’s representation. However,           coordinates, preserving the integrity of data rela-
+these experiments demonstrated that such detailed               tionships within the compressed spreadsheet. This
+encoding adversely affects model performance due                re-mapping is critical for maintaining the accuracy
+to rapid token limit exceedance and LLMs’ inad-                 of prediction results, ensuring that analyses remain
+equate capability to process format information                 consistent even after compression. This method fil-
+effectively, as detailed in Appendix A. We plan to              ters out 75% spreadsheet content but preserves 97%
+further explore this in future research, focusing on            rows and columns at the edges of table boundaries.
+enhancing the model’s ability to understand and
+utilize format and structural cues.                             3.3   Inverted-index Translation
+
+3.2     Structural-anchor-based Extraction                      Spreadsheets often contain numerous empty rows,
+                                                                columns, and scattered cells. The standard en-
+Large spreadsheets often feature numerous homo-                 coding method, as detailed in Section 3.1, em-
+geneous rows or columns, which minimally con-                   ploys a grid-based method that pairs cell addresses
+tribute to the understanding of their layout and                with their contents. This approach necessitates
+structure, as depicted in Figure 2 (a). To effec-               recording empty cells to maintain the spreadsheet’s
+tively compress spreadsheets while preserving vital             two-dimensional structure, which significantly in-
+layout and structural information, we propose a                 creases token consumption. Furthermore, cells
+novel heuristic-based method, detailed further in               with identical values are encoded repeatedly, fur-
+Appendix C. This method identifies heterogeneous                ther exacerbating token usage.
+rows and columns at the edges of table bound-                      To address these inefficiencies, we propose
+aries—termed structural anchors:                                a two-stage Inverted-index-based Translation
+                                                                method. The first stage involves converting the
+                A = {rp , cq }p∈m,q∈n ,              (3)        traditional matrix-style encoding into a dictionary
+                                                                format, where cell values serve as keys indexing
+where rp = {Celli,j }i=p,j∈n and cq = {Celli,j }i∈m,j=q .       the addresses. In the second stage, cells sharing the
+Using these anchor points, our method discards                  same value are merged, with empty cells excluded
+
+                                                            4
+===== PAGE 5 =====
+and cell addresses noted as ranges. This method               Finally, based on the NFSs and data type, the ag-
+effectively reduces the number of required tokens             gregator aggregates the cells by Algorithm 1. This
+by eliminating redundancies and simplifying the               process can be represented as follows:
+representation of repeated and empty cells. The
+translation process is represented mathematically                      NFSs = nfs({Celli,j }i∈m,j∈n ),         (7)
+as follows:
+ Tt = invert(T )                                               Ta = aggregator({Celli,j }i∈m,j∈n , NFSs, R),
+                                                                                                          (8)
+   : = {Value : Address or Address_Region, ...}. (6)
+                                                              where R denotes the predefined rules as detailed
+   Inverted-index Translation is a lossless compres-          above. In this way, we further reduce the number
+sion method general for all spreadsheet understand-           of tokens. The compression ratio of the data re-
+ing tasks, and it remarkably increases S HEET C OM -          gions also increases from 14.91 to 24.79. More
+PRESSOR ’s compression ratio from 4.41 to 14.91.
+                                                              detailed compression effects of different modules
+More details can be found in Table 1.                         are displayed in Table 1.
+3.4   Data-format-aware Aggregation                           3.5    Chain of Spreadsheet
+In spreadsheets, adjacent cells typically share the           To extend the applicability of S PREADSHEET LLM
+same data format. As shown in Figure 2 (3), col-              to a broader range of downstream tasks, we in-
+umn C records the sell-in billed revenue for differ-          troduce the Chain of Spreadsheet (CoS), which
+ent products. Nonetheless, the concrete numerical             unfolds two stages:
+values are not essential for understanding the struc-
+                                                              Table Identification and Boundary Detection
+ture and semantics of the spreadsheet (although
+                                                              Initially, the compressed spreadsheet and the spe-
+there might loss of fine-trained details of exact
+                                                              cific task query are input into the LLM. Leveraging
+quantities, e.g., "18,476" and "18,674", this does
+                                                              the advances in spreadsheet table detection, the
+not impact our comprehension that this column
+                                                              model identifies the table that is relevant to the
+represents revenue). In contrast, the data type is
+                                                              query and determines the precise boundaries of the
+critical for understanding spreadsheets. On one
+                                                              relevant content. This step ensures that only perti-
+hand, data types represent fundamental semantic
+                                                              nent data is considered in the subsequent analysis,
+properties, such as "time" or "phone number". It
+                                                              optimizing the processing efficiency and focus.
+motivates us to implement rules to match the value
+of the cell to different data types. On the other hand,       Response Generation The query and the identi-
+in contrast to detailed numerical values, identical           fied table section are re-input into the LLM. The
+data types may be compressed through clustering,              model then processes this information to generate
+thereby reducing the number of tokens.                        an accurate response to the query.
+                                                                 Through the CoS, S PREADSHEET LLM effec-
+   In this section, we introduce Data-format-aware
+                                                              tively handles complex spreadsheets by breaking
+Aggregation for further compression and informa-
+                                                              down the process into manageable parts, thus en-
+tion integration. Specifically, we employ Number
+                                                              abling precise and context-aware responses. In this
+Format String (NFS), which is a built-in cell at-
+                                                              paper, we validate the effect of the Spreadsheet QA
+tribute in spreadsheets. NFSs can be extracted by
+                                                              task, which is detailed in Section 4.2.
+default using tools like ClosedXML or OpenPyXL,
+used to describe the format of cell data as a string.
+                                                              4     Experiments
+For instance, the NFS for "2024.2.14" is "yyyy-
+mm-dd", indicating a specific date format. How-               In our experimental evaluation, we first verified the
+ever, spreadsheet users do not always explicitly add          effectiveness of our method in spreadsheet under-
+NFSs to cells, so NFSs are sometimes absent. As a             standing. For this purpose, we chose the classic
+complement, we propose a rule-based recognizer to             and foundational task of spreadsheet table detec-
+map a cell value to a specific predefined data type:          tion (Dong et al., 2019b). This task serves as a
+Year, Integer, Float, Percentage, Scientific notation,        critical benchmark for assessing the framework’s
+Date, Time, Currency, Email, and Others. The first            ability to accurately identify and interpret table
+nine types broadly cover approximately 55% of the             structures within spreadsheets. Building upon this
+cells in our dataset derived from real-world corpora.         foundational understanding, we further explored
+
+                                                          5
+===== PAGE 6 =====
+the applicability of our method to downstream ap-           performance evaluation for spreadsheets that con-
+plications by selecting the representative task of          tain multiple tables. To bridge this gap, we devel-
+spreadsheet QA. This allows us to test the model’s          oped a new Spreadsheet QA dataset tailored to the
+capability to not only detect but also comprehend           complexities of multi-table environments. We sam-
+and respond to user queries based on the data and           pled is better 64 spreadsheets from our larger col-
+structure identified in the spreadsheets.                   lection and crafted 4-6 questions per spreadsheet,
+                                                            targeting fundamental operations such as searching,
+4.1     Spreadsheet Table Detection
+                                                            comparison, and basic arithmetic. We deliberately
+4.1.1    Dataset                                            excluded questions involving composite operations
+We used the dataset introduced by (Dong et al.,             to maintain clarity and focus in testing specific
+2019b), a benchmark dataset of real-world spread-           skills. Each question was paired with an answer,
+sheets with annotated table boundaries. Due to              formatted either as a specific cell address or a for-
+the complexity and ambiguity of precise address             mula that includes cell addresses, facilitating direct
+labeling (the Fleiss Kappa on the test set is 0.830),       and unambiguous evaluations of the model’s abil-
+we further implemented the quality improvement              ity to navigate and interpret spreadsheet data. This
+pipeline on the test set by five human professions,         approach resulted in a comprehensive test dataset
+as detailed n in Appendix E. To this end, we ob-            comprising 307 items, each a tuple of (Q, A, S),
+tained a highly validated test set containing 188           which is detailed in Appendix H.
+spreadsheets. Based on the token usage of the
+                                                            4.2.2   Experiment Setup
+vanilla encoding method, we divided the test set
+into four categories: Small, Medium, Large, and             Baseline & Evaluation Metrics Given that
+Huge, with a partition of 64:32:70:22. More details         LLMs have not yet been systematically applied
+are shown in Appendix F. We adopted the Error-              to Spreadsheet QA tasks, we have selected TA PE X
+of-Boundary 0 (EoB-0) metric for evaluation on              and Binder (Herzig et al., 2020; Cheng et al., 2022),
+188 spreadsheets with 311 tables. EoB-0 requires            which are established baselines in the Table QA do-
+exact match of the top, left, bottom, and right             main, for comparative evaluation. Since TA PE X
+boundaries.                                                 and Binder are designed primarily for single-table
+                                                            data, we adapted them for our multi-table context.
+4.1.2    Experiment Setup                                   Initially, our fine-tuned model identifies table re-
+Baseline & Evaluation Metrics To evaluate the               gions relevant to each question. These regions are
+performance of S PREADSHEET LLM, we chose                   then formatted and fed into the baseline models. In
+TableSense-CNN (Dong et al., 2019b) as the base-            cases where the input exceeds the token limitations
+line due to its previously demonstrated effective-          of the baseline models, truncation is employed. The
+ness in spreadsheet table detection task. We em-            accuracy of the answers is assessed based on the
+ployed the F1 Score as the primary metric to evalu-         correctness of the cell addresses and cell combina-
+ate and compare the performance of different mod-           tions/calculations provided in the answers.
+els, as it balances precision and recall, providing a       Model Selection Our experiments were con-
+holistic view of model accuracy.                            ducted using the GPT4 model, leveraging its ad-
+Model Selection The experiments included both               vanced capabilities in language understanding and
+closed-source and open-source models. From the              reasoning. Details on parameters and configura-
+closed-source spectrum, we selected two versions            tions used are documented in Appendix G.
+of OpenAI’s models: GPT4 and GPT3.5, which are              4.2.3   Experiment Procedure
+known for their advanced language understanding
+capabilities. On the open-source side, we chose             In this section, we employed the model fine-tuned
+Llama2, Llama3, Phi3, and Mistral-v2. The spe-              on the spreadsheet table detection task to conduct
+cific configurations are detailed in Appendix G.            QA experiments. The procedure followed the CoS
+                                                            described in section 3.5. Particularly, for instances
+4.2     Spreadsheet QA                                      where the related table was still too large to process
+                                                            effectively, we applied further compression tech-
+4.2.1    Dataset                                            niques. In cases where tables were exceptionally
+Existing datasets for the Table QA task focus solely        large and defy effective compression, we utilized
+on single-table scenarios, leaving a notable gap in         a table-splitting algorithm designed to recognize
+
+                                                        6
+===== PAGE 7 =====
+Table 1: Average Compression Ratio on test datasets. Results of the train & valid set are shown in Appendix J.1.
+
+          Metric       No Modules   Module 1   Module 2   Module 3     Module 1&2     Module 1&3   Module 2&3     Module 1&2&3
+       Total Tokens    1,548,577    350,946    580,912    213,890        103,880        96,365       211,445           62,469
+      Compress Ratio      1.00       4.41       2.67       7.24           14.91         16.07         7.32              24.79
+
+
+
+
+headers and perform strategic concatenation, ensur-                 Table 2: Results of various Model & Method configu-
+ing that each segment of the split table retains as                 rations on spreadsheet table detection. Our encoding
+                                                                    method achieved SOTA on the GPT4 model.
+much contextual integrity as possible. The specifics
+of this algorithm are detailed in Appendix M.2.                      Model & Method        Small   Medium      Large   Huge      All
+                                                                     ICL
+5     Results
+                                                                     Mistral-v2            0.071    0.013      0.029   0.017    0.036
+5.1     Compression Ratio                                            GPT4                  0.318    0.292      0.090   0.000    0.154
+                                                                     GPT4-compress         0.480    0.454      0.373   0.330    0.410
+The effectiveness of our encoding process in reduc-                  Fine-tune
+ing the size of spreadsheet data is quantitatively                   Llama3                0.715    0.765      0.290   0.000    0.471
+assessed using the compression ratio, which is de-                   Llama2                0.557    0.378      0.107   0.000    0.280
+fined by the formula:                                                Phi3                  0.604    0.481      0.201   0.130    0.330
+                                                                     Mistral-v2            0.700    0.784      0.472   0.123    0.542
+                                                                     GPT4                  0.779    0.707      0.288   0.000    0.520
+                         r = n/n′ ,                       (9)
+                                                                     Llama3-compress       0.825    0.768      0.664   0.617    0.719
+                                                                     Llama2-compress       0.710    0.722      0.633   0.578    0.660
+Our encoding methodology has significantly opti-                     Phi3-compress         0.800    0.673      0.624   0.675    0.689
+mized token usage within spreadsheets. In our test                   Mistral-v2-compress   0.778    0.729      0.686   0.744    0.726
+set, it achieved an impressive 25× compression ra-                   GPT3.5-compress       0.795    0.649      0.600   0.680    0.680
+                                                                     GPT4-compress         0.810    0.832      0.718   0.690    0.759
+tio, substantially reducing the computational load                     -w/o Aggregation    0.864    0.816      0.739   0.753    0.789
+for processing large datasets. The specific compres-                 TableSense-CNN        0.785    0.788      0.567   0.561    0.666
+sion ratios achieved by various module combina-
+tions within S HEET C OMPRESSOR are detailed in
+Table 1. These results highlight the efficacy of our                and Mistral-v2 achieved an F1 score of approxi-
+approach across different configurations, demon-                    mately 72%, just 6 percentage points below the
+strating its robustness and adaptability in handling                SOTA. The improvements due to our compression
+diverse spreadsheet structures.                                     method were substantial, with increases of 25%
+                                                                    for Llama3, 36% for Phi3, 38% for Llama2, and
+5.2     Spreadsheet Table Detection                                 18% for Mistral-v2. These results underscored the
+5.2.1     Main Results                                              significant enhancement performance attributable
+Table 2 illustrates the performance differences                     to our encoding method.
+among various models and methods on spreadsheet                        2) Benefits for Larger Spreadsheets: Our com-
+table detection task, and the detailed case study can               pression method significantly boosted performance
+refer to Appendix K.                                                on larger spreadsheets, where the challenges were
+   1) Enhanced Performance with various                             most pronounced due to model token limits. The
+LLMs: The fine-tuned GPT4 model achieved the                        improvements in F1 scores were particularly no-
+F1 score of approximately 76% across all datasets,                  table on huge spreadsheets (75% over GPT4, 19%
+while our encoding method without aggregation                       over TableSense-CNN), large spreadsheets (45%
+achieved the F1 score of approximately 79% across                   and 17%), medium (13% and 5%), and small (8%)
+all datasets. This marked a 27% improvement over                    spreadsheets. This demonstrated our method’s ef-
+the same model fine-tuned on original data, a 13%                   fectiveness in enabling LLMs to process a broader
+increase over TableSense-CNN, and established a                     range of spreadsheet sizes efficiently.
+new SOTA. The entire encoding method slightly                          3) Improvements in In-Context Learning:
+reduced the F1 score within a tolerable range, but                  Compact encoding also significantly enhanced ICL
+achieved good compression results, as shown in Ta-                  capabilities. For instance, the performance of
+ble 1. We also evaluated our encoding method on                     GPT4 on all data improved by nearly 26%, demon-
+a series of open-source models. Notably, Llama3                     strating the method’s effectiveness beyond fine-
+
+                                                                7
+===== PAGE 8 =====
+Table 3: Ablation studies on spreadsheet table detection.            following conclusions:
+                                                                        1) Effectiveness of the CoS Method: The CoS
+ Model                Small   Medium    Large    Huge     All
+                                                                     method we developed significantly boosted the ac-
+ GPT4                 0.779    0.700    0.288    0.000   0.520
+ GPT4-compress        0.810    0.832    0.718    0.690   0.759
+                                                                     curacy of models, showing a notable increase of
+  -w/o Extraction     0.805    0.772    0.618    0.321   0.655       22% over the baseline GPT4 model. Given the
+  -w/o Translation    0.785    0.804    0.729    0.636   0.743       large size of typical spreadsheets, directly inputting
+  -w/o Aggregation    0.864    0.816    0.739    0.753   0.789
+                                                                     entire files often exceeded the token limits of con-
+                                                                     ventional models. The CoS effectively addressed
+Table 4: The results for Spreadsheet QA show that our                this issue by focusing only on regions relevant to
+method achieved SOTA. "-FT" means fine-tuned model                   the questions posed, thereby reducing redundant
+on spreadsheet table detection task and is applied to QA.
+                                                                     data and enabling more efficient handling of QA
+                                                                     tasks on larger spreadsheets.
+        Model                               Accuracy
+                                                                        2) Generalization Capability of the Fine-
+        TA PE X                                 0.378
+        Binder                                  0.622
+                                                                     tuned Model: The model that has been fine-tuned
+        GPT4                                    0.466                on the spreadsheet table detection task demon-
+        GPT4-compress-w/o splitting             0.651                strated robust generalization capabilities across
+        GPT4-compress-w/o splitting-FT          0.694
+        GPT4-compress                           0.684                downstream QA tasks. This fine-tuning led to an
+        GPT4-compress-FT                        0.743                accuracy improvement of 6%. Moreover, it signifi-
+                                                                     cantly outperformed the TA PE X and Binder mod-
+                                                                     els by 37% and 12%, respectively. This substantial
+tuned models to include ICL scenarios as well.                       margin highlighted that fine-tuning not only pre-
+More ICL results are shown in Appendix J.2.                          pared the model to better understand the specific
+  4) Significant Cost Reduction: Our cost was                        data and structural nuances of spreadsheets but also
+almost directly proportional to the input tokens,                    enhanced its overall comprehension abilities.
+because the output table regions are short, which                       Table 4 also shows the influence of our designed
+can be neglected. Based on the prices of the GPT4                    split method on QA task performance. It can be
+and GPT3.5-turbo models 1 in ICL, we reduced                         seen that using the split algorithm improved accu-
+96% cost in our test set. Detailed calculations are                  racy by 3% and 5% on ICL and fine-tuning respec-
+presented in Appendix I.                                             tively. Therefore, LLMs can process some tables
+                                                                     unable to be processed originally due to the token
+5.2.2    Ablation Experiment Results
+                                                                     limitations, which enhances the performance of
+Table 3 presents the results of ablation experiments                 S PREADSHEET LLM.
+for different modules. The removal of the extrac-
+tion module led to significantly lower F1 scores,                    6   Conclusion
+underscoring its critical role in capturing and retain-              In this paper, we proposed the S PREAD -
+ing key structural information. As highlighted in                    SHEET LLM, a novel framework representing a
+Table 1, this module also achieved the most signifi-                 significant advancement in the processing and un-
+cant token reduction, confirming its effectiveness.                  derstanding of spreadsheet data by leveraging the
+After removing the aggregation module, the F1                        capabilities of LLMs. Through a novel encoding
+score slightly increased. This observation might                     method, S HEET C OMPRESSOR, this framework ef-
+be attributed to the NFS being more abstract than                    fectively addresses the challenges posed by the size,
+straightforward numerical representations, which                     diversity, and complexity inherent in spreadsheets.
+can challenge an LLMs’ ability to interpret them                     It achieves a substantial reduction in token usage
+effectively. Despite this, the NFS method offered a                  and computational costs, enabling practical applica-
+significantly high compression rate, enhancing its                   tions on large datasets. The fine-tuning of various
+potential for practical applications and cost control.               cutting-edge LLMs further enhances the perfor-
+                                                                     mance of spreadsheet understanding. Moreover,
+5.3     Spreadsheet QA
+                                                                     Chain of Spreadsheet, the framework’s extension to
+Table 4 shows the performance of various mod-                        spreadsheet downstream tasks illustrates its broad
+els on Spreadsheet QA tasks. We can draw the                         applicability and potential to transform spreadsheet
+   1
+    https://azure.microsoft.com/en-                                  data management and analysis, paving the way for
+us/pricing/details/cognitive-services/openai-service/                more intelligent and efficient user interactions.
+
+                                                                 8
+===== PAGE 9 =====
+Limitations                                                    Spreadsheetcoder: Formula prediction from semi-
+                                                               structured context. In International Conference on
+While our S PREADSHEET LLM frameworks have                     Machine Learning, pages 1661–1672. PMLR.
+markedly advanced how LLMs interpret and utilize
+                                                             Zhe Chen and Michael Cafarella. 2013. Automatic web
+spreadsheets, they also illuminate areas ripe for              spreadsheet data extraction. In Proceedings of the
+further research and development. Currently, our               3rd International Workshop on Semantic Search over
+methods do not yet harness spreadsheet format de-              the Web, pages 1–8.
+tails such as background color and borders, because          Zhe Chen and Michael Cafarella. 2014. Integrating
+they take too many tokens. However, these ele-                 spreadsheet data via accurate and low-effort extrac-
+ments often contain valuable contextual and visual             tion. In Proceedings of the 20th ACM SIGKDD in-
+cues that could further refine our understanding               ternational conference on Knowledge discovery and
+                                                               data mining, pages 1126–1135.
+and processing of spreadsheet data. Additionally,
+while S HEET C OMPRESSOR effectively aggregates              Zhoujun Cheng, Haoyu Dong, Ran Jia, Pengfei Wu, Shi
+data regions, it does not currently employ a so-               Han, Fan Cheng, and Dongmei Zhang. 2021a. Fortap:
+phisticated semantic-based compression method                  Using formulas for numerical-reasoning-aware table
+                                                               pretraining. arXiv preprint arXiv:2109.07323.
+for cells containing natural language. For exam-
+ple, categorizing terms like "China," "America,"             Zhoujun Cheng, Haoyu Dong, Zhiruo Wang, Ran Jia,
+and "France" under a unified label such as "Coun-              Jiaqi Guo, Yan Gao, Shi Han, Jian-Guang Lou, and
+                                                               Dongmei Zhang. 2021b. Hitab: A hierarchical table
+try" could not only increase the compression ratio             dataset for question answering and natural language
+but also deepen the semantic understanding of the              generation. arXiv preprint arXiv:2108.06712.
+data by LLMs. Exploring these advanced seman-
+tic compression techniques will be a key focus of            Zhoujun Cheng, Tianbao Xie, Peng Shi, Chengzu
+                                                               Li, Rahul Nadkarni, Yushi Hu, Caiming Xiong,
+our ongoing efforts to enhance the capabilities of             Dragomir Radev, Mari Ostendorf, Luke Zettlemoyer,
+S PREADSHEET LLM.                                              et al. 2022. Binding language models in symbolic
+                                                               languages. arXiv preprint arXiv:2210.02875.
+Ethics Statement
+                                                             Christina Christodoulakis, Eric B Munson, Moshe
+All data were collected, analyzed, and reported                Gabel, Angela Demke Brown, and Renée J Miller.
+                                                               2020. Pytheas: pattern-based table discovery in
+without any bias or influence from external sources.           csv files. Proceedings of the VLDB Endowment,
+The privacy and confidentiality of the participants            13(12):2075–2089.
+were strictly maintained throughout the research
+                                                             Naihao Deng, Zhenjie Sun, Ruiqi He, Aman Sikka, Yu-
+process. No personal identifiers were used in                  long Chen, Lin Ma, Yue Zhang, and Rada Mihalcea.
+the analysis or reporting of the data to ensure                2024. Tables as images? exploring the strengths and
+anonymity. At the same time, data standard person-             limitations of llms on multimodal representations of
+nel were paid according to the highest local stan-             tabular data. arXiv preprint arXiv:2402.12424.
+dard, and their daily working hours were strictly            Xiang Deng, Huan Sun, Alyssa Lees, You Wu, and Cong
+limited to no more than 8 hours to protect their               Yu. 2022. Turl: Table understanding through repre-
+legitimate rights and interests. We acknowledge                sentation learning. ACM SIGMOD Record, 51(1):33–
+the contributions of all individuals and institutions          40.
+involved in this study and are committed to sharing          Haoyu Dong, Zhoujun Cheng, Xinyi He, Mengyu Zhou,
+our findings and methodologies transparently to                Anda Zhou, Fan Zhou, Ao Liu, Shi Han, and Dong-
+facilitate further research and knowledge advance-             mei Zhang. 2022. Table Pretraining: A survey
+                                                               on model architectures, pretraining objectives, and
+ment in the field.
+                                                               downstream tasks. Proceedings of the Thirty-First
+                                                               International Joint Conference on Artificial Intelli-
+                                                               gence.
+References
+                                                             Haoyu Dong, Shijie Liu, Zhouyu Fu, Shi Han, and
+Sibei Chen, Yeye He, Weiwei Cui, Ju Fan, Song Ge,              Dongmei Zhang. 2019a. Semantic structure extrac-
+  Haidong Zhang, Dongmei Zhang, and Surajit Chaud-             tion for spreadsheet tables with a multi-task learning
+  huri. 2024. Auto-formula: Recommend formulas                 architecture. In Workshop on Document Intelligence
+  in spreadsheets using contrastive learning for table         at NeurIPS 2019.
+  representations. arXiv preprint arXiv:2404.12608.
+                                                             Haoyu Dong, Shijie Liu, Shi Han, Zhouyu Fu, and
+Xinyun Chen, Petros Maniatis, Rishabh Singh, Charles           Dongmei Zhang. 2019b. TableSense: Spreadsheet
+  Sutton, Hanjun Dai, Max Lin, and Denny Zhou. 2021.           table detection with convolutional neural networks.
+
+
+                                                         9
+===== PAGE 10 =====
+  In Proceedings of the AAAI Conference on Artificial           A small language model for spreadsheet formulas.
+  Intelligence, volume 33, pages 69–76.                         In Proceedings of the AAAI Conference on Artificial
+                                                                Intelligence, volume 38, pages 12995–13003.
+Wensheng Dou, Shi Han, Liang Xu, Dongmei Zhang,
+ and Jun Wei. 2018. Expandable group identifica-              Hongxin Li, Jingran Su, et al. 2023a. SheetCopilot:
+ tion in spreadsheets. In Proceedings of the 33rd               Bringing Software Productivity to the Next Level
+ ACM/IEEE International Conference on Automated                 through Large Language Models. In NeurIPS.
+ Software Engineering, pages 498–508.
+                                                              Peng Li, Yeye He, Cong Yan, Yue Wang, and Surajit
+Wensheng Dou, Chang Xu, Shing-Chi Cheung, and                   Chaudhuri. 2024. Auto-tables: Relationalize tables
+ Jun Wei. 2016. Cacheck: detecting and repairing                without using examples. ACM SIGMOD Record,
+ cell arrays in spreadsheets. IEEE Transactions on              53(1):76–85.
+ Software Engineering, 43(3):226–251.
+                                                              Peng Li, Yeye He, Dror Yashar, Weiwei Cui, Song Ge,
+Iyad Abu Doush and Enrico Pontelli. 2010. Detect-               Haidong Zhang, Danielle Rifinski Fainman, Dong-
+   ing and recognizing tables in spreadsheets. In Pro-          mei Zhang, and Surajit Chaudhuri. 2023b. Table-gpt:
+   ceedings of the 9th IAPR International Workshop on           Table-tuned gpt for diverse table tasks. arXiv preprint
+  Document Analysis Systems, pages 471–478.                     arXiv:2310.09263.
+
+Majid Ghasemi Gol, Jay Pujara, and Pedro Szekely.             Yucheng Li. 2023. Unlocking context constraints of
+ 2019. Tabular cell classification using pre-trained            llms: Enhancing context efficiency of llms with self-
+ cell embeddings. In 2019 IEEE International Confer-            information-based content filtering. arXiv preprint
+ ence on Data Mining (ICDM), pages 230–239. IEEE.               arXiv:2304.12102.
+
+Xinyi He, Mengyu Zhou, Xinrun Xu, Xiaojun Ma, Rui             Nelson F Liu, Kevin Lin, John Hewitt, Ashwin Paran-
+  Ding, Lun Du, Yan Gao, Ran Jia, Xu Chen, Shi Han,             jape, Michele Bevilacqua, Fabio Petroni, and Percy
+  et al. 2024. Text2analysis: A benchmark of table              Liang. 2024. Lost in the middle: How language mod-
+  question answering with advanced data analysis and            els use long contexts. Transactions of the Association
+  unclear queries. In Proceedings of the AAAI Con-              for Computational Linguistics, 12:157–173.
+  ference on Artificial Intelligence, volume 38, pages
+  18206–18215.                                                Kyosuke Nishida, Kugatsu Sadamitsu, Ryuichiro Hi-
+                                                                gashinaka, and Yoshihiro Matsuo. 2017. Understand-
+Jonathan Herzig, Paweł Krzysztof Nowak, Thomas                  ing the semantic structures of tables with a hybrid
+  Müller, Francesco Piccinno, and Julian Martin                 deep neural network architecture. In Thirty-First
+  Eisenschlos. 2020. TaPas: Weakly supervised                   AAAI Conference on Artificial Intelligence.
+  table parsing via pre-training. arXiv preprint
+  arXiv:2004.02349.                                           Zhuoshi Pan, Qianhui Wu, Huiqiang Jiang, Menglin
+                                                                Xia, Xufang Luo, Jue Zhang, Qingwei Lin, Vic-
+Madelon Hulsebos, Kevin Hu, Michiel Bakker, Emanuel             tor Rühle, Yuqing Yang, Chin-Yew Lin, et al. 2024.
+  Zgraggen, Arvind Satyanarayan, Tim Kraska, Ça-                Llmlingua-2: Data distillation for efficient and faith-
+  gatay Demiralp, and César Hidalgo. 2019. Sherlock:            ful task-agnostic prompt compression. arXiv preprint
+ A deep learning approach to semantic data type de-             arXiv:2403.12968.
+  tection. In Proceedings of the 25th ACM SIGKDD
+ International Conference on Knowledge Discovery              Yuan Sui, Mengyu Zhou, Mingjie Zhou, Shi Han, and
+ & Data Mining, pages 1500–1508.                                Dongmei Zhang. 2023. Gpt4table: Can large lan-
+                                                                guage models understand structured table data? a
+Huiqiang Jiang, Qianhui Wu, Chin-Yew Lin, Yuqing                benchmark and empirical study. arXiv preprint
+  Yang, and Lili Qiu. 2023a. Llmlingua: Compressing             ArXiv:2305.13062.
+  prompts for accelerated inference of large language
+  models. arXiv preprint arXiv:2310.05736.                    Yuan Sui, Mengyu Zhou, Mingjie Zhou, Shi Han, and
+                                                                Dongmei Zhang. 2024. Table meets llm: Can large
+Jinhao Jiang, Kun Zhou, Zican Dong, Keming Ye,                  language models understand structured table data?
+   Wayne Xin Zhao, and Ji-Rong Wen. 2023b. Struct-              a benchmark and empirical study. In Proceedings
+   gpt: A general framework for large language model            of the 17th ACM International Conference on Web
+   to reason over structured data. arXiv preprint               Search and Data Mining, pages 645–654.
+   arXiv:2305.09645.
+                                                              Gerardo Vitagliano, Lucas Reisener, Lan Jiang, Mazhar
+Zhengbao Jiang, Yi Mao, Pengcheng He, Graham                    Hameed, and Felix Naumann. 2022. Mondrian:
+  Neubig, and Weizhu Chen. 2022. Omnitab: Pre-                  Spreadsheet layout detection. In Proceedings of the
+  training with natural and synthetic data for few-             2022 International Conference on Management of
+  shot table-based question answering. arXiv preprint           Data, pages 2361–2364.
+  arXiv:2207.03637.
+                                                              Pei Wang and Yeye He. 2019. Uni-detect: A unified
+Harshit Joshi, Abishai Ebenezer, José Cambronero                approach to automated error detection in tables. In
+  Sanchez, Sumit Gulwani, Aditya Kanade, Vu Le,                 Proceedings of the 2019 International Conference on
+  Ivan Radiček, and Gust Verbruggen. 2024. Flame:              Management of Data, pages 811–828.
+
+
+                                                         10
+===== PAGE 11 =====
+Tianshu Wang, Hongyu Lin, Xianpei Han, Le Sun, Xi-
+   aoyang Chen, Hao Wang, and Zhenyu Zeng. 2023.
+   Dbcopilot: Scaling natural language querying to mas-
+   sive databases. arXiv preprint arXiv:2312.03463.
+Zhiruo Wang, Haoyu Dong, Ran Jia, Jia Li, Zhiyi Fu,
+  Shi Han, and Dongmei Zhang. 2021. TUTA: Tree-
+  based transformers for generally structured table pre-
+  training. In Proceedings of the 27th ACM SIGKDD
+  Conference on Knowledge Discovery & Data Mining,
+  pages 1780–1790.
+Shiyu Xia, Junyu Xiong, Haoyu Dong, Jianbo Zhao,
+  Yuzhang Tian, Mengyu Zhou, Yeye He, Shi Han, and
+  Dongmei Zhang. 2024. Vision language models for
+  spreadsheet understanding: Challenges and opportu-
+  nities. arXiv preprint arXiv:2405.16234.
+Peng Xu, Wei Ping, Xianchao Wu, Lawrence McAfee,
+  Chen Zhu, Zihan Liu, Sandeep Subramanian, Evelina
+  Bakhturina, Mohammad Shoeybi, and Bryan Catan-
+  zaro. 2023. Retrieval meets long context large lan-
+  guage models. arXiv preprint arXiv:2310.03025.
+Tianshu Zhang, Xiang Yue, Yifei Li, and Huan Sun.
+  2023. Tablellama: Towards open large generalist
+  models for tables. arXiv preprint arXiv:2311.09206.
+Xiaokang Zhang, Jing Zhang, Zeyao Ma, Yang Li,
+  Bohan Zhang, Guanlin Li, Zijun Yao, Kangli
+  Xu, Jinchang Zhou, Daniel Zhang-Li, et al. 2024.
+  Tablellm: Enabling tabular data manipulation by
+  llms in real office usage scenarios. arXiv preprint
+  arXiv:2403.19318.
+
+Mingyu Zheng, Hao Yang, Wenbin Jiang, Zheng Lin,
+ Yajuan Lyu, Qiaoqiao She, and Weiping Wang. 2023.
+  Chain-of-thought reasoning in tabular language mod-
+  els. pages 11006–11019.
+
+
+
+
+                                                           11
+===== PAGE 12 =====
+A    GPT4 Struggles to Understand
+     Spreadsheets
+
+The Figure 3 and Figure 4 show how GPT4 strug-
+gles to understand spreadsheets. We also validated
+the effect of cell format on the vanilla encoding
+method on the spreadsheet table detection task. As
+shown in Table 5, the results indicate that in ICL,
+the inclusion of format marginally improves the
+model’s performance on small datasets but results
+in poorer performance on larger datasets. For the
+fine-tuned model, the inclusion of format informa-
+tion leads to a significant reduction in the overall
+F1 score. This decline is attributed to the introduc-
+tion of additional tokens, which causes some data
+to exceed the model’s token limits. Additionally,
+LLMs are not yet adept at understanding format
+information.
+
+
+
+                                                                Figure 4: GPT4 encoding methods and techniques for
+                                                                processing spreadsheet data.
+
+
+                                                                B    Traditional Encoding Methods for
+                                                                     Spreadsheets
+                                                                In our study, we explored traditional encoding
+                                                                methods—Markdown, XML, and HTML—to rep-
+                                                                resent spreadsheet data. Figure 5 illustrates the
+                                                                comparative analysis of these methods. XML and
+                                                                HTML encoding, while widely used, tend to result
+                                                                in high token consumption due to the extensive use
+                                                                of repeated label tags necessary for representing the
+                                                                data structure. This approach markedly increases
+                                                                the volume of data processed.
+                                                                   Conversely, the Markdown method, although
+                                                                more token-efficient, has its limitations. One sig-
+                                                                nificant drawback is the lack of explicit cell ad-
+                                                                dress information, which frequently leads to errors
+                                                                when indexing specific cell locations. Additionally,
+Figure 3: Challenges of GPT4 understanding spread-              Markdown’s rigid structure rules complicate the
+sheet data.
+                                                                accurate representation of merged cells, a common
+                                                                feature in complex spreadsheets that is crucial for
+                                                                preserving the integrity of data relationships.
+Table 5: The results of spreadsheet table detection ex-            To quantitatively assess these methods, we con-
+periment with cell format.
+                                                                ducted ICL experiments using the GPT-4 model on
+                                                                spreadsheet detection tasks. The results, detailed
+ Model            Small   Medium   Large   Huge     All
+                                                                in Table 6, confirmed that while the Markdown
+ GPT4-ICL         0.318    0.292   0.090   0.000   0.154
+ GPT4-ICL-FMT     0.429    0.000   0.000   0.000   0.204        method outperformed XML and HTML in terms
+ GPT4-FT          0.779    0.707   0.288   0.000   0.520        of lower token usage, it still fell short in addressing
+ GPT4-FT-FMT      0.758    0.000   0.000   0.000   0.315        the needs of spreadsheet encoding effectively.
+
+
+
+                                                           12
+===== PAGE 13 =====
+Figure 5: Examples of three traditional spreadsheet encoding methods: Markdown, XML, and HTML. Due to space
+limitations, we only show the encoding of some cells.
+
+
+Table 6: The ICL experiments of different encoding            column is used to infer the sparsity in the internal
+methods of the spreadsheet on GPT4.                           region and four edges of the candidate boundary.
+                                                              The size of the boundary is used to infer if it is too
+               Small   Medium   Large   Huge     All
+                                                              small to be a table, and the presence of header-like
+    HTML       0.074    0.016   0.003   0.000   0.031
+                                                              rows and columns is also considered. After this
+    XML        0.292    0.102   0.066   0.000   0.142
+    Markdown   0.254    0.167   0.143   0.121   0.175         step, a small proportion of candidate boundaries
+                                                              are preserved.
+                                                                 In the fourth step, overlapping candidate bound-
+C    Lightweight Heuristics for                               aries are enumerated pairwise. Information such as
+     Structural-anchor Proposal                               the relative positions of candidate boundaries and
+                                                              the presence of headers is used to determine which
+Initially, this method enumerates bounding lines
+                                                              candidate boundary more likely represents a table,
+by finding discrepancies in neighboring rows
+                                                              thereby filtering out some overlapping boundaries.
+and columns based on differences in cell values,
+                                                              Figure 6 presents common overlapping patterns.
+merged cells, borders, and fill color. In other words,
+                                                              For example, for two overlapping candidate bound-
+it enumerates rows and columns with imbalances
+                                                              aries with close top boundaries, heuristics use the
+(text, merge, border, color, font, etc.). Rows and
+                                                              proportion of textual cells or format strings like
+columns without significant discrepancies are usu-
+                                                              year and date to determine candidate headers. The
+ally canonical data rows or columns that contribute
+                                                              existence of candidate headers is then used to de-
+trivially to the layout understanding of a spread-
+                                                              cide which candidate boundary to filter out.
+sheet. Subsequently, it composes all possible can-
+didate boundaries using any two rows and any two                 Finally, we take the remaining candidate bound-
+columns as top/bottom/left/right edges. In the third          aries to derive structural anchors. However, due
+step, heuristics are applied to filter unreasonable           to the challenge of fine-grained discriminating
+boundary candidates by judging the integrity within           headers, titles, and notes for heuristics, the can-
+each candidate boundary. For example, the propor-             didate boundaries produced by the above heuristics
+tion of numbers and characters in each row and                only achieve 46.3% F1 score in EoB-0 metric and
+
+                                                         13
+===== PAGE 14 =====
+65.0% EoB-2 metric in our boundary detection                 Table 7: Spreadsheet table detection Ablation on ex-
+test set. Fortunately, including neighboring rows            tracted threshold k. We present experiment results of
+                                                             three different k: 2, 4, and 8 on fine-tuned GPT4.
+and columns largely increases the coverage of real
+bounding rows and columns, because headers, ti-                       k   Small   Medium   Large    Huge      All
+tles, and notes usually span few rows and columns.
+                                                                      2   0.775    0.804   0.686    0.558    0.712
+So we propose to not only use the exact bounding                      4   0.810    0.832   0.718    0.690    0.759
+rows and columns as structural anchors but also in-                   8   0.788    0.824   0.773    0.400    0.744
+clude rows and columns within k rows and columns
+neighboring the structural anchors to preserve ti-           Table 8: Ablation experiment results on ICL on spread-
+tles, notes, and headers as much as possible. This           sheet table detection. Our compression method also
+allows LLMs to further determine the exact bound-            achieved the best F1 score on ICL.
+aries by leveraging their advanced capabilities in
+semantic understanding and reasoning. When k is               Model                Small   Medium    Large    Huge     All
+set to 4, over 97% of the border rows and columns             GPT4-compress        0.480    0.454    0.373    0.330   0.410
+in ground truth tables are preserved. This ensures             -w/o Aggregation    0.386    0.271    0.215    0.267   0.280
+                                                               -w/o Translation    0.386    0.427    0.338    0.418   0.379
+that structure anchors rarely lose critical informa-           -w/o Extraction     0.345    0.263    0.198    0.268   0.257
+tion of the table skeleton. The source code and an
+executable tool to use this method can be found in
+the supplements to improve reproducibility.                  relation between the number of retained rows and
+                                                             the F1 score, suggesting that higher information
+                                                             retention leads to better model performance.
+
+                                                             D.2 Results of Spreadsheet Table Detection on
+                                                                 ICL
+                                                             We conducted experiments on the GPT4, "GPT4-
+                                                             0125-preview" version. As shown in Table 8, the
+                                                             results are consistent with the conclusions we draw
+                                                             from our fine-tuned experiments.
+
+                                                             E   Spreadsheet Table Detection Test
+                                                                 Dataset Quality Improvement Pipeline
+Figure 6: Common overlapping patterns of candidate
+boundaries.                                                  The quality improvement pipeline on the test set
+                                                             consists of the following steps: (1) excluding those
+                                                             spreadsheets where at least one cell contains lan-
+D     Ablation Experiment Results of                         guages beyond English; (2) removing spreadsheets
+      Spreadsheet Table Detection                            in the test set that lie in the same workbook as at
+                                                             least one spreadsheet in the training set, because
+D.1    Results on Structure-anchor Threshold                 spreadsheets in the same workbook, though dif-
+Table 7 details the ablation study concerning the            ferent, are often similar; (3) annotating all spread-
+number of rows and columns retained near candi-              sheets in three types: type 1 means certain for one
+date boundaries. Optimal results were observed               label; type 2 means multiple labels are reasonable;
+when four rows/columns were preserved, yield-                type 3 means not certain. We employ five well-
+ing the highest F1 score across all datasets. This           educated annotators from top universities with ma-
+outcome is likely due to a balance between pre-              jors in computer science to undertake this quality
+serving essential boundary information and main-             improvement. For each spreadsheet in the test set,
+taining a feasible compression ratio. Retaining              we aggregate the annotations from all five anno-
+fewer rows/columns might omit critical bound-                tators and preserve multiple reasonable labeling
+aries, reducing Recall, while preserving more                results for type 2 spreadsheets.
+rows/columns diminishes the compression ratio,                  As a result, we obtained a well-annotated dataset
+potentially exceeding the model’s token limits.              with 167 spreadsheets containing 268 tables for
+   For smaller data, results indicate a positive cor-        type 1, 21 spreadsheets with 43 tables for type 2,
+
+                                                        14
+===== PAGE 15 =====
+and 10 spreadsheets for type 3. All the raw files and          GPUs by LoRA.
+labels of the test set are attached to the supplements.          Llama2:meta-Llama/Llama-2-7b-chat-hf;
+We selected data labeled as type 1 and type 2 as the             Llama3:meta-Llama/Meta-Llama-3-8B-
+test set, comprising a total of 188 entries.                   Instruct;
+                                                                 Mistral-v2:mistralai/Mistral-v2-7B-Instruct-
+F    Spreadsheet Table Detection Test                          v0.2;
+     Dataset Partition                                           Phi3:microsoft/Phi-3-mini-128k-instruct;
+From the spreadsheet raw file, we can extract vari-            The parameters of open-source model fine-
+ous features, including cell address, value, format            tuning: cutoff len=5800; learning rate=5e-05;
+(background color, bold, borders, etc.), and more.             num train epochs=15.0; train batch size=5; gra-
+We transformed these features into the markdown-               dient accumulation steps=8; lr scheduler type is
+like style in Section3.1. Then, based on the number            cosine; max grad norm=1.0; warmup steps=0; op-
+of tokens after encoding and the length of the con-            tim is AdamW; precision is fp16; lora rank=32;
+text window of the test model, we divided them                 lora alpha=64; lora dropout=0.01; val size=0.0008;
+into four categories: small (number of tokens less             eval steps=50; eval batch size=5
+than 4k), medium (4-8k), large (8-32k), and huge
+(greater than 32k). The following is an example of             The parameters of GPT4/3.5 model fine-tuning:
+data in Markdown with format information.                      We have attached the fine-tuned file and parameters
+   Example:         Encoding Spreadsheet in                    in the Supplementary materials.
+Markdown-like Style with Cell Formats                          The parameters of GPT4/3.5 model inference:
+    Text Input:                                                temperature=0, max tokens=300, top p=0.95, fre-
+    B2,Table 4: Diesel-driven passenger cars,                  quency penalty=0, presence penalty= 0, stop=None,
+    2015|C2, |D2, |E2, |F2, |G2, |H2,                          and the rest are default settings.
+    B3, |C3, |D3, |E3, |F3, |G3, |H3,
+                                                               H    Spreadsheet QA Test Dataset
+    B4, |C4, |D4, |E4, |F4, |G4, |H4,
+    |B5, |C5,Diesel engine|D5, |E5, |F5,Share of               Overall Description The dataset of 64 spread-
+    all passenger cars (%)|G5, |H5,                            sheets includes 9 single table spreadsheets, 35 dou-
+    ......                                                     ble table spreadsheets, 11 spreadsheets containing
+    Format Input:                                              three tables, and 9 spreadsheets containing four or
+    |B2,Font Bold|C2, |D2, |E2, |F2, |G2, |H2,                 more tables. Among them, 15 spreadsheets contain
+    |B3, |C3, |D3, |E3, |F3, |G3, |H3,                         fewer than 4k tokens, 20 contain between 4k and
+    |B4,Bottom       Border,|C4,Bottom         Bor-            8k, 22 contain between 8k and 32k, and 7 contain
+    der,|D4,Bottom Border,|E4,Bottom Bor-                      more than 32k.
+    der,|F4,Bottom Border,|G4,Bottom Bor-
+                                                               Details of the Dataset Collection We selected
+    der,|H4,Bottom Border,
+                                                               English-language spreadsheets and invited five
+    |B5,Top Border,Right Border,Fill Color,Font
+                                                               well-educated professional annotators to annotate
+    Bold|C5,Top Border,Bottom Border,Left
+                                                               the data. During selection, spreadsheets containing
+    Border,Fill      Color,Font       Bold|D5,Top
+                                                               non-ASCII characters or lacking necessary seman-
+    Border,Bottom        Border,Fill    Color,Font
+                                                               tic comprehension information were excluded. We
+    Bold|E5,Top Border,Bottom Border,Right
+                                                               ensured that the questions could be answered with
+    Border,Fill      Color,Font        Bold|F5,Top
+                                                               relative certainty using the information provided
+    Border,Bottom Border,Left Border,Fill
+                                                               in the tables, minimizing the potential confusion
+    Color,Font Bold|G5,Top Border,Bottom
+                                                               or ambiguity. To further validate the quality of
+    Border,Fill Color,Font Bold|H5,Top Bor-
+                                                               the dataset, we invited two additional annotators to
+    der,Bottom Border,Fill Color,Font Bold
+                                                               perform cross-verification after the initial question-
+    ......
+                                                               answer labeling process, ensuring the correctness
+                                                               and rationality of the answers. It shows an answer
+G     Experiment Setup                                         accuracy of 0.846 in Fleiss Kappa, indicating al-
+Open-source model using Deepspeed for dis-                     most perfect agreement.
+tributed training on a workstation with 8 A100                     Example: Spreadsheet QA Data Item
+
+                                                          15
+===== PAGE 16 =====
+      QUESTION: "What were the highest temper-                                   Table 10: Compression performance on train & valid
+      atures in Washington DC in 1998?"                                          Datasets.
+      GROUNDTRUTH: "X23 AND X24"                                                         Metric               Before         After
+      PROMPT: [Instruction + Encoded Spread-
+                                                                                         Valid Datasets (200 items)
+      sheet]
+                                                                                         Tokens             1,462,076       99,411
+                                                                                         Compress Ratio        1.00          14.71
+                                                                                         Train Datasets (7000 items)
+I      Cost calculation
+                                                                                         Tokens            192,879,819     11,392,870
+We use the ICL price of GPT4 due to the absence                                          Compress Ratio       1.00           16.93
+of fine-tuned GPT4’s price. We neglect the out-
+put sequence since it is much shorter than the in-                               Table 11: The ICL results of open-source models’ per-
+put sequence in tasks like spreadsheet boundary                                  formance on spreadsheet table detection.
+detection and QA. The average cost of process-
+ing a spreadsheet in our test set has decreased                                      Model        Small   Medium   Large     Huge       All
+to $0.000157 (62000/198 * 0.0005 / 1000) from                                        Llama3       0.042    0.028   0.020     0.018   0.027
+$0.00391 (1548000/198 * 0.0005 / 1000) for the                                       Llama2       0.062    0.023   0.038     0.027   0.041
+                                                                                     Phi3         0.037    0.040   0.041     0.000   0.034
+GPT3.5 turbo, and to $0.00939 (62000/198 * 0.03
+                                                                                     Mistral-v2   0.071    0.013   0.029     0.017   0.036
+/ 1000) from $0.235 (1548000/198 * 0.03 / 1000)
+for the GPT4, saving an impressive 96.0% in costs.
+The cost reduction similarly applies to all LLMs
+                                                                                 drop observed when the extraction module is omit-
+we used.
+                                                                                 ted. This is likely due to the extraction module
+J       Other Experimental Results                                               achieving the lowest compression ratio (see Table
+                                                                                 1), suggesting that a longer context may hinder the
+J.1          Compression Results                                                 model’s ability to accurately interpret the data.
+Table 9 shows the compression ratio of each stage
+                                                                                 K     Case Study
+in our method relative to the previous stage.
+   Table 10 shows the total compression ratio of                                 K.1     Comparison of results before and after
+train and valid datasets.                                                                structural-anchor-based extraction
+
+J.2 The ICL results of open-source models on
+    spreadsheet table detection.
+Table 11 shows the ICL experiments’ F1 score of
+open-source models on the spreadsheet table de-
+tection task. In this experimental setting, the open-
+source model performs far worse than the closed-
+source model.
+
+J.3          Spreadsheet QA Ablation Experiment
+Table 12 assesses the impact of removing individ-                                Figure 7: The results before and after structural-anchor-
+ual modules on the QA performance. It details both                               based extraction.
+the overall accuracy and the accuracy of identifying
+question-related regions during the CoT process.                                    The case described in Figure. 7 illustrates the
+The removal of any module generally leads to a                                   results of GPT4-FT before and after structural-
+decrease in both metrics, with the most significant                              anchor-based extraction. Specifically, before
+                                                                                 structural-anchor-based extraction, most of the con-
+         Table 9: Compression Ratio of Data Region.                              tent in the spreadsheet is concentrated in the first
+                                                                                 two rows and the three columns on the left and right,
+    Metric              No Modules   Module 1   Module 1&2   Module 1&2&3        leaving the middle largely empty. This led GPT4
+    Total Tokens        1,548,577    350,946     103,880        62,469
+    Compression Ratio      1.00       4.41        3.38           1.66
+                                                                                 to incorrectly predict the presence of two tables,
+                                                                                 "B2:AK14" and "B19:F25." However, after apply-
+
+                                                                            16
+===== PAGE 17 =====
+Table 12: Each module of S HEET C OMPRESSOR con-               semantic relationships.
+tributes to the positive outcomes on Spreadsheet QA.
+"Answer" represents the accuracy of answering ques-
+tions, and "Region" represents the accuracy of predict-        K.3   Comparison of results before and after
+ing relevant regions in CoS.                                         data-format-aware cell aggregation
+
+        Model                Answer    Region
+        GPT4-compress         0.743     0.974
+         -w/o Extraction      0.716     0.892
+         -w/o Translation     0.719     0.925
+         -w/o Aggregation     0.726     0.928
+
+
+
+ing structural-anchor-based extraction, the spread-
+sheet’s structure becomes more compact, making
+it easier for GPT4 to correctly predict the table’s
+range as "B2:M20" after coordinating rearrange-
+ment.
+   From this case, we can observe that for spread-
+sheets with sparse structures and many empty cells,
+                                                               Figure 9: The results before and after data-aware cell
+structural-anchor-based extraction not only signifi-
+                                                               aggregation.
+cantly reduces the number of tokens but also effec-
+tively enhances GPT4’s ability in table detection.
+                                                                  The case presented in Figure. 9 showcases the re-
+K.2   Comparison of results before and after                   sults of GPT4-FT before and after data-aware cell
+      inverted-index translation                               aggregation. Specifically, before data-aware cell ag-
+                                                               gregation, the spreadsheet contained two columns
+                                                               with values of the same data type, occupying a
+                                                               large number of tokens. The first column increased
+                                                               incrementally by date, while the second column
+                                                               increased incrementally by value. After data-aware
+                                                               cell aggregation, the dates in the first column were
+                                                               replaced with the format string "yyyy/mm/dd" and
+                                                               their addresses were aggregated. Similarly, numeri-
+Figure 8: The results before and after inverted-index          cal values were handled with a "FloatNum" format.
+translation.
+                                                               This method allowed the model to predict the ta-
+                                                               ble range correctly as "B1:C38," both before and
+   The case described in Figure. 8 demonstrates the            after processing, indicating that this approach sig-
+results of GPT4-FT before and after inverted-index             nificantly reduces the token count while preserving
+translation. Specifically, before the inverted-index           the semantic information of the spreadsheet data.
+translation, the spreadsheet contained two tables
+with identical column headers placed closely to-
+                                                               K.4   Comparison of S PREADSHEET LLM and
+gether, causing GPT4 to mistakenly predict them as
+                                                                     TableSense-CNN
+one large table, "B1:D14." However, after inverted-
+index translation, GPT4 was able to aggregate cells            As shown in Figure 10, the output of TableSense-
+with shared values, thereby recognizing seman-                 CNN is [A1:G44,K5:M14,K16:M38,Q20:W29],
+tic relationships between non-adjacent rows and                while the output of S PREADSHEET LLM is
+columns. This enabled it to correctly identify the             [A1:G44,K5:R14,K16:M38,Q20:W29]. S PREAD -
+two separate tables in the spreadsheet, "B1:D10"               SHEET LLM succeeds in adding the region
+and "B11:D14".                                                 "R5:R14" to the table2. Though it is spatially dis-
+   This case indicates that inverted-index transla-            tant from the table on the left, S PREADSHEET LLM
+tion, by aggregating cells with shared values, not             can extract the connections from cells’ semantic
+only reduces token redundancy to some extent but               and structural relationship, which demonstrates its
+also leverages the model’s robust understanding of             powerful reasoning ability.
+
+                                                          17
+===== PAGE 18 =====
+Figure 10: A challenging case. Traditional spreadsheet understanding methods usually miss the region "R5:R14",
+but this column has a semantic relationship with the left cells, representing the percentage of those values in left
+cells.
+
+
+L     Prompt Template                                        L.2   Prompt Template for Spreadsheet Table
+                                                                   Detection
+In this section, we present the prompt templates for           S PREADSHEET LLM Prompt Template for
+the Spreadsheet Table Detection and Spreadsheet              Spreadsheet Table Detection:
+QA tasks.
+                                                              INSTRUCTION:
+                                                              Given an input that is a string denoting data
+L.1 Vanilla Prompt Template for Spreadsheet                   of cells in an Excel spreadsheet. The in-
+    Table Detection                                           put spreadsheet contains many tuples, de-
+                                                              scribing the cells with content in the spread-
+A Vanilla Prompt Template for Spreadsheet Ta-
+                                                              sheet. Each tuple consists of two elements
+ble Detection:
+                                                              separated by a ’|’: the cell content and the
+    INSTRUCTION:                                              cell address/region, like (Year|A1), ( |A1) or
+    Given an input that is a string denoting data             (IntNum|A1:B3). The content in some cells
+    of cells in a spreadsheet. The input spread-              such as ’#,##0’/’d-mmm-yy’/’H:mm:ss’,etc.,
+    sheet includes many pairs, and each pair con-             represents the CELL DATA FORMATS of
+    sists of a cell address and the text in that cell         Excel. The content in some cells such as
+    with a ’,’ in between, like ’A1,Year’. Cells              ’IntNum’/’DateData’/’EmailData’,etc., repre-
+    are separated by ’|’ like ’A1,Year|A2,Profit’.            sents a category of data with the same for-
+    The text can be empty so the cell data is like            mat and similar semantics. For example, ’Int-
+    ’A1, |A2,Profit’. The cells are organized in              Num’ represents integer type data, and ’Scien-
+    row-major order. Now you should tell me                   tificNum’ represents scientific notation type
+    the range of the table in a format like A2:D5,            data. ’A1:B3’ represents a region in a spread-
+    and the range of the table should only CON-               sheet, from the first row to the third row and
+    TAIN HEADER REGION and the data region,                   from column A to column B. Some cells with
+    DON’T include the title or comments. Note                 empty content in the spreadsheet are not en-
+    that there can be more than one table in the              tered. Now you should tell me the range of
+    string, so you should return all the RANGE,               the table in a format like A2:D5, and the range
+    LIKE [’range’: ’A1:F9’, ’range’: ’A12:F18’].              of the table should only CONTAIN HEADER
+    DON’T ADD OTHER WORDS OR EXPLA-                           REGION and the data region. DON’T include
+    NATION.                                                   the title or comments. Note that there can be
+    INPUT:                                                    more than one table in a string, so you should
+    [Encoded Spreadsheet]                                     return all the RANGE.
+
+
+                                                        18
+===== PAGE 19 =====
+  DON’T ADD OTHER WORDS OR EXPLA-                          and each pair consists of a cell address and
+  NATION.                                                  the text in that cell with a ’,’ in between,
+  INPUT:                                                   like ’A1,Year’. Cells are separated by ’|’ like
+  [Encoded Spreadsheet]                                    ’A1,Year|A2,Profit’. The text can be empty so
+                                                           the cell data is like ’A1, |A2,Profit’. The cells
+                                                           are organized in row-major order. The answer
+L.3   Prompt Template for Spreadsheet QA                   to the input question is contained in the input
+As detailed in Section 4.2, the CoS method includes        table and can be represented by cell address. I
+two stages, and the prompts for each stage are as          need you to find the cell address of the answer
+follows:                                                   in the given table based on the given question
+                                                           description, and return the cell ADDRESS of
+   Spreadsheet QA Prompt Template:
+                                                           the answer like ’[B3]’ or ’[SUM(A2:A10)]’.
+  Stage 1:                                                 DON’T ADD ANY OTHER WORDS."
+  INSTRUCTION:                                             INPUT:
+  Given an input that is a string denoting data of         [Encoded Spreadsheet without compression]
+  cells in a table. The input table contains many
+  tuples, describing the cells with content in the
+  spreadsheet. Each tuple consists of two ele-
+  ments separated by a ’|’: the cell content and
+  the cell address/region, like (Year|A1), ( |A1)
+  or (IntNum|A1:B3). The content in some cells
+  such as ’#,##0’/’d-mmm-yy’/’H:mm:ss’,etc.,
+  represents the CELL DATA FORMATS of
+  Excel. The content in some cells such as
+  ’IntNum’/’DateData’/’EmailData’,etc., repre-
+  sents a category of data with the same format
+  and similar semantics. For example, ’IntNum’
+  represents integer type data, and ’Scientific-
+  Num’ represents scientific notation type data.
+  ’A1:B3’ represents a region in a spreadsheet,
+  from the first row to the third row and from
+  column A to column B. Some cells with empty
+  content in the spreadsheet are not entered.
+  How many tables are there in the spreadsheet?
+  Below is a question about one certain table in
+  this spreadsheet. I need you to determine in
+  which table the answer to the following ques-
+  tion can be found, and return the RANGE
+  of the ONE table you choose, LIKE [’range’:
+  ’A1:F9’]. DON’T ADD OTHER WORDS
+  OR EXPLANATION.
+  INPUT:
+  [Encoded Spreadsheet with compression]
+
+
+  Stage 2:
+  INSTRUCTION:
+  Given an input that is a string denoting data of
+  cells in a table and a question about this table.
+  The answer to the question can be found in
+  the table. The input table includes many pairs,
+
+
+
+                                                      19
+===== PAGE 20 =====
+M      Algorithm Steps                                   M.2     Table Split QA Algorithm
+                                                         The corresponding algorithm steps are shown in
+M.1     Identical Cell Aggregation                       Algorithm 2.
+
+The corresponding algorithm steps is shown in Al-         Algorithm 2: Question Answering Process
+gorithm 1.                                                for Large Tables
+                                                           Input :question composed of strings and
+                                                                      two-dimensional matrix region
+ Algorithm 1: Identical Cell Aggregation
+                                                         1 Initialize header and answers to empty
+  Input :Matrix nf s composed of all cell                    lists
+          values in the spreadsheet.                     2 if calculateT okens(region) ≤ 4096 then
+ 1 Initialize m and n as the number of matrix            3      return answer_question(question,
+    input rows and columns.                                       region);
+ 2 Initialize the m × n matrix visited with all
+                                                         4 else
+    values set to F alse.                                5     header ← predict_header(region);
+ 3 Initialize areas as an empty list.
+                                                         6     body ← region[length(header) + 1 :
+ 4 Initialize the F ormatDict dictionary, the
+                                                                end];
+    key-value pairs are data values and                  7     for i = 0 to length(body) do
+    predefined types respectively.                       8         new_table ← header + body[i :
+ 5 Function dfs(r, c, val_type):                                     i + 3];
+ 6    if visited[r][c]) ∨ val_type! =                    9         answer ←
+       FormatDict[nf s[r, c]] then                                   answer_question(question, table);
+ 7        return [r, c, r − 1, c − 1];
+ 8      visited[r][c] ← True;                            10          answers.append(answer);
+ 9      bounds ← [r, c, r, c];                                Output :final result answers
+10      foreach (tr, tc) around (r, c) do
+11          if ¬visited[tr][tc]) ∧ val_type ==
+              FormatDict[nf s[tr, tc]] then
+12              new_bounds ←
+                 dfs(tr, tc, val_type);
+13              update bounds to include
+                 new_bounds;
+
+14      return bounds;
+
+15 for r = 0 to m − 1 do
+16     for c = 0 to n − 1 do
+17         if ¬visited[r][c] then
+18             val_type ←
+                 FormatDict[nf s[r, c]];
+19             bounds ← dfs(r, c, val_type);
+20             areas ← areas +
+                ((bounds[0], bounds[1]),
+21              (bounds[2], bounds[3]),
+22              val_type);
+
+     Output :Aggregation matrix areas, each
+             cell which is filled with the
+             corresponding datatype after
+             applying custom rules.
+
+
+
+                                                    20
+

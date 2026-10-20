@@ -1,0 +1,831 @@
+===== PAGE 1 =====
+           Closer Worlds: Using Generative AI to Facilitate Intimate
+                               Conversations
+                   Tifany Chen∗                                               Cassandra Lee∗                                  Jessica Mindel∗
+                   tifc@mit.edu                                           cass_lee@media.mit.edu                          jmindel@media.mit.edu
+                     MIT CSAIL                                                MIT Media Lab                                   MIT Media Lab
+                Cambridge, MA, USA                                         Cambridge, MA, USA                              Cambridge, MA, USA
+
+                                                Neska ElHaouij                                    Rosalind W. Picard
+                                             neska@media.mit.edu                                  picard@media.mit.edu
+                                                MIT Media Lab                                         MIT Media Lab
+                                             Cambridge, MA, USA                                   Cambridge, MA, USA
+
+
+
+
+Figure 1: Closer Worlds, a two-player world-building game designed to foster intimate conversation through imaginative play
+and refection with generative AI. Participants take turns describing an imaginative world through text input, which the AI
+converts to an image. This iterative process is interspersed with refective questions designed to scafold personal sharing.
+Image generation is further enhanced through multiple-choice afrmations and introspective interactions with a slider.
+ABSTRACT                                                                                   conversations. We conclude by discussing future ways in which
+Deep emotional intimacy is a foundational aspect of strong rela-                           co-creative games might leverage generative techniques to foster
+tionships, but the digital tools we use to communicate often limit                         pro-social environments.
+rather than empower our feelings of connection. Two compelling
+strategies technologists have used to counteract such trends include                       CCS CONCEPTS
+games and generative AI art. In this paper, we design and test Closer
+                                                                                           • Human-centered computing → Human computer interac-
+Worlds, an ML-assisted 2-person game that fosters emotionally inti-
+                                                                                           tion (HCI); Collaborative content creation; Computer supported
+mate conversations through co-creative world-building. We explore
+                                                                                           cooperative work; Collaborative and social computing systems and
+design principles inspired by facilitation methods and assess their
+                                                                                           tools; Natural language interfaces; • Applied computing → Com-
+efectiveness in a pilot study. We fnd that Closer Worlds elicits
+                                                                                           puter games.
+some self-disclosure behavior, but less than a social game without
+generative AI. However, participants clearly enjoy the unique af-
+fordances ofered by visualizing shared values, which suggests that                         KEYWORDS
+this method ofers a comfortable and novel avenue for meaningful                            Intimacy, Conversation Games, Self-disclosure, Co-creation, Gener-
+∗ All three authors contributed equally to this research.                                  ative AI, World-building
+
+Permission to make digital or hard copies of part or all of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed      ACM Reference Format:
+for proft or commercial advantage and that copies bear this notice and the full citation   Tifany Chen, Cassandra Lee, Jessica Mindel, Neska ElHaouij, and Rosalind
+on the frst page. Copyrights for third-party components of this work must be honored.      W. Picard. 2023. Closer Worlds: Using Generative AI to Facilitate Intimate
+For all other uses, contact the owner/author(s).
+                                                                                           Conversations. In Extended Abstracts of the 2023 CHI Conference on Human
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+© 2023 Copyright held by the owner/author(s).
+                                                                                           Factors in Computing Systems (CHI EA ’23), April 23–28, 2023, Hamburg,
+ACM ISBN 978-1-4503-9422-2/23/04.                                                          Germany. ACM, New York, NY, USA, 15 pages. https://doi.org/10.1145/
+https://doi.org/10.1145/3544549.3585651                                                    3544549.3585651
+===== PAGE 2 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                        Chen, Lee, and Mindel, et al.
+
+
+1     INTRODUCTION                                                        team building. Other related work has attempted to facilitate intro-
+Computer-mediated forms of communication (e.g., social media,             spective social play in art museums [55], use syncopated motion
+texting) have quickly become the predominant way that we keep in          to support social engagement [25], and create tools to express and
+touch with one another. Such profound transformation calls for a          embrace vulnerability in roleplay [12].
+reexamination of the role that digital systems play in human connec-         Outside of digital games, popular social card games like “We’re
+tion. One consequence suggested by Turkle is a gradual degradation        Not Really Strangers” [29] and “Where Do We Begin” [40] facilitate
+of interpersonal intimacy [62]. This is especially troubling, consid-     interpersonal connection by stimulating conversation based on per-
+ering that the formation of strong, resilient relationships hinges on     sonal experiences. These games resemble the fast-friends procedure
+our ability to speak honestly and be vulnerable with one another          [3], a 45-minute activity used in social science research to generate
+[8]. Thus, it seems necessary to intentionally explore the ability for    interpersonal closeness by asking participants to answer a series
+technology to enhance rather than detract from emotional intimacy.        of intimate questions which grow more emotionally intense over
+   This work seeks to empower users to engage in meaningful con-          time.
+versations using low-stakes, creative play to ofer a comfortable             Games are powerful mechanisms to infuence social dynamics:
+space for vulnerability. To achieve this, we present Closer Worlds,       they demand that we follow a set of rules that ofers permission
+a 2-person digital experience which supports intimate conversa-           to have fun behaving diferently than an established norm might
+tion by visualizing shared values using a text-to-image model. The        dictate [9, 11, 24, 47]. The resulting “magic circle” [24] allows us
+contributions of this work are the design and evaluation of Closer        to transcend our usual behavior, and in the case of social card
+Worlds, including a pilot study that explores how image generation,       games, enter more vulnerable states which give space for deeper
+discussion questions, and imaginative world-building can ease par-        conversations [34, 59]. Thus, we posit that game rules can act as
+ticipants into intimate conversations. Although more traditional          enjoyable conversation scafolding [67] which provides unique
+social conversation games [3, 29, 40] seem to more elicit more self-      opportunities to discuss authentic lived experiences.
+disclosure behavior, participants fnd Closer Worlds an enjoyable
+and easy way to refect on emotionally rich experiences, making
+a compelling case for using AI-augmented creative play to induce          2.3    Generative AI for High-Dimensional
+social connection.
+                                                                                 Meaning-Making
+                                                                          Creative practices can embed what is personally meaningful in
+2 BACKGROUND                                                              material ways [49, 56, 68], especially when using ambiguous me-
+2.1 Measuring Intimacy                                                    dia that allow for multiple interpretations [18]. Just as Schon de-
+Researchers in human-computer interaction have a growing in-              scribes design as “a communicative activity in which individuals
+terest in using emerging technologies to mediate intimacy in re-          are called upon to decipher one another’s design worlds” [57], plac-
+lationships [17, 63]. Work in ubiquitous computing [4], tangible          ing meaningful artifacts in conversational contexts may deepen
+interfaces [16], UI design [20, 26], and gaming [12, 39] has notably      opportunities for intimate dialogue. By translating users’ collec-
+explored this topic.                                                      tive imagination and sense of meaning into a concrete artifact, we
+   Intimacy is challenging to study because it lacks one unifed           hope to present an easy and enjoyable way for users to draw upon
+defnition in the social science literature [22, 28, 35, 37]. Related      nuanced perspectives of lived experience. This focus on making
+social features which signal intimacy include afection, trust, love,      creative experiences more accessible is drawn from the approach of
+validation, and personal sharing [35, 37], but all are difcult to         casual creators [11], a type of creativity support tool that provides
+elicit and measure in research settings [2, 35]. Furthermore, many        a narrow set of possibilities but a high ceiling for exploration.
+factors outside of the research environment constrain or enhance             Generative AI tools have made creative exploration more acces-
+our ability to have intimate conversations, such as relationship roles    sible: recent rapid advances in difusion models [45] allow users to
+[5, 37], the level of familiarity with a person [3, 5, 37], personality   craft coherent and emotionally resonant images from text alone,
+traits [28], cultural identity [43], and gender [23].                     granting users easy access to the Internet’s collective imagina-
+   One recurring observation is the connection between intimate           tion. The near-infnite creative potential and high-dimensional la-
+moments and self-disclosure, defned as the act of sharing personal        tent space of text-to-image models parallels the “necessarily multi-
+information about oneself in a conversation [1, 3]. Disclosures can       dimensional, multi-scalar, and multimodal” [7] nature of lived ex-
+be considered factual (e.g., private facts like where your grandfather    perience, making generative AI art a promising medium for the
+was born) or evaluative (e.g., how you feel about your relationship       creation of artifacts that convey intimate interpersonal meaning.
+to your mother) [37]; the latter is more frequently associated with       Applications of generative AI have started to demonstrate their
+emotionally rich conversations, and as such, we sought to elicit and      potential as collaborative creative tools: Midjourney’s “augmented
+measure it.                                                               imagination” enables visual rifng on other’s ideas [58, 64]; collab-
+                                                                          orative design futuring [15]; and engaging in large-scale conversa-
+                                                                          tions on societal problems [44]. Although generative AI has been
+2.2     Games Facilitating Intimacy                                       used in these collaborative settings, there is comparably less work
+Play has a long research history of evoking social dynamics akin to       on applications for deepening intimate connection or refecting
+intimacy [47]. “Social impact games” and “serious games” [19, 36,         on one’s relationships; Closer Worlds contributes to this growing
+50, 61] demonstrate the potential to model social skills and mediate      body of work by exploring how generative AI can be used to embed
+===== PAGE 3 =====
+Closer Worlds: Using Generative AI to Facilitate Intimate Conversations                               CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+personal meaning into an image, which might serve as scafolding           has at the very least signaled to their partner a desire to get to know
+for evaluative self-disclosure.                                           them better. This is reafrmed at multiple times within the game.
+                                                                          For example, to progress in the game, users must select tags which
+3    CLOSER WORLDS: CO-CREATIVE                                           indicate some positive aspect of their relationship, such as “We
+     IMAGINATION PLAY FOR FACILITATING                                    both have vibrant imaginations” or “We feel more in-sync now,”.
+                                                                             The game also facilitates good intentions through gift-giving. At
+     EMOTIONALLY INTIMATE
+                                                                          one point, users generate images which their partner might enjoy.
+     CONVERSATIONS                                                        For example: “Think about what parts of life they think are most
+Closer Worlds is a web interface built in React that induces intimate     precious. ... Name some object that would let them feel more at
+conversation through playful interaction with text-to-image AI and        home.” By prompting users to create something for another person,
+imaginative storytelling. It uses OpenAI’s DALL-E 2 API for image         users must refect on what they know and like about their partner
+generation. On a shared laptop, participants sit side-by-side and         and state it out loud.
+take turns navigating the interface. The total playtime is between
+15-20 minutes. Figure 9 shows several screenshots from the game.          Imaginative storytelling and imagery. Given the connection between
+   Closer Worlds guides users through an imaginary situation in           ambiguous form and meaning-making [18], we hypothesize that
+which they build a world to live in together. They are prompted           highly surrealistic or symbolic images are more capable of repre-
+to construct buildings, landscapes, and other features, by taking         senting emotional nuance than text alone. Thus, in Closer Worlds,
+turns to describe some aspect of the world in 20 words or fewer.          participants are teleported to a distant planet with a magic wand
+In each turn of the game, DALL-E 2 generates a new image using            that can actualize their wildest ideas. We do this to nudge partici-
+these cumulative descriptions, which are strung together using a          pants’ imaginations in a playful direction and ofer room to speak
+prompt template [32] we designed. While waiting for the images to         about topics unencumbered by everyday social norms. We addition-
+generate, participants take turns responding to a related question        ally adjust the prompt templates [32] throughout gameplay to push
+designed to elicit personal sharing.                                      the model to generate images we found more upbeat and fantastical
+   We designed Closer Worlds using an iterative design process in         as discussion questions become more intimate. Without users being
+which we gathered feedback from users in 3 phases: 1) an explo-           aware, we added additional prompt tags: “cinematic lighting” to
+ration of the problem space by observing behavior while playing           create images with dramatic colors; “Studio Ghibli” to draw upon
+social card games; 2) rapid low-fdelity prototyping using existing        upbeat anime; and “octane render” to reference images from video
+generative AI tools; and 3) usability testing and interviews for an       game artists. This seemed to consistently produce exciting images
+early version of the game. Through these initial design phases and        in pre-study testing.
+background research in the space, we derived the following design
+principles.                                                               Collaborative world-building. Based on literature with roots in HCI,
+                                                                          psychology, and architecture, physical environments and our sense
+Conversation scafolding. Emotionally intimate conversations can           of space seem to play key roles in mediating our experience of
+be difcult to start, as people tend to fear being unilaterally vulner-    intimacy [31, 38, 42, 63, 66]. In Closer Worlds. we asked players
+able, and therefore do not ask deeper questions [27]. Closer Worlds       to participate in collaborative world-building to explore how the
+provides rules that give participants a compelling excuse to share        imaginative practice of visualizing being in a place together might
+personal information, and overcome this fear. For example, in the         draw on the relationship between intimacy and space. In the world-
+second round of world-building, one participant is asked, “What           building tasks, users are explicitly asked about how they feel in
+kinds of spaces make you feel most at home? ... With this in mind,        space (e.g., “in what spaces do you feel most comfortable”) in an
+briefy describe a building you’d like to have here.” By creating an       efort to immerse players in a world in which they feel they could
+opportunity to share personally meaningful information, Closer            participate vulnerably.
+Worlds creates a “magic circle” [24] which ofers conversation scaf-
+folding [67], or incentive to have an otherwise uncomfortable con-
+versation about their values.
+                                                                          4     STUDY METHODS
+                                                                          To determine to what extent our design principles might foster
+Personal, escalating, reciprocal self-disclosures. Following the inti-    intimate conversation, we performed a user study comparing it to
+macy literature, we aimed to induce conversations that was per-           the experimentally validated fast-friends procedure [3]. By compar-
+sonal, reciprocal, and increasing in emotional intensity over time        ing Closer Worlds to another game-like activity, we attempted to
+[3]. Closer Worlds consists of 13 image generation or refection ques-     isolate the efects of the design principles above.
+tions (see Appendix C for the full script), each of which increase
+the level of intimacy required to answer it. Prompts were modelled
+                                                                          4.1    Participants
+after questions used in studies designed to build connection [3, 27]
+and social disclosure games [29, 40].                                     We recruited students and local residents via MIT’s undergraduate
+                                                                          mailing lists and workplace messaging platforms. We recruited pairs
+Explicit positive intentions. People tend to have more constructive       that already knew each other, but excluded those who knew each
+conversations when they clearly know that the person with whom            other too well (a 5/5, meaning “this is the person I am most close
+they are speaking has positive intentions [6, 14]. By agreeing to         to”) and might already feel comfortable engaging in self-disclosure
+play a game whose explicit goal is to bring you closer, a participant     with each other.
+===== PAGE 4 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                        Chen, Lee, and Mindel, et al.
+
+
+   24 participants (12 pairs) were observed and included in the fnal      measures. Once themes were identifed, a further round of coding
+analysis. 15 elected to share demographic information (see Figure         was completed using these themes. The main themes we focused
+10). All participants who shared demographic information were             on were conversation scafolding, play behavior (i.e., competitive,
+between the ages of 18 and 21: 10 identify as female, 4 identify as       collaborative, imaginative), compromise, (hesitation to engage in)
+male, and 1 identifes as non-binary. A summary of paired partici-         personal sharing or self-disclosure, and ownership of parts of the
+pants’ relationships to one another is provided in Figure 11. Note        generated image.
+that some cultural diferences may have resulted in diferences in
+personal sharing [43]; this study does not control for this, and we
+had several participants disclose during interviews that they were        5     RESULTS
+not from the United States.
+                                                                          In this section, we present the results of the analysis we conducted
+                                                                          on the data extracted from observations during gameplay, semi-
+4.2     Study Design                                                      structured interviews, and qualitative and quantitative self-reports
+All experiments were conducted in person in a conference room.            through three themes. We will refer to pairs and individuals by
+Each participant received a $25 dollar gift card upon study comple-       their anonymized IDs (QB, QH, QN, QL, QP, and QX are treatment
+tion.                                                                     pairs, and QB-1 is participant 1 of pair QB).
+   Before arrival, participants were randomly and equally divided
+into control and treatment groups. Both groups spent 20 minutes on
+the game to which they were assigned. The fast-friends procedure          5.1    Intimacy and Self-Disclosure
+is validated for 45- rather than 20-minute sessions [3], but we
+                                                                          Results from this pilot study indicate participants engaged in some
+opted to shorten runtime in order to make time for other measures;
+                                                                          degree of intimate conversation, but not specifcally more personal
+future work might compare the two activities more closely, and
+                                                                          sharing when compared to the control group. Participants who re-
+some participants in the treatment suggested that they would enjoy
+                                                                          ceived the fast-friends procedure rated both perceived self and part-
+playing Closer Worlds for a longer duration.
+                                                                          ner disclosure higher on average than participants in the treatment
+   During the study, participants frst completed a baseline pre-
+                                                                          group, as shown in Table 1. This pattern remains when probing
+study questionnaire. Pairs in the control group then received the
+                                                                          the perceived depth and personal signifcance of the information
+fast-friends procedure while those in the experimental group played
+                                                                          that was shared during the session, as shown in Table 2. Regardless,
+Closer Worlds. During this part of the study, video and audio were
+                                                                          participants’ increase in feelings of closeness to one another were
+recorded and experimenters left the room. The experiment con-
+                                                                          similar between control (13.8%) and treatment groups (9.72%), as
+cluded with a post-activity questionnaire and semi-structured in-
+                                                                          shown in Table 5, suggesting that both activities were similarly
+terview about the activity and intimate connection.
+                                                                          capable of bringing pairs together.
+                                                                              Contrary to our hypothesis, there were moments during the
+4.3     Measures and Analysis                                             game where participants explicitly prevented each other from shar-
+We used quantitative measures to baseline and compare intimacy            ing personal information. When QN-2 began to speak extensively
+(Erikson Psychosocial Stage Inventory (EPSI) [30, 48]), self-disclosure   about themselves, QN-1 raised their hand as if to stop them from
+(e.g., “I used my experience to support my points” and “My study          sharing more. QH avoided answering discussion questions by flling
+partner talked about very personal stuf in the discussion”), close-       conversational space and advancing to the next step in the game as
+ness with their study partner (Inclusion of Other in Self Scale (IOS)     soon as it was available. Post-activity interviews revealed that one
+[2]), conversation quality (Relational Communication Scale [10, 21]),     reason why participants were hesitant to share was being recorded,
+how pressured players felt during the game (the pressure/tension          a limitation of our study design. Additionally, 3/6 pairs seemed to
+subscale of the Intrinsic Motivation Inventory (IMI) [13, 33, 41, 52–     be distracted by their desire to see the AI-generated image, and
+54]), enjoyment of the game (e.g., “I enjoyed this activity”), and        did not linger to have an emotional conversation. We attempted to
+whether they would recommend the game to others (Net Promoter             limit this efect by introducing an artifcial loading time on image
+Score [46]). For all quantitative measures, we calculated mean and        generation so that pairs were given more space to talk.
+standard deviation. To compare scores before and after the activity,          Despite these challenges, we observed several moments of per-
+we used the Wilcoxon paired-sum test. To fnd p-scores for difer-          sonal sharing as a direct result of the image generation process. In
+ences between our control group and our treatment group, we used          3/6 pairs (QB, QL, QN), participants chose to disclose personal facts
+the Mann-Whitney U test. We chose to use nonparametric tests              to contextualize the image (e.g., hobbies, aesthetic preferences).
+since we cannot assume a distribution with such a low sample size.        Beyond the sharing of facts or preferences, 2/6 used the image cre-
+For many of our quantitative measures, we cannot say that these           ation task to share more descriptive or evaluative personal stories.
+are statistically signifcant due to our p-scores being above 0.05;        For example, after receiving QN-1’s gift, QN-2 remarks, “A lot of
+future work on a larger sample would be necessary to verify these         these things–golden ducks, magnolia fowers–connect me with my
+results.                                                                  parents.” QN-2 goes on to explain why their relationship with their
+   To evaluate the success of our design, we conducted a thematic         parents is so meaningful to them. This theme is carried through
+analysis of recorded participant behavior. In the frst round of this      written survey feedback by 3/12 participants, with one writing,
+analysis, researchers identifed core themes and common keywords           “The part about building landscapes and environment made it more
+which might be indicative of the proposed design principles or            comfortable for me to share personal things.”
+===== PAGE 5 =====
+Closer Worlds: Using Generative AI to Facilitate Intimate Conversations                               CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+5.2     Games: Providing a Structure for Deepening                        ... an object that would” make their partner feel at home. Similarly,
+        Relationships                                                     despite deep ties between intimacy and place, participants’ struggle
+                                                                          to fnd spatial metaphors suggests a need for diferent framing to
+To assess whether the game’s conversation scafolding [67] placed
+                                                                          better access emotion. For example, QP-2 asks, “How can you be
+positive or negative degrees of pressure on users, we administered
+                                                                          creative with rooms?” and QX-2 says, “It’s hard to represent with a
+the pressure/tension subscale of the Intrinsic Motivation Inventory
+                                                                          place.” 5/6 pairs also refrained from adding descriptions they did
+[41]. Participants in the treatment group on average reported feeling
+                                                                          not expect the AI to understand, such as private knowledge (QP),
+more relaxed and less pressured than those in the control, as shown
+                                                                          references to specifc places and flms (e.g., the house from the
+in Table 6. This trend continued in written feedback, suggesting
+                                                                          movie Ex-Machina) (QH, QP, QX), and outlandish ideas (QX’s “tons
+that Closer Worlds successfully created a more “comfortable,” “easy,”
+                                                                          of fngers”) (QB, QX). By interfacing with a text-to-image model
+“smooth,” and “fun” space for personal sharing by “having a specifc
+                                                                          that participants had little experience with beforehand, participants
+goal.”
+                                                                          were asked to leverage an unfamiliar text-to-image mapping with
+   By giving participants an opportunity to build a world together,
+                                                                          a third agent that had no knowledge of the pair’s relationship. This
+we observed some efects of collaboration on Closer Worlds’ ability
+                                                                          may have caused choices to be driven by desired aesthetics (e.g.
+to beneft participants. All pairs exhibited some form of collabo-
+                                                                          ivy climbing up brick walls) and factual activities or places (QX’s
+ration, usually in the form of stating something that they would
+                                                                          tennis court and QP’s market) with little verbal explanation of why
+like to add in the image and the other agreeing to it. Perhaps most
+                                                                          participants found these choices meaningful. These kinds of visual-
+interestingly, 2/6 pairs (QB, QN) directly compromised on steps
+                                                                          izations did not appear to induce the emotionally rich disclosures
+while creating the image. For example, QN-1 likes the big city while
+                                                                          we sought to scafold through the use of game structure, image gen-
+QN-2 prefers less busy environments; thus, they compromised by
+                                                                          eration, and refective conversation. Still, despite these choices not
+adding “suburban” buildings. Compromising during image creation
+                                                                          leading to more personal disclosures, participants playing Closer
+seemed to have benefts to the impact of the game: both pairs who
+                                                                          Worlds did not perceive their partners’ conversation to be any more
+directly compromised during image creation ranked the image as
+                                                                          superfcial than those in the control group, as shown in Table 2.
+highly representative of themselves and their relationship. This
+                                                                              Participants who found their images most meaningful and their
+suggests potential benefts in encouraging compromise as a game
+                                                                          partner’s comments least superfcial were also the most successful
+mechanic in future work.
+                                                                          at embedding narratives in visual or spatial emblems (e.g., QN’s
+   Critically, participants on average enjoyed our game more and
+                                                                          magnolias and golden ducks reminded them of their parents, and
+were more likely to recommend the experience when compared
+                                                                          a starry sky “brings me home”), and engaged in more evaluative
+to the fast-friends procedure, as shown in Tables 3 and 4. Written
+                                                                          disclosure (QB, QN). Future work might therefore attempt to inspire
+responses validate these sentiments. Some participants highlighted
+                                                                          greater imagination and ofer better tools to support participants
+that the experience of making an image together brought them
+                                                                          in developing intimate symbolism.
+closer: one said, “The experience creating the art with someone
+else makes it part of both of us” (QN). These fndings suggest some
+success in our game in scafolding and imaginative storytelling.           6   DISCUSSION AND FUTURE WORK
+                                                                          While we chose to center our analysis of Closer Worlds on how
+5.3     Text-to-Image Models: Challenges in                               much the game elicited self-disclosure in order to measure intimacy,
+        Representing Emotionally Intimate Stories                         self-disclosure is only one facet of intimate experiences [3]. Partici-
+As described in imaginative imagery, we hypothesized that text-           pants’ overall enjoyment of the game and description of the process
+to-image models might make emotionally intimate conversation              as a “coming together” suggest a diferent kind of intimate behavior.
+more accessible for their ability to visualize high-dimensional per-      The small ways that people were drawn into conversations around
+sonal narratives. Although 6/12 participants felt that it was not the     shared memories (e.g., a day on a beach after an image of a shore-
+images but the co-creation process that made the experience most          lines was created (QP)) or embedding visual emblems of objects
+meaningful, developing the image ofered an important opportu-             close to one’s heart (e.g., a loved one’s favorite fower (QN)) speaks
+nity for representing their relationship: co-creating the image “felt     to this potential of generated images to set the tone for authentic
+much like how building a relationship with some one [sic] is; 2           sharing. Since not all experiences of intimacy are explicit or verbal
+separate lenses of the world combine” (QX). By embedding founda-          [17], it’s possible that facilitating intimacy might be better achieved
+tional memories in an image (2/12 participants), participants felt        through non-linguistic input modalities. Facial expressions, rough
+that they could integrate “important imagery and parts from both          sketches, or the tone of a conversation could be used as inputs to
+of our lives” (QN) into one visual narrative. This “blending” (QX)        express intimate narratives that aren’t possible to put into words,
+of worlds suggests that images were able to capture meaningful            if users are adequately supported in constructing them.
+overlap between participants’ stories and values, visualizing the             Our fndings also suggest that some pairs were more comfortable
+process of deepening a relationship.                                      using Closer Worlds to have intimate conversations than others.
+   However, some users struggled to connect image generation with         For example, 3/12 users experience difculty thinking of ideas when
+emotionally intimate conversation. 4/6 pairs struggled to translate       confronted with questions that require comfort with vulnerabil-
+their abstract ideas into descriptions of objects and places. Partners’   ity, self-refection, or creativity. If designers want to make games
+positive qualities and skills were especially difcult to represent        which can act as intimacy support tools, they should support users
+(QH, QP, QX); for example, after a long pause, QX-2 “can’t think of       with varying levels of comfort with emotionally rich conversations.
+===== PAGE 6 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                                    Chen, Lee, and Mindel, et al.
+
+
+To accomplish this, designers might: ofer multiple choice instead         and to identify measurements that better capture the multidimen-
+of open text entry for struggling users; provide specifc prompts          sionality of intimacy. Future design research could work to make
+which connect personal stories to visual or spatial concepts (e.g.,       vulnerability more accessible, and facilitate deeper meaning-making
+which color was your favorite as a child); and be encouraged to           through images and other creative media.
+use more purely imaginative rather than vulnerable descriptions.             We present this work as an exploration of digital intimacy sup-
+By considering this medium a “casual creator” [11], future work           port tools which foster emotional conversations commonly ex-
+should consider what specifc afordances lower the bar to emo-             cluded from our production-focused lives. In the future, we imagine
+tional introspection and expression.                                      a world where games might use popular generative tools to nurture
+   Moreover, in this study, participants expressed that setting is a      healthier forms of digital communication, and contribute to our
+strong mediator of intimate conversations. Therefore, designers           collective desire to seek meaning in relationships.
+should consider how the surrounding environment could also be
+optimized for social intimate engagement. More specifcally to our         ACKNOWLEDGMENTS
+study, 4/12 participants were reasonably uncomfortable being on           To Daniel Kessler, Jessica Shand, Eden Adler, Don Lee, Phil Cherner,
+camera while having intimate conversation; thus, in another en-           and Julia Sebastien for their invaluable feedback during our pro-
+vironment where participants do not feel observed or pressured            totyping stage. To Dimitra Dimitrakopoulou, for her advice on
+to perform, people may engage in more personal sharing and en-            thematic analysis and expertise in social games. To Nikhil Singh,
+counter deeper conversations. Future research would need to po-           for his guidance and support in navigating the feld. And to the en-
+sition Closer Worlds in a more natural setting to make stronger           tire MAS.630 community, for continually inspiring us and building
+claims about its potential.                                               a space for deeper connection together.
+   Furthermore, since place may mediate our experience of intimacy
+or safety [31, 63, 66]–i.e., familiar places or spaces with cozy vibes–   REFERENCES
+deeply immersing participants in their created intimate worlds             [1] Irwin Altman and Dalmas A Taylor. 1973. Social penetration: The development of
+could support the formation of an intimate moment or connection.               interpersonal relationships. Holt, Rinehart & Winston, New York.
+                                                                           [2] Arthur Aron, Elaine N Aron, and Danny Smollan. 1992. Inclusion of other in the
+Using virtual reality tools that support emotive self-expression as            self scale and the structure of interpersonal closeness. Journal of personality and
+employed in Mood Worlds [65], designers could explore what it                  social psychology 63, 4 (1992), 596.
+would be like for people to step into their generated world.               [3] Arthur Aron, Edward Melinat, Elaine N. Aron, Robert Darrin Vallone, and Re-
+                                                                               nee J. Bator. 1997. The Experimental Generation of Interpersonal Closeness:
+   Closer Worlds’ limited success in eliciting personal sharing may            A Procedure and Some Preliminary Findings. Personality and Social Psychol-
+also be explained by shortcomings in the AI’s ability to represent             ogy Bulletin 23, 4 (1997), 363–377. https://doi.org/10.1177/0146167297234003
+                                                                               arXiv:https://doi.org/10.1177/0146167297234003
+narratives and refect back provocative new visual metaphors, pre-          [4] Genevieve Bell, Tim Brooke, Elizabeth Churchill, and Eric Paulos. 2003. Intimate
+venting the desired feedback loop of mutual understanding and                  ubiquitous computing. In Proc. UbiComp Workshop. Citeseer, 3–6.
+sense-making from forming. Models might be more efective in en-            [5] John H Berg and Margaret S Clark. 1986. Diferences in social exchange between
+                                                                               intimate and other relationships: Gradually evolving or quickly apparent? In
+couraging participants to communicate personally resonant memo-                Friendship and social interaction. Springer, 101–128.
+ries if they were trained on data more relevant to participants [60].      [6] Erica J. Boothby, Gus Cooney, Gillian M. Sandstrom, and Margaret S. Clark.
+QH’s doubt in the model’s ability to depict a “Chinese restaurant”             2018. The Liking Gap in Conversations: Do People Like Us More Than We
+                                                                               Think? Psychological Science 29, 11 (2018), 1742–1756. https://doi.org/10.
+also suggests challenges for inclusion and representation. The use             1177/0956797618783714 arXiv:https://doi.org/10.1177/0956797618783714 PMID:
+of personal data seems valuable, though it triggers potential privacy          30183512.
+                                                                           [7] Ingar Brinck and Vasudevi Reddy. 2020. Dialogue in the making: emotional
+concerns. A starting point may be using subject-driven generation              engagement with materials. Phenomenology and the cognitive sciences 19, 1 (2020),
+such as DreamBooth [51] with a collection of symbols or images                 23–45.
+that participants prepare for a session.                                   [8] Brené Brown. 2015. Daring Greatly: How the courage to be vulnerable transforms
+                                                                               the way we live, love, parent, and lead. Penguin.
+                                                                           [9] Martin Brynskov and Martin Ludvigsen. 2006. Mock games: A new genre of
+                                                                               pervasive play. Proceedings of the Conference on Designing Interactive Systems:
+                                                                               Processes, Practices, Methods, and Techniques, DIS 2006, 169–178. https://doi.org/
+7    CONCLUSION                                                                10.1145/1142405.1142433
+                                                                          [10] Judee K Burgoon and Jerold L Hale. 1987. Validation and measurement of the
+In this work, we explored how a game using generative AI might                 fundamental themes of relational communication. Communications Monographs
+                                                                               54, 1 (1987), 19–41.
+facilitate intimate conversation. In particular, the pairing of image     [11] Katherine E Compton. 2019. Casual creators: Defning a genre of autotelic creativity
+generation, world-building, and refective questions gave Closer                support systems. Ph. D. Dissertation. UC Santa Cruz.
+Worlds its distinctive spirit. Participants’ general enjoyment of the     [12] Ella Dagan, Elena Márquez Segura, Ferran Altarriba Bertran, Miguel Flores, and
+                                                                               Katherine Isbister. 2019. Designing ’True Colors’: A Social Wearable That Afords
+game suggests that the approach was valuable and successful in this            Vulnerability. In Proceedings of the 2019 CHI Conference on Human Factors in
+regard. In the future, we intend to iterate on the game’s core design,         Computing Systems (Glasgow, Scotland Uk) (CHI ’19). Association for Computing
+and conduct more in-depth research to understand the specifc                   Machinery, New York, NY, USA, 1–14. https://doi.org/10.1145/3290605.3300263
+                                                                          [13] Edward L Deci, Haleh Eghrari, Brian C Patrick, and Dean R Leone. 1994. Facil-
+afordances ofered by games which leverage generative AI tools to               itating internalization: The self-determination theory perspective. Journal of
+create meaning through the telling of personal stories.                        personality 62, 1 (1994), 119–142.
+                                                                          [14] Dimitra Dimitrakopoulou and Petros Theodorou. 2022. Afective Facilita-
+   Interviews with participants revealed not only a great degree of            tion: A Framework for Surfacing Lived Experiences and Harnessing Creativ-
+nuance in what a “deep” or “meaningful” conversation is, but also              ity in Focus Group Research. International Journal of Qualitative Methods
+a strong desire for these forms of computer-mediated experiences.              21 (2022), 16094069221133225.         https://doi.org/10.1177/16094069221133225
+                                                                               arXiv:https://doi.org/10.1177/16094069221133225
+Therefore, it seems an appropriate goal to further explore how fun        [15] Ziv Epstein, Hope Schroeder, and Dava Newman. 2022. When happy accidents
+experiences can be used to induce more meaningful conversations,               spark creativity: Bringing collaborative speculation to life with generative AI.
+===== PAGE 7 =====
+Closer Worlds: Using Generative AI to Facilitate Intimate Conversations                                                       CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+     https://doi.org/10.48550/ARXIV.2206.00533                                                   ’12). Association for Computing Machinery, New York, NY, USA, 121–128. https:
+[16] Frank Feltham, Frank Vetere, and Stephan Wensveen. 2007. Designing tangi-                   //doi.org/10.1145/2282338.2282364
+     ble artefacts for playful interactions and dialogues. In Proceedings of the 2007       [37] Teru L Morton. 1978. Intimacy and reciprocity of exchange: A comparison of
+     conference on Designing pleasurable products and interfaces. 61–75.                         spouses and strangers. Journal of Personality and Social Psychology 36, 1 (1978),
+[17] Bill Gaver. 2001. Feather , Scent , and Shaker : Supporting Simple Intimacy Rob             72.
+     Strong.                                                                                [38] Vanessa Okken, Thomas van Rompay, and Ad Pruyn. 2013. Room to Move: On Spa-
+[18] William W. Gaver, Jacob Beaver, and Steve Benford. 2003. Ambiguity as a Resource            tial Constraints and Self-Disclosure During Intimate Conversations. Environment
+     for Design. In Proceedings of the SIGCHI Conference on Human Factors in Comput-             and Behavior 45, 6 (2013), 737–760. https://doi.org/10.1177/0013916512444780
+     ing Systems (Ft. Lauderdale, Florida, USA) (CHI ’03). Association for Computing             arXiv:https://doi.org/10.1177/0013916512444780
+     Machinery, New York, NY, USA, 233–240. https://doi.org/10.1145/642611.642653           [39] Sanela Osmanovic and Loretta L Pecchioni. 2019. Playing with words: The expe-
+[19] Eric Gordon, Jason Haas, and Becky Michelson. 2017. Civic creativity: Role-                 rience of self-disclosure in intergenerational gaming. In International Conference
+     playing games in deliberative process. International Journal of Communication               on Human-Computer Interaction. Springer, 189–203.
+     11 (2017), 19.                                                                         [40] Esther Perel. 2021. Where Should We Begin - A Game of Stories. https://game.
+[20] Carla F. Griggio, Arissa J. Sato, Wendy E. Mackay, and Koji Yatani. 2021. Mediating         estherperel.com/
+     Intimacy with DearBoard: A Co-Customizable Keyboard for Everyday Messaging.            [41] Robert W Plant and Richard M Ryan. 1985. Intrinsic motivation and the efects
+     In Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems             of self-consciousness, self-awareness, and ego-involvement: An investigation of
+     (Yokohama, Japan) (CHI ’21). Association for Computing Machinery, New York,                 internally controlling styles. Journal of personality 53, 3 (1985), 435–449.
+     NY, USA, Article 342, 16 pages. https://doi.org/10.1145/3411764.3445757                [42] Andrew K. Przybylski and Netta Weinstein. 2013. Can you connect with
+[21] Jerold L Hale, Judee K Burgoon, and Brian Householder. 2005. The relational                 me now? How the presence of mobile communication technology infu-
+     communication scale. The sourcebook of nonverbal measures: Going beyond words               ences face-to-face conversation quality. Journal of Social and Personal Re-
+     (2005), 127–139.                                                                            lationships 30, 3 (2013), 237–246. https://doi.org/10.1177/0265407512453827
+[22] Misty K Hook, Lawrence H Gerstein, Lacy Detterich, and Betty Gridley. 2003. How             arXiv:https://doi.org/10.1177/0265407512453827
+     close are we? Measuring intimacy and examining gender diferences. Journal of           [43] Lin Qiu, Han Lin, and Angela K. y. Leung. 2013. Cultural Diferences and
+     Counseling & Development 81, 4 (2003), 462–472.                                             Switching of In-Group Sharing Behavior Between an American (Facebook)
+[23] Misty K. Hook, Lawrence H. Gerstein, Lacy Detterich, and Betty                              and a Chinese (Renren) Social Networking Site. Journal of Cross-Cultural
+     Gridley. 2003.         How Close Are We? Measuring Intimacy and Ex-                         Psychology 44, 1 (2013), 106–121. https://doi.org/10.1177/0022022111434597
+     amining Gender Diferences.                 Journal of Counseling & Develop-                 arXiv:https://doi.org/10.1177/0022022111434597
+     ment 81, 4 (2003), 462–472.              https://doi.org/10.1002/j.1556-6678.2003.     [44] Janet Rafner, Steven Langsford, Arthur Hjorth, Miroslav Gajdacz, Lotte Philipsen,
+     tb00273.x          arXiv:https://onlinelibrary.wiley.com/doi/pdf/10.1002/j.1556-            Sebastian Risi, Joel Simon, and Jacob Sherson. 2021. Utopian or Dystopian?: using
+     6678.2003.tb00273.x                                                                         a ML-assisted image generation game to empower the general public to envision
+[24] Johan Huizinga. 2014. Homo ludens: A study of the play-element in culture. Rout-            the future. 1–5. https://doi.org/10.1145/3450741.3466815
+     ledge.                                                                                 [45] Aditya Ramesh, Prafulla Dhariwal, Alex Nichol, Casey Chu, and Mark Chen.
+[25] Katherine Isbister, Elena Márquez Segura, Suzanne Kirkpatrick, Xiaofeng Chen,               2022. Hierarchical Text-Conditional Image Generation with CLIP Latents. https:
+     Syed Salahuddin, Gang Cao, and Raybit Tang. 2016. Yamove! A Movement                        //doi.org/10.48550/ARXIV.2204.06125
+     Synchrony Game That Choreographs Social Interaction. Human Technology 12               [46] Frederick F Reichheld. 2003. The one number you need to grow. Harvard business
+     (05 2016), 74–102. https://doi.org/10.17011/ht/urn.201605192621                             review 81, 12 (2003), 46–55.
+[26] Joris H Janssen, Wijnand A Ijsselsteijn, and Joyce HDM Westerink. 2014. How            [47] Lloyd P Rieber. 1996. Seriously considering play: Designing interactive learning
+     afective technologies can infuence intimate interactions and improve social                 environments based on the blending of microworlds, simulations, and games.
+     connectedness. International Journal of Human-Computer Studies 72, 1 (2014),                Educational technology research and development 44, 2 (1996), 43–58.
+     33–43.                                                                                 [48] Doreen A Rosenthal, Ross M Gurney, and Susan M Moore. 1981. From trust
+[27] M. Kardas, A. Kumar, and N. Epley. 2022. Overly shallow?: Miscalibrated expec-              on intimacy: A new inventory for examining Erikson’s stages of psychosocial
+     tations create a barrier to deeper conversation. Journal of personality and social          development. Journal of Youth and Adolescence 10, 6 (1981), 525–537.
+     psychology 122 (2022), 367–398.                                                        [49] Daniela K. Rosner and Kimiko Ryokai. 2010. Spyn: Augmenting the Creative
+[28] Todd B. Kashdan, Patrick E. McKnight, Frank D. Fincham, and Paul Rose.                      and Communicative Potential of Craft. In Proceedings of the SIGCHI Confer-
+     2011. When Curiosity Breeds Intimacy: Taking Advantage of Intimacy Op-                      ence on Human Factors in Computing Systems (Atlanta, Georgia, USA) (CHI
+     portunities and Transforming Boring Conversations. Journal of Personal-                     ’10). Association for Computing Machinery, New York, NY, USA, 2407–2416.
+     ity 79, 6 (2011), 1369–1402. https://doi.org/10.1111/j.1467-6494.2010.00697.x               https://doi.org/10.1145/1753326.1753691
+     arXiv:https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1467-6494.2010.00697.x         [50] Dana Ruggiero. 2015. The efect of a persuasive social impact game on afective
+[29] Koreen. 2018. We’re Not Really Strangers. https://www.werenotreallystrangers.               learning and attitude. Computers in Human Behavior 45 (2015), 213–221. https:
+     com/                                                                                        //doi.org/10.1016/j.chb.2014.11.062
+[30] Nancy Kline Leidy and Cynthia S Darling-Fisher. 1995. Reliability and validity of      [51] Nataniel Ruiz, Yuanzhen Li, Varun Jampani, Yael Pritch, Michael Rubinstein, and
+     the Modifed Erikson Psychosocial Stage Inventory in diverse samples. Western                Kfr Aberman. 2022. Dreambooth: Fine tuning text-to-image difusion models
+     Journal of Nursing Research 17, 2 (1995), 168–187.                                          for subject-driven generation. arXiv preprint arXiv:2208.12242 (2022).
+[31] Bing Li, Qiyan Zhai, Ronnier Luo, and Fangtian Ying. 2016. Atmosphere per-             [52] RM Ryan and EL Deci. 1987. When free-choice behavior is not intrinsically moti-
+     ception of LED dynamic lighting with color varied in cool and warm hue. In                  vated: Experiments on internally controlling regulation. Unpublished manuscript,
+     2016 13th China International Forum on Solid State Lighting (SSLChina). 114–118.            University of Rochester (1987).
+     https://doi.org/10.1109/SSLCHINA.2016.7804365                                          [53] Richard M Ryan. 1982. Control and information in the intrapersonal sphere:
+[32] Vivian Liu and Lydia B Chilton. 2022. Design Guidelines for Prompt Engineering              An extension of cognitive evaluation theory. Journal of personality and social
+     Text-to-Image Generative Models. In Proceedings of the 2022 CHI Conference                  psychology 43, 3 (1982), 450.
+     on Human Factors in Computing Systems (New Orleans, LA, USA) (CHI ’22).                [54] Richard M Ryan, Valerie Mims, and Richard Koestner. 1983. Relation of reward
+     Association for Computing Machinery, New York, NY, USA, Article 384, 23 pages.              contingency and interpersonal context to intrinsic motivation: A review and test
+     https://doi.org/10.1145/3491102.3501825                                                     using cognitive evaluation theory. Journal of personality and Social Psychology
+[33] Edward McAuley, Terry Duncan, and Vance V Tammen. 1989. Psychometric                        45, 4 (1983), 736.
+     properties of the Intrinsic Motivation Inventory in a competitive sport setting: A     [55] Karin Ryding. 2020. The Silent Conversation: Designing for Introspection and
+     confrmatory factor analysis. Research quarterly for exercise and sport 60, 1 (1989),        Social Play in Art Museums. In Proceedings of the 2020 CHI Conference on Human
+     48–58.                                                                                      Factors in Computing Systems (Honolulu, HI, USA) (CHI ’20). Association for
+[34] Matthias R. Mehl, Simine Vazire, Shannon E. Holleran, and C. Shelby                         Computing Machinery, New York, NY, USA, 1–10. https://doi.org/10.1145/
+     Clark. 2010. Eavesdropping on Happiness: Well-Being Is Related to Hav-                      3313831.3376357
+     ing Less Small Talk and More Substantive Conversations. Psychological                  [56] Corina Sas, Scott Challioner, Christopher Clarke, Ross Wilson, Alina Coman,
+     Science 21, 4 (2010), 539–541.         https://doi.org/10.1177/0956797610362675             Sarah Clinch, Mike Harding, and Nigel Davies. 2015. Self-Defning Memory Cues:
+     arXiv:https://doi.org/10.1177/0956797610362675 PMID: 20424097.                              Creative Expression and Emotional Meaning. In Proceedings of the 33rd Annual
+[35] Rickey S. Miller and Herbert M. Lefcourt. 1982. The Assessment of Social Intimacy.          ACM Conference Extended Abstracts on Human Factors in Computing Systems
+     Journal of Personality Assessment 46, 5 (1982), 514–518. https://doi.org/10.1207/           (Seoul, Republic of Korea) (CHI EA ’15). Association for Computing Machinery,
+     s15327752jpa4605_12 arXiv:https://doi.org/10.1207/s15327752jpa4605_12 PMID:                 New York, NY, USA, 2013–2018. https://doi.org/10.1145/2702613.2732842
+     16367633.                                                                              [57] Donald A Schön. 1992. Designing as refective conversation with the materials
+[36] Konstantin Mitgutsch and Narda Alvarado. 2012. Purposeful by Design? A                      of a design situation. Knowledge-based systems 5, 1 (1992), 3–14.
+     Serious Game Design Assessment Framework. In Proceedings of the International
+     Conference on the Foundations of Digital Games (Raleigh, North Carolina) (FDG
+===== PAGE 8 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                                   Chen, Lee, and Mindel, et al.
+
+
+[58] Jimmy Secretan, Nicholas Beato, David B. D Ambrosio, Adelein Rodriguez, Adam
+     Campbell, and Kenneth O. Stanley. 2008. Picbreeder: Evolving Pictures Collab-
+     oratively Online. In Proceedings of the SIGCHI Conference on Human Factors in
+     Computing Systems (Florence, Italy) (CHI ’08). Association for Computing Machin-
+     ery, New York, NY, USA, 1759–1768. https://doi.org/10.1145/1357054.1357328
+[59] Susan Sprecher. 2021. Closeness and other afliative outcomes generated from
+     the Fast Friends procedure: A comparison with a small-talk task and unstructured
+     self-disclosure and the moderating role of mode of communication. Journal of
+     Social and Personal Relationships 38, 5 (2021), 1452–1471. https://doi.org/10.1177/
+     0265407521996055 arXiv:https://doi.org/10.1177/0265407521996055
+[60] Minhyang (Mia) Suh, Emily Youngblom, Michael Terry, and Carrie J Cai. 2021.
+     AI as Social Glue: Uncovering the Roles of Deep Generative AI during Social
+     Music Composition. In Proceedings of the 2021 CHI Conference on Human Factors
+     in Computing Systems (Yokohama, Japan) (CHI ’21). Association for Computing
+     Machinery, New York, NY, USA, Article 582, 11 pages. https://doi.org/10.1145/
+     3411764.3445219
+[61] Evelyn Tan and Anna L. Cox. 2019. Trusted Teammates: Commercial Dig-
+     ital Games Can Be Efective Trust-Building Tools. In Extended Abstracts of
+     the Annual Symposium on Computer-Human Interaction in Play Companion
+     Extended Abstracts (Barcelona, Spain) (CHI PLAY ’19 Extended Abstracts). As-
+     sociation for Computing Machinery, New York, NY, USA, 705–713. https:
+     //doi.org/10.1145/3341215.3356296
+[62] S. Turkle. 2011. Alone Together: Why We Expect More from Technology and
+     Less from Each Other. ReadHowYouWant. https://books.google.com/books?id=
+     hc7SYAPVlXwC
+[63] Frank Vetere, Martin R. Gibbs, Jesper Kjeldskov, Steve Howard, Florian ’Floyd’
+     Mueller, Sonja Pedell, Karen Mecoles, and Marcus Bunyan. 2005. Mediating Inti-
+     macy: Designing Technologies to Support Strong-Tie Relationships. In Proceed-
+     ings of the SIGCHI Conference on Human Factors in Computing Systems (Portland,
+     Oregon, USA) (CHI ’05). Association for Computing Machinery, New York, NY,
+     USA, 471–480. https://doi.org/10.1145/1054972.1055038
+[64] James Vincent. 2022. ‘An engine for the imagination’: the rise of AI image gener-
+     ators. https://www.theverge.com/2022/8/2/23287173/ai-image-generation-art-
+     midjourney-multiverse-interview-david-holz
+[65] Nadine Wagener, Jasmin Niess, Yvonne Rogers, and Johannes Schöning. 2022.
+     Mood Worlds: A Virtual Environment for Autonomous Emotional Expression. In
+     Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems
+     (New Orleans, LA, USA) (CHI ’22). Association for Computing Machinery, New
+     York, NY, USA, Article 22, 16 pages. https://doi.org/10.1145/3491102.3501861
+[66] William Hollingsworth Whyte et al. 1980. The social life of small urban spaces.
+     (1980).
+[67] David Wood, Jerome S. Bruner, and Gail Ross. 1976.                THE ROLE OF
+     TUTORING IN PROBLEM SOLVING*. Journal of Child Psychology and
+     Psychiatry 17, 2 (1976), 89–100.         https://doi.org/10.1111/j.1469-7610.1976.
+     tb00381.x arXiv:https://acamh.onlinelibrary.wiley.com/doi/pdf/10.1111/j.1469-
+     7610.1976.tb00381.x
+[68] Peter Wright, Jayne Wallace, and John McCarthy. 2008. Aesthetics and Experience-
+     Centered Design. ACM Trans. Comput.-Hum. Interact. 15, 4, Article 18 (dec 2008),
+     21 pages. https://doi.org/10.1145/1460355.1460360
+
+
+
+
+A     CODE
+You can fnd Closer Worlds at the following Github repository: https:
+//github.com/tifanychenn/afective-computing-generative-ai
+
+
+
+
+B     PILOT STUDY GENERATED IMAGES
+Each set of images is displayed in the order in which participants                         Figure 9: Screen captures from the game, depicting the in-
+generated them, with fnal prompts listed in captions.                                      structions, a prompt-writing step, a discussion step, and the
+                                                                                           resulting image.
+===== PAGE 9 =====
+Closer Worlds: Using Generative AI to Facilitate Intimate Conversations                               CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+
+
+Figure 2: QB: “landscape with big trees of various fun colors (pastel; forests of diferent colors), ability to stargaze, the good
+parts of seasons, ghibli, octane render, whimsical buildings that look like treehouses, winding staircases, big libraries, glass and
+warm wood, waterfalls in buildings, luxurious log cabin vibes, modern, comfortable, in the background giant armchair, library,
+reading, open to nature, cute puppy, freplace, cozy, in the foreground friends, animal companions, connection, fight, wings.
+ultra detailed octane render studio ghibli”
+
+
+C GAME PROMPTS AND INTERFACE                                              study, something goes wrong, and the two of you get stranded on
+                                                                          a distant but seemingly habitable planet.
+C.1 Introduction and Instructions
+                                                                          While wandering the strange planet, you’re delighted to discover a
+Welcome to Closer Worlds                                                  magic wand that can create anything in your imagination.
+Today, you embark on a creative journey together.                         After taking care of basic necessities, you’re struck with inspiration:
+The intention of this game is to get closer by unlocking your             you can use this wand to create the world of your dreams!
+collective imagination. Through the magic of co-creation, try to          Together, you decide to stay a while, and create a dream place for
+discover new things about one another.                                    you both to live.
+
+How to Play
+                                                                          C.2 Intention-Setting: Choose World Tags
+This game will guide you through a creative story. Throughout
+the game you will be asked to take turns reading instructions and         Set the stage:
+entering short lines of text. This will be used to make an image.         Consider the things that you both have in common. What is the
+The image might not be exactly what you asked for, but just go            vibe of a world that you both would enjoy?
+with it and see what you can make.                                        participants then select from a series of tags ("peaceful", "fun", "ad-
+Afterward, you’ll be asked to pull a discussion card. Answer the          venturous", "epic", "safe", "creative", "weird") or add their own. These
+question on the card as much as you feel comfortable.                     do not afect generation. They fnally select which participant will
+Take your time to really listen to each others’ stories. See how your     be in charge of the landscape vs. the buildings, and then proceed to
+conversation can shape a more meaningful image built from both            generation questions.
+of your wildest imaginations.
+                                                                          C.3 Step 1: Landscape
+Imagine:                                                                  Describe the landscape:
+Researchers at [redacted for anonymity] have invented teleporta-          First, let’s add some nature to this place. Are you into hiking or
+tion! The two of you sign up for a study right away. During the           more of a sit-back and star-gaze kind of person. Think about what
+                                                                          kind of landscape features might be fun to have here. Try adding
+                                                                          plants, water features, colors, or whatever you feel like.
+===== PAGE 10 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                          Chen, Lee, and Mindel, et al.
+
+
+
+
+Figure 3: QL: “landscape with sandy beaches, meadows, small creeks, whimsical buildings that look like Ivy on gothic architec-
+ture, in the background Glass buildings, snow, in the foreground more sun, urban environment . ultra detailed octane render
+studio ghibli”
+
+
+
+
+Figure 4: QH: “landscape with Plain with a river in the middle. mountains at the back, trees, Sunny., buildings that look
+like connected skyscrapers, cabins and farms near river, in the background food trucks, bird nests, school buildings, in the
+foreground little angel statue, gym, TV station. ultra detailed studio ghibli”
+===== PAGE 11 =====
+Closer Worlds: Using Generative AI to Facilitate Intimate Conversations                   CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+
+
+Figure 5: QN: “landscape with constellations, greenery, full moon, sky blue, pretty magnolia fowers, ghibli, octane render,
+whimsical buildings that look like suburban, modern glass buildings, gold, magnolia fowers, tall, in the background stargazing
+by the waterfront, in the foreground golden ducks on the water. ultra detailed octane render studio ghibli”
+
+
+
+
+Figure 6: QP: “landscape with the chicago river that changes colors and a valley with yellow fowers, with grass, trees, ghibli,
+octane render, whimsical buildings that look like a big market with amazing food surrounded by tall buildings and a circular
+path, in the background Benches, playground, movie theater, in the foreground Golf course. ultra detailed studio ghibli”
+===== PAGE 12 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                             Chen, Lee, and Mindel, et al.
+
+
+                                                             Self-Disclosure Measures
+                                                  Question                        Group     Mean Std p-score
+                                                                                  Control    5.583   1.73
+                            I referred to myself a lot in the discussion                                     0.063
+                                                                                 Treatment 4.583 1.881
+                                                                                  Control    4.917 1.414
+                      I talked about very personal stuf in the discussion                                    0.096
+                                                                                 Treatment    4.25  2.006
+                                                                                  Control    5.667 1.073
+                           I used my experience to support my points                                         0.063
+                                                                                 Treatment 4.917     1.73
+                                                                                  Control    5.417 1.311
+                My study partner referred to themselves a lot in the discussion                              0.138
+                                                                                 Treatment 4.417 1.782
+                                                                                  Control      6.0  0.603
+              My study partner talked about very personal stuf in the discussion                             0.149
+                                                                                 Treatment 4.083 2.151
+                                                                                  Control    3.083 1.443
+                My study partner used their experience to support their points                               0.726
+                                                                                 Treatment 5.667 1.371
+Table 1: Average scores for control and treatment groups on questions about self-disclosure and perceived partner self-disclosure,
+assessed on a 7-point Likert scale where 1 represents “strongly disagree” and 7 represents “strongly agree.”
+
+
+                                                 Relational Communication Scale
+                                          Question                                 Group    Mean Std p-score
+                                                                                   Control  2.333 1.508
+                  My study partner made the conversation seem superfcial                                0.403
+                                                                                  Treatment 2.333 1.497
+                                                                                   Control   2.5  1.414
+            My study partner kept the conversation at an impersonal/formal level                        0.096
+                                                                                  Treatment 3.25  1.96
+                                                                                   Control  5.416 1.083
+            My study partner tried to create a more personal relationship with me                       0.528
+                                                                                  Treatment  5.25 1.055
+                                                                                   Control    6.0 0.739
+                   My study partner created an air of familiarity between us                            0.144
+                                                                                  Treatment   5.5 0.798
+                                                                                   Control    2.0 0.853
+              My study partner showed no desire for further interaction with me                         0.829
+                                                                                  Treatment 2.167 1.115
+                                                                                   Control  5.083 1.084
+              My study partner tried to move the conversation to a deeper level                         0.179
+                                                                                  Treatment  4.25 1.603
+Table 2: Average scores for control and treatment groups on questions about perceived conversation quality, assessed on a
+7-point Likert scale where 1 represents “strongly disagree” and 7 represents “strongly agree.”
+
+
+                                                      Enjoyment (7-point)
+                                                Group       Mean Std p-score
+                                                Control     5.75    0.753
+                                                                             0.124
+                                               Treatment    6.25    0.753
+Table 3: Average scores, standard deviations, and p-scores for control and treatment groups when asked “I enjoyed this activity”
+after the game, assessed on a 7-point Likert scale where 1 represents “strongly disagree” and 7 represents “strongly agree.”
+
+
+                                                   Net Promoter Score (10-point)
+                                                  Group      Mean Std p-score
+                                                  Control     6.25   1.96
+                                                                               0.121
+                                                Treatment     7.58   2.391
+Table 4: Average scores, standard deviations, and p-scores for control and treatment groups when asked “I would recommend
+this activity to a friend” after the game, on a scale of 1-10 where 10 is the highest
+===== PAGE 13 =====
+Closer Worlds: Using Generative AI to Facilitate Intimate Conversations                     CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+
+
+Figure 7: QX: “landscape with Blue sea, lots of nice dark green trees, and picturesque mountains, buildings that look like
+Contemporary architecture that blends into the scenery around it. Plenty of houses without being cramped, in the background
+tennis court, in the foreground water polo court in the sea at the nearby beach from our house. ultra detailed”
+
+                                              Inclusion of Other in Self (7-point)
+                           Group    W-score p-score Average Change Normalized Average Change
+                          Control      0       0.015         0.833                     13.8%
+                        Treatment      0       0.008         0.583                     9.72%
+Table 5: Wilcoxon signed-rank test results and average change from pre- to post-activity for Inclusion of Other in Self (IOS), on
+a scale of 1-7 where 7 is the highest.
+
+
+                                          Intrinsic Motivation Inventory (pressure/tension)
+                                            Question                     Group    Mean Std p-score
+                                                                         Control  4.417 1.929
+                         I did not feel nervous at all while doing this                         0.499
+                                                                        Treatment 4.917 1.729
+                                                                         Control    3.0   1.414
+                           I felt very tense while doing this activity                          0.096
+                                                                        Treatment 2.083 1.165
+                                                                         Control  4.417 1.676
+                              I was very relaxed while doing these                              0.199
+                                                                        Treatment 5.333 1.073
+                                                                         Control  3.083 1.443
+                           I was anxious while working on this task                             0.182
+                                                                        Treatment 2.333 1.231
+                                                                         Control  2.333 1.614
+                            I felt pressured while doing this activity                          0.901
+                                                                        Treatment 2.167 1.115
+Table 6: Average scores for control and treatment groups on questions about tension and anxiety, assessed on a 7-point Likert
+scale where 1 represents “strongly disagree” and 7 represents “strongly agree.”
+===== PAGE 14 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                     Chen, Lee, and Mindel, et al.
+
+
+
+
+                                                                        (a) Reported gender identity of participants who disclosed their
+Figure 8: Note the positive correlation between the calculated          demographics.
+EPSI (Erikson Psychosocial Stage Inventory, used to measure
+intimacy [30, 48]) score and participants’ self-reported self-
+disclosure.
+
+
+Hint: Remember, you can make the landscape as fctional as you
+want, it is a magic wand after all.
+Example: e.g., big pink pufy trees near lots of rivers
+
+Discussion: {Curr}, describe a place you’ve always wanted to go
+to, but haven’t. What makes it so interesting to you?
+
+C.4 Step 2: Buildings
+Design some buildings:
+Picture a building that you both might like to hang out in. Is it a
+big city or more of a rustic log cabin? Consider the kinds of things
+would you like to do inside, and describe it with careful detail.
+Example: e.g., treehouses with lush gardens                             (b) Reported age of participants who disclosed their demograph-
+                                                                        ics.
+Discussion: {Curr}, where is one of your favorite places on Earth.
+What makes it so special?                                                       Figure 10: Study participant demographics.
+
+C.5 Step 3: Activity                                                   You’re touched by your partner’s gesture, and want to make them
+Add some meaning:                                                      something in return.
+Since you might be here a while, you fgure you might as well make      Think about what parts of life your partner thinks are most precious.
+the most of it. Think about something that your partner likes to do,   Add something to the world which would let them be their
+that you like to do as well. Add something into this world that you    best self.
+both could enjoy together.                                             Example: e.g., creative workshop
+Hint: If you’re not sure, ask your partner what kinds of things they
+like to do for fun.                                                    Discussion: {Other}, is this a meaningful gift? Are there other
+Example: e.g., science fction library                                  hidden parts of you that you wish others would also see?
+
+Discussion: {Other}, what’s something new that you’ve tried and        C.7 Step 5: Shared Style
+didn’t expect to like but did? What new activities are you curious     Refections
+to try in the future?                                                  Notice the ways in which things all around you have started to take
+                                                                       shape. Which statements do you both agree with?
+C.6 Step 4: Gift                                                       Participants select multiple of the following options: We both have
+Give a gift:                                                           vibrant imaginations; We both feel more in-sync now; We are
+===== PAGE 15 =====
+Closer Worlds: Using Generative AI to Facilitate Intimate Conversations                                CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+                                                                          C.8 Step 6: Representation
+                                                                          Evaluate
+                                                                          Look around at the world you have created together. Do you feel
+                                                                          personally represented by this space you have co-created?
+                                                                          Why or why not?
+                                                                          participants are presented with three sliders: one for participant 1, one
+                                                                          for participant 2, and one for both of them.
+
+                                                                          Discussion: What is something that is really important to you,
+                                                                          that most people don’t get to hear, or that you seldom have the
+                                                                          chance to share?
+
+                                                                          C.9 Ending
+                                                                          Suddenly, a teleportation machine appears in front of you. Booming
+                                                                          out from a speaker onboard, you hear the voices of the researchers:
+         (a) Reported relationship length with study partner.             “It’s time to come back to [redacted for anonymity]!”
+                                                                          Both of you walk into the machine, take one last look at the world
+                                                                          you made, and return home.
+                                                                          The end.
+
+
+
+
+          (b) Reported relationship type with study partner.
+
+
+
+
+        (c) Reported time spent currently with study partner.
+
+  Figure 11: Study participant relationship demographics.
+
+
+both excited by chaos; We feel more comfortable in calm places;
+We are both nervous to share personal stuf with others.
+
+Discussion: What was your frst impression of one another? Has
+that changed at all now?
+

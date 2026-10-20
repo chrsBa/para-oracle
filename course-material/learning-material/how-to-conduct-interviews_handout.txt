@@ -1,0 +1,261 @@
+===== PAGE 1 =====
+How to: Conduct Interviews
+As of: 15.09.26
+
+   1. General Structure
+The interview guide should have the following structure:
+
+    1. Introduction
+
+    -   Explain the purpose of the interview
+    -   Discuss any questions or uncertainties of the participants
+    -   Sign or review the consent form
+    -   Obtain consent for video or audio recording (without a consent form,
+        the data are not valid)
+
+    2. Interview questions
+
+    3. Conclusion
+
+    -   Clarify any open points raised by the participants
+    -   Obtain feedback from the participants on the interview
+
+
+   2. Preparing the Interview
+   2.1. Define the purpose of the interview
+What do we want to find out through the interview?
+
+Your research question or the question guiding your process analysis should be
+the starting point.
+
+
+   2.2. Choose the interview format
+Structured Interview
+
+In a structured interview, predetermined questions are asked in a defined order.
+The interview guide is followed as closely as possible.
+This increases comparability between several interviews but offers less
+flexibility.
+
+Semi-structured Interview
+In a semi-structured interview, the interview guide serves as a basic framework.
+
+You can:
+  - change the order of the questions,
+
+Prof. Dr. Thiemo Wambsganss                                                  Page 1
+===== PAGE 2 =====
+    -   skip questions if they have already been answered,
+    -   ask additional follow-up questions,
+    -   explore unexpected but relevant topics in more depth.
+
+
+   2.3. Develop the guide
+Interview questions
+   - Consider whom you would like to interview.
+   - Consider what type of information you would like to gain from the
+      interviews.
+   - Consider why you need in-depth information about your research topic.
+
+Create an interview guide
+   - Introduce yourselves and explain the purpose of the interview.
+   - Phrase your questions so that the interview partners can help you answer
+     your research question.
+   - Organise your questions or topics thematically and in a logical order.
+   - Make sure that you can easily switch between questions and topics if
+     necessary.
+   - Make sure that your questions are clear and easy to understand.
+
+Asking good questions
+  - Ask open-ended questions
+        o Avoid questions that can only be answered with “yes” or “no.”
+        o Example:
+          “Does the current process work well?”
+          → “How do you experience the current process?”
+
+Do not ask leading questions
+  - Interview questions should not already suggest a desired answer.
+        o Example:
+           “The many manual steps are probably inefficient, aren’t they?”
+           → “How do you experience the manual steps in the process?”
+
+Ask follow-up questions when answers are abstract or unclear
+  - Ask for concrete examples.
+  - Helpful simple follow-up questions include:
+         o “Why?”
+         o “Why not?”
+         o “What exactly do you mean by that?”
+         o “Can you give an example?”
+         o “What happens next?”
+         o “Who does that?”
+         o “How often does that happen?”
+         o “What happens if …?”
+         o “What do you do then?”
+         o “What prompted you to do that?”
+
+Prof. Dr. Thiemo Wambsganss                                                 Page 2
+===== PAGE 3 =====
+   2.4. Plan the interview
+Organisational questions should be clarified before the interview.
+
+    -   Roles
+           o Who will conduct the interview?
+           o Should a second person participate in the interview?
+           o Who will take notes?
+
+    -   Time and place
+          o How long should the interview last?
+          o Where will the interview take place?
+          o Is the environment quiet?
+          o Are there any possible distractions?
+          o Will the interview take place online or in person?
+
+    -   Data protection and consent
+          o Does a consent form need to be signed?
+          o How will the collected data be used?
+          o Will statements be anonymised?
+          o Where will recordings be stored?
+          o Who has access to the data?
+          o When will the data or recordings be deleted?
+          o The relevant consent must be obtained for audio or video
+             recordings.
+
+
+   2.5. Conduct the interview
+When conducting an interview, the following aspects in particular should be
+considered:
+   - Prepare the interview well and be able to ask the questions without having
+      to read them out in full.
+   - Be comfortable with silence and give interview partners enough time to
+      think.
+   - Even a five-second pause can be useful and give the interviewee time to
+      think.
+   - Listen actively.
+   - Respond to interesting or unclear statements and ask follow-up questions
+      if necessary.
+   - Let the interviewee finish speaking.
+   - Respond neutrally to answers and do not evaluate them.
+
+
+
+   2.6. Conclude the interview
+
+Prof. Dr. Thiemo Wambsganss                                                Page 3
+===== PAGE 4 =====
+At the end of the interview, a few minutes should be planned for the conclusion:
+
+    -   Thank the interview partner.
+    -   Ask about any open points.
+    -   “From your perspective, is there anything else important about this
+        process or topic that we have not discussed so far?”
+    -   “Are there any other people we should speak to about this process?”
+    -   Obtain feedback on the interview.
+    -   “How did you experience the interview? Were there any questions that
+        were unclear or difficult to answer?”
+
+
+
+
+Prof. Dr. Thiemo Wambsganss                                                    Page 4
+===== PAGE 5 =====
+12 Tips for Good Interviews
+   1. Check whether a qualitative interview is suitable for your research
+       question.
+   2. Prepare yourselves carefully as interviewers.
+   3. Develop an interview guide and test your questions.
+   4. Take cultural differences and power relations into account.
+   5. Create an atmosphere of trust in the conversation.
+   6. Be aware that you influence the data that are generated.
+   7. Talk less and listen more.
+   8. Adapt the interview guide appropriately if necessary.
+   9. Be prepared for unexpected and emotional situations.
+   10. Transcribe interviews promptly.
+   11. Review your data.
+   12. Start the analysis early.
+
+
+The “12 Tips” are based on recommendations for conducting qualitative research
+interviews:
+McGrath, C., Palmgren, P. J., & Liljedahl, M. (2019). Twelve tips for conducting
+qualitative research interviews. Medical Teacher, 41(9), 1002–1006.
+https://doi.org/10.1080/0142159X.2018.1497149
+
+
+
+
+Prof. Dr. Thiemo Wambsganss                                                 Page 5
+===== PAGE 6 =====
+Interview Cheat Sheet
+Preparation
+
+□ Research question and interview objective clear?
+□ Correct interviewee selected?
+□ Interview guide prepared?
+□ Questions phrased clearly and openly?
+□ No leading questions?
+□ Pilot interview conducted?
+□ Roles within the interview team clarified?
+□ Location and duration clarified?
+□ Technology tested?
+□ Consent form prepared?
+□ Consent for audio/video recording clarified?
+
+DURING THE INTERVIEW
+Opening
+
+□ Introduce yourselves
+□ Explain the purpose of the interview
+□ Clarify questions and uncertainties
+□ Review consent
+□ Confirm consent to recording
+
+
+Interviewing
+
+□ Ask open-ended questions
+□ Listen instead of talking too much yourselves
+□ Be comfortable with silence
+□ Explore interesting statements in more depth
+□ Ask for concrete examples
+□ Remain neutral
+
+
+
+
+Prof. Dr. Thiemo Wambsganss                          Page 6
+===== PAGE 7 =====
+Helpful follow-up questions
+
+    -   “Why?”
+    -   “What exactly do you mean by that?”
+    -   “Can you give an example?”
+    -   “How does this work in practice?”
+    -   “What happens afterwards?”
+    -   “How often does this occur?”
+    -   “What happens if …?”
+    -   “Who is involved?”
+    -   “What prompted you to do that?”
+
+CONCLUSION
+
+□ Have we covered all important topics?
+□ “Is there anything else important that we have not discussed?”
+□ Clarify open points
+□ Obtain feedback on the interview
+□ Thank them for participating
+
+AFTERWARDS
+
+□ Document impressions immediately
+□ Store the recording securely
+□ Transcribe the interview promptly
+□ Review the data or transcript
+□ Record initial findings
+□ Improve the interview guide if necessary
+□ Start the analysis early
+
+
+
+
+Prof. Dr. Thiemo Wambsganss                                        Page 7
+

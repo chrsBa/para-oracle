@@ -1,0 +1,565 @@
+===== PAGE 1 =====
+SketchAI: A “Sketch-First” Approach to Incorporating Generative
+                    AI into Fashion Design
+               Richard Lee Davis∗                                           Kevin Fred Mwaita∗                                     Livia Müller
+              rldavis@kth.se                                               kmwaita@unibz.it                                   livia.mueller@bfh.ch
+      KTH Royal Institute of Technology                             Free University of Bozen-Bolzano                    Bern University of Applied Sciences
+            Stockholm, Sweden                                                Bolzano, Italy                                     Bern, Switzerland
+
+               Daniel C. Tozadore                                         Aleksandra Novikova                                      Tanja Käser
+              daniel.tozadore@epfl.ch                                    aleksandra.novikova@epfl.ch                           tanja.kaeser@epfl.ch
+                        EPFL                                                         EPFL                                              EPFL
+               Lausanne, Switzerland                                        Lausanne, Switzerland                             Lausanne, Switzerland
+
+                                                                          Thiemo Wambsganss
+                                                                     thiemo.wambsganss@bfh.ch
+                                                                  Bern University of Applied Sciences
+                                                                          Bern, Switzerland
+
+
+
+      1                                                                       2                                                         3
+
+                                                               B
+          A                                                                                                                                       Sketch Single
+
+
+
+                                                                                                                                             2/16 Options
+                                                                   Step 1                                      Step 2
+                                                                                   16 Options
+                                                  C
+
+
+                                                                                                                                    Step 3
+
+                                                         SketchAI
+                                                         Replicate API
+                                                                                                                                                 Enhanced
+                                                         Vision AI
+
+
+
+
+                                                                Input Phase                                                                  Output Phase
+
+
+Figure 1: We introduce SketchAI, a tool for transforming hand-drawn sketches into improved designs. Step 1 (Upload) lets
+users capture a photo (1A), upload an existing image (1B), or create a new sketch (1C). In Step 2 (Enhancement), SketchAI
+processes the input using one of 16 options, such as Sketch Single or Enhanced, applying features such as Sketch Single or
+Enhanced to generate improved versions (2). Step 3 (Results and Iterations) allows users to select one enhanced result (e.g., 2/16
+options) for refinement (3), enabling further adjustments.
+∗ Both authors contributed equally to this research.                                            Abstract
+                                                                                                Generative AI technologies are increasingly being incorporated into
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed           creativity support tools. However, most generative AI tools rely on
+for profit or commercial advantage and that copies bear this notice and the full citation       text-based prompting, requiring users to translate visual ideas into
+on the first page. Copyrights for third-party components of this work must be honored.
+For all other uses, contact the owner/author(s).
+                                                                                                linguistic descriptions. This approach is misaligned with the sketch-
+CHI EA ’25, Yokohama, Japan                                                                     driven workflows of creative professionals. To address this gap,
+© 2025 Copyright held by the owner/author(s).                                                   we introduce SketchAI, a novel sketch-first interface for diffusion
+ACM ISBN 979-8-4007-1395-8/2025/04
+https://doi.org/10.1145/3706599.3719782
+                                                                                                models that allows practitioners to use real-time sketching on a
+                                                                                                tablet computer to guide model outputs. Through a qualitative study
+===== PAGE 2 =====
+CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan                                                                                       Davis et al.
+
+
+with 29 fashion design apprentices, we explored the interface’s po-        tool that enables the generation of designs and exploration of varia-
+tential impacts on creative workflows. While some participants             tions through graphical interfaces, utilizing the GAN’s semantically
+identified use cases where SketchAI streamlined routine tasks,             meaningful latent space [6, 7]. While these tools demonstrate the
+others expressed concerns about its potential to undermine creative        potential of GANs to facilitate visual workflows, their technical
+agency and exploration. These findings unearthed hidden complex-           limitations—such as a restricted range of outputs and challenges in
+ity: while generative AI can support some aspects of creativity,           achieving high-fidelity details—may constrain their applicability in
+its core capabilities may challenge the central identity of creative       professional fashion design settings.
+practitioners. While SketchAI does not resolve this problem, it                In contrast to GANs, pre-trained diffusion models are capable
+does take a meaningful step towards reconciliation.                        of generating high-quality images from a wide variety of domains
+                                                                           and styles, and recent technological advancements in sketch- and
+CCS Concepts                                                               stroke-guided image generation with diffusion models are creating
+• Computing methodologies → Artificial intelligence; • Human-              new possibilities for multimodal control of their outputs [5, 20,
+centered computing → Graphical user interfaces; Interactive                22]. Building on these innovations, an emerging direction in HCI
+systems and tools.                                                         research seeks to bring genAI tools into closer alignment with
+                                                                           visual workflows by using sketches and visual annotations to help
+Keywords                                                                   control the image generation process [2, 8, 13]. However, few tools
+Creativity Support Tools, CSTs, Generative AI, Artificial Intelli-         have adopted a “sketch-first” methodology, where sketching serves
+gence, Sketch-Based Input, Diffusion Models                                as the principal driver throughout the creative process of ideation,
+                                                                           image generation, editing, and refinement.
+ACM Reference Format:
+                                                                               In this paper, we introduce SketchAI, a novel sketch-first inter-
+Richard Lee Davis, Kevin Fred Mwaita, Livia Müller, Daniel C. Tozadore,
+                                                                           face for image-generating diffusion models. We hypothesize that by
+Aleksandra Novikova, Tanja Käser, and Thiemo Wambsganss. 2025. SketchAI:
+A “Sketch-First” Approach to Incorporating Generative AI into Fashion      preserving the sketch-based processes of practitioners, a sketch-first
+Design. In Extended Abstracts of the CHI Conference on Human Factors in    approach can provide better support for the integration of genAI
+Computing Systems (CHI EA ’25), April 26-May 1, 2025, Yokohama, Japan.     into creative workflows. We evaluate its potential impacts through
+ACM, New York, NY, USA, 7 pages. https://doi.org/10.1145/3706599.3719782   a qualitative study with 𝑁 = 29 apprentices who used SketchAI in
+                                                                           two authentic role-play activities. Through semi-structured focus-
+1    Introduction and Related Work                                         group interviews and observational analyses we aimed to answer
+Creativity support tools (CSTs) are increasingly incorporating gen-        the following research questions:
+erative AI (genAI) technologies like diffusion models [12, 18] and               • RQ1: How do creative practitioners perceive and evaluate a
+generative adversarial networks [11, 14] to enhance creative pro-                  sketch-first AI interface?
+cesses. These tools aim to amplify human creativity by supporting                • RQ2: What aspects of the sketch-driven workflow contribute
+divergent and convergent ideation and facilitating creative work-                  to or relieve tensions around integrating genAI into the
+flows. Among this class of CSTs, many rely on text-based prompting                 creative process?
+interfaces to steer the output of generated content [1, 3, 4, 9, 19].            • RQ3: How might future genAI creativity support tools be de-
+While these interfaces have been shown to be effective and acces-                  signed to better align with and support professional practices
+sible for general audiences, they require users to translate visual                in visually oriented creative disciplines?
+ideas into linguistic descriptions, which may not align with visual            Contrary to our initial hypothesis—that a sketch-first system
+creative workflows [7, 17].                                                would be perceived as more supportive and better aligned with
+   Visual creative professionals, such as fashion designers, have          sketch-based workflows—participant feedback revealed mixed per-
+workflows that are centered around sketching and image curation.           spectives. While apprentices did point out specific use cases where
+For example, fashion designers typically iterate on silhouettes, color     SketchAI could streamline routine tasks, they also expressed con-
+palettes, and styling elements through rough sketches, often supple-       cerns about its potential to take over the creative and exploratory
+mented by mood boards and physical prototypes, before finalizing           aspects of their work. Broad concerns about the potentially harmful
+concepts [16]. Translating these visual-first workflows into text-         impacts of genAI partially overshadowed discussions of the spe-
+based prompts can be cumbersome, prompting the broader question            cific benefits a sketch-first interface might offer. We offer three key
+of how genAI tools might evolve to better align with established           contributions:
+professional practices.                                                          • A novel sketch-first interface (SketchAI) that enables prac-
+   An emerging class of genAI CSTs leverage unique capabilites                     titioners to guide diffusion-based image generation through
+of AI architectures like generative adversarial networks (GANs)                    real-time drawing.
+[11, 14] or technical extensions to diffusion models like ControlNet             • A qualitative study of SketchAI’s use among fashion design
+[22] to incorporate more visual modes of interaction that better al-               apprentices, revealing mixed perspectives on the tool and its
+low for multimodal interactivity. GAN-based tools such as StyleMe                  utility.
+[21] and Fashion-Sketcher [10] support designers in creating and                 • An analysis of how these perspectives reflect broader con-
+refining sketches based on input images, leveraging style trans-                   cerns about genAI’s effects on eroding creative autonomy
+fer abilities of GANs. Generative.fashion is another GAN-based                     and the meaningfulness of their work.
+===== PAGE 3 =====
+SketchAI: A “Sketch-First” Approach to Incorporating Generative AI into Fashion Design                              CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan
+
+
+2     SketchAI Prototype
+                                                                                                                         F6
+SketchAI lets users create digital art on tablets using both manual                                                                 F2
+drawing and AI generation. The interface uses layers and combines
+drawing tools with image processing features. Built with SwiftUI,                                                                                              F3
+                                                                                                            F5
+this section covers the system’s features and architecture.
+                                                                                                 F1
+2.1     System Features
+The user interface (UI) integrates six functional areas (as seen in
+Figure 2). On the left-hand side, the primary drawing toolbar (F1)
+provides essential editing capabilities including selection, drawing,
+cropping, rotation, and text tools. The right side hosts the layer
+management panel (F2), implementing a stack-based system where
+new layers are automatically positioned at the top of the hierar-                                                                              F4
+chy, ensuring non-destructive editing by preserving original work
+in lower layers and maintaining clear visibility control through
+toggleable layer display.
+    Adjacent to the layer manager, the AI tools panel (F3) organizes                     Figure 2: Prototype interface illustrating the layer-based
+its capabilities into four categories. The Quick Actions category                        drawing system with AI-assisted features.
+houses seven tools and also provides transformations in both Single
+(1 variation) and Batch (4 variations): Sketch Single/Batch converts                     uses GPT-4 to refine user prompts, send notifications, and handle
+images to pencil drawings by processing the original image through                       errors during prompt processing. The system connects to three ex-
+line and shading analysis, Monochrome Single/Batch transforms                            ternal services: Replicate Services for image processing (D), OpenAI
+images into black and white versions by analyzing tonal values,                          for vision-text analysis (E), and Bria for background removal (F).
+Paint Single/Batch converts images into painted styles by simulat-                       These services were selected for their specific strengths: Replicate’s
+ing brush strokes and artistic techniques, and the Enhance mode                          processing capabilities, OpenAI’s vision understanding, and Bria’s
+improves image quality through AI upscaling and detail refinement.                       segmentation precision.
+The Edit category offers six tools: Style Transfer, which applies artis-
+tic styles from one image to another, Filter, which processes images                     3.0.1 Image Creation (Flow 1). Image Creation focuses on real-
+through predefined visual effects, Time Period, which adapts images                      time drawing and editing on the canvas using the basic editing
+to specific historical time period aesthetics, Color, which provides                     tools. The Layer System processes these inputs locally to provide
+precise control over color attributes and relationships, Texture,                        immediate feedback. AI models enhance these base designs by
+which modifies surface qualities through pattern and material sim-                       applying additional image processing. For this reason, a variety of
+ulation, and Augment, which analyzes the image to integrate new                          models are used within the Replicate Services API.
+AI-generated elements. The Generate category offers two tools: Re-                       3.0.2 Image Enhancement (Flow 2). This flow introduces back-
+move, which uses the Bria API to analyze and separate foreground                         ground processing capabilities. When background removal is initi-
+from background for clean background elimination, and Inpaint,                           ated by a user, the system first converts images to PNG format with
+which allows designers to draw masks over areas they want to                             unique identifiers. After sending these to Bria’s servers, the system
+modify and generate new content based on provided prompts. The                           receives processed images with quality metadata, which it uses to
+Style category features the Variation tool, which creates alternative                    verify the output before creating new layers with the processed
+versions of the image while maintaining its core characteristics.                        content.
+    At the bottom, the pencil toolkit (F4) implements pressure-sensitive
+brush dynamics with customizable thickness, opacity, and color                           3.0.3 AI Assistance (Flow 3). AI Assistance combines GPT-4’s vi-
+selection. The main canvas (F5) serves as the central workspace,                         sion and language processing to elevate the design experience.
+providing real-time visualization of both manual edits and AI pro-                       Tools such as Enhance, Variation, and Time Period use vision to
+cessing results, while the control panel (F6) at the top manages                         interpret the canvas image and generate descriptive details to guide
+file operations and canvas settings, including resolution adjust-                        transformations. Prompt enhancement refines user inputs to im-
+ments, zoom controls, and opacity settings for fine-tuned visual                         prove outputs, for example, when a designer wants to transform
+refinement.                                                                              an image with a simple prompt such as "make it more vintage,"
+                                                                                         the system refines the prompt to something more specific, such as
+3     System Architecture                                                                "adapt the garment’s silhouette and details to reflect 1950s haute
+The system uses three data flows as seen in Figure 5 in the Appen-                       couture characteristics." The system uses a guidance scale of 7.0 to
+dix: 1. Image Creation (Real-time Drawing & Processing), 2. Image                        8.5 to maintain artistic consistency and is ideal for style transfer,
+Enhancement (Smart Background Processing), and 3. AI Assistance                          ensuring the final look stays true to the original style. For texture
+(Intelligent Enhancement). A SwiftUI frontend handles user interac-                      and color adjustments, a guidance scale of 7.0 to 7.5 ensures stable,
+tion through canvas and controls like stylus input (A), while a Layer                    high-quality modifications.
+System manages state and history (B). The ChatGPTManager (C)
+===== PAGE 4 =====
+CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan                                                                                       Davis et al.
+
+
+    Error-handling mechanisms are integrated across the system to         with its interface and features. Next, they enacted a client commu-
+maintain responsiveness. When processing fails, inference steps           nication scenario in which they attempted to design an elegant,
+are reduced (e.g., from 50 to 30) to ensure functionality. Polling        summery dress based on specific requirements. This was followed
+intervals (e.g., 2 seconds for background removal and 3 seconds for       by a second scenario, focused on inspiration and idea generation
+style transfer) optimize server load without delaying interactions.       for the same dress, but with considerably less-defined requirements.
+    Figure 3 displays the four models we use in the app, along with       These tasks allowed participants (as seen in Figure 4) to engage
+their performance analysis and tool mapping, to assist designers in       with the prototype in both structured and exploratory ways.
+evolving their ideas and visualizing their final digital concepts. Each      Upon completing these scenario-based tasks, participants were
+model serves specific functions based on tested capabilities. Flux-       invited to reflect on their experiences by giving feedback on both
+Canny-Pro uses 50 inference steps because detailed edge detection,        the prototype itself and the broader role of AI in design. Specif-
+particularly important for fashion design elements like seam lines        ically, they were instructed to identify features they found most
+and fabric patterns, requires this higher iteration count to main-        or least appealing in the prototype, along with the reasons for
+tain a much higher fidelity. Flux-Depth-Pro was optimized to 30           their preferences. They also considered whether—and under what
+processing steps, which provides the best balance for depth-based         circumstances—they might integrate AI into future design pro-
+texture modifications. At this level, the algorithm achieves peak         cesses, as well as how their perceptions of AI may have shifted
+image quality: higher steps yield diminishing returns, while fewer        through hands-on use of the prototype. Finally, participants re-
+steps degrade image integrity. Flux-1.1-Pro uses a 25-step process        flected on AI’s influence on creativity, discussing whether they
+as the minimum viable threshold, prioritizing a trade-off between         regarded AI as a facilitator of innovative thinking or a potential
+processing speed and structural preservation.                             obstacle to the design process.
+    Figure 3A we measure the success rates, processing times, output
+quality, and completion status and use what we find to tweak the          4.2     Data Collection
+models for improvement. These metrics determined model selection          To capture these insights, the study employed a two-stage data
+and the use cases which informed the toolkits to build in each            collection approach. First, apprentices individually reflected on their
+category.                                                                 experiences by documenting their personal thoughts in writing,
+    Figure 3B maps the sixteen tool-model relationships. Recraft-v3       enabling the recording of initial, unfiltered impressions. Following
+handles Period for time period matching, Filter for color grading,        this, a moderated group discussion was held to encourage shared
+and Variations for alternative versions. Flux-1.1 processes Paint Sin-    reflections and debate. This collective format allowed participants
+gle and Batch for style conversion and Transfer for style movement        to build on each other’s viewpoints, thereby generating a richer
+between images. Flux-Canny executes four tools: Sketch Single and         understanding of how AI might be integrated into, or affect, design
+Batch for pencil drawings, Monochrome Single and Monochrome               practice.
+Batch for black/white conversion. Flux-Depth manages Color for at-
+tributes, Texture for patterns, Enhance for quality, and Augment for      4.3     Data Analysis
+image modifications. The Replicate API handles Inpaint for content        All collected data were qualitative. A deductive analysis was un-
+filling, while Bria-API executes Remove for background separation.        dertaken, focusing on (i) perceptions of the AI prototype (positive
+    The Layer System preserves editing history in a composition           and negative experiences), (ii) intention to use SketchAI or similar
+stack, creating new layers for each operation. We also use identifiers    tools in future practice, and (iii) the perceived role of AI in support-
+and metadata to track data flow between components and log each           ing creativity within the design domain. These themes provided
+user interaction in a spreadsheet.                                        insights to understand apprentices’ views on AI’s place in their
+                                                                          evolving professional practice. The results are presented according
+4     User Study with Fashion Design Apprentices                          to these point of focus next subsection.
+A workshop-based methodology was employed to evaluate the                    As for the software used in the analysis, LLMs were employed for
+SketchAI prototype (see Figure 3). A total of 𝑛 = 29 apprentices          different purposes. The image classification of participants’ notes on
+from two classes of a vocational design apprenticeship participated.      the post-its was done using GPT-4, the transcription and translation
+They varied in their level of training but shared a common focus          of the group interview audio using noScribe1 , and for insights and
+on design.                                                                frequency counting of topics in the transcripts (o1 and GPT-42 ). All
+                                                                          of these steps were later validated by the researchers. The original
+4.1     Procedure                                                         writing, prompts, and scripts were kept and can be accessed for
+Apprentices were first introduced to the workshop’s aims and com-         evaluation at request.
+pleted a brief set of qualitative pre-study questions. These questions
+collected demographic data, probed participants’ familiarity with         4.4     Results
+AI technology, and explored their initial openness to integrating AI      4.4.1 (i) Perceptions of the AI prototype. When asked about what
+in their design practice. The SketchAI prototype was then demon-          they liked about the prototype they experienced, the following pos-
+strated, illustrating its core features and potential applications.       itive aspects of the prototype were mentioned: its versatility and
+   Following this introduction, participants worked through scenario-     1 https://github.com/kaixxx/noScribe
+based tasks derived from typical design apprenticeship require-           2 https://platform.openai.com/docs/models
+ments. First, they freely explored the prototype to become familiar
+===== PAGE 5 =====
+                                                                                                                                                         Waist                                                                                       Success Rate
+                                                                                                                                                         Band
+
+                                                                                                                                                 Pleat
+                                                                                                                                                                                                                                                     Processing Time
+
+
+
+
+                                                                                                                                                                                     Recraft-v3     Flux-1.1   Flux-Canny Flux-Depth   Bria-API
+        Image Processing                                                   Support Services                                                   Spread
+
+        1. Recraft-v3                                                      1.Bria-API
+                                                                                                                                                                                                                                                      Quality Generation
+
+        2. Flux Models                               2.GPT-4o-mini         Flux Models                                                                                                                                                                Completion Status
+SketchAI:3.ABlack-Forest-Labs
+             “Sketch-First” Approach to Incorporating Generative AI into Fashion Design                                                                                           CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan
+
+
+
+  A                                               Models
+                                                  Metrics                                                                               B                                          Use Cases
+                 IdeationIdeation                 Recraft-v3    Flux-1.1     Flux-Canny Flux-Depth   Bria-API
+                                                  Recraft-v3    Flux-1.1     Flux-Canny Flux-Depth   Bria-API
+
+                                                                                                                   Success Rate                                   Sketch Single     Sketch Batch      S.Monochrome      Remove             Inpaint
+                        Waist
+                        Band
+
+           Pleat
+                                                                                                                   Processing Time
+
+
+                                                                                                                                            Enhance              B.Monochrome        Paint Single        Paint Batch     Transfer           Color
+                                                  Recraft-v3    Flux-1.1     Flux-Canny Flux-Depth   Bria-API
+        Spread
+
+                                                                                                                    Quality Generation
+
+
+                                                                                                                                                                  Augument            Filter               Period        Variations         Texture
+                                                                                                                    Completion Status
+
+
+
+
+                         Use Cases
+Figure 3: Performance metrics  include success rate, speed, quality, and completion status(A) and use cases(B). Each task uses
+specific models: For example, Recraft-v3 for Time Period, Filter and Variations; Flux-1.1 for Paint and Transfer; Flux-Canny
+for Sketch; Flux-Depth for Color, Texture, Enhance and Augment. Background removal uses Bria-API.
+                                 Sketch Single   Sketch Batch     S.Monochrome        Remove             Inpaint
+
+
+
+ A                                                          B                                                                     AI’s inability to handle precise or detailed tasks effectively (n=6),
+      Enhance                   B.Monochrome     Paint Single        Paint Batch        Transfer          Color                   its limitations in creative or manual design processes (n=5), and
+                                                                                                                                  its inefficiency in professional workflows like customer meetings
+                                                                                                                                  (n=4).
+                                 Augument          Filter              Period           Variations        Texture
+                                                                                                                                     Skepticism about AI’s impact on individuality and creativity
+                                                                                                                                  (n=4) and a preference for personal skills over AI reliance (n=3)
+                                                                                                                                  were also common. Privacy concerns (n=1) and recognition of its
+                                                                                                                                  inability to replace hands-on skills (n=3) further emphasized doubts.
+                                                                                                                                  While some acknowledged its potential for experimentation (n=2),
+Figure 4: Design Apprentice groups (A) and (B) using                                                                              overall opinions were divided, with practical benefits often coun-
+SketchAI to complete a task.                                                                                                      terbalanced by concerns over precision, creativity, and usability in
+                                                                                                                                  professional settings.
+                                                                                                                                  4.4.3 (iii) AI in supporting creativity within the design domain. Fi-
+multiple options (n=8), quick image generation (n=5), and the abil-
+                                                                                                                                  nally, participants provided their overall perception about the usage
+ity to produce realistic and high-quality results (n=5). Participants
+                                                                                                                                  of genAI in their professional domain, primed by their experience
+appreciated its support for various art styles and customization fea-
+                                                                                                                                  with our tool. Their opinions were again divided, where positive
+tures (n=5), along with its capacity to foster creativity and provide
+                                                                                                                                  (n=13) and negative answers were observed. Positive answers in-
+inspiration (n=4), for instance "Super cool, great support for visu-
+                                                                                                                                  cluded statements such as “I find it very nice and helpful,” “Very
+alization". The tool was also noted for its ease of use and intuitive
+                                                                                                                                  practical, especially at work,” “I think we need more time work-
+interface (n=4), making it accessible for different users, because
+                                                                                                                                  ing with AI to understand it better,” and “Nice to have, if needed,”
+"The app is self-explanatory and not complicated." Additionally, its
+                                                                                                                                  which express appreciation or utility of AI for learning, work, and
+utility in specific use cases, such as generating technical drawings,
+                                                                                                                                  inspiration. On the other hand, some participants expressed nega-
+invitations, or design ideas (n=3), was positively mentioned.
+                                                                                                                                  tive answers with intense affirmations, like “Catastrophic. People
+   When prompted about things they did not like, frequently men-
+                                                                                                                                  should think for themselves,” “I think AI is not really needed in
+tioned topics were: accuracy problems (n=12), “Fails to generate
+                                                                                                                                  the fashion world,” and “I think it should NEVER be used in the
+what I want.”; usability concerns (n=10), e.g. “Eraser didn’t really
+                                                                                                                                  design process,” all expressing concerns about over-reliance or in-
+work," performance issues (n=9), "It takes some time for results to
+                                                                                                                                  appropriateness of AI in certain fields. Only 2 participants reported
+be displayed”. Concerning the experience as a whole, creative limi-
+                                                                                                                                  realizing a change in their initial opinion after being exposed to the
+tations were mentioned (n=7), expressed by the sentences “Cannot
+                                                                                                                                  proposed tool. Their statements were “I was a bit skeptical, but I
+achieve photorealism," “Fails with detailed or individual designs,”
+                                                                                                                                  think the AI tool is very good,” and “It hasn’t changed much, but
+“Doesn’t handle creative input effectively.”
+                                                                                                                                  I’ve seen once again what it can be good for.”
+4.4.2 (ii) Intention to use SketchAI or similar tools in future practice.
+When asked whether they would adopt SketchAI or similar tools                                                                     5         Discussion
+in their workflow, the apprentices’ reponses were mixed. Positive                                                                 The introduction of SketchAI—a sketch-first, genAI creativity sup-
+feedback was slightly more prevalent, with participants highlight-                                                                port tool—helps address a need to align AI technologies with the
+ing advantages such as Sketch AI’s usefulness for visualization,                                                                  visually driven workflows of creative professionals. Through a qual-
+brainstorming, and inspiration (n=10), as well as its support for                                                                 itative study with 𝑁 = 29 fashion design apprentices, we found
+technical drawings (n=6), customer meetings and presentations                                                                     that SketchAI was appreciated for its ability to streamline routine
+(n=5), and learning or concept clarification (n=4). However, neg-                                                                 tasks, enhance ideation processes, and provide fast, high-quality
+ative views were also significant, with frequent concerns about                                                                   visual outputs. However, the study also surfaced critical challenges
+===== PAGE 6 =====
+CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan                                                                                                                     Davis et al.
+
+
+and reservations that underscore the complexity of integrating AI                         [7] Richard Lee Davis, Thiemo Wambsganss, Wei Jiang, Kevin Gonyop Kim, Tanja
+into professional creative practices. The apprentices raised con-                             Käser, and Pierre Dillenbourg. 2024. Fashioning Creative Expertise with Gen-
+                                                                                              erative AI: Graphical Interfaces for Design Space Exploration Better Support
+cerns about the tool’s potential to erode creative autonomy and                               Ideation Than Text Prompts. In Proceedings of the 2024 CHI Conference on Human
+individuality, diminishing the meaningful aspects of their work.                              Factors in Computing Systems (CHI ’24). Association for Computing Machinery,
+                                                                                              New York, NY, USA, 1–26. doi:10.1145/3613904.3642908
+Many expressed apprehension that use of AI tools might lead to im-                        [8] Hanhui Deng, Jianan Jiang, Zhiwang Yu, Jinhui Ouyang, and Di Wu. 2024. Cross-
+personal or “soulless” outputs, and shared broader concerns around                            GAI: A Cross-Device Generative AI Framework for Collaborative Fashion Design.
+ethical implications and privacy concerns.                                                    Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technolo-
+                                                                                              gies 8, 1 (March 2024), 1–27. doi:10.1145/3643542
+   These findings, although controversial, are aligned with the lit-                      [9] Yujuan Ding, Yunshan Ma, Wenqi Fan, Yige Yao, Tat-Seng Chua, and Qing Li. 2024.
+erature. According to Kelly et al. [15], studies investigating AI                             FashionReGen: LLM-Empowered Fashion Report Generation. In Companion Pro-
+acceptance should consider that willingness and rejection can hap-                            ceedings of the ACM Web Conference 2024 (WWW ’24). Association for Computing
+                                                                                              Machinery, New York, NY, USA, 991–994. doi:10.1145/3589335.3651232
+pen together, rather than treating them as opposites. Overall, these                     [10] Junkai Fang, Xiaoling Gu, and Min Tan. 2020. Fashion-Sketcher: A Model for
+outcomes illustrate the variety of designers’ attitudes toward AI:                            Producing Fashion Sketches of Multiple Categories. In Pattern Recognition and
+                                                                                              Computer Vision, Yuxin Peng, Qingshan Liu, Huchuan Lu, Zhenan Sun, Chenglin
+from a guarded interest in incorporating it as an auxiliary tool to a                         Liu, Xilin Chen, Hongbin Zha, and Jian Yang (Eds.). Springer International Pub-
+deeply entrenched resistance based on philosophical and practical                             lishing, Cham, 544–556. doi:10.1007/978-3-030-60639-8_45
+objections. Nonetheless, it was possible to observe small shifts in                      [11] Ian Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley,
+                                                                                              Sherjil Ozair, Aaron Courville, and Yoshua Bengio. 2014. Generative Adversarial
+their perceptions about AI tools, and even participants with strong                           Nets. In Advances in Neural Information Processing Systems, Vol. 27. Curran
+opinions against the use of AI claimed they enjoyed using the app.                            Associates, Inc. https://proceedings.neurips.cc/paper_files/paper/2014/hash/
+   The opinions about genAI revealed a situation that was more                                5ca3e9b122f61f8f06494c97b1afccf3-Abstract.html
+                                                                                         [12] Jonathan Ho, Ajay Jain, and Pieter Abbeel. 2020. Denoising Diffusion Probabilistic
+complex than we previously realized. Aligning genAI with visual                               Models. In Advances in Neural Information Processing Systems, Vol. 33. Curran
+workflows alone may not be sufficient to support creative work. To                            Associates, Inc., 6840–6851. https://proceedings.neurips.cc/paper/2020/hash/
+                                                                                              4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html
+some creative practitioners, genAI tools pose a fundamental threat                       [13] Jianan Jiang, Di Wu, Hanhui Deng, Yidan Long, Wenyi Tang, Xiang Li, Can Liu,
+to their identity. However, the aversion we observed might also be a                          Zhanpeng Jin, Wenlei Zhang, and Tangquan Qi. 2024. HAIGEN: Towards Human-
+“novelty effect” that diminishes over time as practitioners discover                          AI Collaboration for Facilitating Creativity and Style Generation in Fashion
+                                                                                              Design. Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous
+ways to leverage genAI technologies without compromising the                                  Technologies 8, 3 (Aug. 2024), 1–27. doi:10.1145/3678518
+meaningful and creative aspects of their work. These dual possibili-                     [14] Tero Karras, Samuli Laine, and Timo Aila. 2019. A Style-Based Generator Archi-
+ties warrant further investigation and motivate further engagement                            tecture for Generative Adversarial Networks. arXiv:1812.04948 [cs, stat] (March
+                                                                                              2019). http://arxiv.org/abs/1812.04948 arXiv: 1812.04948.
+with creative professionals to navigate this complexity.                                 [15] Sage Kelly, Sherrie-Anne Kaye, and Oscar Oviedo-Trespalacios. 2023. What
+                                                                                              factors contribute to the acceptance of artificial intelligence? A systematic review.
+Acknowledgments                                                                               Telematics and Informatics 77 (2023), 101925.
+                                                                                         [16] Jung Soo Lee. 2017. The Role of Sketches in Fashion Design -Focus on a Case
+Thanks to the instructors and apprentices who took part in our                                Study of a Professional Designer’s Process-. Journal of Fashion Business 21, 3
+                                                                                              (2017), 58–66. doi:10.12940/jfb.2017.21.3.58 Publisher: The Korean Society of
+studies.                                                                                      Fashion Business.
+                                                                                         [17] Hyerim Park, Joscha Eirich, Andre Luckow, and Michael Sedlmair. 2024. "We Are
+References                                                                                    Visual Thinkers, Not Verbal Thinkers!": A Thematic Analysis of How Professional
+                                                                                              Designers Use Generative AI Image Generation Tools. In Nordic Conference on
+ [1] Shm Garanganao Almeda, J.D. Zamfirescu-Pereira, Kyu Won Kim, Pradeep
+                                                                                              Human-Computer Interaction. ACM, Uppsala Sweden, 1–14. doi:10.1145/3679318.
+     Mani Rathnam, and Bjoern Hartmann. 2024. Prompting for Discovery: Flexible
+                                                                                              3685370
+     Sense-Making for AI Art-Making with Dreamsheets. In Proceedings of the 2024
+                                                                                         [18] Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn
+     CHI Conference on Human Factors in Computing Systems (CHI ’24). Association for
+                                                                                              Ommer. 2022. High-Resolution Image Synthesis with Latent Diffusion Models.
+     Computing Machinery, New York, NY, USA, 1–17. doi:10.1145/3613904.3642858
+                                                                                              http://arxiv.org/abs/2112.10752 arXiv:2112.10752 [cs].
+ [2] Daniel D. Braghis and Haiming Liu. 2024. Conversational Image Search: A Sketch-
+                                                                                         [19] Mathias Peter Verheijden and Mathias Funk. 2023. Collaborative Diffusion:
+     based Approach. In Proceedings of the 2024 International Conference on Multimedia
+                                                                                              Boosting Designerly Co-Creation with Generative AI. In Extended Abstracts of
+     Retrieval (ICMR ’24). Association for Computing Machinery, New York, NY, USA,
+                                                                                              the 2023 CHI Conference on Human Factors in Computing Systems (CHI EA ’23).
+     1265–1269. doi:10.1145/3652583.3657594
+                                                                                              Association for Computing Machinery, New York, NY, USA, 1–8. doi:10.1145/
+ [3] Qianqian Chen, Tianyi Zhang, Maowen Nie, Zheng Wang, Shihao Xu, Wei Shi,
+                                                                                              3544549.3585680
+     and Zhao Cao. 2023. Fashion-GPT: Integrating LLMs with Fashion Retrieval
+                                                                                         [20] Qiang Wang, Di Kong, Fengyin Lin, and Yonggang Qi. 2023. DiffSketching: Sketch
+     System. In Proceedings of the 1st Workshop on Large Generative Models Meet
+                                                                                              Control Image Synthesis with Diffusion Models. doi:10.48550/arXiv.2305.18812
+     Multimodal Applications. ACM, Ottawa ON Canada, 69–78. doi:10.1145/3607827.
+                                                                                              arXiv:2305.18812 [cs].
+     3616844
+                                                                                         [21] Di Wu, Zhiwang Yu, Nan Ma, Jianan Jiang, Yuetian Wang, Guixiang Zhou, Hanhui
+ [4] Xiaoyu Chen, Zirui Ma, Xinhao Jiang, Yingzhao Jian, Xuelin Yao, and Peip-
+                                                                                              Deng, and Yi Li. 2023. StyleMe: Towards Intelligent Fashion Generation with
+     ing Wu. 2024. Lumos: AI-driven prompt optimisation tool for assisting
+                                                                                              Designer Style. In Proceedings of the 2023 CHI Conference on Human Factors in
+     conceptual design. Journal of Engineering Design 35, 12 (Dec. 2024), 1597–
+                                                                                              Computing Systems (CHI ’23). Association for Computing Machinery, New York,
+     1623. doi:10.1080/09544828.2024.2396195 Publisher: Taylor & Francis _eprint:
+                                                                                              NY, USA, 1–16. doi:10.1145/3544548.3581377
+     https://doi.org/10.1080/09544828.2024.2396195.
+                                                                                         [22] Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. 2023. Adding Conditional
+ [5] Shin-I. Cheng, Yu-Jie Chen, Wei-Chen Chiu, Hung-Yu Tseng, and Hsin-Ying
+                                                                                              Control to Text-to-Image Diffusion Models. In 2023 IEEE/CVF International Con-
+     Lee. 2023. Adaptively-Realistic Image Generation From Stroke and Sketch With
+                                                                                              ference on Computer Vision (ICCV). IEEE, Paris, France, 3813–3824. doi:10.1109/
+     Diffusion Model. 4054–4062. https://openaccess.thecvf.com/content/WACV2023/
+                                                                                              ICCV51070.2023.00355
+     html/Cheng_Adaptively-Realistic_Image_Generation_From_Stroke_and_
+     Sketch_With_Diffusion_Model_WACV_2023_paper.html
+ [6] Richard Lee Davis, Thiemo Wambsganss, Wei Jiang, Kevin Gonyop Kim, Tanja
+     Käser, and Pierre Dillenbourg. 2023. Fashioning the Future: Unlocking the Cre-
+     ative Potential of Deep Generative Models for Design Space Exploration. In
+     Extended Abstracts of the 2023 CHI Conference on Human Factors in Computing
+     Systems (CHI EA ’23). Association for Computing Machinery, New York, NY, USA,
+     1–9. doi:10.1145/3544549.3585644
+===== PAGE 7 =====
+SketchAI: A “Sketch-First” Approach to Incorporating Generative AI into Fashion Design                                                                                                                                                                                                 CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan
+
+
+A        System Architecture
+       22/01/2025, 22:03                                                                                                                                                             Online FlowChart & Diagrams Editor - Mermaid Live Editor
+
+
+
+                                                                                                                                                                                                       SketchAI - AI-Powered Drawing Interface
+                                                                                                                          Frontend Application                                                                                                                                Backend Services
+
+                                                                        User Interface                                                            Layer System                          GPT Manager                                       Replicate Services                   OpenAI                                              Bria
+                                                            A (Canvas & Controls)                                                       B       (State & History)             C        (AI Integration)                         D        (Neural Processing)       E        (Vision & Text)                           F       (BG Removal)
+
+
+                                                             [Tablet Interface Illustration]
+
+                                                                             SketchAI
+
+                                           Interactive Drawing Interface with Real-time Updates
+                                                        Supports Stylus & Touch Input
+                                                      Multiple Tool Options & Settings
+                                                                 SwiftUI
+
+
+                                                                                 1.
+                                                                                 1. Image
+                                                                                     ImageCreation
+                                                                                           Creation(Real-time Drawing
+                                                                                                     (Real-time       & &
+                                                                                                                DrawingProcessing)
+                                                                                                                          Processing)
+
+                                                                                        Draw/Edit Canvas (Pen, Brush, Shape Tools)
+
+                                                                                                                                                                    Process Image (Style Transfer, Enhancement)
+
+
+                                                                                                                                                                             Image Result (Neural Processed)
+
+
+                                                                                                                                  Add New Layer (Preserves Original)
+
+
+
+                                                                                                                                      Update UI (Real-time Preview)
+
+
+
+                                                                                                                                                                                                         2. 2.
+                                                                                                                                                                                                            Image  Enhancement
+                                                                                                                                                                                                               Image Enhancement(Smart  BackgroundProcessing)
+                                                                                                                                                                                                                                 (Smart Background Processing)
+
+                                                                                                                                                                                                                    Remove Background (ML-based Segmentation)
+
+
+                                                                                                                                                                                                                        Enhanced Image (Transparent Background)
+
+
+                                                                                                                                 Add New Layer (Composition Stack)
+
+
+
+                                                                                                                                         Update UI (Layer Preview)
+
+
+
+                                                                                                                                                   3.3.AIAIAssistance
+                                                                                                                                                            Assistance(Intelligent  Enhancement)
+                                                                                                                                                                       (Intelligent Enhancement)
+
+                                                                                                                                                                                                                        Analyze & Enhance (Vision Analysis)
+
+
+                                                                                                                                                                                                                      AI Results (Style & Content Suggestions)
+
+
+                                                                                                                                                                            Process Results (Filter & Format)
+
+
+
+                                                                                                                  Update Interface (Smart Prompts)
+
+
+                                                                     User Interface                                                               Layer System                          GPT Manager                                       Replicate Services                   OpenAI                                              Bria
+                                                                   (Canvas & Controls)                                                          (State & History)                      (AI Integration)                                  (Neural Processing)                (Vision & Text)                                   (BG Removal)
+
+
+       https://mermaid.live/view#pako:eNqFVl1v4jgU_StXWXVKpdBpaYvaaFUJmIFBogU1MA-77IObXILVxM7aDi2t-t_3Og4fBdrlAUF8zj3349jxmxfJGL3AOzp644KbAN6mAuDYzDHD4wCOH5nGYx82D38zxdljippW38rnYFHRU6JkIWLL-WNWfo79ajVXPGNq2ZGpVOV6I2peNqPd9TG-mA3mrPzsYtpSxag-RaVc4KeLMylMl2U8XdrVX8gNh3Hnw3LIX8uqL87yl_WCkAbbT8km7k55dv3L3MsA_5O4lPmXMVhkpHJBDrXQLX-cwiHIR42qEAt4n4r396OjqZgKjf8WKCL8wVmiWObohpsUI…   1/1
+
+
+
+
+Figure 5: System architecture with three operational flows: (1) Image Creation with real-time processing, (2) Background
+Processing for segmentation, and (3) Enhancement using GPT-4’s capabilities. Each flow assists in the overall capabilities of the
+system while maintaining data consistency through the Layer System.
+

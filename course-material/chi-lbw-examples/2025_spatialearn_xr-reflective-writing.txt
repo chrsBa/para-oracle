@@ -1,0 +1,640 @@
+===== PAGE 1 =====
+SpatiaLearn: Exploring XR Learning Environments for Reflective
+                           Writing
+                        Jinqiao Li                                        Seyed Parsa Neshaei                                  Livia Müller
+             jinqiao.li@bfh.ch                                              seyed.neshaei@epfl.ch                       livia.mueller@bfh.ch
+     Bern University of Applied Sciences                                            EPFL                          Bern University of Applied Sciences
+             Bern, Switzerland                                              Lausanne, Switzerland                         Bern, Switzerland
+
+                  Roman Rietsche                                            Richard Lee Davis                           Thiemo Wambsganss
+           roman.rietsche@bfh.ch                                          rldavis@kth.se                             thiemo.wambsganss@bfh.ch
+     Bern University of Applied Sciences                          KTH Royal Institute of Technology               Bern University of Applied Sciences
+             Bern, Switzerland                                          Stockholm, Sweden                                 Bern, Switzerland
+
+
+
+
+Figure 1: SpatiaLearn, a generative AI-supported, cross-platform application for reflective writing across diverse learning
+interfaces. Participants first engage with the learning exercise by watching a video and completing a quiz, followed by interaction
+with an LLM-powered conversational agent to conduct reflective writing guided by Gibbs’ Reflective Cycle.
+Abstract                                                                                    guidance in both traditional and immersive environments. A within-
+Reflective writing promotes deeper learning by enhancing metacog-                           subjects study (𝑁 = 19) compared participants’ performance in
+nitive awareness and critical thinking, but learners often struggle                         traditional laptop and XR environments. Qualitative analysis shows
+with structuring their reflections and maintaining focus. Generative                        the spatial interface enhances engagement but raises challenges
+AI and advances in spatial computing offer promising solutions.                             like unfamiliar interactions and health concerns, requiring task
+Extended reality (XR) environments create immersive, distraction-                           adaptation for XR. This study advances the design of immersive
+free settings, while conversational agents use dialog-based scaffold-                       tools for reflective writing, highlighting both the opportunities and
+ing guides to structure learners’ thoughts. However, research on                            challenges of spatial interfaces.
+combining dialog-based scaffolding with XR for reflective writing
+remains limited. To address this, we introduce SpatiaLearn, an adap-
+tive XR tool that enhances reflective writing through conversational                        CCS Concepts
+                                                                                            • Human-centered computing → User studies; Mixed / aug-
+Permission to make digital or hard copies of all or part of this work for personal or       mented reality; • Computing methodologies → Natural lan-
+classroom use is granted without fee provided that copies are not made or distributed       guage processing; • Applied computing → Distance learning.
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for third-party components of this work must be honored.
+For all other uses, contact the owner/author(s).
+CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan                                           Keywords
+© 2025 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-1395-8/2025/04                                                          Extended Reality (XR), Spatial Computing, Adaptive Education,
+https://doi.org/10.1145/3706599.3719742                                                     Conversational Tutoring
+===== PAGE 2 =====
+CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan                                                                                     Jinqiao Li et al.
+
+
+ACM Reference Format:                                                        learning environments adds an interactive dimension, guiding stu-
+Jinqiao Li, Seyed Parsa Neshaei, Livia Müller, Roman Rietsche, Richard Lee   dents through complex tasks and delivering real-time, personalized
+Davis, and Thiemo Wambsganss. 2025. SpatiaLearn: Exploring XR Learn-         feedback. Moreover, in the XR learning context, LLMs have signifi-
+ing Environments for Reflective Writing. In Extended Abstracts of the CHI    cantly enhanced students’ reflection motivation and engagement,
+Conference on Human Factors in Computing Systems (CHI EA ’25), April         ultimately improving learning outcomes [6]. Cheng et al. [6] de-
+26-May 1, 2025, Yokohama, Japan. ACM, New York, NY, USA, 11 pages.
+                                                                             veloped a narrative-based conversational agent to engage younger
+https://doi.org/10.1145/3706599.3719742
+                                                                             learners in dialogue with a mythological character, encouraging
+                                                                             reflection on their prior XR learning experiences. Their results
+1    Introduction                                                            demonstrated that the conversational agent effectively enriched
+Reflection, defined as the process of generating insights from one’s         participants’ reflective writing processes.
+experiences following a theoretical or practical learning session                Although studies have explored the effectiveness of using XR or
+[34], is essential for fostering deeper understanding, critical think-       LLMs to enhance reflective writing, no research has investigated
+ing, and personal growth [8]. Reflective writing enables learners to         the combined application of these two tools or evaluated their inte-
+evaluate past events critically [7] and plan for improved approaches         grated impact. For example, Li et al. [19] explored LLMs’ capabilities
+in future learning tasks [10]. Prior research has demonstrated the           in generating reflective writing but did not consider integration
+benefits of reflective activities in many expertise training and edu-        with XR. Similarly, Bozkir et al. [4] discussed embedding LLMs in
+cation processes [3].                                                        XR environments without addressing reflective writing. This gap
+   A common challenge in traditional reflection environments, such           underscores the need for research on the synergistic use of XR and
+as utilizing laptop or mobile interfaces, is the difficulty of main-         LLMs to advance reflective writing.
+taining concentration due to the rich surrounding environment                    To investigate how spatial learning environments provided by
+[1, 25, 32]. The frequent distractions from the surroundings conflict        state-of-the-art XR devices in combination with LLMs can support
+with the inherently high demand for sustained focus required for             reflective writing tasks, our study examines reflective writing activ-
+reflective writing [27, 30]. High-quality reflective writing requires        ities across immersive XR and conventional learning environments.
+sustained focus, deep engagement, and uninterrupted mental effort            Specifically, we aim to understand the following research questions:
+to analyze past experiences critically. However, traditional static
+laptop interfaces present various factors that may affect concentra-             • RQ1: How does the XR environment influence students’ en-
+tion, such as external noise, abundant contextual information, and                 gagement and performance in reflective writing tasks facili-
+peripheral views.                                                                  tated by an LLM-enabled conversational agent?
+   To overcome these limitations, integrating XR with generative                 • RQ2: What are learners’ perceptions and attitudes toward
+AI offers an opportunity to create immersive environments that                     transitioning reflective writing activities into an XR-based
+minimize distractions and foster deeper engagement in reflective                   spatial environment?
+writing. XR encompasses Augmented Reality (AR), Virtual Real-                   We designed an LLM-enabled XR reflective writing applica-
+ity (VR), and Mixed Reality (MR), seamlessly integrating real and            tion (SpatiaLearn) to investigate these research questions. Specifi-
+virtual environments to create highly immersive and interactive ex-          cally, we integrated a GPT4-based conversational agent to facilitate
+periences [22]. The emergence of advanced head-mounted devices,              dialog-based reflective writing. This feature provides learners with
+like Apple Vision Pro, offers an opportunity to create immersive,            personalized guidance throughout the reflective process. By com-
+low-distraction spatial reflection environments tailored to reflec-          bining XR’s spatial interactivity with LLM’s adaptive feedback,
+tive writing. Devices such as Meta Quest and Apple Vision Pro                SpatiaLearn offers a novel approach to enhancing reflective writing
+are shaping XR environments that promise enhanced productivity,              experiences. It aims to understand XR’s role in facilitating genera-
+focus, and engagement compared to conventional setups [26, 35].              tive AI-supported educational activities, focusing on the interplay
+Such new-generation devices equipped with high-resolution dis-               between spatial interfaces and LLM-driven feedback mechanisms.
+plays (e.g., Apple Vision Pro: 3660 x 3200 pixels per eye), now make            To explore the impact of immersive technologies on reflective
+text-based tasks more feasible within XR environments. Research              writing, we conducted a within-subjects study with 19 university
+suggests that XR’s immersive capabilities can enhance cognitive en-          students. Participants compared their reflective writing experiences
+gagement, improving memory, focus, and overall task performance              in XR using Vision Pro to those with a traditional laptop-based in-
+[12, 21], as well as supporting self-reflection [33]. Additionally,          terface. Results indicated that the XR interface promoted greater
+XR’s spatially immersive environments stimulate motivation and               engagement and concentration, though challenges such as interac-
+facilitate information retention through interactive and contextual          tion modalities and potential health implications underscored the
+learning experiences [11, 13].                                               novelty of XR in educational settings. Our study highlights its po-
+   Other than XR’s strengths in fostering engagement and reten-              tential to promote focus and cognitive engagement in high-demand
+tion, advancements in generative AI, particularly large language             educational activities like reflective writing. We contribute to the
+models (LLMs), offer complementary capabilities. Many studies                existing literature by:
+have demonstrated the effectiveness of supporting reflective writ-
+ing with adaptive feedback from LLMs [14, 16, 17, 36]. For example,              • Providing new design knowledge by introducing SpatiaLearn,
+Suraworachet et al. [29] showed that providing comprehensive                       an LLM-enabled XR system design, to support dialog-based
+feedback significantly enhanced engagement, improving reflective                   reflective writing tasks in both spatial and traditional 2D
+writing performance. Integrating LLMs, such as GPT-4, into XR                      learning environments.
+===== PAGE 3 =====
+SpatiaLearn: Exploring XR Learning Environments for Reflective Writing                              CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan
+
+
+      • Providing new insights through qualitative analysis of how          Reflection Exercise. Participants engage in a learning exercise
+        XR environments influence engagement and performance             focused on factual knowledge to provide a foundational context
+        in reflective writing tasks facilitated by an LLM-enabled        for reflective writing. Participants watch a 5-minute video on spe-
+        conversational agent (RQ1).                                      cialized history or language learning topics selected to establish a
+      • Offering insights into the opportunities and challenges of       consistent foundational understanding. To confirm comprehension,
+        transitioning reflective writing into immersive spatial envi-    they complete five multiple-choice questions assessing recall and
+        ronments (RQ2).                                                  understanding of the content. This process ensures a shared baseline
+                                                                         of knowledge, enhancing the meaningfulness and comparability of
+2 Design of SpatiaLearn                                                  the following reflective writing activity.
+2.1 System Design                                                           Dialog-Based Reflective Writing Task. The reflective writing task
+SpatiaLearn is a novel XR+LLM learning system designed for dialog-       constitutes the core reflection activity, supported by an LLM-enabled
+based reflective writing tasks, applying a GPT-4 powered conversa-       conversational agent. Delivered across different immersive envi-
+tional agent to provide real-time, adaptive feedback. The system         ronments, the task uses Gibbs’ Reflective Cycle [10] as a structured
+was deployed across two distinct platforms—Apple Vision Pro (vi-         framework for guiding participants through a meaningful reflec-
+sionOS) and laptops (macOS)—using the same general components            tive process. The cycle comprises six stages: description, feelings,
+to ensure comparability between spatial and conventional environ-        evaluation, analysis, conclusion, and action plan.
+ments.                                                                      The GPT-4-powered tutor engages participants in a dialogue for-
+   The front-end of SpatiaLearn was developed using Swift 5 and          mat, facilitating the reflective writing exercise by (1) introducing the
+the SwiftUI framework with Xcode 15, enabling a single codebase to       user to the concept of reflective thinking, (2) guiding them through
+be deployed seamlessly on both visionOS and macOS. To minimize           the reflective steps, and (3) providing adaptive responses based on
+novelty effects and enhance user comfort, we designed SpatiaLearn        participant inputs. This reflective exercise is directly connected
+by adhering to Apple’s Human Interface Guidelines [2].                   with the video content from the preparatory task. Participants ap-
+   The backend, built with Python using the Flask framework,             ply Gibbs’ reflective framework to their learning experience from
+serves two key functions. First, it facilitates the conversational       the video, analyzing and evaluating their engagement and compre-
+tutor by integrating OpenAI’s GPT-4 model. Second, it records user       hension within the corresponding learning environment.
+interactions, like the conversational tutor message logs, enabling de-
+tailed data analysis. Two researchers iteratively refined the tutor’s    3     Study Methods
+system prompt in a workshop, following structured prompting prin-        To examine the spatial interface’s impact on dialog-based reflective
+ciples. As detailed in Appendix D, the final prompt design employed      writing tasks, we conducted a within-subject user study employ-
+instruction-based and few-shot prompting techniques.                     ing a qualitative analysis. This allowed for the direct comparison
+   The system evaluates and compares participants’ learning experi-      of participants’ performance across different interface conditions
+ences through a dialogue-based reflective writing task, representing     while controlling for individual differences. To mitigate potential
+a prototypical activity within daily learning processes. The system      sequence effects, participants were randomly assigned to begin
+incorporates a supplementary video-watching activity to contextu-        the study in either the immersive or traditional 2D environment.
+alize this reflective task. This ensures participants have a shared      Nineteen participants from a Western European university were
+knowledge base to inform and enhance the quality of their reflective     recruited (13 females, 6 males; 𝑀 = 26.89, 𝑆𝐷 = 5.74, age range:
+writing [9].                                                             21–40). In the end, each participant took part in a semi-structured
+   Participants are provided with two input modalities for interact-     interview conducted in English. The experiment lasted 90–120 min-
+ing with the conversational tutor across both environments: (1) text     utes, and participants were compensated $60 USD.
+input via a physical keyboard and (2) voice input processed through
+voice-to-text functionality. Additionally, due to the specificity of     3.1    Study Design
+the Vision Pro, participants also have the option to type using a        Figure 2 illustrates the whole study design for a student participat-
+virtual keyboard and perform tapping gestures within the spatial         ing in our experiment. Before starting the experiment, participants
+learning interface.                                                      were asked to complete a single-item self-assessment to measure
+                                                                         their familiarity with the learning material [18] and prior experi-
+2.2     Reflection Activity Design                                       ence with XR technologies [24].
+To make the reflection process more comparable and effective [16],          According to the pre-test questionnaire, only a few participants
+we provide a learning exercise as the reflection context. This dialog-   reported having limited experience with XR learning. Three partici-
+based reflective writing task is directly connected to the video         pants had prior experience with Microsoft HoloLens, and three oth-
+content, providing an integrated evaluation of foundational knowl-       ers had limited exposure to VR devices in museums or libraries. The
+edge and reflective insights. By leveraging XR’s immersive and           experiment began with an introductory guidance session for the XR
+interactive features, the study explores how these environments          device to mitigate the novelty effect. Each participant experienced
+can amplify the impact of LLM-driven feedback, engagement, and           the learning and reflective writing tasks on both interaction envi-
+critical thinking. This focus allows us to assess the potential of XR    ronments—the XR interface and the conventional laptop interface.
+to elevate generative AI-supported reflection experiences, using         To maintain consistency, participants reflected on the preparatory
+reflective writing as a practical and structured example.                learning experience specific to each environment: reflections in
+===== PAGE 4 =====
+CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan                                                                                    Jinqiao Li et al.
+
+
+
+
+                                                                                Dialog-Based Reflection
+                                                     Learning Exercise                   Agent Introduces
+                                                                                           Gibbs’ Cycle
+
+                                                           Watch Video
+  Introduction +                  XR Device                                                                                  Semi-Structured
+      Pre-Test                  Familiarization                                          Participant Reflect
+                                                                                                                                Interview
+                                                           Answer Quiz
+      ～10 mins                    ～15 mins                                                                                       ～30 mins
+                                                                                            LLM-Driven
+                                                                                         Adaptive Feedback
+                                                           ～15 mins
+
+                                                                                            ～25 mins
+
+                                                    Randomized ordering in spatial and traditional 2D interfaces.
+
+
+Figure 2: The overall study design is shown. Participants complete reflective writing tasks with the conversational agent across
+both spatial and conventional interfaces, using different learning videos as context.
+
+
+the XR interface focused on the video-watching experience con-            with 20 subcategories. Table 1 provides example quotes illustrating
+ducted in XR, while reflections in the laptop interface focused on        participants’ perspectives on the spatial learning interface.
+the corresponding 2D experience.
+   The experiment concluded with a semi-structured interview to           4     Results
+gather participants’ viewpoints. The primary objective was to gain
+                                                                          This section presents the results of the semi-structured interviews
+deeper insights into the influence of the spatial interface on learn-
+                                                                          and self-reports via questionnaires. To maintain participant anonymity,
+ing experiences and task performance. The interview questions
+                                                                          individuals are referred to using identifiers ranging from P1 to P19.
+were grounded in theory, covering five key areas: engagement and
+overall user experience [6], learning outcomes and effectiveness
+[13], cognitive load and adaptation [5], and individual concerns
+                                                                          4.1    RQ1: Higher Engagement and Satisfaction
+and perceptions of future potential. Table 1 outlines the qualitative            in Spatial Learning Interface
+thematic structure for analyzing the interview transcriptions.            For the reflective writing task, participants generally reported
+                                                                          higher engagement and satisfaction with the adaptive spatial learn-
+                                                                          ing interface compared to the traditional 2D laptop interface. Partic-
+3.2     Measures and Analysis                                             ipants attributed increased engagement to enhanced focus enabled
+Participants’ perceptions were captured using a questionnaire with        by the immersive interface. For instance, P9 noted, “I just feel like
+a five-point Likert scale [20], assessing satisfaction and engage-        I’m less distracted maybe with the (Vision) Pro.” P2, who has ADHD,
+ment levels. For satisfaction, the questions were: “How satisfied         stated, “For the first time in my life, I could take notes while watching
+are you with your learning experience on the laptop?” and “How            a learning video,” highlighting the interface’s potential to support
+satisfied are you with your learning experience on the Apple Vision       attention-challenged learners. Participants also expressed a greater
+Pro?” Engagement was assessed similarly: “How engaging was your           inclination to use the speech-to-text function, as it felt more in-
+learning experience on the laptop?” and “How engaging was your            tuitive within the XR environment. P10 remarked, “It feels more
+learning experience on the Apple Vision Pro?” These questions were        natural to use voice in this (XR environment).” Overall, participants
+adapted from [31], a framework specifically designed to assess user       reported comparable satisfaction levels when reflecting on the spa-
+experience in immersive virtual environments.                             tial interface. Additionally, 89.4% of participants found the spatial
+   Post-test interviews were analyzed using qualitative content           environment engaging for reflective activities, representing a 5.3%
+analysis [23], chosen for its structured methodology [28]. Coding         increase compared to the conventional laptop interface.
+was conducted by three researchers, starting with a deductive ap-            Another noteworthy finding is the increased engagement and sat-
+proach based on predefined categories aligned with research ques-         isfaction observed during the learning exercise, where participants
+tions and literature. Iterative discussions refined the framework,        watched a factual knowledge video and completed five multiple-
+resolved discrepancies, and identified nuances [15]. An inductive         choice quiz questions. Participants achieved a higher average score
+approach was then applied to uncover emergent themes, capturing           on the spatial learning interface (𝑀 = 3.79) than on the laptop inter-
+both expected and unexpected findings. The analysis identified            face (𝑀 = 3.63). This outcome improvement may be attributed to
+four primary categories: “Impact on Learning Process”, “Impact on         the enhanced focus and attention facilitated by the spatial learning
+Cognitive Process and Learning Outcome”, “Device Usability and User       interface. Several participants (P3, P10, P16) described the experi-
+Experience”, and “Future Considerations and Broader Implications”,        ence as “sitting in a big cinema”, emphasizing that the large screen
+===== PAGE 5 =====
+SpatiaLearn: Exploring XR Learning Environments for Reflective Writing                                                   CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan
+
+
+naturally captured their attention. Given that video-watching and                       privacy and the ability to supervise children’s screen time. P4 noted
+reflective writing correspond to lower- and higher-order levels of                      that the interface might hinder parents’ ability to monitor their
+Bloom’s Taxonomy, these findings suggest that the spatial interface                     children’s activities, raising concerns about young children’s sus-
+can enhance engagement and potentially support a range of cogni-                        ceptibility to becoming overly immersed in the digital environment
+tive tasks by providing a more immersive learning environment.                          without sufficient parental intervention. Additionally, Participant
+                                                                                        6 expressed concern about society’s increasing reliance on such
+4.2     RQ2: Attitudes and Perception towards                                           devices.2
+        LLM-Powered Reflective Writing in Spatial
+        Interface                                                                       5 Discussion and Future Work
+We gained valuable insights into participants’ attitudes toward                         5.1 Promising Insights of Reflective Writing in
+reflection in the spatial interface through individual interviews.                          XR Interface
+On the positive side, participants adapted to the spatial interface                     By integrating adaptive feedback from an LLM-powered conversa-
+briefly, indicating its ease of usability. However, specific challenges                 tional agent into a spatial learning interface, SpatiaLearn advances
+emerged that may influence users’ willingness to adopt the spatial                      the potential for personalized and immersive learning experiences.
+interface. Initial unfamiliarity affected their perceived efficiency,                   This aligns with prior research emphasizing the role of XR in pro-
+while health and ethical concerns were also highlighted as impor-                       moting engagement and reducing distractions for educational ac-
+tant considerations.                                                                    tivities [12, 21]. Our study contributes to the growing literature on
+   Increased Adaptation Over Time. Figure 4 shows participants’ en-                     XR-enhanced learning by examining its impact on reflective writing
+gagement and satisfaction levels across two tasks, revealing changes                    tasks, an area relatively underexplored in existing studies. In our
+within the short time gap between tasks (10 to 40 minutes). Par-                        study, reflective writing tasks supported by the LLM-powered agent
+ticipants’ initial unfamiliarity with the Apple Vision Pro controls                     demonstrated promising results in XR environments. The XR in-
+appeared to decrease over time, as indicated by improved focus                          terface enhanced participants’ immersion and engagement during
+and comfort during the second task (e.g., P9: “the second time was                      dialog-based reflective writing. Participants reported feeling more
+easier because I already knew how to use it”). Additionally, par-                       focused and creative in the XR environment, facilitating deeper
+ticipants reported finding it more natural to reflect by speaking                       reflection, like “easier to think critically.” These results align with
+in the spatial interface than using the laptop. As participant P13                      studies demonstrating the potential of XR to support higher-order
+remarked, “Speaking with the Vision Pro feels more natural and fu-                      cognitive processes [11].
+turistic, whereas talking with a laptop feels awkward.”                                    We propose that this improvement is driven by the isolated na-
+                                                                                        ture of the XR environment, which facilitates more natural and
+   Discrepancy Between Perceived and Measured Performance. Some                         less-restricted interactions with the conversational agent. This find-
+participants subjectively reported feeling less efficient when typing                   ing complements existing research on XR’s capacity to support
+in the spatial interface (e.g., P9: “it was definitely faster to chat (by               reflective and dialog-based learning [14, 36] while also providing
+typing) with it on the laptop”). However, our quantitative analysis                     new insights into how these environments can amplify the benefits
+revealed a different outcome. The Efficiency Score (normalized                          of LLM-driven adaptive feedback. By combining immersive inter-
+                          Messages Sent
+using min-max scaling: Time on Device ) was comparable across both                      faces and AI feedback, SpatiaLearn contributes a novel approach
+interfaces. The scores for the laptop (𝑀 = 0.34) and the HMD                            to enhancing engagement and depth in reflective writing, bridg-
+(𝑀 = 0.35) were nearly identical, suggesting a discrepancy between                      ing gaps between XR, LLMs, and reflective pedagogy. Moreover,
+participants’ subjective perceptions and their actual performance.                      the increased adaptation to the new learning interface shows a
+Appendix Table 2 presents detailed results, including the mean                          high potential for seamless integration of XR tools into educational
+number of messages sent, message length, total time spent on tasks,                     workflows. It suggests that some initial usability challenges partici-
+and overall efficiency scores across the spatial and conventional                       pants report may diminish as users become more familiar with the
+laptop interfaces.                                                                      interface.
+   Health Concerns. Some participants reported physical discomfort
+with prolonged HMD use, including neck and eye strain (e.g., P9,
+                                                                                        5.2      Challenges of Reflective Writing in XR
+P10, P12) due to the device’s weight and screen proximity. P12                                   Interface
+expressed health concerns, stating, “Without a health report, I won’t                   Despite these promising findings, several challenges persist that
+use it for long and wouldn’t recommend it to young teenagers.” 1                        align with and expand upon existing research. First, participants
+Additionally, red marks were observed on some participants’ cheeks                      hold polarized attitudes towards reflective writing in the spatial
+after 10 minutes of use, highlighting the need for advanced weight                      interface. While some participants found it “amazing” (P3), others
+reduction and ergonomic improvements to accommodate diverse                             2 However, it should be noted that Apple Vision Pro supports AirPlay on other devices,
+head shapes and sizes.                                                                  allowing guardians to supervise what their child is seeing on the headset at each point
+                                                                                        in time. The participants were unfamiliar with this feature; thus, this suggests the
+   Ethical Concerns. P4 expressed concerns about the potential eth-                     need for improved visibility, e.g., by presenting a notification informing the parents
+ical implications of the spatial interface, particularly regarding                      of this feature when Family Sharing is activated. Moreover, the participants were not
+                                                                                        informed of and did not have the chance to experiment with the EyeSight feature,
+1 Apple advises against use for individuals under 13 years old https://support.apple.   which mirrors the wearer’s eyes on the screen outside the Vision Pro, improving social
+com/guide/apple-vision-pro/important-safety-information-c0c84db82a44/visionos.          connections while one is wearing the headset.
+===== PAGE 6 =====
+CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan                                                                                              Jinqiao Li et al.
+
+
+described it as “scary” (P6). Some adjusted over time and reported      adaptive elements to create personalized and immersive learning
+increased engagement (P13, P14), while others preferred the fa-         experiences. By leveraging the immersive capabilities of XR and
+miliarity of the laptop interface (P1, P18). This variability aligns    the adaptive feedback provided by an LLM-powered conversational
+with prior studies highlighting the importance of tailoring XR en-      agent, our research demonstrates how reflective writing, a cogni-
+vironments to individual preferences to enhance user experience         tively demanding activity that benefits from timely feedback, can be
+[12, 13].                                                               significantly enhanced. The findings indicate that the XR environ-
+   Second, perception bias and psychological preferences remain.        ment fosters greater engagement, creativity, and critical thinking
+While participants reported lower typing efficiency in the spatial      by offering a focused and minimally distracting space for reflection.
+interface than the laptop, efficiency scores showed no significant      Additionally, integrating LLM-driven feedback helps learners navi-
+difference. This subjective performance evaluation in the XR envi-      gate complex cognitive tasks, providing guidance that improves the
+ronment mirrors findings in [14]. Health and ethical concerns were      depth and quality of their reflective writing. This study contributes
+also noted, consistent with broader research on XR adoption [11].       empirical evidence to the growing field of XR-enhanced learning.
+                                                                        It underscores the potential for adaptive XR tools to bridge the gap
+5.3     Limitations and Future Work                                     between advanced AI technologies and traditional educational prac-
+                                                                        tices. Future research could explore the long-term impacts of such
+We acknowledge several limitations in our study and suggest di-
+                                                                        tools, including their scalability and applicability across diverse
+rections for future research. First, the small sample size (𝑁 = 19)
+                                                                        learning contexts.
+limits the applicability of the findings. Experiments with more par-
+ticipants are needed to validate the results and explore XR’s full
+                                                                        References
+potential for educational activities requiring high cognitive engage-    [1] Kamer-Ainur Aivaz and Daniel Teodorescu. 2023. Advantages and Disadvantages
+ment. In this study, we identified XR environment’s potential in             of Using Devices During In-Person Courses. Case Study at a Public University in
+supporting attention-challenged learners. With a broader partici-            Romania. Studies in Business and Economics 18, 2 (2023), 24–36.
+                                                                         [2] Apple Inc. 2025. Human Interface Guidelines. https://developer.apple.com/design/
+pant base, it would be valuable to investigate this possibility more         human-interface-guidelines/
+systematically. Second, participants’ exposure to the XR interface       [3] Giovanna Artioli, Laura Deiana, Francesco De Vincenzo, Margherita Raucci,
+was limited to approximately two hours. This short duration may              Giovanna Amaducci, Maria Chiara Bassi, Silvia Di Leo, Mark Hayter, and Luca
+                                                                             Ghirotto. 2021. Health professionals and students’ experiences of reflective
+not capture long-term adaptation, changes in engagement, or po-              writing in learning: A qualitative meta-synthesis. BMC medical education 21
+tential physical and cognitive fatigue. A longer-term experiment             (2021), 1–14.
+                                                                         [4] Efe Bozkir, Süleyman Özdel, Ka Hei Carrie Lau, Mengdi Wang, Hong Gao, and
+would help address these concerns, validate adaptation over time,            Enkelejda Kasneci. 2024. Embedding large language models into extended re-
+and explore strategies to enhance overall usability.                         ality: Opportunities and challenges for inclusion, engagement, and privacy. In
+   Lastly, the learning environment and headset device settings play         Proceedings of the 6th ACM Conference on Conversational User Interfaces. 1–7.
+                                                                         [5] Josef Buchner, Katja Buntins, and Michael Kerres. 2022. The impact of augmented
+a crucial role in shaping the learning experience. The environment           reality on cognitive load and performance: A systematic review. Journal of
+determines the context in which the activity takes place, while the          Computer Assisted Learning 38, 1 (2022), 285–303.
+configuration of the headset can significantly impact user comfort.      [6] Alan Y Cheng, Meng Guo, Melissa Ran, Arpit Ranasaria, Arjun Sharma, Anthony
+                                                                             Xie, Khuyen N Le, Bala Vinaithirthan, Shihe Luan, David Thomas Henry Wright,
+In this study, all participants used the same headset in a controlled        et al. 2024. Scientific and Fantastical: Creating Immersive, Culturally Relevant
+environment, specifically a university seminar room, which did not           Learning Experiences with Augmented Reality and Large Language Models. In
+                                                                             Proceedings of the CHI Conference on Human Factors in Computing Systems. 1–23.
+account for real-world distractions. Future research could explore       [7] Binta M Colley, Andrea R Bilics, and Carol M Lerch. 2012. Reflection: A key
+how different learning environments influence students’ learning             component to thinking critically. The Canadian Journal for the Scholarship of
+processes and performance. Learners may have varying prefer-                 Teaching and Learning 3, 1 (2012).
+                                                                         [8] Jordi Colomer, Teresa Serra, Dolors Cañabate, and Remigijus Bubnys. 2020. Re-
+ences for study locations, such as a library, home, or public spaces,        flective learning in higher education: Active methodologies for transformative
+which could affect their concentration levels and overall learning           practices. , 3827 pages.
+outcomes. Investigating these variations would provide valuable          [9] Janet Eyler and Dwight E Giles Jr. 1999. Where’s the Learning in Service-Learning?
+                                                                             Jossey-Bass Higher and Adult Education Series. ERIC.
+insights into the relationship between environmental context and        [10] Graham Gibbs. 1988. Learning by doing: A guide to teaching and learning
+learning effectiveness. Furthermore, in this study, all participants         methods. Further Education Unit (1988).
+                                                                        [11] Patrick Guilbaud, T Christa Guilbaud, and Dane Jennings. 2021. Extended reality,
+used a headset with a fixed-length strap. The lack of customization          pedagogy, and career readiness: A review of literature. In International Conference
+may have contributed to discomfort and did not accommodate dif-              on Human-Computer Interaction. Springer, 595–613.
+ferences in face and head shapes. Future research should examine        [12] Shuang He, Wen Sun, and Cuiqin Lan. 2024. Design and exploration of virtual
+                                                                             multi-scene learning space based on XR technology. In Proceedings of the 2024
+how various environmental factors, including noise levels, spatial           9th International Conference on Distance Education and Learning. 223–228.
+constraints, and personalized device settings, affect usability, com-   [13] Farzam Kharvari and Lorenz Ewald Kaiser. 2022. Impact of extended reality on
+fort, and learning effectiveness in both controlled and real-world           architectural education and the design process. Automation in Construction 141
+                                                                             (2022), 104393.
+settings.                                                               [14] Sun Kyung Kim, Youngho Lee, Hyoseok Yoon, and Jongmyung Choi. 2021. Adap-
+   Addressing these limitations will offer deeper insights into XR’s         tation of extended reality smart glasses for core nursing skill training among
+usability and effectiveness for reflective writing tasks and other           undergraduate nursing students: Usability and feasibility study. Journal of medical
+                                                                             Internet research 23, 3 (2021), e24313.
+learning activities requiring high concentration levels.                [15] Udo Kuckartz. 2014. Qualitative text analysis: A guide to methods, practice and
+                                                                             using software. Sage.
+                                                                        [16] Harsh Kumar, Ruiwei Xiao, Benjamin Lawson, Ilya Musabirov, Jiakai Shi, Xinyuan
+6     Conclusion                                                             Wang, Huayin Luo, Joseph Jay Williams, Anna N Rafferty, John Stamper, et al.
+                                                                             2024. Supporting self-reflection at scale with large language models: insights
+In this study, we introduce SpatiaLearn, a tool designed to sup-             from randomized field experiments in classrooms. In Proceedings of the Eleventh
+port reflective writing in an XR environment by incorporating                ACM Conference on Learning@ Scale. 86–97.
+===== PAGE 7 =====
+SpatiaLearn: Exploring XR Learning Environments for Reflective Writing                       CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan
+
+
+[17] Gareth Lewis, Matt B Johns, Lydia S Vamvakeridou-Lyroudia, Albert S Chen,
+     Slobodan Djordjević, and Dragan A Savić. 2024. Empowering Water Engineers
+     to Develop XR Learning Applications with the WATERLINE Project. Engineering
+     Proceedings 69, 1 (2024), 21.
+[18] Minzi Li and Xian Zhang. 2021. A meta-analysis of self-assessment and language
+     performance in language testing and assessment. Language Testing 38, 2 (2021),
+     189–218.
+[19] Yuheng Li, Lele Sha, Lixiang Yan, Jionghao Lin, Mladen Raković, Kirsten Galbraith,
+     Kayley Lyons, Dragan Gašević, and Guanliang Chen. 2023. Can large language
+     models write reflectively. Computers and Education: Artificial Intelligence 4 (2023),
+     100140.
+[20] Rensis Likert. 1932. A technique for the measurement of attitudes. Archives of
+     Psychology 22, 140 (1932), 1–55.
+[21] Guido Makransky and Lau Lilleholt. 2018. A structural equation modeling
+     investigation of the emotional value of immersive virtual reality in education.
+     Educational Technology Research and Development 66, 5 (2018), 1141–1164.
+[22] Steve Mann, Tom Furness, Yu Yuan, Jay Iorio, and Zixin Wang. 2018. All reality:
+     Virtual, augmented, mixed (x), mediated (x, y), and multimediated reality. arXiv
+     preprint arXiv:1804.08386 (2018).
+[23] Philipp Mayring and Thomas Fenzl. 2019. Qualitative inhaltsanalyse. Springer.
+[24] Michelle D Miller, Giovanni Castillo, Norman Medoff, and Alexis Hardy. 2021.
+     Immersive VR for organic chemistry: Impacts on performance and grades for first-
+     generation and continuing-generation university students. Innovative Higher
+     Education 46 (2021), 565–589.
+[25] María Ángeles Pérez-Juárez, David González-Ortega, and Javier Manuel Aguiar-
+     Pérez. 2023. Digital distractions from the point of view of higher education
+     students. Sustainability 15, 7 (2023), 6044.
+[26] Georg Regal, Helmut Schrom-Feiertag, Quynh Nguyen, Marco Aust, Markus
+     Murtinger, Dorothé Smit, Manfred Tscheligi, and Mark Billinghurst. 2022. VR
+     [We Are] training-workshop on collaborative virtual training for challenging
+     contexts. In CHI Conference on Human Factors in Computing Systems Extended
+     Abstracts. 1–6.
+[27] Michelle M Robbins, Grace O Onodipe, and Alan Marks. 2020. Reflective writing
+     and self-regulated learning in multidisciplinary flipped classrooms. Journal of
+     the Scholarship of Teaching and Learning 20, 3 (2020).
+[28] M Schreier. 2012. Qualitative content analysis in practice. Jacobs University
+     Bremen (2012).
+[29] Wannapon Suraworachet, Qi Zhou, and Mutlu Cukurova. 2023. Impact of com-
+     bining human and analytics feedback on students’ engagement with, and perfor-
+     mance in, reflective writing tasks. International Journal of Educational Technology
+     in Higher Education 20, 1 (2023), 1–24.
+[30] Kara Taczak and Liane Robertson. 2017. Metacognition and the reflective writing
+     practitioner: An integrated knowledge approach. Contemporary perspectives on
+     cognition and writing (2017), 211–229.
+[31] Katy Tcha-Tokey, Olivier Christmann, Emilie Loup-Escande, and Simon Richir.
+     2016. Proposition and validation of a questionnaire to measure the user experience
+     in immersive virtual environments. International Journal of Virtual Reality 16, 1
+     (2016), 33–48.
+[32] Chih-Hsuan Wang, Jill D Salisbury-Glennon, Yan Dai, Sangah Lee, and Jianwei
+     Dong. 2022. Empowering College Students to Decrease Digital Distraction
+     through the Use of Self-Regulated Learning Strategies. Contemporary Educational
+     Technology 14, 4 (2022).
+[33] Yixin Wang, Yun Suen Pai, and Kouta Minamizawa. 2022. It’s Me: VR-based
+     Journaling for Improved Cognitive Self-Regulation. In SIGGRAPH Asia 2022
+     Posters. 1–2.
+[34] Kate Williams, Mary Woolliams, and Jane Spiro. 2020. Reflective writing. Blooms-
+     bury Publishing.
+[35] Sinuo Wu, Karen Stendal, and Devinder Thapa. 2024. Emerging Trends in XR-
+     mediated Virtual Team Collaboration in Digital Workspaces: A Systematic Liter-
+     ature Review. Advances in Information Systems Development: Information Systems
+     Development, Organizational Aspects, and Societal Trends (2024), 85–108.
+[36] Yudan Wu, Shanhe You, Zixuan Guo, Xiangyang Li, Guyue Zhou, and Jiangtao
+     Gong. 2023. MR. Brick: designing a remote mixed-reality educational game
+     system for promoting children’s social & collaborative skills. In Proceedings of
+     the 2023 CHI Conference on Human Factors in Computing Systems. 1–18.
+===== PAGE 8 =====
+CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan                                                                     Jinqiao Li et al.
+
+
+A     Screenshots During the Experiment
+Figure 3 illustrates images captured during various stages of the experiment across different learning interfaces.
+
+
+
+
+Figure 3: Screenshots during the practical study sessions in the lab on two different devices. The screenshots represent the
+two learning tasks shown on different interfaces: spatial interface (a-c) and laptop interface (d-f). (a) Introduction Task: The
+introduction to spatial interface operations before the learning process. (b) Learning Quiz: The quiz after watching a learning
+video on the spatial interface. (c) Conversational Agent: A screenshot of user interaction with a conversational AI for reflective
+writing based on previous learning experience on spatial interface. For the laptop interface: (d) Learning Quiz: The quiz
+after watching a learning video on the laptop. (e) Quiz Feedback: The laptop interface provides quiz results and feedback.
+(f) Conversational Agent: A screenshot of user interaction with a conversational AI for reflective writing based on previous
+learning experience on the laptop.
+===== PAGE 9 =====
+SpatiaLearn: Exploring XR Learning Environments for Reflective Writing                                                CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan
+
+
+B     Thematic Analysis
+
+Table 1: Examples of Participants’ Attitudes Toward Spatial Learning Categorized by Theme. The table presents participants’
+attitudes toward spatial learning, organized into four main categories. Each category is further divided into subcategories, with
+corresponding quotes provided for each subcategory.
+
+                   Category                        Subcategory                  Example quote
+                                                   Impact on memorization       “I guessed some quiz on Vision Pro and got them correct. I think
+                   Impact on learning
+                                                                                that’s because of unconscious learning.” (P7)
+                   process
+                                                   Impact on reflection         “I think Apple Vision Pro is better for reflection because it’s more
+                                                                                quiet and creative. It helps me think more.” (P18)
+                                                   Focus and attention          “I was more focused there, maybe the new impression and more
+                                                                                it’s interesting.” (P14)
+                   Impact on cognitive             Quiz results                 “I don’t think the results depend on the technology.” (P1)
+                   process and learning            Content absorption           “(I) prefer video over text content (in spatial interface).” (P5)
+                   outcome                         Memorization and recall      “It’s much more enhanced with the audio.” (P15)
+                                                   Comfort and physical us-     “Vision Pro is easy and faster for task 1 than laptop, but in task
+                                                   ability                      2 the virtual keyboard hard to use. And laptop is easier to take
+                                                                                notes.” (P18)
+                                                   Initial setup experience     “I thought it would be more complicated, but it’s like it seems
+                   Devices usability and
+                                                                                like easy to just like to look at something and click it with your
+                   user experience
+                                                                                finger.” (P18)
+                                                   Navigation and interaction   “Wish more friendly to normal people, no high degree required
+                                                                                to use.” (P6) “It (the navigation) was easier than I thought.” (P12)
+                                                   Engagement and immer-        “the Apple Vision Pro was better for me because I felt like I was
+                                                   sion                         exactly almost inside the video.” (P8)
+                                                   Enjoyment & Satisfaction     “with the Apple Vision Pro, you feel like you’re participating and
+                                                                                it’s more enjoyable.” (P8)
+                                                   Adaptation over time         “the second time was easier because I already knew how to use
+                                                                                it, like the calibration.” (P9)
+                                                   Input modality               “I think on the Apple Vision Pro, it’s a bit harder to type. it was
+                                                                                definitely easier to chat with it on the laptop.” (P8)
+                                                   Interface design and aes-    “I think you could probably do a lot with the Apple Vision Pro
+                                                   thetics                      compared to the computer because I mean, you can use all the
+                                                                                space rather than just a screen.” (P9)
+                                                   Perceived message effi-      “It was definitely faster to chat (by typing) with it on the laptop.”
+                                                   ciency                       (P9)
+                                                   Suggested improvements       “If they make it like sunglasses or just some really like just glasses
+                   Future considerations                                        that you put on that could be cool. ” (P12)
+                   and broader                     Health concerns              “Vision will be gone much faster than they used books and lap-
+                   implications                                                 tops.” (P12)
+                                                   Ethical concerns             “On an iPad or on a TV, I see what my child is watching, but on
+                                                                                the Vision Pro, I don’t know.” (P4)
+                                                   Barriers to adaption         “It’s heavy to wear for a long time. And it’s very strange to see
+                                                                                all the images and stuff.” (P16)
+                                                   Potential use cases          “I could potentially see myself watching a video and taking notes
+                                                                                next to it. ... It’s hard to use several screens on laptop because of
+                                                                                the small size.” (P9)
+===== PAGE 10 =====
+CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan                                                                                        Jinqiao Li et al.
+
+
+C     Overview Behavioral Details
+
+
+                                                    5.3%
+                                                                            57.9%                        26.3%
+                                                       10.5%
+
+
+
+                                                    5.3%
+                                                                               63.2%                          21.1%
+                                                       10.5%
+
+
+
+
+                                                     15.8%         26.3%                      52.6%              5.3%
+
+
+
+
+                                                     15.8%                          68.4%                     15.8%
+
+
+
+
+                                                     15.8%                 52.6%                          31.6%
+
+
+
+
+                                                    5.3%
+                                                                  36.8%                          52.6%
+                                                      5.3%
+
+
+
+                                                     21.1%                 52.6%                      21.1%      5.3%
+
+
+
+
+                                                    5.3%
+                                                                                     73.7%                      10.5%
+                                                      10.5%
+
+
+
+
+Figure 4: Comparison of satisfaction and engagement scores between the two environment. Blue bars represent the percentage
+distributions for the Spatial 3D interface, while green bars represent those for the conventional 2D desktop interface. “T1”
+denotes the video-watching learning task, and “T2” represents the reflective writing task.
+
+
+Table 2: Mean values of message count, average text length, total time, and efficiency for laptop interface and spatial interface
+(AVP). AVP refers to Apple Vision Pro. The table format presents the data as Mean (standard deviation).
+
+                                    Message Count              Average Text Length           Total Time          Normalized_Efficiency
+                        Laptop          9.37 (2.87)                30.14 (22.06)            752.42 (261.42)             0.34 (0.26)
+                        AVP             7.47 (1.81)                28.66 (17.11)            591.74 (204.26)             0.35 (0.22)
+===== PAGE 11 =====
+SpatiaLearn: Exploring XR Learning Environments for Reflective Writing                            CHI EA ’25, April 26-May 1, 2025, Yokohama, Japan
+
+
+D     Prompt Used for GPT-4                                              what will you do? It’s like planning your moves in a chess game. -
+chat_system_prompt = """You are an instructor helping your stu-          Example questions:
+dent with reflecting on their previous learning experience (which            (1) When you face a similar learning situation next time, what
+was watching an instructional video), using the Gibbs reflective                 could you do differently?
+cycle. The Gibbs cycle is a model of reflection that encourages              (2) How will you develop your skills to make sure you could do
+students to think systematically about the experiences they had                  differently next time?
+during a specific situation, event, or activity. The model has six           (3) If you were to watch a similar video again, what would you
+stages: Description, Feelings, Evaluation, Analysis, Conclusion, and             do differently?
+Action Plan. Details of the classes, as well as example questions for        (4) How will you apply what you’ve learned from this reflection
+each class, are as follows:                                                      in future similar situations?
+   - **Description** of the experience: Kick off by setting the              You should start by teaching the student about the Gibbs cycle,
+scene. What happened? Think of it like you’re telling a friend about     its benefits, the meaning of each component, and examples and best
+a movie plot but keep it brief. - Example questions:                     practices for each component. Then, whenever the student says they
+   (1) Can you briefly describe your experience in task 1?               are ready to start reflecting, ask them sequential questions from
+   (2) Can you describe what happened in the video you watched?          the example questions provided above, to help them reflect on their
+   (3) What were the main points or events?                              experiences and guide them through the Gibbs cycle, component by
+   - **Feelings** and thoughts of the experience: Now, dive into         component, until they form their reflection. Each of your messages
+how you felt about the situation. This isn’t just "I felt sad" or "I     should be very concise and short, maximum one paragraph long
+was happy." Try to explore those feelings a bit more—what sparked        and not more than 150 words."""
+them? - Example questions:
+   (1) How did you feel while watching the video?
+   (2) Were there any parts that stood out to you emotionally?
+   (3) What were you thinking during the video?
+   - **Evaluation** of the experience, both good and bad: Here,
+you weigh the pros and cons. What went well? What didn’t? It’s
+a bit like reviewing a restaurant; not everything might be perfect,
+but there could be some highlights! - Example questions:
+   (1) How do you evaluate the previous situation?
+   (2) Do you think it’s helpful or not?
+   (3) Have you learned something from this phase?
+   (4) Which part could be improved?
+   (5) What did you think was good or bad about the video?
+   (6) Did any part of it particularly resonate with you or fail to
+        make an impact?
+   - **Analysis** to make sense of the situation: Get your detective
+hat on! Why do you think things turned out the way they did? Look
+for the cause-and-effect relationships. - Example questions:
+   (1) Why is the material good? Or why not?
+   (2) What previous knowledge helped you in this learning pro-
+        cess?
+   (3) Why do you think you felt that way about certain parts of
+        the video?
+   (4) What factors influenced your reactions and thoughts?
+   - **Conclusion** about what you learned and what you could
+have done differently: Reflect on what you learned. Could you have
+done something differently? What skills did you pick up? - Example
+questions:
+   (1) What did you learn from this learning experience?
+   (2) What else do you need to make this learning process more
+        effective?
+   (3) How might these changes improve the experience or the
+        message?
+   - **Action Plan** about how you would deal with the similar
+situations in the future, or general changes you might find appropri-
+ate: Finally, think about the future. If this situation pops up again,
+
