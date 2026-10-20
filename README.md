@@ -13,6 +13,7 @@ This is the group project of Andy, Christoph, Lukas, Maria and Suruchi for the U
 | [`docs/`](docs/README.md) | Knowledge base: course overview and deadlines, interview guide, A2UI and architecture research, data sources, the paper guide |
 | [`course-material/`](course-material/) | Searchable `.txt` versions of the course slides, learning material and example CHI papers. The PDFs are not in git; put your own copies next to the `.txt` files with the same name |
 | `*.py`, [`output/`](output/) | Data scripts and their outputs (see [docs/project/data-pipeline.md](docs/project/data-pipeline.md)) |
+| [`Links.txt`](Links.txt) | Links to the team's Google Drive documents |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions that Claude Code reads automatically in every session |
 
 The team Google Doc (meeting notes, interview guide) is linked in [docs/project/meetings.md](docs/project/meetings.md).
