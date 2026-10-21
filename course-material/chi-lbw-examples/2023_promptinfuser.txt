@@ -1,0 +1,333 @@
+===== PAGE 1 =====
+    PromptInfuser: Bringing User Interface Mock-ups to Life with
+                      Large Language Models
+                  Savvas Petridis                                              Michael Terry                                   Carrie J. Cai
+                Google Research                                           Google Research                                 Google Research
+            New York, New York, USA                                 Cambridge, Massachusetts, USA                   Mountain View, California, USA
+              petridis@google.com                                     michaelterry@google.com                            cjcai@google.com
+
+ABSTRACT                                                                                   of technical experts, and can have trouble thinking of new use-cases
+Large Language Models have enabled novices without machine                                 of AI [3] [5]. However, recent advances in large language models
+learning (ML) experience to quickly prototype ML functionalities                           (LLMs) and the appearance of “prompt programming” have dramat-
+with prompt programming. This paper investigates incorporating                             ically reduced the barriers of prototyping AI functionality. Novices
+prompt-based prototyping into designing functional user interface                          without any background in programming and machine learning
+(UI) mock-ups. To understand how infusing LLM prompts into                                 can quickly create custom AI functionalities like translation and
+UI mock-ups might afect the prototyping process, we conduct a                              summarization through natural language prompts. For example,
+exploratory study with fve designers, and fnd that this capability                         with an LLM, a user can tailor its functionality to fulfll English-to-
+might signifcantly speed up creating functional prototypes, inform                         French translation by providing a prompt consisting of English and
+designers earlier on how their designs will integrate ML, and enable                       French pairs: (e.g. “English: Hello. French: Bonjour. English: Where
+user studies with functional prototypes earlier. From these fndings,                       is the bus? French: Où est le bus? English: How are you? French:”).
+we built PromptInfuser, a Figma plugin for authoring LLM-infused                           With this prompt, the LLM will likely output the French translation:
+mock-ups. PromptInfuser introduces two novel LLM-interactions:                             “Comment allez-vous?”.
+input-output, which makes content interactive and dynamic, and                                 Through natural language prompting, designers can use LLMs as
+frame-change, which directs users to diferent frames depending on                          a design material, for quickly understanding and communicating AI
+their natural language input. From initial observations, we fnd that                       capabilities. In this vein, recent work has introduced “prompt-based
+PromptInfuser has the potential to transform the design process by                         prototyping”, which explores how LLM prompting might afect the
+tightly integrating UI and AI prototyping in a single interface.                           prototyping process [4]. In this prior work, prompt programming
+                                                                                           enabled individuals without ML expertise to rapidly create AI func-
+CCS CONCEPTS                                                                               tionality, understand the capabilities of AI, and communicate their
+                                                                                           AI ideas to collaborators.
+• Human-centered computing → Empirical studies in HCI;
+                                                                                               While prompting has been shown to substantially lower the bar-
+Interactive systems and tools; • Computing methodologies →
+                                                                                           rier to prototyping new AI functionality, this form of AI prototyping
+Machine learning.
+                                                                                           still occurs outside of the context of building an actual prototype
+                                                                                           with a user interface. Currently, designers are left to prototype their
+KEYWORDS
+                                                                                           LLM prompts and user interfaces in two separate environments,
+Prototyping, Large Language Models, Generative AI, Design                                  and as a result, they are likely to have less of an understanding of
+ACM Reference Format:                                                                      how the AI functionality might mesh with their UI, and will likely
+Savvas Petridis, Michael Terry, and Carrie J. Cai. 2023. PromptInfuser: Bring-             need to spend time iterating over their design when integrating
+ing User Interface Mock-ups to Life with Large Language Models. In Ex-                     this functionality into their interface. By tightly incorporating LLM
+tended Abstracts of the 2023 CHI Conference on Human Factors in Computing                  prompting into the design of user interfaces, we can (1) enable the
+Systems (CHI EA ’23), April 23–28, 2023, Hamburg, Germany. ACM, New                        creation of fully functional and interactive AI prototypes and (2)
+York, NY, USA, 6 pages. https://doi.org/10.1145/3544549.3585628                            help inform designers earlier on how the two technologies will
+                                                                                           combine. In this space, there are many open questions, including:
+1     INTRODUCTION
+                                                                                                • RQ1: What ways might integrating prompt programming
+Prototyping is an essential part of the design process, in which
+                                                                                                  and UI design afect the prototyping process?
+designers create mock-ups of user interfaces (UIs) to evaluate their
+                                                                                                • RQ2: How should we help designers author UI mock-ups
+design. Prototyping artifcial intelligence (AI) applications has tra-
+                                                                                                  with LLM functionality?
+ditionally been difcult for designers as they might not have a good
+understanding of the capabilities of AI, often require the assistance                        To answer these questions, we conducted a exploratory study
+                                                                                           with fve professional designers and found that the ability to infuse
+Permission to make digital or hard copies of part or all of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed
+                                                                                           LLM prompts into mock-ups might change prototyping by:
+for proft or commercial advantage and that copies bear this notice and the full citation
+on the frst page. Copyrights for third-party components of this work must be honored.           • Helping designers create functional prototypes quickly, with-
+For all other uses, contact the owner/author(s).                                                  out relying on engineers or ML experts.
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                 • Informing designers earlier in the prototyping process on
+© 2023 Copyright held by the owner/author(s).
+ACM ISBN 978-1-4503-9422-2/23/04.                                                                 how the AI functionality will specifcally integrate into the
+https://doi.org/10.1145/3544549.3585628                                                           application UI.
+===== PAGE 2 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                         Savvas Petridis, Michael Terry, and Carrie J. Cai
+
+
+      • Enabling user testing on functional prototypes earlier in the     how the prompt’s inputs (e.g. weather) and outputs (e.g. clothing)
+        design process.                                                   connect to the interface (by drawn arrows indicating inputs and
+    Inspired by these fndings, we built PromptInfuser, an interactive     outputs). That is, the designers could not author actual LLM func-
+tool for adding AI functionality to UI mock-ups with LLM prompts.         tionality. This was a design probe to explore how prompting might
+PromptInfuser is a plugin for Figma, a popular prototyping tool           be done within the context of creating a UI-mock-up; thus, partici-
+that designers commonly use to create mock-ups of user interfaces         pants were asked to imagine their prompts were functional as they
+1 . To bring UI mock-ups in Figma to life, PromptInfuser introduces       connected them to their design. Afterwards, they were interviewed
+two novel LLM interactions that users can author. The frst interac-       on how they might imagine authoring these interactions. The study
+tion, input-output, makes text content in mock-ups dynamic and            took approximately 30 minutes of each participant’s time.
+interactive; users can hook up a text element as input into an LLM
+prompt and then display the prompt’s completion to another text
+element, enabling extraction, classifcation, generation, and a mul-
+titude of other AI functionalities within the mock-up. The second
+                                                                          2.2    Findings
+interaction, frame-change, adds additional expressivity by enabling       2.2.1 RQ1. How does integrating prompt programming and UI de-
+authors to direct users to diferent frames (or screen designs) of         sign afect the prototyping process? Many participants noted that a
+content, depending on their natural language input. From initial          tool enabling easy integration of LLM prompts into lower fdelity
+observations, we fnd that these two interactions enable the cre-          prototypes, such as those made in Figma or Google Slides, would
+ation of expressive AI mock-ups and that they transform the design        greatly reduce the time required to create a functional pro-
+process by tightly integrating both AI and UI prototyping. We also        totype. Currently, to incorporate the outputs of an LLM prompt,
+consider how a user’s prompt decisions afect their resulting design       the designers need to have a functional web application that is con-
+and how to make this process smoother and accessible to prompt            nected to the model, which requires signifcant time to set up, and
+programming novices via additional support and scafolding.                often additional help from an engineer. P3 explained, “Now I’ve got
+    Overall, this paper contributes (1) a set of fndings from an ex-      a functional mock-up, which is sort of self-evidently useful. . . the
+ploratory design probe, detailing how tightly integrating UI and          advantage of this is that I did this in ten minutes. I can do these Lo-
+LLM prompt design can afect the prototyping process and (2)               Fi mock-ups really quickly, either here [Google Slides] or in Figma”.
+PromptInfuser, our prototype that enables users to infuse LLM             With a way to build functional prototypes quickly, P3 continued
+prompts into UIs with two novel interaction types: input-output           to explain that he could spend less time convincing engineers to
+and frame-change.                                                         help him build an application and instead quickly experiment with
+                                                                          diferent iterations of the Lo-Fi prototype. At the same time, P5
+2     EXPLORATORY STUDY                                                   explained that having a functional mock-up is sometimes more
+We conducted a exploratory study to answer our two research ques-         useful than a static mock-up as they enable clearer communication
+tions and understand: (1) how integrating prompt programming              for an idea and ensure “that we’re all understanding the concept in
+with UI design might afect the prototyping process and (2) how we         the same way”. Overall, including LLM functionality into mock-ups
+should support designers in authoring LLM-infused UI mock-ups.            would enable designers to rapidly construct functional mock-ups,
+                                                                          helping them (1) allocate more of their time to designing and ex-
+2.1     Procedure                                                         perimenting with layouts, and (2) clearly communicate their AI
+                                                                          application idea.
+We recruited 5 professional designers at a large technology com-
+                                                                             In addition to reducing the time to create functional prototypes,
+pany (3 male, 2 female). We identifed designers that already had
+                                                                          integrating LLM functionality directly into Lo-Fi mock-ups
+experience writing LLM prompts. At the start of the study, each
+                                                                          helps designers understand their requirements of these mod-
+designer was asked questions that probed how integrating LLM
+                                                                          els earlier in the design process. From the task portion of the
+functionality into prototypes they have made in the past might have
+                                                                          exploratory study, we observed that the processes of authoring
+helped them. Then to provide further context, each designer was
+                                                                          prompts and mocking up a UI design inform each other. For ex-
+shown a simple demo of an LLM-infused translation application
+                                                                          ample, P1 started designing his weather-to-outft application by
+prototype, made in Google Slides. This demo was made prior to
+                                                                          writing an LLM prompt that takes as input a description of the
+PromptInfuser and involved creating a Google Slide extension that
+                                                                          weather and outputs a description of a suggested wardrobe (Figure
+sends a translation prompt to an LLM and outputs the translation
+                                                                          1A). After writing this prompt, he began his UI design, which con-
+on a slide. Within the demo, users could alter the input-language
+                                                                          sisted of a voice-input mobile application, which upon receiving
+text (e.g. “Hello”) on the slide and then see a real translation appear
+                                                                          the user’s weather description, directs them to a list of suggested
+in the output text-box (e.g. “Bonjour,” generated with a translation
+                                                                          wardrobe items (Figure 1B). After he fnished his design, P1 realized
+LLM prompt). After viewing this demo, the designers were given
+                                                                          that the output of his LLM prompt should be structured as well, to
+10 minutes to put together a mock-up of an application where the
+                                                                          map each suggested item in the generation to a list element in the
+user inputs a natural language description of the weather and the
+                                                                          UI. He then revised his original prompt to output a list of wardrobe
+interface outputs a few suggested outfts to wear. The designers
+                                                                          items (Figure 1C). Thus, as he constructed his LoFi mock-up for an
+made this mock-up in Google Slides, and as they drew the interface,
+                                                                          application, P1 gained a clearer understanding of how the prompt
+designers were also asked to write out the LLM prompts and show
+                                                                          would need to output its generations to ft his current design. In
+1 https://www.fgma.com/                                                   this way, integrating LLM functionality into mock-ups could help
+===== PAGE 3 =====
+PromptInfuser: Bringing User Interface Mock-ups to Life with Large Language Models                               CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+
+
+Figure 1: P1’s prototyping process in the exploratory study, illustrating how the processes of LLM prompt writing and UI design
+infuenced each other. They started by frst writing a weather-to-wardrobe prompt that outputs an unstructured description of
+a wardrobe suggestion (A). After writing this prompt, they then start mocking up the user-interface, which he imagines as
+a voice-input system, which directs the user to a suggested list of wardrobe items (B). Realizing that the output of the LLM
+prompt should easily map to a list of wardrobe items (instead of an unstructured wardrobe description), P1 then revises his
+original prompt to output a structured list of items (C).
+
+
+designers better understand their needs of these models earlier on,                  assignment should be as easy as selecting UI elements and clicking
+before spending the time to create a high-fdelity prototype.                         on the relevant LLM prompt. Finally, to ensure that designers can
+   Finally, with the ability to easily make functional LoFi mock-                    rapidly construct these UI elements, this tool should be built atop
+ups, designers felt they would be able to conduct user studies                       prototyping tools they already know how to use, such as Figma or
+with functional prototypes earlier in the design process. Con-                       Google Slides. Therefore, a tool to create LLM-infused mock-ups
+ducting a user study on a functional prototype is very valuable and                  should tightly integrate a common prototyping tool with an LLM,
+allows designers to see how a user might actually interact with their                and enable designers to easily connect elements of their designs to
+proposed design. Normally a functional prototype is quite costly                     this LLM.
+to produce, involving quite a bit of development and involvement
+from engineers. But with a tool to produce these functional mock-                    3     PROMPTINFUSER
+ups quickly, P3 explained that he could conduct more informed                        Informed by the exploratory study, we created PromptInfuser, our
+user studies: “Now with a functional prototype, it’s not ‘Hey user,                  system that enables designers to infuse UI mock-ups with LLM
+talk to me like as if I was the model - now we can just have them                    functionality (Figure 2). PromptInfuser is implemented as a Figma
+try it”. P3 continued to explain that being able to alter the func-                  plugin so that it is built atop a tool designers already commonly use
+tional mock-up quickly would also enable conducting studies with                     to mock-up interfaces. PromptInfuser also incorporates a version
+multiple diferent versions of the mock-up to quickly converge on                     [2] of the LLM detailed in [1], which is a large language model that
+the most viable option. Thus, by making the process of creating                      is promptable in the same way as GPT-3, OpenAI’s LLM 2 . When
+functional prototypes faster, we can help designers quickly test                     an LLM prompt is run in PromptInfuser, the prompt text and input
+multiple ideas and converge on fnal designs faster.                                  is sent to a server containing the LLM, and the completion is sent
+                                                                                     back to PromptInfuser.
+2.2.2 RQ2. How can we help designers author LLM-infused proto-
+types? Designers easily adopted the idea of mapping UI elements                      3.1     Two Infusable LLM-interactions
+to the inputs and outputs of LLM prompts. As they authored their                     3.1.1 Input-output. PromptInfuser implements two primary LLM-
+mock-ups, designers would often write LLM prompts, revise them                       based interactions to help designers make their mock-ups func-
+after updating their UI design, and then reassign diferent UI ele-                   tional: input-output (Figure 2) and frame-change (Figure 3). The
+ments to the LLM prompt. Based on this, a tool for helping users                     input-output interaction consists of taking a text element as input
+author LLM-infused mock-ups should help users easily assign and
+reassign UI elements to inputs and outputs of an LLM prompt. This                    2 https://openai.com/api/
+===== PAGE 4 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                      Savvas Petridis, Michael Terry, and Carrie J. Cai
+
+
+
+
+Figure 2: The input-output authoring interface in PromptInfuser. The input-output interaction consists of an LLM prompt
+that takes input from a text element and outputs its completion to another text element. Here, the user is trying to provide a
+music recommendation given a natural language request (�2 ) and output this recommendation to another text element (� 2 ).
+To author this interaction, they selected (�2 ) as the input text element and set it in the PromptInfuser sidebar (�1 ). They also
+selected the output text element (� 2 ) and set it as the output in (� 1 ). Finally, they wrote the prompt which generates music
+recommendations based on a request in (�); [[input]] denotes where the text from (�2 ) will be inserted. They can then press
+“Run Prompt” to execute this prompt and update the output text element (� 2 ).
+
+
+
+from the UI, running an LLM prompt on this input text, and out-         same process for the output text element. Finally, they write their
+putting the prompt’s completion into another text element. This         prompt in Figure 2�, and include “[[input]]” to denote where the
+type of interaction was shown in the exploratory study (Section         text from the input text element will go in the prompt. They press
+2.1) to designers in the form of a translation application. To author   “Run Prompt” to execute this input-output interaction and change
+this interaction, users simply assign input and output text elements    the output text element’s content. With this interaction, users can
+in PromptInfuser and write the corresponding LLM prompt. For            infuse AI functions that dynamically update the text within their
+example, consider a PromptInfuser user designing an application         mock-ups.
+where its users describe music requests and the system provides a
+music recommendation (Figure 2). Currently in Figma, the Prompt-        3.1.2 Frame-change. While input-output interactions can make
+Infuser user has two frames created, a welcome_page frame, where        the content within mock-ups dynamic and interactive, they do not
+the user inputs their request, and a recommendation_response frame,     cover the wide range of interactivity required for a fully functional
+where the system presents its recommendation based on the user’s        prototype. Prototypes often consist of multiple frames, or screens
+request. They would like to have an LLM prompt generate a music         of content, which users are directed to depending on their input.
+recommendation from the request inputted in Figure 2�2 and then         This type of interaction can also be authored in PromptInfuser,
+present this recommendation in a text element in the recommenda-        with the frame-change interaction. Consider the same music rec-
+tion_response frame (Figure 2� 2 ). To do so, they select the input     ommendation scenario as before, but this time the PromptInfuser
+text element in Figure 2�2 , press “Set Input”, and then complete the   user would like to direct users of their application to a separate
+===== PAGE 5 =====
+PromptInfuser: Bringing User Interface Mock-ups to Life with Large Language Models                               CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+
+
+Figure 3: The frame-change authoring interface in PromptInfuser. The frame-change interaction consists of a classifcation
+prompt that takes user input and redirects them to a new frame, depending on how that user’s input is classifed. In this
+example, the goal is to classify the user’s input request as either “aboutMusic” or “notAboutMusic”, and to redirect them to the
+corresponding frames: recommendation_response and not_about_music. Here the user selected the input text element which
+contains the input request (�2 ) and set that as the input (�1 ). They then defned the mapping of the two classes: “aboutMusic”
+and “notAboutMusic” by frst setting the classes in (� 1 ), selecting its corresponding frame (� 2 for “aboutMusic” and � 3 for
+“notAboutMusic”), and then pressing “Assign frame” in � 1 . Finally, they wrote the classifcation prompt in (�) which determines
+if the request is about music; [[input]] is used to denote where the text from �2 will be inserted in the prompt. By setting
+the stop word in (�), users can shorten the LLM completion to just the output class. Finally, they can press “Run Prompt” to
+execute the prompt, and depending on the output class, PromptInfuser alters its view port to place the correct corresponding
+frame in the center of the screen.
+
+
+screen when their input request is not about music (Figure 3). Con-                  PromptInfuser will classify the input text and alter Figma’s view-
+cretely, if the input on the welcome_page frame (Figure 3�2 ) is                     port to place the corresponding frame at the center of the screen.
+classifed as about music, users should be directed to the recom-                     Overall, the frame-change interaction enables richer interactivity,
+mendation_response frame (Figure 3� 2 ), otherwise users should be                   where users are directed to frames with entirely diferent content
+directed to the not_about_music frame (Figure 3� 3 ). To author this                 based on their natural language input.
+interactivity, the user selects an input text element (Figure 3�2 )
+and sets it as the input in the PromptInfuser sidebar (Figure 3�1 ).                 3.2    Initial Observations
+Next, the user defnes the two classes that the input text could be
+                                                                                     The authors conducted their own informal experiments making
+classifed as: aboutMusic or notAboutMusic (Figure 3� 1 ), and then
+                                                                                     LLM infused mock-ups with PromptInfuser. From initial observa-
+selects each class’s corresponding frame to map to in Figma. After
+                                                                                     tions, we found that PromptInfuser encourages a new form of design
+defning the classes and their mappings, the user then writes a few-
+                                                                                     process, where prototyping of the UI and AI are tightly integrated.
+shot classifcation prompt, which determines if the given text is
+                                                                                     Users are constantly switching contexts between probing the LLM
+aboutMusic or notAboutMusic (Figure 3�). Finally, the user includes
+                                                                                     and designing frames and fows, and these two processes afect and
+a stop word “Request” to truncate the LLM’s output to only the
+                                                                                     inform each other. While this process can lead to exciting and dy-
+output classifcation (Figure 3�). When “Run Prompt” is clicked,
+                                                                                     namic UIs, it is a bit brittle, as users can get derailed troubleshooting
+===== PAGE 6 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                              Savvas Petridis, Michael Terry, and Carrie J. Cai
+
+
+defective prompts, indicating a need for more structured prompt          completion is displayed in another text element. The second interac-
+writing or error handling in future versions of PromptInfuser.           tion, frame-change, adds additional expressivity by directing users
+                                                                         to diferent frames within Figma based on their natural language
+3.2.1 With PromptInfuser, UI and AI prototyping are tightly in-          input. From initial observations, we found that PromptInfuser trans-
+tegrated. The performance of an LLM prompt greatly afects the            forms the design process by tightly linking UI and AI prototyping,
+design of the user interface. While mocking up an application, one       and could further support prompt writing to ensure a smoother
+author initially tried to write a prompt that when given input text,     prototyping experience.
+extracted a list of items from the text. However, the prompt they           Finally, there are many opportunities for future work, including
+authored would often fail, by either hallucinating items that did not    identifying and implementing new forms of LLM-based interactions,
+appear in the original input text or extracting the items imperfectly.   on top of input-output and frame-change, incorporating support for
+From their prior experience prompt programming, they realized            designers to write functional prompts with PromptInfuser, investi-
+that this task might involve too many steps for a single LLM prompt      gating how large language models or text-to-image models could
+and decided to decompose the task into (1) frst identifying if the       also help with generating frames and user interfaces for designers,
+text contains items to extract and then (2) extracting these items.      and fnally, conducting a formal evaluation of PromptInfuser and
+With this new breakdown of the AI functionality, they then needed        an in-depth analysis on how it afects the prototyping process.
+to update their UI. To account for inputs without items to extract,
+they added a new frame for users to re-input new text. Overall, a        REFERENCES
+user’s knowledge of prompt programming ultimately afects how             [1] Daniel Adiwardana, Minh-Thang Luong, David R. So, Jamie Hall, Noah Fiedel,
+                                                                             Romal Thoppilan, Zi Yang, Apoorv Kulshreshtha, Gaurav Nemade, Yifeng Lu,
+well they author prompts and how they decompose AI operations,               and Quoc V. Le. 2020. Towards a Human-like Open-Domain Chatbot. https:
+which in turn afects the design of the user interface.                       //doi.org/10.48550/ARXIV.2001.09977
+                                                                         [2] Eli Collins and Zoubin Ghahramani. 2021. LaMDA: our breakthrough conversation
+                                                                             technology. https://blog.google/technology/ai/lamda/ Accessed: 2023-01-11.
+3.2.2 Helping designers author functional LLM prompts while pro-         [3] Matthew K. Hong, Adam Fourney, Derek DeBellis, and Saleema Amershi. 2021.
+totyping. If a designer has trouble writing a functional LLM prompt          Planning for Natural Language Failures with the AI Playbook. In Proceedings of the
+                                                                             2021 CHI Conference on Human Factors in Computing Systems (Yokohama, Japan)
+or decomposing the prompt into easier steps, their prototyping               (CHI ’21). Association for Computing Machinery, New York, NY, USA, Article 386,
+process could get disrupted. Currently, PromptInfuser ofers little           11 pages. https://doi.org/10.1145/3411764.3445735
+support for designers to understand either how well their prompts        [4] Ellen Jiang, Kristen Olson, Edwin Toh, Alejandra Molina, Aaron Donsbach, Michael
+                                                                             Terry, and Carrie J Cai. 2022. PromptMaker: Prompt-Based Prototyping with Large
+are doing or how to quickly improve them. Even seasoned prompt               Language Models. In Extended Abstracts of the 2022 CHI Conference on Human
+programmers can have trouble getting a prompt to work for a va-              Factors in Computing Systems (New Orleans, LA, USA) (CHI EA ’22). Association
+                                                                             for Computing Machinery, New York, NY, USA, Article 35, 8 pages. https://doi.
+riety of reasons, from fnding the right way to phrase a prompt,              org/10.1145/3491101.3503564
+coming up with examples, etc. [4]. From our early observations, we       [5] Qian Yang, Aaron Steinfeld, Carolyn Rosé, and John Zimmerman. 2020. Re-
+noticed that these same problems occur within PromptInfuser, and             Examining Whether, Why, and How Human-AI Interaction Is Uniquely Difcult
+                                                                             to Design. In Proceedings of the 2020 CHI Conference on Human Factors in Computing
+currently only those with ample experience in prompt program-                Systems (Honolulu, HI, USA) (CHI ’20). Association for Computing Machinery,
+ming can quickly prototype a functional interface. In the future,            New York, NY, USA, 1–13. https://doi.org/10.1145/3313831.3376301
+we can support more novice users in writing prompts by providing
+prior examples to build from, or updating the interface so that con-
+structing a prompt is more scafolded (e.g., users can be asked to
+input example pairs instead of writing a classifcation prompt from
+scratch). By supporting the prompt writing process, we can make
+developing AI-infused mock-ups smoother and accessible to more
+designers.
+
+
+4    CONCLUSION AND FUTURE WORK
+This paper has conducted an initial investigation into incorporating
+the power of prompt programming into the context of creating
+functional UI mock-ups. To understand how this capability might
+afect the prototyping process, we conducted an exploratory study
+and found that by enabling LLM infusion into mock-ups, we can
+potentially reduce the time needed to create a functional proto-
+type, give designers an earlier understanding of how to integrate
+AI functionality into their design, and enable designers to conduct
+user studies on functional prototypes earlier. Inspired by this study,
+we created PromptInfuser, our Figma Plugin that enables designers
+to author LLM-infused mock-ups. With PromptInfuser, designers
+can author two novel LLM-based interactions. The frst interaction,
+input-output, makes content in Figma interactive and dynamic; a
+text element can be inputted into an LLM prompt and the model’s
+

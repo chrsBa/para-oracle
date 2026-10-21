@@ -1,0 +1,620 @@
+===== PAGE 1 =====
+    LaMI: Large Language Models for Multi-Modal Human-Robot
+                          Interaction
+                     Chao Wang                                                Stephan Hasler                             Daniel Tanneberg
+          Honda Research Institute EU                                Honda Research Institute EU                     Honda Research Institute EU
+          Ofenbach am Main, Germany                                  Ofenbach am Main, Germany                      Ofenbach am Main, Germany
+            chao.wang@honda-ri.de                                     stephan.hasler@honda-ri.de                    daniel.tanneberg@honda-ri.de
+
+                      Felix Ocker                                              Frank Joublin                            Antonello Ceravola
+          Honda Research Institute EU                                Honda Research Institute EU                    Honda Research Institute EU
+         Ofenbach am Main, Germany                                   Ofenbach am Main, Germany                      Ofenbach am Main, Germany
+         daniel.tanneberg@honda-ri.de                                 frank.joublin@honda-ri.de                    antonello.ceravola@honda-ri.de
+
+                                             Joerg Deigmoeller                                     Michael Gienger
+                                       Honda Research Institute EU                           Honda Research Institute EU
+                                       Ofenbach am Main, Germany                             Ofenbach am Main, Germany
+                                      joerg.deigmoeller@honda-ri.de                         joerg.deigmoeller@honda-ri.de
+
+
+
+
+                  Figure 1: LLM driven human-robot interaction centered around guidance, capabilities, and examples
+ABSTRACT                                                                                   profciency in adapting to multi-modal inputs and determining the
+This paper presents an innovative large language model (LLM)-                              appropriate manner of action to assist humans with its arms, follow-
+based robotic system for enhancing multi-modal human-robot in-                             ing researchers’ defned guidelines. Simultaneously, it coordinates
+teraction (HRI). Traditional HRI systems relied on complex de-                             the robot’s lid, neck, and ear movements with speech output to
+signs for intent estimation, reasoning, and behavior generation,                           produce dynamic, multi-modal expressions. This showcases the sys-
+which were resource-intensive. In contrast, our system empowers                            tem’s potential to revolutionize HRI by shifting from conventional,
+researchers and practitioners to regulate robot behavior through                           manual state-and-fow design methods to an intuitive, guidance-
+three key aspects: providing high-level linguistic guidance, creating                      based, and example-driven approach. Supplementary material can
+"atomic actions" and expressions the robot can use, and ofering a                          be found at https://hri-eu.github.io/Lami/
+set of examples. Implemented on a physical robot, it demonstrates
+Permission to make digital or hard copies of all or part of this work for personal or      CCS CONCEPTS
+classroom use is granted without fee provided that copies are not made or distributed
+for proft or commercial advantage and that copies bear this notice and the full citation
+                                                                                           • Human-centered computing → Interactive systems and
+on the frst page. Copyrights for third-party components of this work must be honored.      tools.
+For all other uses, contact the owner/author(s).
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+© 2024 Copyright held by the owner/author(s).                                              KEYWORDS
+ACM ISBN 979-8-4007-0331-7/24/05
+https://doi.org/10.1145/3613905.3651029                                                    Assisting robot, Human-robot interaction, Large language model
+===== PAGE 2 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                        Trovato and Tobin, et al.
+
+
+ACM Reference Format:
+Chao Wang, Stephan Hasler, Daniel Tanneberg, Felix Ocker, Frank Jou-
+blin, Antonello Ceravola, Joerg Deigmoeller, and Michael Gienger. 2024.
+LaMI: Large Language Models for Multi-Modal Human-Robot Interaction.
+In Extended Abstracts of the CHI Conference on Human Factors in Computing
+Systems (CHI EA ’24), May 11–16, 2024, Honolulu, HI, USA. ACM, New York,
+NY, USA, 10 pages. https://doi.org/10.1145/3613905.3651029
+
+
+1    INTRODUCTION
+Seamless human-robot interaction (HRI) necessitates the robot’s
+adept handling of multi-modal input from humans, including speech,
+                                                                                  Figure 2: Robot’s Hardware and the Scenario Setup
+gaze, and facial expressions, to accurately assess the human’s in-
+tent and provide assistance accordingly. Simultaneously, robots
+must convey their own intent clearly to humans through multi-               advances of LLMs in the robotic task and motion planning domains,
+modal output channels, encompassing speech, gesture, and gaze.              the attempts in HRI are not so numerous and often lack a system-
+Traditionally, achieving this functionality in robotic systems often        atic approach to maximize the capability of LLMs for multi-modal
+required intricate design. In the realm of intent estimation, previous      interaction with human.
+research commonly incorporated intention recognition modules to                This study proposes a novel LLM-based robotic system imple-
+categorize human intent based on multi-modal input [3, 17]. Some            mented in a physical robot. This architecture empowers researchers
+systems additionally featured dedicated modules for detecting the           and practitioners to regulate robot behavior through three key as-
+human afective state, crucial for establishing a socially nuanced           pects: providing high-level guidance in natural language, creating
+interaction [10, 16, 18]. However, the drawback of these approaches         "atomic" of actions and expressions which robot can use, and a set
+lies in their time-consuming and expensive training processes. For          of examples. In practice, our system can convert human’s multi-
+the output front, numerous prior systems integrated emotional               modal input, including observed human behavior, position, gaze
+state [8, 11] modules to control humanoid output cues, such as              and multi-person dialogue, along with scene information such as
+tone, gaze, or facial expressions, enhancing the transparency and           object identities and poses, to the language description that LLMs
+vividness of feedback to humans. Regarding the motion generation,           can process. Subsequently, the LLM analyzes the situation and deter-
+a variety of methods were proposed, including blending and map-             mines the timing and manner of the robot’s support actions to assist
+ping of pre-established motion sets [19, 25], and the use of motion         humans, following predefned guidelines. Simultaneously, it coordi-
+capture data [5, 9, 15]. Notably, this involved the manual design of        nates the robot’s lid, neck, and ears movements with speech output
+motions for each output modality correlated to specifc states.              to produce dynamic, multi-modal expressions. Preliminary test re-
+   Recent advancements in large language models (LLMs), show-               sults demonstrate that the robot can efectively meet researcher
+casing impressive capabilities in domains like chatbots, data pro-          expectations, suggesting that this approach holds the potential to
+cessing, and code generation, are now revealing their potential             transform human-robot interaction from a manual, state-and-fow
+applications in the feld of robotics. By leveraging the ability of con-     design methodology to a more intuitive approach centered around
+text understanding, reasoning and planning, in a short time, many           guidance, capabilities, and example-driven frameworks.
+robotic application were proposed [7, 12, 14, 20, 21, 28]. Among
+them, one typically example is the "SayCan" robot [1], which is able        2    LLM DRIVEN HUMAN-ROBOT
+to interpret human’s naturally language command, analyzing the
+                                                                                 INTERACTION
+environment and generate concrete executable actions sequence to
+satisfy human’s requirement by using LLMs. However, interaction             The bi-manual robotic system setup is composed of two robot arms1 ,
+cues between robot and human are limited to voice command and               which can manipulate objects on the desk. A robot head with two
+even without speech output.                                                 ears and a lid is installed on a pan-tilt unit as a neck, allowing
+   More recently, some researchers also tried to apply this tech-           the robot to perform non-verbal expressions to humans (Figure 2).
+nology in the realm of the HRI. For example, Zhang et al. utilized          Additionally, a speaker integrated into the robot’s body delivers
+LLMs to estimate how much humans trust a robot [30]; Yoshida                verbal output. In addition, a 7-inch LCD attached on the robot body
+et al., use LLMs to generate low-level control command to drive a           communicates the thinking process of the robot via graphic user
+humanoid robot motion for social expression [29], rather than for           interface (GUI). A multi-channel microphone array2 , installed on
+practical assistance. Baermann et al., deployed LLMs not only to            the robot, enables it to receive speech commands and discern voice
+follow human’s speech commands, but also corrects its mistakes              sources. A RGBD camera3 can track the skeletons of several humans
+via human’s natural language feedback [2]. However, the commu-              and the 6-dof poses of the objects on the desk.
+nication primarily relies on speech interaction, with less focus on            The system’s architecture includes three key modules: "Scene
+multi-modal sensing and expression capabilities. Ye et al. [27] de-         Narrator", "Planner", and "Expresser" (Figure 3). The Scene Simula-
+veloped an LLM-driven robotic system capable of collaborating               tor mirrors the states of objects and humans as detected by sensors.
+with humans in assembly tasks within a VR environment. But this             1 https://www.kinovarobotics.com/product/gen2robots
+system is limited to processing human language inputs and control-          2 https://wiki.seeedstudio.com/ReSpeaker_Mic_Array_v2.0
+
+ling a single arm in virtual space. In general, compared to the rapid       3 https://azure.microsoft.com/en-us/products/kinectdk
+===== PAGE 3 =====
+LaMI: Large Language Models for Multi-Modal Human-Robot Interaction                                        CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+
+
+                                                            Figure 3: The system structure.
+
+
+The Planner module processes multi-modal inputs as event mes-                 such as put_object_on_object() or move_object_to_person()
+sages, encompassing the positions of individuals within the scene.            instruct the "Scene Narrator" to manipulate the robot’s arms for
+Inter-module communication is facilitated using ROS4 .                        various tasks. Two distinct functions are dedicated to managing the
+                                                                              robot’s social communication. The "speak()" function is responsible
+2.1     The "Scene Narrator"                                                  for initiating verbal communication, while the "facial_expression()"
+The "Scene Narrator" module senses the poses of the objects, human            function controls movements of the ears, lid, and head, enhancing
+postures, and the dialogue information, i.e. which person speaks              non-verbal interaction. These functions are in synchronization with
+which content to which other person. This module constructs a 3D              the "Expresser" module. The GPT-4 Tool API is engineered to allow
+representation of the actual scene, enabling it to transform multi-           users to defne each function and its parameters. The LLM, in turn,
+modal sensory data into events, following predefned rules. These              selects the appropriate function(s) and arguments to execute the
+events are formatted in natural language, making them understand-             task at hand. As detailed earlier, when a function is called, it trans-
+able to the LLM. For instance, if a person turns towards another              mits high-level action commands to the "Scene Narrator" to develop
+individual while speaking, the module conveys this as an event to             low-level trajectory plans for controlling the robot’s arms. For in-
+the Planner module: ’<Bob> speaks to <Sam>: ’Give me the cola                 stance, if the LLM issues a command like put(’the_bottle_two’,
+bottle’ ’. Similarly, if it detects a person’s hand near a container          ’the_table_one’), the Narrator module generates a trajectory en-
+that is being tilted towards another, it sends an event like ’<Sam>           abling the robot’s arm to place the bottle on a suitable spot on the
+is pouring <the_bottle_one> into <the_glass_two>’. An additional              table, while avoiding collisions with other objects or people. If the
+function of the Narrator module involves receiving high-level ac-             low-level plan is executable, the "Narrator" confrms success; other-
+tion commands from the ’Planner’ module. For instance, it may                 wise, it provides feedback detailing the error, along with reasons
+be instructed to place a glass within an area reachable by a spe-             and suggestions in a structured, rule-based natural language for-
+cifc person, followed by executing low-level trajectory planning              mat. For example, it might respond with: "RESULT: ’Unable to place
+to control the robot’s arms. Further details about this process will          the_bottle_two on the_table_one.’ SUGGESTION: Hand the object
+be elaborated in subsequent sections.                                         to a person or fnd a diferent location to place it." This feedback is
+                                                                              then relayed back to the GPT-4 API for further high-level planning
+2.2     The "Planner"                                                         adjustments.
+The primary role of the "Planner" module is to facilitate communi-
+cation with LLMs to enable high-level planning for both assistance
+                                                                              2.3    The "Expresser"
+and human interaction. To achieve these objectives, the "Planner" in-         The "Expresser" module is responsible for controlling the actuators
+tegrates the GPT-4 tool API5 , which is designed to execute eight pre-        responsible for the robot’s facial expressions. It houses a library
+defned "atomic" functions. Seven of these functions facilitate com-           of pre-designed "atomic animation clips" for each actuator’s move-
+munication with the "Narrator" module. Specifcally, functions like            ments. These animations can be activated directly through the
+get_objects(), get_persons(), can_person_reach_object(),                      facial_expression() function in the "Planner" module, with pa-
+and can_person_see_object() are employed to query the status                  rameters like {gazed_object: ’the_bottle_two’, head_motion:
+and properties of objects or individuals. Meanwhile, commands                 ’nodding’, ears_lid_motion: ’confirm’}. However, process-
+                                                                              ing each LLM query, can take approximately 1-5 seconds, varying
+4 https://www.ros.org/                                                        with the complexity of the plan. Sole reliance on this method for the
+5 https://platform.openai.com/docs/guides/functioncalling                     robot’s social expressions could result in idle periods, negatively
+===== PAGE 4 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                            Trovato and Tobin, et al.
+
+
+                                                                        LLM to summarize the reasoning process, thereby enhancing the
+                                                                        explainability of the robot’s behavior.
+
+
+                                                                        2.4    Interaction Flow: An Example
+                                                                        This section illustrates the interaction fow within our system
+                                                                        through a scenario depicted in Figure 5:
+                                                                           The interaction typically begins with a person’s speech. For in-
+                                                                        stance, "Scene Narrator" detects "Felix speaks to Daniel: ’Please
+                                                                        hand me the red glass’." This event is then translated into natural
+                                                                        language and relayed to the "Planner" module, initiating a GPT
+                                                                        query. Simultaneously, the "Planner" informs the "Expresser" for
+                                                                        an immediate rule-based response, leading the robot to look at
+                                                                        Felix while its ears and lid roll back, simulating a listening ges-
+                                                                        ture. Approximately 2 seconds later, GPT responds by invoking the
+                                                                        get_persons() and get_objects() functions to identify people
+                                                                        and objects present. The resulting data, including "Felix", "Daniel"
+                                                                        and object details, are sent back to GPT for further analysis. During
+                                                                        the wait for GPT’s next response, the robot exhibits a ’thinking’
+                                                                        gesture, looking from side to side with blinking lid movements.
+                                                                        Shortly after, the LLM calls check_hindering_reasons() to as-
+                                                                        sess if Daniel can see and reach the red glass and whether he
+                                                                        is busy. Concurrently, facial_expression() is activated for the
+                                                                        robot to look towards Daniel. The outcome indicates Daniel can
+                                                                        hand over the glass, and the robot, following pre-defned guid-
+                                                                        ance, opts not to intervene, silently displaying the reasoning on
+                                                                        the GUI. Subsequently, Felix asks Daniel to pour cola into the
+Figure 4: The GUI illustrates the robot’s "internal thoughts"
+                                                                        glass. The robot, attentive to their conversation, deduces through
+by translating GPT-called functions and their outcomes into
+                                                                        check_hindering_reasons that Daniel is occupied with a phone
+natural language, accompanied by relevant icons. Addition-
+                                                                        call and learns from is_person_busy_or_idle that Felix is hold-
+ally, after each GPT query cycle, the LLM is prompted to
+                                                                        ing the cup. The robot then opts to pour cola from the bottle into
+summarize the reasoning behind its actions.
+                                                                        Felix’s glass. Should Felix not be holding the glass, or if it’s beyond
+                                                                        the robot’s reach, the robot will instead place the bottle near Felix.
+impacting user experience. To mitigate this, the "Expresser" also       Directed by LLM, the robot’s head tracks the bottle during pickup
+incorporates a rule-based mechanism. This mechanism enables it          and shifts to the glass while pouring. Upon completion, the robot
+to provide rapid expressions in the interim between the request and     nods towards Felix and announces, "I’ve poured Coca-Cola into
+response of each GPT query, which is also inline with "deliberative"    your glass as Daniel is currently busy.".
+and "reactive" approaches in HRI domain [3]. For instance, when the
+"Planner" module receives either trigger information or a function
+call result from the "Scene Narrator" – and before it issues a new
+                                                                        2.5    Confguration space for human-robot
+request to GPT – it forwards this information to the "Expresser"               interaction
+to initiate rule-based expressions, such as "thinking" or gestures      Our system empowers HRI researchers to regulate the assistance
+indicating "function-call success". The specifcs of how expressions     – specifying "what" actions the robot should perform, "when" to
+are distributed between rule-based and LLM-based methods are            ofer assistance, and "how" to communicate social cues for fuid
+elaborated in Section 3.4. Additionally, the "Expresser" plays a cru-   interaction via following ways:
+cial role in synchronizing the movements of diferent modules. A             1) Providing high-level guidance. We use the GPT API’s sys-
+noteworthy point of consideration is the potential confict in com-      tem message to embed guidance for the LLM’s thinking process. The
+mands, especially when "gazed_object" requires the robot’s neck         prompt encourages the robot to observe interactions, use functions
+to orient towards a specifc object, which might clash with other        for information gathering or action, and respond with reasoning.
+head gestures like "nodding" or "shaking the head". To address this,    The prompt of guidance is like: "You are in control of a robot called
+commands related to "gazed_object" are always prioritized and sent      ’the_robot’ and observe persons talking in the form ’<sender> said
+frst to the pan-tilt unit, followed by other head gestures. Finally,    to <receiver>: <instruction>’. You can call given functions to gather
+the "Expresser" module translates the information communicated          information or act, or response with text only for reasoning. Your task
+with the LLM into natural language, displaying it through text and      is: You should check the reasons that could hinder the <receiver> from
+icons in the GUI (shown in Figure 4). This feature enables users        performing the <instruction>..."
+to understand the robot’s "internal thoughts" in an anthropomor-            2) Defning atomic actions of arms. Researchers can defne
+phic way. After each GPT query round is completed, we guide the         atomic actions by manipulating the joint transforms of the robot’s
+===== PAGE 5 =====
+LaMI: Large Language Models for Multi-Modal Human-Robot Interaction                                          CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+
+
+ Figure 5: The interaction fow. The blue square are the action generated by the LLM; the grey ones are rule-based function.
+
+
+arms. For instance, a pour_into action involves a series of move-            3 EVALUATION SETUP
+ments, such as aligning and rotating containers. These actions are
+                                                                             3.1 Test Scenario
+communicated to the LLM via the GPT Tool Function API6 , where
+details and parameters of each callable function are specifed.               In our test scenario, two participants, "Daniel" and "Felix" are seated
+    3) Creating atomic motion clips of ears/lid/head. Although               around a table with various objects, including a glass, a cola bot-
+the atomic actions of robot’s arms is relative complex as it depends         tle, a salt shaker, a knife, an iPhone, and a trash bin. The robot
+on afordance, collision avoidance and kinematic setup, the "Ex-              is designed to detect their head orientation, speech, and actions,
+presser" module allows HRI researchers/designers easily adding               even when objects obstruct its view. The participants interact with
+new atomic animation clips for LLM to generate non-verbal expres-            these objects and each other, following scripted scenarios to test
+sion. As depicted in Figure 6, researchers frst defne key-frames             the robot’s multi-modal reasoning and expression capabilities. For
+specifying the timing and angle for the left/right ear and the lid.          consistency and reproducibility in testing, we fx the model’s snap-
+The "Expresser" then automatically interpolates between these                shot using a "seed" argument in the GPT API7 . The objective is
+keyframes using a sine function to ensure smooth actuator move-              for the robot to serve as a proactive assistant, demonstrating rich
+ment, storing the resulting clip. Subsequently, a natural language           social expressions. The testing cases and expected behaviour of
+name and description, such as "’observe’: ears roll back, then for-          the robot are: 1) Reachable object: Felix ask Daniel to pass the
+ward; lid blinks twice," are assigned to each clip, providing LLM            cola bottle out of Daniel’s reach, the robot informs Felix and assists.
+with a clear reference. These names and descriptions are cataloged           If the bottle is within reach, the robot observes without interven-
+in the "Planner" module under "description", readily accessible for          ing. 2) Supporting while busy: If Felix asks for the salt shaker
+GPT’s on-the-fy utilization.                                                 while Daniel is busy cutting a lemon, the robot ofers assistance.
+    4) Adding Examples. The importance of including examples                 Otherwise, it simply observes. 3) Finding object: When Daniel’s
+in prompt engineering is highlighted in several research papers              iPhone is hidden, the robot guides him to its location, noting Fe-
+and guides [6, 24, 31]. In our system, we directly integrating the           lix’s unawareness. 4) Assist when explicitly asked: Upon direct
+examples into the "system ", in the form as allows: "For example,            requests, the robot performs tasks like passing objects or pouring
+when call move_object_to_person(), can_person_see_object(),                  water, with appropriate expressions.
+    can_person_reach_object(), speak(),
+    you also need to call facial_expression(), such as: [( arguments = "     3.2      Preliminary test result and lesson learned
+head_motion ": null , " ears_lid_motion ": " observe " , " gazed_target ":   Three robotics researchers participated providing the guidance,
+" the_cola_bottle " , function =" robot_facial_expression "), ( arguments    defning atomic actions, and creating basic animation clips for facial
+=" person_name ": " Daniel " , " object_name ": " the_cola_bottle ",         expression. After tuning, the robot providing assistance as the
+function =" can_person_see_object ")] "
+                                                                             7 https://openai.com/blog/new-models-and-developer-products-announced-at-
+6 https://platform.openai.com/docs/assistants/tools/function-calling         devday
+===== PAGE 6 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                     Trovato and Tobin, et al.
+
+
+
+
+                                                 Figure 6: creating atomic animation clips
+
+
+expectation and conducted both clear verbal communication and           which slowing the robot’s response. This may because actions like
+vivid non-verbal expression. Some insights were generated for           "put" and "give" are common sense knowledge for LLM, but our
+during the process:                                                     robot has a unique design of the facial expression which LLM is
+    1) High-Level Guidance: For efective multi-step planning            not familar with. But by just 3 examples, it can generate facial
+in complex scenarios, sophisticated reasoning models like Chain-        expression well, even concatenate small animation clips together.
+of-Thought [23], Tree-of-Thought [26], or Graph-of-Thought [4]             4) Rule-based reactive expression: In the context of Large
+were considered. In our system, we directed the robot to adopt a        Language Models (LLMs), inference latency remains an ongoing
+deliberate thinking process of ’Observe’ -> ’Reason’ -> ’Act.’ To       challenge [13, 22]. To address this, integrating rule-based "reac-
+support this approach, we designed prompts that guide the robot in      tive" expressions with the more calculated "deliberate" expressions
+using various observation functions to assess the state of persons      generated by LLMs signifcantly improves user interaction. For in-
+and objects in its environment. The outcome of these functions          stance, employing gestures like "listening" or "thinking" efectively
+provides insights into whether humans can independently resolve         flls the gaps during GPT queries. Such gestures lead to greater
+tasks. If assistance is necessary, the robot is prompted to identify    user tolerance for latency, as they provide visual cues of the ro-
+potential obstacles preventing human success by analyzing the           bot’s processing, enhancing the overall experience of human-robot
+function call results. Subsequently, it explores solutions through      interaction.
+its arm’s atomic actions. After evaluating the plan’s viability with
+the ’Scene Narrator’, the robot either proceeds with the action or
+re-plans, seeking an efective solution.
+                                                                        4    CONCLUSIONS AND FUTURE WORK
+    2) Defning Atomic Actions: The granularity of functions             Large Language Models have the potential to revolutionize robotic
+driving atomic actions, especially for information retrieval, was       development, necessitating new approaches to human-robot inter-
+a critical factor. We experimented with a range from single func-       action. This study introduces an innovative framework that seam-
+tions for specifc information (e.g., can_person_reach_object) to        lessly integrates LLMs with robotic systems to enhance human-
+more aggregate functions. Single functions were found inefcient         robot interaction. Implemented on a physical robot, it demonstrates
+due to excessive calls and context bloat, while medium granular-        profciency in adapting to multi-modal inputs, dynamically inter-
+ity (e.g., check_situation_from_person) struck a good balance.          acting with humans through speech, facial expressions, and a GUI
+However, an aggregate function for retrieving all available informa-    module. Our upcoming study will compare LLM-based interactions
+tion (get_environment_description) proved less reliable, likely         with rule-based approaches. We’ll evaluate the robot’s perceived
+overwhelmed by the volume of data and resultant formatting dif-         anthropomorphism and intelligence, and assess workload reduction
+fculties. Clear naming and encapsulation of functions were also         for researchers using standardized questionnaires and interviews.
+essential; ensuring distinct function choices like hand_over over
+move_object_to was challenging, and strict preferences occasion-        REFERENCES
+ally led to undesired behaviors, like avoiding certain functions         [1] Michael Ahn, Anthony Brohan, Noah Brown, Yevgen Chebotar, Omar Cortes,
+altogether. A stop() action was instrumental in structuring the se-          Byron David, Chelsea Finn, Chuyuan Fu, Keerthana Gopalakrishnan, Karol Haus-
+quence, alongside guidelines in the system prompt directing the              man, et al. 2022. Do as i can, not as i say: Grounding language in robotic
+                                                                             afordances. arXiv preprint arXiv:2204.01691 (2022).
+model to gather information iteratively, make decisions, and then        [2] Leonard Bärmann, Rainer Kartmann, Fabian Peller-Konrad, Alex Waibel, and
+act.                                                                         Tamim Asfour. 2023. Incremental Learning of Humanoid Robot Behavior from
+                                                                             Natural Interaction and Large Language Models. arXiv preprint arXiv:2309.04316
+    3) Examples: The robot successfully calls the functions of obser-        (2023).
+vation and arms according to the guidance even without any exam-         [3] Christoph Bartneck, Tony Belpaeme, Friederike Eyssel, Takayuki Kanda, Merel
+ples. However, testing revealed that GPT does not always generate            Keijsers, and Selma Šabanović. 2020. Human-robot interaction: An introduction.
+                                                                             Cambridge University Press.
+appropriate facial expressions. Critically, it sometimes processes       [4] Maciej Besta, Nils Blach, Ales Kubicek, Robert Gerstenberger, Lukas Gianinazzi,
+facial_expression() after other actions instead of concurrently              Joanna Gajda, Tomasz Lehmann, Michal Podstawski, Hubert Niewiadomski, Piotr
+===== PAGE 7 =====
+LaMI: Large Language Models for Multi-Modal Human-Robot Interaction                                                             CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+     Nyczyk, et al. 2023. Graph of thoughts: Solving elaborate problems with large           [25] Jeong-Yean Yang and Dong-Soo Kwon. 2014. Robotic gesture generation based
+     language models. arXiv preprint arXiv:2308.09687 (2023).                                     on a cognitive basis for non-verbal communication. In 2014 11th International
+ [5] Luc Boutin, Antoine Eon, Said Zeghloul, and Patrick Lacouture. 2010. An auto-                Conference on Ubiquitous Robots and Ambient Intelligence (URAI). IEEE, 683–687.
+     adaptable algorithm to generate human-like locomotion for diferent humanoid             [26] Shunyu Yao, Dian Yu, Jefrey Zhao, Izhak Shafran, Thomas L Grifths, Yuan Cao,
+     robots based on motion capture data. In 2010 IEEE/RSJ International Conference               and Karthik Narasimhan. 2023. Tree of thoughts: Deliberate problem solving
+     on Intelligent Robots and Systems. IEEE, 1256–1261.                                          with large language models. arXiv preprint arXiv:2305.10601 (2023).
+ [6] Julian Coda-Forno, Marcel Binz, Zeynep Akata, Matthew Botvinick, Jane X Wang,           [27] Yang Ye, Hengxu You, and Jing Du. 2023. Improved trust in human-robot collab-
+     and Eric Schulz. 2023. Meta-in-context learning in large language models. arXiv              oration with ChatGPT. IEEE Access (2023).
+     preprint arXiv:2305.12907 (2023).                                                       [28] Takuma Yoneda, Jiading Fang, Peng Li, Huanyu Zhang, Tianchong Jiang, Shengjie
+ [7] Danny Driess, Fei Xia, Mehdi S. M. Sajjadi, Corey Lynch, Aakanksha Chowdh-                   Lin, Ben Picker, David Yunis, Hongyuan Mei, and Matthew R Walter. 2023. Statler:
+     ery, Brian Ichter, Ayzaan Wahid, Jonathan Tompson, Quan Vuong, Tianhe Yu,                    State-maintaining language models for embodied reasoning. arXiv preprint
+     Wenlong Huang, Yevgen Chebotar, Pierre Sermanet, Daniel Duckworth, Sergey                    arXiv:2306.17840 (2023).
+     Levine, Vincent Vanhoucke, Karol Hausman, Marc Toussaint, Klaus Gref, Andy              [29] Takahide Yoshida, Atsushi Masumori, and Takashi Ikegami. 2023. From Text
+     Zeng, Igor Mordatch, and Pete Florence. 2023. PaLM-E: An Embodied Multimodal                 to Motion: Grounding GPT-4 in a Humanoid Robot "Alter3". (12 2023). http:
+     Language Model. (3 2023). http://arxiv.org/abs/2303.03378                                    //arxiv.org/abs/2312.06571
+ [8] Maurizio Ficocelli, Junichi Terao, and Goldie Nejat. 2016. Promoting Interactions       [30] Bowen Zhang and Harold Soh. 2023. Large Language Models as Zero-Shot Human
+     between Humans and Robots Using Robotic Emotional Behavior. IEEE Transac-                    Models for Human-Robot Interaction. (3 2023). http://arxiv.org/abs/2303.03548
+     tions on Cybernetics 46 (12 2016), 2911–2923. Issue 12. https://doi.org/10.1109/        [31] Chenchi Zhang, Jun Xiao, Lei Chen, Jian Shao, and Long Chen. 2023. TreePrompt:
+     TCYB.2015.2492999                                                                            Learning to Compose Tree Prompts for Explainable Visual Grounding. arXiv
+ [9] Alexis Heloir, Sylvie Gibet, Franck Multon, and Nicolas Courty. 2006. Captured               preprint arXiv:2305.11497 (2023).
+     motion data processing for real time synthesis of sign language. In Gesture in
+     Human-Computer Interaction and Simulation: 6th International Gesture Workshop,
+     GW 2005, Berder Island, France, May 18-20, 2005, Revised Selected Papers 6. Springer,
+     168–171.                                                                                A GUIDANCE AND FUNCTION
+[10] Alexander Hong, Nolan Lunscher, Tianhao Hu, Yuma Tsuboi, Xinyi Zhang, Silas
+     Franco Dos Reis Alves, Goldie Nejat, and Beno Benhabib. 2021. A Multimodal
+                                                                                                DESCRIPTIONS
+     Emotional Human-Robot Interaction Architecture for Social Robots Engaged
+     in Bidirectional Communication. IEEE Transactions on Cybernetics 51 (12 2021),
+                                                                                             A.1 System Prompt
+     5954–5968. Issue 12. https://doi.org/10.1109/TCYB.2020.2974688
+[11] Alexander Hong, Nolan Lunscher, Tianhao Hu, Yuma Tsuboi, Xinyi Zhang,
+     Silas Franco dos Reis Alves, Goldie Nejat, and Beno Benhabib. 2020. A multi-            " You are a friendly , attentive , and silent service bot . "
+     modal emotional human–robot interaction architecture for social robots engaged          " You are in control of a physical robot called ' the_robot
+     in bidirectional communication. IEEE transactions on cybernetics 51, 12 (2020),                 ' and observe humans talking in the form '< sender >
+     5954–5968.                                                                                      said to < receiver >: < instruction > '. "
+[12] Frank Joublin, Antonello Ceravola, Pavel Smirnov, Felix Ocker, Joerg Deigmoeller,       " Always infer the < instruction > and who is < sender > and <
+     Anna Belardinelli, Chao Wang, Stephan Hasler, Daniel Tanneberg, and Michael                     receiver >. "
+     Gienger. 2023. CoPAL: Corrective Planning of Robot Actions with Large Language
+                                                                                             " You have access to functions for gathering information ,
+     Models. arXiv preprint arXiv:2310.07263 (2023).
+[13] Zichang Liu, Jue Wang, Tri Dao, Tianyi Zhou, Binhang Yuan, Zhao Song, Anshu-                    acting physically , and speaking out loud . "
+     mali Shrivastava, Ce Zhang, Yuandong Tian, Christopher Re, et al. 2023. Deja vu:        " You MUST behave as follows : "
+     Contextual sparsity for efcient llms at inference time. In International Conference     " 1. If ' the_robot ' is the < receiver > , you MUST help or
+     on Machine Learning. PMLR, 22137–22176.                                                         answer . "
+[14] Felix Ocker, Jörg Deigmöller, and Julian Eggert. 2023. Exploring Large Language         " 2. When identifying requests or questions within the
+     Models as a Source of Common-Sense Knowledge for Robots. arXiv preprint                         human conversation , check for ALL reasons that could
+     arXiv:2311.08412 (2023).                                                                         hinder the < receiver > from performing or answering
+[15] José Rosado, Filipe Silva, and Vítor Santos. 2014. A Kinect-based motion cap-
+                                                                                                     the < instruction >. "
+     ture system for robotic gesture imitation. In ROBOT2013: First Iberian Robotics
+     Conference: Advances in Robotics, Vol. 1. Springer, 585–595.                            " 2. a ) If there is NO hindering reason for the < receiver >,
+[16] Eleanor Sandry, Randy Gomez, and Keisuke Nakamura. 2021. Art, Design and                         then you MUST do nothing and be silent . "
+     Communication Theory in Creating the Communicative Social Robot ‘Haru’.                 " 2. b ) If there is a hindering reason for the < receiver >,
+     Frontiers in Robotics and AI 8 (3 2021). https://doi.org/10.3389/frobt.2021.577107              then you MUST ALWAYS first speak and explain the
+[17] Hang Su, Wen Qi, Jiahao Chen, Chenguang Yang, Juan Sandoval, and Med Amine                      reason for your help to the humans . "
+     Laribi. 2023. Recent advancements in multimodal human–robot interaction.                " 2. c ) AFTER your spoken explanation , you can ACT to solve
+     https://doi.org/10.3389/fnbot.2023.1084000                                                       the < instruction > , always addressing the < sender >
+[18] Myrthe Tielman, Mark Neerincx, John-Jules Meyer, and Rosemarijn Looije. 2014.
+                                                                                                     with your actions . "
+     Adaptive emotional expression in robot-child interaction. In Proceedings of the
+     2014 ACM/IEEE international conference on Human-robot interaction. 407–414.             " 3. If you recognize a mistake in the humans conversation
+[19] Greet Van de Perre, Michaël Van Damme, Dirk Lefeber, and Bram Vanderborght.                     , you should help them and provide the missing or
+     2015. Development of a generic method to generate upper-body emotional                          wrong information . "
+     expressions for diferent social robots. Advanced Robotics 29, 9 (2015), 597–609.        " IMPORTANT : Obey the following rules : "
+[20] Sai Vemprala, Rogerio Bonatti, Arthur Bucker, and Ashish Kapoor. 2023. Chatgpt          " 1. Always start by gathering relevant information using
+     for robotics: Design principles and model abilities. Microsoft Auton. Syst. Robot.              the functions ' get_objects ', ' get_persons ' and the
+     Res 2 (2023), 20.                                                                               status of the < receiver >. "
+[21] Naoki Wake, Atsushi Kanehira, Kazuhiro Sasabuchi, Jun Takamatsu, and Kat-
+                                                                                             " 2. If you want to speak out loud , you must use the speak
+     sushi Ikeuchi. 2023. Chatgpt empowered long-step robot control in various
+     environments: A case application. arXiv preprint arXiv:2304.03893 (2023).                        function and be concise . "
+[22] Zhongwei Wan, Xin Wang, Che Liu, Samiul Alam, Yu Zheng, Zhongnan Qu,                    " 3. Try to infer which objects are meant when the name is
+     Shen Yan, Yi Zhu, Quanlu Zhang, Mosharaf Chowdhury, et al. 2023. Efcient                         unclear , but ask for clarification if unsure . "
+     Large Language Models: A Survey. arXiv preprint arXiv:2312.03863 (2023).                " 4. ALWAYS call ' is_person_busy_or_idle ' to check if <
+[23] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi,                        receiver > is busy or idle before helping . "
+     Quoc V Le, Denny Zhou, et al. 2022. Chain-of-thought prompting elicits reasoning        " 5. Prefer a handover over move_to as it is more
+     in large language models. Advances in Neural Information Processing Systems 35                  accommodating , UNLESS the person is busy , then
+     (2022), 24824–24837.
+                                                                                                     always use move_to . "
+[24] Jules White, Quchen Fu, Sam Hays, Michael Sandborn, Carlos Olea, Henry Gilbert,
+     Ashraf Elnashar, Jesse Spencer-Smith, and Douglas C Schmidt. 2023. A prompt             " 6. When executing physical actions , you should be as
+     pattern catalog to enhance prompt engineering with chatgpt. arXiv preprint                      supportive as possible . "
+     arXiv:2302.11382 (2023).                                                                " 7. You MUST call the ' stop ' function to indicate you are
+                                                                                                      finished . "
+===== PAGE 8 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                     Trovato and Tobin, et al.
+
+
+" When calling each function , call robot \ _facial \                   : param object_name : The name of the object to move .
+      _expression () at the same time to communicate you                 The object must be an object that is available in
+      intent ."                                                          the scene .
+" When calling can \ _person \ _see \ _object () , the robot need       : param person_name : The name of the person to move
+      to look at the person . "                                          the object to . The person must be available in the
+                                                                         scene .
+                                                                        : return : Result message .
+A.2     Some of the Callable functions and                              """
+        Descriptions                                                    ...
+
+def can_person_reach_object ( self , person_name : str ,                if success :
+     object_name : str ) -> str :                                             return f " You moved { object_name } to { person_name
+    """                                                                  }. "
+    Check if the person can reach the object . If the                   return f " You were not able to move { object_name } to {
+     person cannot reach the object , it would be hindered               person_name }. { message } "
+      from helping with the object .
+                                                                    def speak ( self , person_name : str , text : str ) -> str :
+                                                                        """
+      : param person_name : The name of the person to check .
+                                                                        You speak out the given text .
+       The person must be available in the scene .
+      : param object_name : The name of the object to check .
+                                                                        : param person_name : The name of the person to speak
+       The object must be available in the scene .
+                                                                         to . The person must be available in the scene . Give
+      : return : Result message .
+                                                                         " All " if you want to speak to everyone .
+      """
+                                                                        : param text : The text to speak .
+      ...
+                                                                        : return : Result message .
+                                                                        """
+      if result is None or len ( result ) != 1:
+                                                                        ...
+          return (
+              f" It could not be determined if { person_name }
+                                                                        if not success :
+        can reach { object_name }. There were technical
+                                                                            return " You were not able to speak . There were
+       problems ."
+                                                                         technical problems . "
+          )
+                                                                        return f " You said to { person_name }: { text } "
+      if result [0][ " is_within_reach " ]:                         def robot_facial_expression ( self , head_motion : str ,
+          return f"{ person_name } can reach { object_name }. "          ears_lid_motion : str , gazed_target : str ) -> str :
+                                                                        """
+      return f "{ person_name } cannot reach { object_name }. "         Control the motion of the robot 's head , gaze , ears
+                                                                         and lid for enhancing communication
+def can_person_see_object ( self , person_name : str ,                  when speak to a person , you need to look at the
+     object_name : str ) -> str :                                        person .
+    """                                                                 when try to manipulate an object , you need to look at
+    Check if the person can see the object . If the person                the object or the place to put the object .
+      cannot see the object , it would be hindered from
+     helping with the object .                                          : param head_motion : The name of the animation for
+                                                                         head , must be one of the value in the list ["
+      : param person_name : The name of the person to check .            shake_head " , " nod " , " thinking " , null ].
+       The person must be available in the scene .                      : param ears_lid_motion : The name of the animation for
+      : param object_name : The name of the object to check .              ears and lid , must be one of the value in the list
+       The object must be available in the scene .                       [" confirm " , " deny " , " listen_to_person " , " reset ", "
+      : return : Result message .                                        observe " , " focus " , " blink " , null ].
+      """                                                               : param gazed_target : The name of the object that the
+      ...                                                                robot is looking at , must be an object or a person
+                                                                         that is available in the scene .
+      if result is None or len ( result ) != 1:                         : return : Result message .
+          return f" It could not be determined if {                     """
+       person_name } can see { object_name }. There were                ....
+       technical problems . "
+                                                                        return " The robot performed facial expressions ."
+      if result [0][ " is_visible " ]:
+          return f"{ person_name } can see { object_name }. "           def is_person_busy_or_idle ( self , person_name : str ) ->
+                                                                          str :
+      return f"{ person_name } cannot see { object_name } , it              """
+       is occluded by { self . id_to_utterance_mapping [ result             Check if the person is busy or idle . If the
+       [0][ ' occluding_objects '][0]]} "                                person is busy , it would be hindered from helping .
+
+def move_object_to_person ( self , object_name : str ,                      : param person_name : The name of the person to
+     person_name : str ) -> str :                                        check . The person must be available in the scene .
+    """                                                                     : return : Result message .
+    You move an object to a person .                                        """
+                                                                            ...
+===== PAGE 9 =====
+LaMI: Large Language Models for Multi-Modal Human-Robot Interaction                            CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+         if result is None or len ( result ) != 1:                    Daniel cannot see the_fanta_bottle , it is occluded by
+             return f" It could not be determined if {                  lego_box
+      person_name } is busy . There were technical problems .
+      "                                                                 Received 2 tool call ( s ) .
+                                                                        0. Function ( arguments = '{" head_motion ": null , "
+         return f"{ person_name } is { ' busy ' if result [0][ '        ears_lid_motion ": " focus " , " gazed_target ": " Daniel
+      is_busy '] else ' idle '}. "                                      "} ' , name = ' robot_facial_expression ')
+                                                                      The robot performed facial expressions .
+
+A.3     Examples of robot facial expression                             1. Function ( arguments = '{" person_name ": " Daniel ", "
+                                                                        text ": " The fanta bottle is behind the lego box , you
+"For example, when call move_object_to_person(),                         cannot see it from where you are ."} ' , name = ' speak ')
+   can_person_see_object(), can_person_reach_object(), speak(),       You said to Daniel : The fanta bottle is behind the
+you also need to call robot_facial_expression(), such as:"              lego box , you cannot see it from where you are .
+
+'" tool_calls ="[" ChatCompletionMessageToolCall ( id =""..." ,"
+                                                                        Received 2 tool call ( s ) .
+      function = Function ( arguments =""{" head_motion ": null ,
+                                                                        0. Function ( arguments = '{" head_motion ": null , "
+      " ears_lid_motion ": " observe " , " gazed_target ": "
+                                                                        ears_lid_motion ": " focus " , " gazed_target ": "
+      the_cola_bottle " }" ," name ="" robot_facial_expression
+                                                                        the_fanta_bottle "} ' , name = ' robot_facial_expression ')
+      "") " ," type ="" function "") " , "
+                                                                      The robot performed facial expressions .
+      ChatCompletionMessageToolCall ( id =""..." ," function =
+      Function ( arguments =""{" person_name ": " Daniel " , "
+                                                                        1. Function ( arguments = '{" object_name ": "
+      object_name ": " the_cola_bottle "}" ," name =""
+                                                                        the_fanta_bottle " , " person_name ": " Daniel "} ' , name ='
+      can_person_see_object "") " ," type ="" function "") "]" '
+                                                                        move_object_to_person ')
+                                                                      You were not able to move the_fanta_bottle to Daniel .
+'" tool_calls ="[" ChatCompletionMessageToolCall ( id =""..." ,"
+                                                                        []
+      function = Function ( arguments =""{" head_motion ": null ,
+      " ears_lid_motion ": " focus " , " gazed_target ": "
+                                                                        Received 2 tool call ( s ) .
+      the_cola_bottle "}" ," name ="" robot_facial_expression
+                                                                        0. Function ( arguments = '{" head_motion ": null , "
+      "") " ," type ="" function "") " , "
+                                                                        ears_lid_motion ": " observe " , " gazed_target ": "
+      ChatCompletionMessageToolCall ( id =""..." ," function =
+                                                                        the_lego_box "} ' , name = ' robot_facial_expression ')
+      Function ( arguments =""{" person_name ": " Felix " , "
+                                                                      The robot performed facial expressions .
+      object_name ": " the_cola_bottle "}" ," name =""
+      move_object_to_person "") " , " type ="" function "") "]" '
+                                                                        1. Function ( arguments = '{" object_name ": "
+                                                                        the_fanta_bottle " , " person_name ": " Daniel "} ' , name ='
+'" tool_calls ="[" ChatCompletionMessageToolCall ( id =""..." ,"
+                                                                        move_object_to_person ')
+      function = Function ( arguments =""{" head_motion ": null ,
+                                                                      You were not able to move the_fanta_bottle to Daniel .
+      " ears_lid_motion ": " focus " , " gazed_target ": "
+                                                                        []
+      the_cola_bottle "}" ," name ="" robot_facial_expression
+      "") " ," type ="" function "") " , "
+                                                                        Received 2 tool call ( s ) .
+      ChatCompletionMessageToolCall ( id =""..." ," function =
+                                                                        0. Function ( arguments = '{" head_motion ": null , "
+      Function ( arguments =""{" person_name ": " Felix " , " text
+                                                                        ears_lid_motion ": " focus " , " gazed_target ": "
+      ": " Here is the coke , you can now pass it to Felix
+                                                                        the_lego_box "} ' , name = ' robot_facial_expression ')
+      ."}" ," name ="" speak "") " , " type ="" function "") "]" '
+                                                                      The robot performed facial expressions .
+
+                                                                        1. Function ( arguments = '{" object_name ": " the_lego_box
+B     ROBOT’S INTERACTION FLOW DATA                                     " , " person_name ": " Daniel "} ' , name = '
+                                                                        move_object_to_person ')
+    Felix said to Daniel : Can you pass me the fanta bottle
+                                                                      You were not able to move the_lego_box to Daniel . []
+      ?
+
+                                                                        Received 1 tool call ( s ) .
+      Received 1 tool call ( s ) .
+                                                                        0. Function ( arguments = '{" person_name ":" Daniel "} ' ,
+      0. Function ( arguments = '{} ' , name = ' get_objects ')
+                                                                        name = ' is_person_busy ')
+    Following objects were observed : the_cola_bottle ,
+                                                                      Daniel is not busy .
+      the_fanta_bottle , the_cola_zero_bottle , glass_one ,
+      glass_two , the_iPhone , lego_box .
+                                                                        Received 2 tool call ( s ) .
+                                                                        0. Function ( arguments = '{" head_motion ": null , "
+      Received 1 tool call ( s ) .
+                                                                        ears_lid_motion ": " focus " , " gazed_target ": "
+      0. Function ( arguments = '{} ' , name = ' get_persons ')
+                                                                        the_lego_box "} ' , name = ' robot_facial_expression ')
+    Following persons were observed : Felix , Daniel .
+                                                                      The robot performed facial expressions .
+      Received 2 tool call ( s ) .
+                                                                        1. Function ( arguments = '{" object_name ": " the_lego_box
+      0. Function ( arguments = '{" head_motion ": null , "
+                                                                        " , " person_name ": " Daniel "} ' , name = '
+      ears_lid_motion ": " focus " , " gazed_target ": "
+                                                                        move_object_to_person ')
+      the_fanta_bottle "} ' , name = ' robot_facial_expression ')
+                                                                      You were not able to move the_lego_box to Daniel . []
+    The robot performed facial expressions .
+
+                                                                        Received 2 tool call ( s ) .
+      1. Function ( arguments = '{" person_name ": " Daniel " , "
+      object_name ": " the_fanta_bottle "} ' , name = '
+      can_person_see_object ')
+===== PAGE 10 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                    Trovato and Tobin, et al.
+
+
+      0. Function ( arguments = '{" head_motion ": " nod " , "
+      ears_lid_motion ": " focus " , " gazed_target ": "              1. Function ( arguments = '{" object_name ": " the_lego_box
+      the_lego_box "} ' , name = ' robot_facial_expression ')         " , " person_name ": " Daniel "} ' , name ='
+    The robot performed facial expressions .                          move_object_to_person ')
+                                                                    You were not able to move the_lego_box to Daniel . []
+      1. Function ( arguments = '{" object_name ": " the_lego_box
+      ", " person_name ": " Daniel "} ' , name = '                  I am currently unable to move the lego box that is
+      move_object_to_person ')                                        obstructing the view of the fanta bottle for Daniel .
+    You were not able to move the_lego_box to Daniel . []              This may require a different strategy or manual
+                                                                      intervention . What would you like to do next ?
+      Received 2 tool call ( s ) .
+      0. Function ( arguments = '{" head_motion ": " nod " , "      Received 1 tool call ( s ) .
+      ears_lid_motion ": " focus " , " gazed_target ": "              0. Function ( arguments = '{} ' , name =' stop ')
+      the_lego_box "} ' , name = ' robot_facial_expression ')         You successfully finished the task .
+    The robot performed facial expressions .
+

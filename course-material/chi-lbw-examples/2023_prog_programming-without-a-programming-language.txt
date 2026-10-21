@@ -1,0 +1,381 @@
+===== PAGE 1 =====
+Programming without a Programming Language: Challenges and
+   Opportunities for Designing Developer Tools for Prompt
+                       Programming
+                           Alexander J. Fiannaca                                                               Chinmay Kulkarni
+                             afannaca@google.com                                                              ckulkarni@google.com
+                                Google Research                                                                  Google Research
+                            Seattle, Washington, USA                                                          Atlanta, Georgia, USA
+
+                                      Carrie Cai                                                                  Michael Terry
+                            cjcai@google.com                                                               michaelterry@google.com
+                             Google Research                                                                   Google Research
+                       Mountain View, California, USA                                                    Cambridge, Massachusetts, USA
+
+ABSTRACT                                                                                   1    INTRODUCTION
+Existing tools for writing prompts for language models (known as                           Large language models (LLMs) (e.g. [1, 3, 11]) can often follow
+“prompt programming”) provide little support to prompt program-                            natural-language-like instructions [2], and are increasingly de-
+mers. Consequently, as prompts become more complex with the                                signed for this purpose [12]. These capabilities allow users to rapidly
+addition of multiple input/output examples (“few-shot” prompts),                           accomplish many tasks through “prompt programming” [2, 13] (i.e.,
+they can be hard to read, understand, and edit. In this work, we                           the process of engineering a natural language prompt [8]).
+observe that prompts are often used to solve complex problems,                                Prompt programming allows users to express their program-
+but lack the strict grammar of a traditional programming language.                         ming intent in plain language, rather than a specially designed
+We describe methods for extracting the semantically meaningful                             programming language. For example, to create a basic English-
+structure of natural language prompts (e.g., regions of the prompt                         French translation prompt, it is sufcient to provide a few examples
+representing a preamble or input/output examples) in the absence of                        to the model, followed by the word or phrase to translate:
+a rigid formal grammar, and demonstrate a range of editor features                             English: Hello. French: Bonjour
+that can leverage this information to assist prompt programmers.                               English: Let’s go to the market. French:
+Finally, we relate initial feedback from design probe explorations                            More recent instruction-tuned models [7, 12] are able to perform
+with a set of domain experts and provide insights to help guide the                        that translation with an even simpler expression of intent, such as:
+development of future prompt editors.                                                      Translate the following phrase into French: Let’s go to the
+                                                                                           market.
+CCS CONCEPTS                                                                                   While early work has explored methods for aiding prompt en-
+• Human-centered computing → User interface program-                                       gineers to fnd efective prompts [9, 10], existing prompt editing
+ming.                                                                                      interfaces (e.g., [4, 6]) only provide basic text editing interactions.
+                                                                                           Just as programmers often need to perform editing operations over
+                                                                                           syntactically or semantically meaningful components in their code
+KEYWORDS                                                                                   (e.g., refactoring, inserting code completions, etc.), prompt program-
+prompt programming, language models                                                        mers often need to perform editing operations over semantically
+                                                                                           meaningful regions of their prompt (e.g., inserting a few-shot exam-
+ACM Reference Format:
+                                                                                           ple, renaming keywords, refactoring the template for all examples,
+Alexander J. Fiannaca, Chinmay Kulkarni, Carrie Cai, and Michael Terry.
+                                                                                           etc.). However, the lack of a predefned grammar for prompts makes
+2023. Programming without a Programming Language: Challenges and
+Opportunities for Designing Developer Tools for Prompt Programming. In                     it difcult to support these interactions. Therefore, prompt program-
+Extended Abstracts of the 2023 CHI Conference on Human Factors in Comput-                  ming presents a fundamentally new challenge for programming
+ing Systems (CHI EA ’23), April 23–28, 2023, Hamburg, Germany. ACM, New                    tools: how do you support programming without a well-defned
+York, NY, USA, 7 pages. https://doi.org/10.1145/3544549.3585737                            programming language?
+                                                                                               In this paper, we consider the opportunities and challenges of cre-
+                                                                                           ating a dedicated LLM prompt editor. Taking existing feature-rich
+Permission to make digital or hard copies of part or all of this work for personal or      integrated development environments (IDEs) as points of inspi-
+classroom use is granted without fee provided that copies are not made or distributed      ration, we consider how we can support common IDE features
+for proft or commercial advantage and that copies bear this notice and the full citation
+on the frst page. Copyrights for third-party components of this work must be honored.
+                                                                                           in the context of prompt writing. Though language models do
+For all other uses, contact the owner/author(s).                                           not require rigid programming semantics, prompt programmers
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                            nonetheless write prompts containing semantically meaningful
+© 2023 Copyright held by the owner/author(s).
+ACM ISBN 978-1-4503-9422-2/23/04.
+                                                                                           components (e.g., regions of the prompt that set context, provide
+https://doi.org/10.1145/3544549.3585737                                                    input/output examples, etc.). We leverage this observation to infer
+===== PAGE 2 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                                       Fiannaca et al.
+
+
+
+
+(a) TagStruct: Manual metadata markup lan-           (b) SelectStruct: Rich text editor for manual   (c) AutoStruct: Heuristic-Based Just-In-Time
+guage proxy                                          metadata labeling                               Grammar Detection
+
+
+
+
+                                           (d) AutoStruct+: Revised Heuristic-Based JIT Grammar Detection
+
+                 Figure 1: Semantic Structure Prototypes: Manual Labeling and Automated JIT Grammar Detection
+
+
+an approximate “grammar” for the prompt program that describes                     • Finally, we provide insights and feedback from domain ex-
+the semantic structure of the prompt. This “grammar” makes it                        perts in initial pilot testing of these prototypes, suggesting
+straightforward to provide common IDE capabilities such as syntax                    implications for future work.
+highlighting and refactoring.
+   We demonstrate this approach with a set of functional proto-
+types that act as design probes (fg. 1). With these prototypes, we            2    ANATOMY OF A PROMPT
+explore both manual annotation of prompt metadata representing                Unlike traditional programming languages, LLM prompts do not
+the prompt’s approximate grammar, and the benefts and challenges              have a predefned grammar. However, being composed of natural
+of inferring this metadata automatically as the prompt is being cre-          language, prompts have inherent semantic structure that refects
+ated (we call this “just-in-time/JIT grammar inference”). We then             the programmer’s intent. As we will demonstrate through our de-
+explore how this semantic structure for a prompt can be opera-                sign probes below (Section 3), if we can identify the structural
+tionalized to support prompt programmers in dedicated prompt                  components of a prompt (what we call the prompt’s metadata),
+editing environments.                                                         we can derive an approximate “grammar” for each prompt. In this
+   Finally, we gathered preliminary feedback on these design probes           section, we defne common structural components of prompts.
+from a set of domain experts. We present insights from these pilot               Zero-shot prompts are the simplest form of LLM prompts.
+tests of the various prototypes, and describe open questions, design          These prompts simply state the problem to solve or the text to
+challenges, and opportunities for supporting prompt programmers               complete without providing repeated input and output examples.
+in the future.                                                                In the case of the English-to-French translation example, Fig. 2a
+   Taken altogether, we make the following contributions with this            demonstrates a zero-shot formulation of the prompt. Few-shot
+paper:                                                                        prompts (Fig. 2b) build on zero-shot prompts by including multiple
+     • We identify a new research challenge for the development of            examples of inputs and outputs. In practice, prompts can include
+       programming language tool support: supporting the practice             many examples (the number of examples is often constrained by
+       of prompt programming when there is no rigid grammar or                the maximum size of input, i.e., the input window of the model).
+       syntax for the “language” of prompt programs.                          A preamble is any text provided before the repeated examples in
+     • We introduce techniques for understanding and automati-                a few-shot prompt. Preambles are often used to describe the task
+       cally inferring the semantic structure of few-shot prompts             the LLM is expected to perform or to provide additional contextual
+       as one response to this challenge, and instantiate these tech-         information to the model (Fig. 2c).
+       niques through a set of prompt editor prototypes (fg. 1)                  In few-shot prompts, examples often share a common structure
+       inspired by IDEs for traditional programming.                          consisting of template components (static text that is the same
+===== PAGE 3 =====
+Programming without a Programming Language                                                            CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+The translation of the English phrase “Let’s      English: Hello                                    Translate the following English phrase to
+go to the market” in French is                    French: Bonjour                                   French.
+                                                  English: How are you?                             English: Hello
+                                                  French: Comment ça va?                            French: Bonjour
+                                                  ···                                               ···
+                                                  English: Let’s go to the market.                  English: Let’s go to the market.
+                                                  French:                                           French:
+
+               (a) Zero-Shot                                     (b) Few-Shot                              (c) Few-Shot with a Preamble
+
+                                   Figure 2: Example LLM prompts with varying semantic structures
+
+
+in each repeated example) and data (inputs and outputs that are            meaningful regions by selecting text and applying a semantic style
+unique for each example). For example, in Fig. 2b, English: and            (akin to italicizing text in a standard rich text editor).
+French: are template components and Hello, Bonjour, How are you?,             For automated structure detection, we developed AutoStruct
+Comment ça va?, and Let’s go to the market are data. Importantly,          (Fig. 1c). This prototype consists of an HTML textarea component
+template components aren’t necessarily required and when exam-             for composing a prompt and a heuristic-based algorithm for auto-
+ples contain template components, they are not limited to a single         matically detecting the semantically-meaningful components of the
+input or a single output.                                                  prompt. The output from this algorithm is the prompt metadata (Sec-
+                                                                           tion 3.2). Following initial testing with this prototype, we developed
+                                                                           a revision, AutoStruct+ (Fig. 1d), that improved upon the Auto-
+3     PROTOTYPES: EXTRACTING THE                                           Struct heuristics for prompt metadata detection and implemented
+      SEMANTICALLY MEANINGFUL                                              several prompt editor features (Section 4).
+      STRUCTURE OF A PROMPT
+Just as IDEs require knowledge of code syntax and semantics to             3.2       Inferring Prompt Metadata Automatically
+support editing features, prompt editors need to have an under-
+                                                                           Implementing AutoStruct and AutoStruct+ required developing a
+standing of the semantic structure of natural language prompts. For
+                                                                           method to automatically infer prompt metadata (the JIT grammar).
+few-shot prompts, it is sufcient to know 1) the set of shared tem-
+                                                                           Without the rules of a programming language’s predefned grammar
+plate components and 2) the locations they occur at in the prompt
+                                                                           to rely upon, we must rely instead on heuristics to infer the JIT
+(Fig. 3). From this information (which we refer to as prompt meta-
+                                                                           grammar. We implemented these heuristics as regular expressions
+data), we can fnd the locations of the preamble, each example,
+                                                                           applied to the prompt to extract template component strings. The
+and the input/output data within each example. We can consider
+                                                                           heuristics include:
+the list of template components repeated for each example as an
+example template defning the shared structure for all examples                   • Template components must be at least 3 characters in length
+in the prompt (Fig. 3).                                                            and occur multiple times in the prompt.
+   We consider this metadata a just-in-time (JIT) grammar, ap-                   • The frst occurring template component must start at the
+proximating the semantic structure of the prompt. This grammar                     beginning of a line.
+and semantic structure is computed as-needed (hence, “just-in-                   • No template component may be a prefx of another template
+time”), and represents the system’s current estimate of the con-                   component.
+ceptual intent (e.g., preamble, examples, etc.) rather than its exact            • All template components must occur in every example, ex-
+underlying syntax. This distinction parallels the fundamental difer-               cept the fnal example.
+ence between programming language code (where parsing focuses
+on abstract syntactic representations) and natural language prompts           These heuristics seek to strike a balance that allows for correct
+(where the focus is on conceptual intent), and highlights the core         inference of template components for most prompts while not
+challenge in developing prompt editors: defning a robust process of        being overly prescriptive with respect to the expected structure of
+acquiring prompt metadata.                                                 natural language prompts. While this implementation allows for
+                                                                           rapid prototyping, heuristics inevitably result in edge cases where
+                                                                           the JIT grammar cannot be accurately inferred. We discuss ways to
+3.1    Semantic Structure Prototypes                                       overcome this limitation in the Discussion section.
+We developed a series of prototypes (Fig. 1) to explore two potential
+avenues for acquiring the metadata that describes the semantically
+meaningful structure of a prompt: manual structure labeling, and
+                                                                           4     APPLYING METADATA TO BUILD A
+automated structure inference.                                                   PROMPT EDITOR
+   For manual structure labeling, we explored two prototypes. Tag-         Our four prototypes difer in how the JIT grammar is detected,
+Struct (Fig. 1a) is a Markdown editor with a live-rendered HTML            whether by explicit user actions (TagStruct, SelectStruct) or auto-
+view we appropriated as a proxy for an editor supporting a hypo-           matically (AutoStruct, AutoStruct+). These prototypes then allow
+thetical custom prompt markup language. SelectStruct (Fig. 1b)             us to implement a range of IDE-inspired prompt editor features to
+is a custom rich text editor with support for labeling semantically        improve the experience of prompt programming.
+===== PAGE 4 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                                   Fiannaca et al.
+
+
+
+
+Figure 3: Prompt Metadata and Semantic Structure Overview. Template components are identifed with manual labeling or
+heuristic-based detection. Given the template components, the prompt can be parsed into the preamble (text before the frst
+template component) and examples (each containing the set of template components and input and output data).
+
+
+4.1     Semantic Highlighting                                           repeated template text. Furthermore, knowledge of the example
+As prompt programmers iterate on a few-shot prompt, they often          template and the data in each input/output feld for each instantia-
+add examples (e.g., to increase example diversity). As the number       tion of the template allows us to suggest appropriate new values for
+of examples grows, prompts can became unwieldy, and difcult             these felds as new examples are inserted. In SelectStruct, when the
+to read and understand. However, with even a few examples, the          user inserts a suggested prompt template, or types a know template
+prompt metadata described in section 3.2 allows us to apply styles      component, the prototype sends a request to the language model
+that visually distinguish the semantically meaningful components        itself containing a list of corresponding example inputs or outputs
+of the prompt (similar to syntax highlighting for code in IDEs).        from the preceding examples in order to generate an appropriate
+   In SelectStruct and AutoStruct+ (Fig. 1), we implemented three       suggestion for data to insert. This feature can help the user to fnd
+types of semantic highlighting. First, we styled the font color of      creative new example data for their prompt.
+template components and example input/output data to help pro-
+grammers perceive/comprehend structure within examples. Sec-
+ond, we visually grouped examples by adding additional visual
+                                                                        4.4    Structured Editing
+padding above and below each example to help programmers per-           While LLM prompts are simply a string of natural language text,
+ceive/comprehend the overarching structure of the prompt. Finally,      knowledge of the prompt’s metadata allows for prompts to also be
+we explored displaying contextual information above examples            viewed as data objects consisting of an optional preamble and a
+to assist prompt programmers in more quickly understanding the          table of example data, with each row corresponding to an example
+context of a given example.                                             and each column corresponding to an input or output feld in the
+                                                                        example template. Fig. 1d shows an example of how this type of
+4.2     Refactoring                                                     data could be rendered as a table of values. We refer to the plain-text
+                                                                        view of a prompt as the freeform view, and the structured view of
+Another key pain point for prompt programmers using existing            a prompt as the data view.
+prompting tools is when the prompt programmer wants to change              Importantly, the freeform and data views of a prompt are equiv-
+the template that is shared by all examples in the prompt (i.e., edit   alent, though the data view may provide additional afordances
+a template component, such as the “English” and “French” terms in       which become useful as the scale of the example dataset increases.
+the example in fgure 3). Changing the shared template for a single      For instance, the data view of a prompt may support integration
+example requires that change be propagated to every example in the      with large datasets stored in diferent formats (e.g., connecting a
+prompt. In Prototypes B and D, we implemented a "mass editing"          prompt to large external dataset and automatically sampling a se-
+feature which ensures that changes to example template compo-           lection of examples to include in the fnal prompt submitted to the
+nents are automatically refected in the corresponding template          model). Additionally, displaying a prompt in the data view allows
+components for all examples simultaneously.                             for separately editing the prompt template and the data. Finally,
+                                                                        the data view may also be a helpful form factor when working to
+4.3     Autosuggest and Prompt Templates                                prepare a prompt for prompt tuning [5].
+Code completion for contextually appropriate symbols (e.g., vari-
+able names) and valid code templates (e.g., the scafolding for a
+loop) are important features in traditional IDEs. We drew upon          5     PILOT EXPLORATORY STUDIES
+these ideas to implement similar features to support prompt pro-        We piloted a series of semi-structured interviews and design ideation
+grammers in writing their prompts. As observed in section 3, tem-       sessions with domain experts using the probes described above (see
+plate components from a prompt’s metadata can be viewed as an           fg. 1). These sessions were not designed to be rigorous evalua-
+example template with placeholders for input and output data. In        tions of the prototypes, but rather to further develop our initial
+SelectStruct, we suggest these templates as code completions, al-       design ideas and discover limitations and challenges. The mixed
+lowing the user to focus on adding new content rather than typing       levels of fdelity of the various design probes presented in each
+===== PAGE 5 =====
+Programming without a Programming Language                                                          CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+session supported the goal of encouraging ideation and creative          integrated with other tools (e.g. python notebooks), and was subjec-
+exploration.                                                             tively faster to use (keyboard-only editing is an experience that is
+   Topics explored in these sessions varied (and evolved across ses-     familiar to people who write code with IDEs). Multiple participants
+sions), including: JIT grammar inference, structured editing, seman-     cited the ability to quickly copy-paste as a beneft of the freeform
+tic highlighting, refactoring, autosuggest, and prompt templates.        view over the structured data view. In the SelectStruct and Auto-
+Altogether, the sessions included 8 participants, 7 of whom are do-      Struct+ prototypes, these participants found it useful to quickly
+main experts with extensive experience writing LLM prompts, and 1        edit all instances of a template component simultaneously, and to
+of whom is more novice (only having written several prompts). Ses-       be able to quickly insert suggested example templates.
+sions lasted between 30 minutes and one hour and were conducted              Participants who preferred a structured view indicated that the
+via an online video conferencing tool. We describe the initial fnd-      structured data table may better facilitate collaboration with mul-
+ings from these sessions below, but we leave rigorous evaluation         tiple collaborators working together as it allowed participants to
+and analysis of these prototypes to future work.                         visually separate out rows each collaborator was working on. Addi-
+                                                                         tionally, participants who preferred the structured data view found
+5.1    Participants did not want to manually tag                         it useful to have the ability to operate over "rows" of data and edit
+       prompt semantics                                                  template components in a table. Participants also proposed that the
+                                                                         structured form factor could support data sheet functionality (e.g.,
+We found that because manually tagging or selecting prompt seman-
+tics required some efort (even if minimal), participants wondered        randomizing the data order, or drag-and-drop to reorder rows).
+if there was sufcient pay-of, especially when the number of few-             Taken together, these fndings suggest an additional beneft of
+shot examples is small. This suggests that prompt editors may need       inferring JIT grammar: it allows for multiple views of the same
+to automatically infer prompt grammar, and deal with grammar am-         underlying data to suit diferent participants. For instance, future
+biguities automatically, with a way to either “fail softly” or correct   work could consider views that prioritize real-time collaboration,
+and recover when the parsing fails.                                      or data auditing.
+
+5.2    Users needed clear separation between
+       visual markups to the prompt and the
+       prompt itself                                                     5.5    Current tools do not scafold formation of
+When asked to mark up semantic units of the prompt, users were                  useful mental models
+concerned about which parts of the prompt were being sent to the         In our sessions, we found that participants had several questions
+model. This was especially true with TagStruct, where users wanted       about whether they were formulating efective prompts, and even
+to ensure that the text used to mark up the prompt was not also          what constitutes an efective prompt. For instance, participants
+being sent to the model. For these reasons, semantic highlighting        wondered if delimiters were necessary to hint the model (e.g., the
+also confused users without programming experience with IDEs.            “:” after English in fg. 2b), and if so, was there a “best” delimiter
+For example, one non-programming user wondered whether the               to use? Participants also wondered if line breaks, formatting, and
+bolding or text colors would also be sent to the model. For this         white space afected their prompt performance, and if so, how they
+reason, we updated the AutoStruct+ prototype to show two views,          could improve it.
+with an explicit toggle to switch between viewing the plain text            While participants’ mental models were infuenced by the tools
+prompt and the prompt with semantic highlighting.                        they currently used and their preferences for prompt views (e.g.,
+                                                                         those that preferred structured views were less concerned with
+5.3    Semantic Highlighting may aid reading                             formatting issues), overall, we found that current tools (whether
+       prompts and collaboration                                         model “Playgrounds”, or Python notebooks) did little to build efec-
+In general, participants appreciated semantic highlighting, espe-        tive mental models.
+cially because they saw it as a way to reduce the efort of reading
+and understanding prompts. In our design sessions, several partic-
+ipants spontaneously brainstormed the ways in which semantic
+highlighting could be implemented. Using colors to diferentiate          6     DISCUSSION AND IMPLICATIONS FOR
+between template components and data was particularly seen as                  FUTURE WORK
+helpful. Some users felt that the improved legibility would be par-
+ticularly useful when sharing their prompt with collaborators.           This paper identifes a new challenge to programming tool design –
+                                                                         supporting prompt programming, where there is no well-defned
+5.4    Participants found structured editing useful                      programming language. In our prototype-driven explorations, we
+                                                                         found that users expected programming support to be automatic,
+       and intuitive, but difered on utility of                          and found such automatic support useful. However, challenges
+       structured views                                                  remain in scafolding useful mental models and in making pro-
+Participants were divided on preferences between the freeform            gramming tools accessible to non-traditional programmers who
+view and the structured data view. Participants who preferred the        use prompt programming. This work also opens up new research
+freeform view indicated that this was because it allowed iteration,      questions, some of which we discuss below.
+===== PAGE 6 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                                                                     Fiannaca et al.
+
+
+6.1     Mitigating and handling errors in JIT                                                   and H. Lin (Eds.), Vol. 33. Curran Associates, Inc., 1877–1901. https://proceedings.
+                                                                                                neurips.cc/paper/2020/fle/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf
+        grammar parsing                                                                     [2] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Pra-
+Our prototypes use heuristics for detecting the grammar of the                                  fulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell,
+                                                                                                Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon
+prompt. By defnition, heuristics are not always reliable. For exam-                             Child, Aditya Ramesh, Daniel Ziegler, Jefrey Wu, Clemens Winter, Chris Hesse,
+ple, in our testing, we found a prompt that summarized SQL queries                              Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark,
+                                                                                                Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario
+in natural language for which our heuristic-based algorithm incor-                              Amodei. 2020. Language Models are Few-Shot Learners. In Advances in Neural
+rectly detected SELECT and WHERE as template components because                                 Information Processing Systems, H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan,
+they occurred more frequently that the actual template components                               and H. Lin (Eds.), Vol. 33. Curran Associates, Inc., 1877–1901. https://proceedings.
+                                                                                                neurips.cc/paper/2020/fle/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf
+in the prompt (as a result of SQL subqueries in the example data).                          [3] Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav
+   Our heuristic-based approach may be improved by employing                                    Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebas-
+models trained on labeled semantics from prompt, or program                                     tian Gehrmann, Parker Schuh, Kensen Shi, Sasha Tsvyashchenko, Joshua Maynez,
+                                                                                                Abhishek Rao, Parker Barnes, Yi Tay, Noam Shazeer, Vinodkumar Prabhakaran,
+synthesis techniques [14]. But our experience suggests that graceful                            Emily Reif, Nan Du, Ben Hutchinson, Reiner Pope, James Bradbury, Jacob Austin,
+degradation of tool support or recovery from errors may be equally                              Michael Isard, Guy Gur-Ari, Pengcheng Yin, Toju Duke, Anselm Levskaya, Sanjay
+                                                                                                Ghemawat, Sunipa Dev, Henryk Michalewski, Xavier Garcia, Vedant Misra, Kevin
+important. This problem is made more complex because users may                                  Robinson, Liam Fedus, Denny Zhou, Daphne Ippolito, David Luan, Hyeontaek
+be unable to distinguish between grammar parsing errors and the                                 Lim, Barret Zoph, Alexander Spiridonov, Ryan Sepassi, David Dohan, Shivani
+possibility they wrote a “bad prompt” (Section 5.5).                                            Agrawal, Mark Omernick, Andrew M. Dai, Thanumalayan Sankaranarayana
+                                                                                                Pillai, Marie Pellat, Aitor Lewkowycz, Erica Moreira, Rewon Child, Oleksandr
+                                                                                                Polozov, Katherine Lee, Zongwei Zhou, Xuezhi Wang, Brennan Saeta, Mark Diaz,
+6.2     Leveraging users’ implicit knowledge about                                              Orhan Firat, Michele Catasta, Jason Wei, Kathy Meier-Hellstern, Douglas Eck,
+                                                                                                Jef Dean, Slav Petrov, and Noah Fiedel. 2022. PaLM: Scaling Language Modeling
+        writing prompts                                                                         with Pathways. https://doi.org/10.48550/ARXIV.2204.02311
+                                                                                            [4] Ellen Jiang, Kristen Olson, Edwin Toh, Alejandra Molina, Aaron Donsbach,
+Our participants repeatedly shared that they took a long time to                                Michael Terry, and Carrie J Cai. 2022. PromptMaker: Prompt-based Prototyping
+learn how to write “efective” prompts (e.g., accurate classifers,                               with Large Language Models. In CHI Conference on Human Factors in Computing
+generation free of hallucinations, etc), and that they felt that current                        Systems Extended Abstracts. 1–8.
+                                                                                            [5] Brian Lester, Rami Al-Rfou, and Noah Constant. 2021. The Power of Scale for
+tools required them to learn primarily through experimentation                                  Parameter-Efcient Prompt Tuning. https://doi.org/10.48550/ARXIV.2104.08691
+and intuition.                                                                              [6] OpenAI. [n. d.]. Playground - OpenAI API. https://platform.openai.com/
+   In general, we found that experienced prompt programmers                                     playground. (Accessed on 03/02/2023).
+                                                                                            [7] Long Ouyang, Jef Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela
+possessed a lot of implicit knowledge about how to write prompts,                               Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John
+such as how to scope down a problem to a scope that the LLM                                     Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda
+                                                                                                Askell, Peter Welinder, Paul Christiano, Jan Leike, and Ryan Lowe. 2022. Train-
+can solve. Tool support could accelerate such learning, for instance,                           ing language models to follow instructions with human feedback.               https:
+through nudging users towards creating more well-scoped prompts.                                //doi.org/10.48550/ARXIV.2203.02155
+                                                                                            [8] Laria Reynolds and Kyle McDonell. 2021. Prompt programming for large language
+                                                                                                models: Beyond the few-shot paradigm. In Extended Abstracts of the 2021 CHI
+6.3     Limitations                                                                             Conference on Human Factors in Computing Systems. 1–7.
+                                                                                            [9] Hendrik Strobelt, Albert Webson, Victor Sanh, Benjamin Hoover, Johanna Beyer,
+Models are changing rapidly, and consequently, the way prompt                                   Hanspeter Pfster, and Alexander M Rush. 2022. Interactive and Visual Prompt
+programmers design prompts will also change to accommodate the                                  Engineering for Ad-hoc Task Adaptation with Large Language Models. IEEE
+abilities of the models they are target. With the rise of instruction-                          transactions on visualization and computer graphics 29, 1 (2022), 1146–1156.
+                                                                                           [10] Ben Swanson, Kory Mathewson, Ben Pietrzak, Sherol Chen, and Monica Di-
+tuned models [7, 12], techniques for supporting prompt program-                                 nalescu. 2021. Story centaur: Large language model few shot learning as a cre-
+mers that are designed for few-shot prompts, such as those de-                                  ative writing tool. In Proceedings of the 16th Conference of the European Chapter
+scribed in sections 3 and 3.2 may become less relevant.                                         of the Association for Computational Linguistics: System Demonstrations. 244–256.
+                                                                                           [11] Romal Thoppilan, Daniel De Freitas, Jamie Hall, Noam Shazeer, Apoorv Kul-
+                                                                                                shreshtha, Heng-Tze Cheng, Alicia Jin, Taylor Bos, Leslie Baker, Yu Du, YaGuang
+7     CONCLUSION                                                                                Li, Hongrae Lee, Huaixiu Steven Zheng, Amin Ghafouri, Marcelo Menegali,
+                                                                                                Yanping Huang, Maxim Krikun, Dmitry Lepikhin, James Qin, Dehao Chen,
+In this work, we explored challenges and opportunities for support-                             Yuanzhong Xu, Zhifeng Chen, Adam Roberts, Maarten Bosma, Vincent Zhao,
+                                                                                                Yanqi Zhou, Chung-Ching Chang, Igor Krivokon, Will Rusch, Marc Pickett,
+ing prompt programmers through the development of prompt editor                                 Pranesh Srinivasan, Laichee Man, Kathleen Meier-Hellstern, Meredith Ringel
+features that operate over the semantic structure of LLM prompts.                               Morris, Tulsee Doshi, Renelito Delos Santos, Toju Duke, Johnny Soraker, Ben
+We presented methods for automatically inferring a prompt’s se-                                 Zevenbergen, Vinodkumar Prabhakaran, Mark Diaz, Ben Hutchinson, Kristen Ol-
+                                                                                                son, Alejandra Molina, Erin Hofman-John, Josh Lee, Lora Aroyo, Ravi Rajakumar,
+mantic structure, and showed how this structure can be leveraged                                Alena Butryna, Matthew Lamm, Viktoriya Kuzmina, Joe Fenton, Aaron Cohen,
+to implement editor features like semantic highlighting, autosug-                               Rachel Bernstein, Ray Kurzweil, Blaise Aguera-Arcas, Claire Cui, Marian Croak,
+gest, and structured data views. We conducted initial pilot testing of                          Ed Chi, and Quoc Le. 2022. LaMDA: Language Models for Dialog Applications.
+                                                                                                https://doi.org/10.48550/ARXIV.2201.08239
+these prototypes and presented key insights from this early testing.                       [12] Jason Wei, Maarten Bosma, Vincent Y. Zhao, Kelvin Guu, Adams Wei Yu, Brian
+                                                                                                Lester, Nan Du, Andrew M. Dai, and Quoc V. Le. 2021. Finetuned Language
+                                                                                                Models Are Zero-Shot Learners. https://doi.org/10.48550/ARXIV.2109.01652
+REFERENCES                                                                                 [13] Tongshuang Wu, Michael Terry, and Carrie Jun Cai. 2022. AI Chains: Transparent
+ [1] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Pra-                and Controllable Human-AI Interaction by Chaining Large Language Model
+     fulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell,            Prompts. In Proceedings of the 2022 CHI Conference on Human Factors in Computing
+     Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon                Systems (New Orleans, LA, USA) (CHI ’22). Association for Computing Machinery,
+     Child, Aditya Ramesh, Daniel Ziegler, Jefrey Wu, Clemens Winter, Chris Hesse,              New York, NY, USA, Article 385, 22 pages. https://doi.org/10.1145/3491102.
+     Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark,            3517582
+     Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario           [14] Tianyi Zhang, London Lowmanstone, Xinyu Wang, and Elena L Glassman. 2020.
+     Amodei. 2020. Language Models are Few-Shot Learners. In Advances in Neural                 Interactive program synthesis by augmented examples. In Proceedings of the 33rd
+     Information Processing Systems, H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan,        Annual ACM Symposium on User Interface Software and Technology. 627–648.
+===== PAGE 7 =====
+Programming without a Programming Language   CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+Received 19 January 2023
+

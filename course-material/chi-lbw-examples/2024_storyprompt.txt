@@ -1,0 +1,468 @@
+===== PAGE 1 =====
+  StoryPrompt: Exploring the Design Space of an AI-Empowered
+      Creative Storytelling System for Elementary Children
+                        Min Fan∗                                                  Xinyue Cui                                       Jing Hao
+    School of Animation and Digital Arts.                        School of Animation and Digital Arts.            School of Animation and Digital Arts.
+    Communication University of China.                           Communication University of China.               Communication University of China.
+               Beijing, China                                               Beijing, China                                   Beijing, China
+              mfan@cuc.edu.cn                                           cuixinyue@cuc.edu.cn                              hao.jing@cuc.edu.cn
+
+                     Renxuan Ye                                                  Wanqing Ma                                       Xin Tong
+    School of Animation and Digital Arts.                       School of Animation and Digital Arts.              Data Science Research Center, Duke
+    Communication University of China.                          Communication University of China.                   Kunshan University, Kunshan,
+               Beijing, China                                              Beijing, China                                    Suzhou, China
+          1287472209@cuc.edu.cn                                       mawanqing@cuc.edu.cn                                   xt43@duke.edu
+
+                                                                                     Meng Li
+                                                                    Digital Media and Design Arts,
+                                                                   Beijing University of Posts and
+                                                                 Telecommunications, Beijing, China
+                                                                         limeng@bupt.edu.cn
+
+ABSTRACT                                                                                    Systems (CHI EA ’24), May 11–16, 2024, Honolulu, HI, USA. ACM, New York,
+Creative storytelling is a crucial learning activity for children. We                       NY, USA, 8 pages. https://doi.org/10.1145/3613905.3651118
+conducted formative research with three teachers and 18 children
+and derived five design implications. Based on the findings, we
+                                                                                            1   INTRODUCTION
+developed StoryPrompt, an interactive system that enables elemen-                           Creative storytelling, which involves vocalization, narrative struc-
+tary children to co-create stories and comics with generative AI,                           ture, and mental imagery, is essential for enhancing children’s
+aiming to enhance their literacy and creativity. The preliminary                            various skills such as literacy, problem-solving, and creativity. Rec-
+evaluation, involving eight children and three HCI experts, demon-                          ognizing its significance, HCI research has extensively explored
+strated good system usability and children’s satisfactory learning                          the design space of various tools to support children’s storytelling,
+experience. We discuss the advantages and considerations of our                             ranging from interactive e-books [9, 18], computer games [3], aug-
+design features in using generative AI to empower creative story-                           mented/tangible toys [11, 31], to embodied systems [10], These tools
+telling for elementary children.                                                            enable children to participate in the story creation process to a cer-
+                                                                                            tain extent by employing various multimedia narrative elements
+CCS CONCEPTS                                                                                (e.g., characters, settings), and most emphasizing collaborative sto-
+• Human-centered computing → Human computer interaction                                     rytelling practices.
+(HCI); Interactive systems and tools.                                                          Recent HCI work has turned towards artificial intelligence (AI)
+                                                                                            to create dynamic, personalized, and effective storytelling tools
+KEYWORDS                                                                                    [4, 13, 29, 30]. Differing from traditional systems, AI-driven tools
+                                                                                            offer novel means of generating content from user inputs [13, 29].
+Generative AI, Storytelling, Children, Creativity, Literacy, Design
+                                                                                            While existing AI storytelling systems for children focus on visual
+ACM Reference Format:                                                                       storytelling using generative AI tools (e.g., Stable Diffusion, SD) [4,
+Min Fan, Xinyue Cui, Jing Hao, Renxuan Ye, Wanqing Ma, Xin Tong,                            13, 29], this approach can limit narrative complexity, especially for
+and Meng Li. 2024. StoryPrompt: Exploring the Design Space of an AI-                        older children who require more sophisticated storytelling practice
+Empowered Creative Storytelling System for Elementary Children. In Ex-
+                                                                                            [23]. More critically, there is also a gap in understanding if and how
+tended Abstracts of the CHI Conference on Human Factors in Computing
+                                                                                            generative AI can enhance story quality and creativity. Therefore,
+∗ Corresponding author.
+                                                                                            we aim to explore the design space of an AI-empowered interactive
+Permission to make digital or hard copies of part or all of this work for personal or       system to support children’s high-quality and creative storytelling
+classroom use is granted without fee provided that copies are not made or distributed       practices.
+for profit or commercial advantage and that copies bear this notice and the full citation      Based on the formative research, we developed StoryPrompt, an
+on the first page. Copyrights for third-party components of this work must be honored.
+For all other uses, contact the owner/author(s).                                            interactive system that enables elementary children to co-create
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                              stories and comics with generative AI (ChatGPT and SD), aiming
+© 2024 Copyright held by the owner/author(s).                                               to enrich their literacy and creativity. Unlike previous AI visual
+ACM ISBN 979-8-4007-0331-7/24/05
+https://doi.org/10.1145/3613905.3651118                                                     storytelling tools [4, 13, 29], our system (1) incorporates both story
+===== PAGE 2 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                                    Min Fan et al.
+
+
+structure planning and emergent storytelling which enable children         2.2     Interactive and AI-based Storytelling
+to create complex narratives; (2) leverages large language model                   Systems for Children
+(LLM) and AI-generated texts and images to provoke creativity
+                                                                           Digital storytelling systems for children employ various models
+through the use of words, problem-solving, and visual inspiration
+                                                                           such as emergent storytelling 1 [18, 21, 25], character-driven story-
+and engagement. Our preliminary findings suggest good system
+                                                                           telling 2 [5, 6, 16], and user-centered plot resolution3 [8]. For example,
+usability and a satisfactory learning experience of children. We dis-
+                                                                           Graphic Storywriter is an interactive computer software that sup-
+cuss the considerations and advantages of designing AI-empowered
+                                                                           ports children’s emergent storytelling [26]. It allows the child to
+creative storytelling systems for elementary children.
+                                                                           select story scenes, characters and objects, after which the asso-
+   This study contributes to the child-centric AI design in two ways.
+                                                                           ciated texts are generated. Story Creation is a character-driven
+First, our research prototype leverages generative AI to support
+                                                                           storytelling system that allows children to use an avatar to enact
+children’s storytelling for complex narration. Second, the design
+                                                                           a story [27]. The Interactive Storytelling Robot is a tangible sys-
+rationale and implications derived from the findings can benefit
+                                                                           tem that allows children to make decisions on several narrative
+future research in creating AI-empowered creative storytelling
+                                                                           branches through dialogues with a robot [15].
+systems for children.
+                                                                               AI techniques are increasingly used to support collaborative
+                                                                           storytelling, predominantly visual. Bernal et al. designed Paper
+2 BACKGROUND
+                                                                           Dreams, a web-based platform that uses AI to convert users’ text
+2.1 Children’ Storytelling Practice                                        into images [4]. Han and Cai presented AIstory, a web-based app
+Research shows that children as young as two begin to understand           that allows children to compose visual story with AI [13]. This app
+story structures ( e.g., ”Once upon a time” as a formal opening [26]),     uses pre-defined stickers like characters and facial expressions, and
+while by age four, they can grasp story elements like characters,          the AI generator to create story images. Zhang et al. presented Sto-
+settings and plots [12]. Beyond these, the character [1, 5], emotion       ryDrawer, which turns children’s live narration into AI-generated
+[19, 23], prop [13, 14], and action [13, 14] are also key, with the        drawings [29]. The results showed that StoryDrawer provoked
+character (traits and emotions) being particularly influential on the      children’ creative and elaborate ideas, contributing to their cre-
+flow of plots and narratives [1, 5]. Visual character representations      ative outcomes during an engaging visual storytelling experience.
+can further affect story quality and creativity [16, 27]. Research also    However, the three designs heavily rely on children’s visual think-
+suggests that children have an innate love of stories and fairy tales      ing ability (drawing all the elements in a single page), which may
+and prefer to use their own life stories as storytelling materials [27].   limit complex sequential storytelling. Another system presented
+The inclusion of nonsensical and fantasy-based narrative elements          by Zhang et al. called StoryBuddy, enables parents to collaborate
+in stories not only engages children but also inspires their creativity    with AI in creating question-answer pairs for children [30]. This
+and imagination [3].                                                       project aims to use AI to generate questions and facilitates guided
+   Non-digital tools, activities, and strategies are used to support       conversation during parent-child storytelling processes.
+children’s storytelling [7, 28, 30]. Physical toys, visual pictures,           In summary, generative AI storytelling tools that support ele-
+drawing activities, and embodied enactment (e.g., fantasy play)            mentary children in co-creating high-quality and creative stories
+are effective in engaging children in visual thinking and embodied         are underexplored. Therefore, our research question is: How can
+storytelling experiences [7]. Another frequently used strategy is          we design a generative AI storytelling tool that effectively aids
+guided conversation, where a storyteller asks children questions           elementary children in co-creating high-quality and creative
+about story content and provides responsive feedback [28, 30]. This        stories, potentially enhancing their literacy and creativity?
+strategy highlights the importance of involving reading experts (e.g.,
+teachers, system guided instructions) to provide scaffold. Many            3     FORMATIVE RESEARCH
+studies have also demonstrated the effectiveness of storytelling           We performed formative research involving three elementary teach-
+practices in enhancing a wide range of skills in children, such as         ers and 18 children to understand current storytelling educational
+creativity (e.g., problem-solving skills, imagination, creative sto-       practices and derive design implications. The study was approved
+rytelling) [3, 27, 29], literacy (e.g., narrations, languages, writing     by the first author’s university’s ethical review board.
+skills) [17, 26, 30], and social-emotional development (e.g., empathy)
+[27, 30]. Other associated benefits include increased learning inter-      3.1     Methods
+ests, motivation, and memorization [22, 29, 30]. In this study, we         We conducted in-depth interviews with three female teachers, and
+focus on literacy (story quality) and creativity (story creativ-           each had ten years of teaching experience in the subject of Chinese.
+ity) as these are particularly important for elementary children in        The interview aimed to understand current storytelling instruction
+various grade levels.                                                      in schools, including learning goals, effective training techniques,
+                                                                           and potential challenges. Each interview lasted 30-60 minutes
+                                                                           and took place in a quiet classroom. Two researchers participated,
+                                                                           1 The user creates a story by selecting certain narrative elements (characters and
+                                                                           backgrounds) from a large corpus of materials such as [25].
+                                                                           2 The user plays as one of the characters and enacts the story [5].
+                                                                           3 The user participates in the storyline and dynamically influences the development of
+                                                                           the plot through decision-making process [24].
+===== PAGE 3 =====
+StoryPrompt: Exploring the Design Space of an AI-Empowered Creative Storytelling System for Elementary Children      CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+with one primarily responsible for asking questions and the other                      identify five deign implications and provided useful examples (e.g.,
+for taking notes based on our study protocol (Appendix A). The                         characters, settings) for the system design.
+interviews were audio recorded, and each participant received $30
+as research compensation. We also conducted three rounds of focus                      3.3     Design Implications
+groups with 18 children, involving 9 boys and 9 girls from Grade                       Based on the empirical results, we have identified five design im-
+2 to Grade 4, with an average age of 8.00 ±0.84. The focus groups                      plications. DI#1: The system should support varying difficulty
+aimed to understand children’s prior experiences with computers                        levels of creative storytelling activities for children across different
+and AI, their storytelling strategies, and their preferences for story                 grades. DI#2: The system should allow children to plan the story
+characters and settings (Appendix B). Each focus group contained                       structure while also opening possibilities for emergent storytelling,
+six children and two researchers, with one researcher serving as                       serendipitous discovery, and iterative creation. DI#3: Generative
+the moderator (asking questions) and the other as the facilitator                      AI could be used to provide both verbal (words) and nonverbal
+(taking notes). Each round lasted 30-40 minutes, taking place in                       (visual images) prompts to inspire children’s creative storytelling
+a quiet classroom. The focus groups were recorded. Each child                          and learning interests. DI#4: Purposeful guidance is important in
+received a maker suite as the gift. The audio recordings of the focus                  children’s storytelling. DI#5: Story characters and settings should
+groups were transcribed into text. Three researchers used thematic                     be designed based on story genres and children’s preferences.
+analysis to analyze the qualitative data. We obtained consent from
+the teachers and the children (and their guardians).                                   4 THE AI STORYTELLING SYSTEM DESIGN
+3.2     Key Findings                                                                   4.1 Prototype Overview
+All teachers agreed that creative storytelling was significantly criti-                StoryPrompt is an interactive system running on a computer that
+cal for children, aiding the development of strong creative writing                    enables elementary children (ages 7-12) to co-create creative sto-
+skills essential in elementary education. They highlighted several                     ries and comics with generative AI. The system can be used by
+points: (1) Learning goals: Younger children (Grades 1-2) focused                      an individual child or by a group of 2-3 children. The system is
+on learning literacy words, retelling techniques, and crafting sim-                    especially recommended for use with a teacher for children below
+ple stories from personal experiences. In contrast, older children                     Grade 3. While interacting with StoryPrompt, the child begins
+(Grades 3-6) aimed to create stories with complex structures. (2)                      by selecting a character (Figure 1a) and defining the character’s
+Effective training techniques: Guided instructions, such as ask-                       traits such as bravery and honesty (Figure 1b). Next, the child
+ing purposeful questions (e.g., “If you were the character, what would                 selects three sequential story scenes (Figure 1c) and defines the
+you do?”), offering literacy prompts (e.g., offering hints for words                   character emotions associated with each scene (Figure 1d). Once
+or phrases), providing visual aids (e.g., providing concrete pictures                  the story setup is complete, the main task is to fill the story gap to
+to describe), and relating to other references and materials (e.g., re-                make a logical, believable, and coherent story [20]; and the process
+lating to books the children had read before), supported learning.                     requires the child to relate AI-generated keywords to the other
+A general story structure plan coupled with room for emergent                          story elements such as character emotions and story scenes (Figure
+storytelling and iterative refinement was key for quality narratives.                  1e-f). Specifically, the child needs to select the keywords (nouns)
+Multimedia materials, such as images, also enhanced children’s                         from a set of words generated by ChatGPT to create two storylines
+learning interests. (3) Potential challenges: Limited resources                        (two paragraphs) for each scene (Figure 1e). The storylines could
+beyond books challenged the development of creative storytelling                       describe how the character and the objects (keywords) come to
+and writing. Digital storytelling tools suitable various grades were                   the scene and why the character experiences such emotions with
+scarce. (4) Other feedback: Schools possessed digital tools like                       the objects. The child can record his or her voice to generate the
+computers and iPads, and children of that age were familiar with                       text and then modify the details using text input (Figure 1f). The
+computer functions.                                                                    generative keywords are updated in real-time based on the story
+   All children reported prior computer and iPad app experience,                       setup and the child’s story input. After each storyline is created, the
+but only four children had used AI-related products. Many chil-                        system generates a comic-styled image using our trained SD model
+dren reported that, encouraged by their teachers, they would use                       (Figure 1g). The child needs to complete six storylines for three
+themselves as the reference for a story character, making the story                    sequential scenes to finish the entire story. At the end, the child
+vivid and realistic. We identified four types for children’s preferred                 can view and download the generated comic storybook consisting
+characters: talking animals or objects (e.g. talking cats), people with                of six pages (Figure 1h).
+magic or superpowers (e.g., witches), sci-fi people (e.g., scientists),
+and normal girls or boys. The four preferred scenes included: natu-
+                                                                                       4.2     Design Features
+ral scenes (e.g., forests), fantasy scenes (e.g., magic schools), sci-fi               4.2.1 Story Characters, Settings, and Emotions. Children first plan
+scenes (e.g., labs), and everyday scenes (e.g., restaurants). We also                  the story structure by selecting a main character and his/her three
+noticed that higher-grade children preferred to choose sci-fi and                      associated traits, and the three settings the character will be in,
+fantasy-related scenes and characters while lower-grade children                       as well as his/her emotion in each setting (DI#2, Figure 1a-d). Al-
+liked objects or animals or themselves. In terms of gender dif-                        though previous work suggests that common characters in fables
+ferences, boys showed more preferences toward sci-fi scenes and                        may have their associated traits (e.g., the prince is brave) [1], the
+characters compared to that of girls. These findings helped us to                      system enables to redefine the character traits (could be these with
+===== PAGE 4 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                      Min Fan et al.
+
+
+
+
+Figure 1: (a) Selecting the main character by dragging the image into the profile box;(b) defining the character traits by dragging
+three labels into the boxes; (c) selecting three scenes by dragging the images into the boxes; (d) defining the three associated
+emotions for each scene by dragging the emotion icons into the boxes ; (e) selecting the AI-generated keywords by dragging
+them into the boxes and using the keywords to create storylines for the 1st scene; (f) using voice recording to generate storylines
+and modifying them using text input for the 2nd scene; (g) generating AI images for the 3rd scene; (h) viewing the entire
+generated storybook.
+
+
+the consistent or conflicting ones to the public common impres-          Several questions include “How did the character arrive at this scene?
+sion), thereby fostering more creative ideas. We incorporated four       Why does the character have such an emotion? ”. Teachers can read
+types of ten characters and four types of seven settings based on the    the questions aloud to younger children while older children can
+formative study (DI#5). Various settings and emotions are used to        use them for self-guidance. Story input can be done through voice
+trigger the story transition because changes in character locations      recording or text input, making it accessible for children of different
+or emotions often predict the story development and can serve as a       ages (DI#1).
+good starting point to expand imagination. And emphasizing on
+emotions may also benefit children’s emotional intelligence [2], the     4.3    Technical Implementation
+ability of which is important to emphasize with imaginative char-        The system was implemented using Unity. For real-time AI key-
+acters during the storytelling. The system is flexible in supporting     word generation, we employed prompt engineering and provided
+the selection of the same or different settings or emotions, enabling    cases to control ChatGPT (e.g., “Output eight Chinese words based
+simple or complex story generation (DI#1).                               on the characters, scenes, and keywords I entered, the first four of
+4.2.2 4.2.2. AI Generative Keywords as Narrative Prompts. In each        which should be strongly correlated with my input”), enabling us
+setting, children can view the eight keywords generated from Chat-       to generate four strongly and four weakly associated keywords
+GPT (DI#3, Figure 1e). Children’s main task is to drag the selected      from user input text that are appropriate for children. For real-time
+keyword into the box and create the storyline by relating this key-      AI image generation, our process involved calling the ChatGPT
+word to the story elements (DI#2). If they are unsatisfied, they         API to extract key characters, scenes, and actions from the corre-
+can update the keywords. The initial eight keywords are gener-           sponding text and adding details (e.g., “Extract key elements from
+ated based on the selected character (traits), settings, and emotions,   my input, and these elements should include character, scene, and
+while the updated ones are generated in real-time from the chil-         behavior”, “Describe those elements and add details in three or four
+dren’s full text input. Among the words, four displayed in the first     phrases”, “Output according to the examples”). We utilized the SD
+two lines are strongly associated to the storyline (e.g., generating     API to generate images based on the extracted information. To
+the words “queen” and “crown” when a child says, “A princess is          achieve aesthetic cartoon-style images appealing to children, we
+reading in the garden.”) while the other four shown in the last two      trained our SD model. We used a formula consisting of Midjourney
+lines are not (e.g., providing the words “moonlight” and “treasure”      theme keywords, lens, style references, adjectives, and suffix words
+when a child says, “A cat walks in the forest.”). We did not tell        to generate the SD training materials and maintain visual style
+children the differences between these words to avoid potential          consistency. Voice recognition and audio-text translation were
+impacts on their learning confidence. This design accommodates           implemented using the Baidu API.
+the varying difficulty levels of the storytelling tasks (DI#1).
+                                                                         5     PRELIMINARY EVALUATION
+4.2.3 4.2.3 AI Generative Visual Images. Children create the entire      Before examining the learning effectiveness, we conducted a pre-
+story by completing six story paragraphs (storylines) one by one (2      liminary study with eight children and three HCI experts to assess
+paragraphs per setting × 3 settings) (Figure 1f). Once the children      the system’s usability and users’ learning experiences.
+are satisfied with each storyline, they can create its image (DI#3)
+(Figure 1g-h). They can regenerate the image until satisfied.            5.1    Methods
+4.2.4 4.2.4 Others. The system incorporates a set of questions based     Eight children (4 boys and 4 girls, from Grade 1 to Grade 5, with
+on teachers’ interviews to provoke meaningful dialogues (DI#4).          an average age of 8.63 ±2.13 years) who did not participate in our
+===== PAGE 5 =====
+StoryPrompt: Exploring the Design Space of an AI-Empowered Creative Storytelling System for Elementary Children      CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+
+
+Figure 2: (a) The system being played by an individual child (Jessica); (b) the system being used by children in pairs (Lisa and
+Robert); (c) the part of the storybooks created by an individual child (Jessica); (d) the storybooks created by children in pairs
+(Lisa and Robert).
+
+
+formative study took part in this evaluation. All the children had                     P1 ideated a bubble-shaped aircraft by using the word “bubble”; by
+prior experience playing computer or iPad apps, but only three had                     saying, “a cluster of bubbles enveloped the kitten and transported it
+explored AI products. Four children used our system individually                       to outer space”, P1 naturally transitioned from the forest setting to
+while the other four used it in pairs (Figure 2). Both conditions were                 the outer space setting.
+facilitated by a trained researcher. The researcher first briefly intro-                  We also noted several differences in children’s behaviors across
+duced the study goal and demonstrated the system to the children.                      ages or under various use contexts. When the children were asked
+After that, the children used the system to create a story. Afterward,                 to use keywords for story creation, most younger children did not
+they were asked to rate the quality of the system design, the created                  hesitate to pick words, while older children hesitated more and
+story, and the generated comic books on a scale from 1 (lowest) to                     tried updating the words several times to look for the exact ones
+10 (highest). They were also asked about their likes and dislikes                      they were expecting. This may be because younger children did not
+regarding the system and whether they would like to continue                           have too many thoughts initially, while older children already have
+using it in the future. The children’s demographic information was                     some plans. However, once the facilitator used the guided dialogue
+also collected (Appendix C). Each child received a maker suite as                      to encourage the older children to try the words and rethink more
+a gift after the study. The study was conducted in a quiet class-                      possibilities for the storyline (e.g., “Think about how the character
+room, lasting around 20 to 40 minutes for each child/pair group.                       got the object and arrived at the scene. Try to describe the process
+Three researchers participated, with one facilitating children’s use                   within 1-2 simple sentences”), they started to carefully select key-
+while the other two setting up the equipment and taking obser-                         words and use them to ideate their stories. We noticed that older
+vational notes. We also invited three HCI experts to review our                        children with high literacy skills tended to choose weakly associ-
+system. There were two females and one male, with over ten years                       ated keywords, while younger children tended to choose strongly
+of experience in child-centric and AI design. We first introduced                      associated keywords. All the children became extremely excited
+our design goals and then demonstrated the system to the experts,                      once they saw the generated images (e.g., stared at the screen and
+followed by soliciting their feedback. Two researchers took notes                      saying “Wow!”), even though the images sometimes did not match
+on the feedback provided. The entire process took place in our lab                     their expectations. We also observed that younger children enjoyed
+and lasted around one hour. Three researchers used a thematic                          using voice interaction while older children preferred typing text di-
+approach to analyze qualitative observations and interviews and                        rectly. Additionally, younger children working in pairs intended to
+used descriptive analysis to analyze children’s stories and rating                     use turn-taking for decision-making while older children preferred
+scores.                                                                                to negotiate and resolve the conflicts together.
+                                                                                          In the post-interviews, the children rated the system design qual-
+5.2     Results                                                                        ity as 8.75 ± 1.28 (out of 10), the created story quality as 8.75 ± 0.88,
+5.2.1 Children’s Use of the System. We observed that all the chil-                     and the generated image quality as 7.75 ± 2.05. All the children
+dren (even the younger ones) could quickly learn to use the system                     expressed a strong willingness to continue using the system in
+only after one demonstration. All the children stayed focused dur-                     the future (e.g., “Definitely I want to use it”). When asked about
+ing use, whether they were interacting the system alone or in pairs.                   their favorite system function, most children mentioned the AI-
+They successfully created six stories with 1830 Chinese words and                      generated images (4/7), followed by the character selection (3/7),
+36 images (Appendix C). The six stories contained 60 sentences,                        and AI-generated keywords (2/7). As explained by Jessica (pseudo-
+involving 21 short ones with simple grammar structures and 39                          nym), “It’s so magical that the system can generate images exactly
+long ones with complex structures, with an average of 10 sentences                     as I imagined just by clicking a button” while Michael stated, “The
+(avg 3.5 short sentences and avg 6.5 long sentences) in each story.                    generated images provided me with new inspiration for my story”.
+As for genres, the children created one dream narrative story, two                     Alice mentioned, “I am glad to be able to freely choose the character
+fantasy stories, and three stories with combined genres involving                      and define their traits…The generated keywords provided a new way
+sci-fi + fiction, sci-fi + adventure, and fantasy + adventure. Many                    of thinking about story creation that I had never considered before.
+examples of children creatively using AI-generated keywords to                         I would like to use it in my future creative writing exercises”. The
+develop and modify their storylines or enrich the story details were                   results were consistent with our observations that many children
+noted. For example, P3 introduced the new character “elf ” and de-                     initially found using these keywords challenging, but once they
+tailed the story happened with elf and the main character “witch”.                     tried and succeeded, they become more confident. We also found
+===== PAGE 6 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                                Min Fan et al.
+
+
+most children expressed a great sense of accomplishment and satis-       genres (including three complex combined genres) and more com-
+faction in being able to use these nonsensical keywords to create a      plex sentences than simple ones. They also gave high scores for
+coherent story when asked to rate their own stories. Interestingly,      their story quality, suggesting the effectiveness of our design. How-
+when asked for suggestions for the system, most children men-            ever, we acknowledged that the story quality and creativity were
+tioned the same three preferred functions mentioned earlier. Four        not formally evaluated by teachers, which may require further
+children mentioned that the AI-generated images differed from            research.
+their expectations (e.g., containing a smaller size of the character,        Third, to accommodate children with varying literacy skills, it is
+lack of coherence), and three suggested adding more options for          important to maintain design flexibility for contextual use. Taking
+characters and settings, while two suggested increasing the options      StoryPrompt as an example, teachers can adjust task difficulty by
+for keywords. The study showed the effectiveness of the gener-           changing the setup of the character, settings, and emotions (e.g.,
+ated words in triggering children’s problem-solving and reflective       a story with a “happy-sad-happy” emotional trajectory would be
+moments and revealed the limitations of the generated images in          easier compared to an “angry-sad-surprise” one). Encouraging the
+accurately representing children’s storytelling ideas, despite their     use of strongly or weakly associated words is another strategy. In
+impacts on increasing children’s learning interests and sometimes        the evaluation, we indeed noticed that older children with higher
+invoking inspirations.                                                   literacy skills appeared to select more weakly associated keywords.
+                                                                         Although we have used prompts to ensure the suitability of the key-
+5.2.2 Experts’ Feedback. The three experts generally found the
+                                                                         words generated by ChatGPT for children, due to the untransparent
+design interesting and believed it could benefit children in creative
+                                                                         and uncontrollable nature of AI, it is also important to involve adult
+storytelling and writing. They also pointed out several issues with
+                                                                         experts in its contextual use for ethical considerations.
+the current design, including the need to add audio instructions
+                                                                             We acknowledged several limitations of our system design and
+to guide children’s interaction flow and add sound effects to fur-
+                                                                         study design. First, we did not recommend the story length for
+ther engage children. Two experts who specialize in designing
+                                                                         children in different grades, which may have resulted in variations
+learning interfaces for children suggested adding a cartoon-style
+                                                                         in story length and complexity. Second, as a preliminary evalu-
+virtual tutor to guide children’s use and provide instructions on
+                                                                         ation, we only had a small sample size and primarily focused on
+their storytelling.
+                                                                         qualitative results on children’s system use and learning behaviors.
+                                                                         We neither rigorously assessed the levels of creativity and literacy
+6    DISCUSSION, CONCLUSION, AND FUTURE
+                                                                         in children’s generated stories, nor invited educators to review the
+     WORK                                                                system effectiveness. Third, we incorporated the group-based and
+We present design implications, a design example (StoryPrompt),          individual uses to demonstrate the system feasibility in various
+and a preliminary evaluation of the AI-empowered creative story-         use contexts, but the analysis of children’s dynamic social relation-
+telling system for elementary children. We discuss three advantages      ships and its impact on their collaboration were not considered and
+and considerations.                                                      beyond the current research scope.
+    First, unlike prior generative AI storytelling systems that fo-          In the future, we plan to revise the system and conduct a formal
+cus on either visual storytelling [4, 13, 29] or generating purpose-     evaluation with elementary children and teachers to examine the
+ful questions for parents [30], we leverage generative AI to pro-        effectiveness of the system in supporting children’s literacy and
+vide both verbal (words) and nonverbal (visual images) prompts           creativity. Our goal is to investigate whether children can pro-
+to promote children’s creative storytelling. When children use           duce high-quality creative stories using the system compared to
+StoryPrompt, we observed that the AI- generated words provided           traditional instruction in schools. Additionally, we aim to identify
+younger children some ideation resources to start their stories while    design features that may benefit their development, with the hope
+offering older children challenging tasks for them to reflect, rethink   of contributing to the design knowledge in child-centric AI design
+more possibilities, and potentially change the original direction,       for creative storytelling tasks.
+both of which can benefit children’s creativity. We also noticed
+that the generated images mainly engaged children rather than in-        ACKNOWLEDGMENTS
+spiring them, given the limited and inaccurate AI visual generation      This work was supported by National Social Science Fund of China
+capability. This may suggest the ineffectiveness of purely including     under grant 22BG137. We thank the teachers and students from
+AI-generated images in supporting children’s creative storytelling.      the JinPeng Science and Technology Group at the Primary School
+    Second, it is crucial to balance “overall planning” and “emergent    Affiliated to Communication University of China. We also thank
+storytelling” for high-quality creative story creation. A good story     the reviewers for their valuable feedback.
+usually contains a mature and potentially complex narrative struc-
+ture that is planned in advance by the storyteller [26]. Therefore, it   REFERENCES
+is beneficial to guide children in planning the global story structure    [1] Karen Ang, Sherie Yu, and Ethel Ong. 2011. Theme-Based Cause-Effect Planning
+first and then enable them to leverage the advancements of AI to              for Multiple-Scene Story Generation. In ICCC, 48–53. Retrieved March 4, 2024
+fill the story gaps with serendipitous details, while maintaining             from https://computationalcreativity.net/iccc2011/proceedings/the_narrative/
+                                                                              ang_iccc11.pdf
+their creative ownership during the child-AI collaboration [4]. In        [2] Shahnaz Bahmanand Helen Maffini. 2008. Developing children’s emotional intelli-
+the study, the children were allowed to select their preferred key-           gence. Bloomsbury Publishing.
+                                                                          [3] Laura Benton, Asimina Vasalou, Daniel Gooch, and Rilla Khaled. 2014. Under-
+words and regenerate keywords or images. Finally, all the children            standing and fostering children’s storytelling during game narrative design. In
+successfully completed the tasks, generating stories with various
+===== PAGE 7 =====
+StoryPrompt: Exploring the Design Space of an AI-Empowered Creative Storytelling System for Elementary Children                   CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+     Proceedings of the 2014 conference on Interaction design and children (IDC ’14),         [25] Edward Yu-Te Shen, Henry Lieberman, and Glorianna Davenport. 2009. What’s
+     301–304. https://doi.org/10.1145/2593968.2610477                                              next? emergent storytelling from video collection. In Proceedings of the SIGCHI
+ [4] Guillermo Bernal, Lily Zhou, Erica Yuen, and Pattie Maes. 2019. Paper Dreams:                 Conference on Human Factors in Computing Systems (CHI ’09), 809–818. https:
+     Real-Time Human and Machine Collaboration for Visual Story Development. In                    //doi.org/10.1145/1518701.1518825
+     XXII Generative Art Conference. Domus Argenia, Rome, Italy.                              [26] Karl E. Steiner and Thomas G. Moher. 1992. Graphic StoryWriter: an interactive
+ [5] Faeze Brahman, Meng Huang, Oyvind Tafjord, Chao Zhao, Mrinmaya Sachan,                        environment for emergent storytelling. In Proceedings of the SIGCHI Conference
+     and Snigdha Chaturvedi. 2021. “Let Your Characters Tell Their Story”: A Dataset               on Human Factors in Computing Systems (CHI ’92), 357–364. https://doi.org/10.
+     for Character-Centric Narrative Understanding. arXiv.org. Retrieved January 2,                1145/142750.142831
+     2024 from https://arxiv.org/abs/2109.05438v1                                             [27] Niloofar Zarei, Sharon Lynn Chu, Francis Quek, Nanjie “Jimmy” Rao, and
+ [6] Justine Cassell and Kimiko Ryokai. 2001. Making Space for Voice: Technologies to              Sarah Anne Brown. 2020. Investigating the Effects of Self-Avatars and Story-
+     Support Children’s Fantasy and Storytelling. Personal and Ubiquitous Computing                Relevant Avatars on Children’s Creative Storytelling. In Proceedings of the
+     5, 3: 169–190. https://doi.org/10.1007/PL00000018                                             2020 CHI Conference on Human Factors in Computing Systems (CHI ’20), 1–11.
+ [7] Alejandro Catala, Mariët Theune, Hannie Gijlers, and Dirk Heylen. 2017. Sto-                  https://doi.org/10.1145/3313831.3376331
+     rytelling as a Creative Activity in the Classroom. In Proceedings of the 2017            [28] Andrea A. Zevenbergen and Grover J. Whitehurst. 2003. Dialogic reading: A
+     ACM SIGCHI Conference on Creativity and Cognition (C&C ’17), 237–242. https:                  shared picture book reading intervention for preschoolers. On reading books to
+     //doi.org/10.1145/3059454.3078857                                                             children: Parents and teachers 177: 200.
+ [8] Marc Cavazza, Fred Charles, and Steven J. Mead. 2002. Planning characters’               [29] Chao Zhang, Cheng Yao, Jiayi Wu, Weijia Lin, Lijuan Liu, Ge Yan, and Fangtian
+     behaviour in interactive storytelling. The Journal of Visualization and Computer              Ying. 2022. StoryDrawer: A Child–AI Collaborative Drawing System to Support
+     Animation 13, 2: 121–131. https://doi.org/10.1002/vis.285                                     Children’s Creative Visual Storytelling. In Proceedings of the 2022 CHI Conference
+ [9] Angela Chang, Cynthia Breazeal, Fardad Faridi, Tom Roberts, Glorianna Dav-                    on Human Factors in Computing Systems (CHI ’22), 1–15. https://doi.org/10.1145/
+     enport, Henry Lieberman, and Nick Montfort. 2012. Textual tinkerability: en-                  3491102.3501914
+     couraging storytelling behaviors to foster emergent literacy. In CHI ’12 Ex-             [30] Zheng Zhang, Ying Xu, Yanhao Wang, Bingsheng Yao, Daniel Ritchie, Tong-
+     tended Abstracts on Human Factors in Computing Systems (CHI EA ’12), 505–520.                 shuang Wu, Mo Yu, Dakuo Wang, and Toby Jia-Jun Li. 2022. StoryBuddy: A
+     https://doi.org/10.1145/2212776.2212826                                                       Human-AI Collaborative Chatbot for Parent-Child Interactive Storytelling with
+[10] Sharon Lynn Chu, Francis Quek, and Kumar Sridharamurthy. 2015. Augmenting                     Flexible Parental Involvement. In Proceedings of the 2022 CHI Conference on
+     Children’s Creative Self-Efficacy and Performance through Enactment-Based                     Human Factors in Computing Systems (CHI ’22), 1–21. https://doi.org/10.1145/
+     Animated Storytelling. In Proceedings of the Ninth International Conference on                3491102.3517479
+     Tangible, Embedded, and Embodied Interaction (TEI ’15), 209–216. https://doi.org/        [31] ZhiYing Zhou, Adrian David Cheok, JiunHorng Pan, and Yu Li. 2004. An inter-
+     10.1145/2677199.2680602                                                                       active 3D exploration narrative interface for storytelling. In Proceedings of the
+[11] Franca Garzotto, Paolo Paolini, and Amalia Sabiescu. 2010. Interactive storytelling           2004 conference on Interaction design and children: building a community (IDC
+     for children. In Proceedings of the 9th International Conference on Interaction Design        ’04), 155–156. https://doi.org/10.1145/1017833.1017867
+     and Children (IDC ’10), 356–359. https://doi.org/10.1145/1810543.1810613
+[12] Thomas G. Gunning. 2000. Creating Literacy Instruction for All Children. Third
+     Edition. Allyn & Bacon, 160 Gould St.                                                    APPENDICES
+[13] Ariel Han and Zhenyao Cai. 2023. Design implications of generative AI systems
+     for visual storytelling for young learners. In Proceedings of the 22nd Annual ACM        A INTERVIEW PROTOCOL WITH TEACHERS
+     Interaction Design and Children Conference (IDC ’23), 470–474. https://doi.org/10.
+     1145/3585088.3593867
+                                                                                                   1. Do elementary children receive creative storytelling training
+[14] Yoonjoo Lee, Tae Soo Kim, Minsuk Chang, and Juho Kim. 2022. Interactive                          at schools? If yes, when do they start? What are the learning
+     Children’s Story Rewriting Through Parent-Children Interaction. In Proceedings                   goals (e.g., language, creativity, problem solving)? Do the
+     of the First Workshop on Intelligent and Interactive Writing Assistants (In2Writing
+     2022), 62–71. https://doi.org/10.18653/v1/2022.in2writing-1.9                                    learning goals vary for children in different grades? And
+[15] Mike E.U. Ligthart, Mark A. Neerincx, and Koen V. Hindriks. 2020. Design Patterns                how?
+     for an Interactive Storytelling Robot to Support Children’s Engagement and                    2. Are there different types of storytelling activities? What are
+     Agency. In Proceedings of the 2020 ACM/IEEE International Conference on Human-
+     Robot Interaction (HRI ’20), 409–418. https://doi.org/10.1145/3319502.3374826                    the processes of the storytelling activity like?
+[16] Fei Lu, Feng Tian, Yingying Jiang, Xiang Cao, Wencan Luo, Guang Li, Xiaolong                  3. What are the effective or frequently used training methods?
+     Zhang, Guozhong Dai, and Hongan Wang. 2011. ShadowStory: creative and
+     collaborative digital storytelling inspired by cultural heritage. In Proceedings
+                                                                                                   4. Do children often encounter any problems? What are the
+     of the SIGCHI Conference on Human Factors in Computing Systems (CHI ’11),                        problems? What scaffolding can be offered to children?
+     1919–1928. https://doi.org/10.1145/1978942.1979221                                            5. What digital devices/equipment does the school have? What
+[17] Irena Y. Maureen, Hans Van Der Meij, and Ton De Jong. 2018. Supporting Lit-
+     eracy and Digital Literacy Development in Early Childhood Education Using                        are teachers’ and children’ digital literacy? Can children at
+     Storytelling Activities. International Journal of Early Childhood 50, 3: 371–389.                various grades use computers on their own?
+     https://doi.org/10.1007/s13158-018-0230-z
+[18] Bard McKinley and Yun-Ling Lee. 2008. Mystorymaker. In CHI ’08 Extended
+     Abstracts on Human Factors in Computing Systems (CHI EA ’08), 3219–3224.                 B FOCUS GROUP PROTOCOL WITH
+     https://doi.org/10.1145/1358628.1358834                                                    CHILDREN
+[19] Diane Pesco and Andréanne Gagné. 2017. Scaffolding Narrative Skills: A Meta-
+     Analysis of Instruction in Early Childhood Settings. Early Education and Develop-             • What types of books do you like? What are some books
+     ment 28, 7: 773–793. https://doi.org/10.1080/10409289.2015.1060800                              that you have recently read? Could you please provide any
+[20] Mark Owen Riedl, and Michael R. Young. 2004. An intent-driven planner for
+     multi-agent story generation. In Autonomous agents and multiagent systems,                      examples?
+     international joint conference on, 186–193.                                                   • Do you engage in storytelling activities with your parents
+[21] Carolina Beniamina Rutta, Gianluca Schiavo, Massimo Zancanaro, and Elisa
+     Rubegni. 2020. Collaborative comic-based digital storytelling with primary school
+                                                                                                     after school? If yes, when and how?
+     children. In Proceedings of the Interaction Design and Children Conference (IDC               • If you were asked to create a story, what kinds of characters
+     ’20), 426–437. https://doi.org/10.1145/3392063.3394433                                          would you like to choose as the main character for your
+[22] Hatice ÇıralıSarıca and Yasemin Koçak Usluel. 2016. The effect of digital story-
+     telling on visual memory and writing skills. Computers & Education 94: 298–309.                 story? Could you give us 3-5 examples?
+     https://doi.org/10.1016/j.compedu.2015.11.016                                                 • What kinds of scenes would you like your story to take place
+[23] Katie Schrodt, Erin FitzPatrick, and Janna McClain. 2023. Supporting Emergent                   in? Could you give us 3-5 examples?
+     Writing with Oral Storytelling Strategies. The Reading Teacher 76, 4: 511–517.
+     https://doi.org/10.1002/trtr.2170                                                             • Have you ever used voice interaction in any digital de-
+[24] Nikitas M. Sgouros. 2000. Using Character Motives to Drive Plot Resolution in                   vices (e.g., smartwatch)? Have you ever played computer
+     Interactive Stories. Applied Intelligence 12, 3: 239–250. https://doi.org/10.1023/A:
+     1008323325555
+                                                                                                     games/software? Can you use a computer mouse and key-
+                                                                                                     board?
+===== PAGE 8 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                            Min Fan et al.
+
+
+C     OTHERS                                              accessed  from     https://drive.google.com/file/d/1LAu04X-
+Children’s demographic details in the premilitary eval-   GethZ8MbAeO_59vq46Y8r1tGc/view?usp=sharing
+uation and their generated stories and comics can be
+

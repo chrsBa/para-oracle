@@ -1,0 +1,531 @@
+===== PAGE 1 =====
+    Advancing Knowledge Together: Integrating Large Language
+    Model-based Conversational AI in Small Group Collaborative
+                           Learning
+                                   Zhenyao Cai∗                                                                    Seehee Park∗
+                             zhenyaoc@uci.edu                                                                  seeheep@uci.edu
+                        University of California, Irvine                                                 University of California, Irvine
+                           Irvine, California, USA                                                          Irvine, California, USA
+
+                                      Nia Nixon                                                                 Shayan Doroudi
+                              dowelln@uci.edu                                                                  doroudis@uci.edu
+                        University of California, Irvine                                                 University of California, Irvine
+                           Irvine, California, USA                                                          Irvine, California, USA
+ABSTRACT                                                                                   ACM Reference Format:
+In today’s educational landscape, students learn collaboratively,                          Zhenyao Cai, Seehee Park, Nia Nixon, and Shayan Doroudi. 2024. Advancing
+                                                                                           Knowledge Together: Integrating Large Language Model-based Conversa-
+where students beneft from both peer interactions and facilitator
+                                                                                           tional AI in Small Group Collaborative Learning. In Extended Abstracts of
+guidance. Prior research in Human-Computer Interaction (HCI) and                           the CHI Conference on Human Factors in Computing Systems (CHI EA ’24),
+Computer-Supported Collaborative Learning (CSCL) has explored                              May 11–16, 2024, Honolulu, HI, USA. ACM, New York, NY, USA, 9 pages.
+chatbots and AI techniques to aid such collaboration. However,                             https://doi.org/10.1145/3613905.3650868
+these methods often depend on predefned dialogues (which limits
+adaptability), are not based on collaborative learning theories, and                       1    INTRODUCTION
+do not fully recognize the learning context. In this paper, we in-
+                                                                                           A substantial body of research has been conducted to explore and
+troduce an Large Language Model (LLM)-powered conversational
+                                                                                           validate the advantages of collaborative learning in groups [16,
+AI, designed to enhance small group learning through its advanced
+                                                                                           17]. Prior research suggests that collaborating in groups ofers
+language understanding and generation capabilities. We detail the
+                                                                                           multiple benefts [26, 34], not only knowledge gain and improved
+iterative design process, fnal design, and implementation. Our pre-
+                                                                                           academic performance, but also enriched social interactions, and
+liminary evaluation indicates that the bot performs as designed but
+                                                                                           psychological well-being.
+points to considerations in the timing of interventions and bot’s
+                                                                                              Past studies have shown that group facilitators play an important
+role in discussions. The evaluation also reveals that learners per-
+                                                                                           role in orchestrating efective knowledge sharing and construction
+ceive the bot’s tone and behavior as important for engagement. We
+                                                                                           within the student groups [12]. It is necessary to have a skilled
+discuss design implications for chatbot integration in collaborative
+                                                                                           facilitator to guide the conversation direction, pose questions to
+learning and future research directions.
+                                                                                           stimulate new ideas, foster a culture of diverse opinions, set the tone
+                                                                                           of the discussion, and steer the conversation back on track when
+CCS CONCEPTS                                                                               digressions occur. However, guiding the direction of a conversation
+• Applied computing → Collaborative learning; Interactive                                  as a student facilitator can be challenging due to several factors, in-
+learning environments; • Human-centered computing → Col-                                   cluding a lack of facilitation experience and skills, power dynamics
+laborative and social computing systems and tools; Empirical stud-                         and authority within the group, and the increased cognitive load
+ies.                                                                                       for multitasking.
+                                                                                              In light of this, recent research has explored various conversational-
+KEYWORDS                                                                                   based techniques and tools to support and facilitate group work
+Collaborative Learning, Human-AI Collaboration, AI facilitator                             [14, 16, 25] and collaborative learning [6, 15, 31, 35, 38]. However,
+                                                                                           prior works used predefned dialogues that have limited adaptability,
+                                                                                           not fully considering the potential of context-sensitive dialog sys-
+∗ Both authors contributed equally to this research.                                       tems that can learn and personalize interactions for enhanced user
+                                                                                           engagement across diferent groups and learning scenarios. The
+                                                                                           recent advancement of LLM can potentially remedy this situation
+Permission to make digital or hard copies of part or all of this work for personal or      given the ability of LLMs to generate highly contextual responses
+classroom use is granted without fee provided that copies are not made or distributed      and naturally adapt to the fow of a conversation. This might enable
+for proft or commercial advantage and that copies bear this notice and the full citation
+on the frst page. Copyrights for third-party components of this work must be honored.      the creation of chatbots that can ofer personalized and dynamic
+For all other uses, contact the owner/author(s).                                           interactions with minimal coding requirements [9, 42].
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                In this study, we explore the design and development of a chat-
+© 2024 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-0331-7/24/05                                                           bot facilitator powered by LLM to facilitate collaborative learning
+https://doi.org/10.1145/3613905.3650868                                                    during group discussions. We also present preliminary results from
+===== PAGE 2 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                   Cai and Park, et al.
+
+
+an evaluation conducted with a small group of three undergraduate          development theory [39], moving from orientation, to open dis-
+students. The primary goal of this study is to introduce an adaptable      cussion, and fnally to conclusion. Thirdly, a unique aspect of our
+collaborative learning platform incorporating a LLM-powered bot.           approach to collaborative learning involves facilitating knowledge
+This platform aims to be scalable for future experiments testing           construction. This aims to promote deeper conversations and more
+hypotheses about the role of conversational AI in collaborative            constructive dialogue, building on prior frameworks. Specifcally,
+learning environments.                                                     we utilize the Interactive, Constructive, Active, and Passive (ICAP)
+                                                                           framework [11] and the Interaction Analysis Model (IAM) [19, 32],
+                                                                           which are empirical-based models for understanding knowledge
+2    RELATED WORK                                                          construction phases and cognitive engagement in conversations.
+AI chatbots have been used to facilitate group work in Human-
+Computer Interaction (HCI) and Computer-Supported-Cooperative-             3.1.2 Wizard-of-Oz Method. To understand the desired behaviors
+Work (CSCW). Prior work in HCI on chatbot-facilitated collabora-           of the chatbot and the optimal timing for chiming in, we used the
+tion has explored how AI can enhance group dynamics and social             Wizard-of-Oz method [13]. In this setup, two researchers simu-
+interactions. For example, Shin et al. [36] developed IntroBot to          lated the chatbot, adhering to the three proposed design goals, in
+enhance familiarity between members, Benke et al. [8] designed             discussions with three undergraduate computer science students
+chatbot for group emotion management, and Kim et al. [25] inves-           at a research university in the United States. The process began
+tigated how chatbots could facilitate equal participation.                 with a pre-test survey asking for domain knowledge, confdence in
+    Despite these advances in HCI and CSCW, the exploration of AI          discussing AI ethics, and attitudes towards collaboration and the
+chatbots within collaborative learning settings remains underex-           use of chatbots in group discussions. The participants then engaged
+plored. Existing research on chatbots in educational settings pre-         in two discussion tasks, frst tackling a well-structured question
+dominantly focuses on one-to-one learning, where a bot interacts           about solving a programming problem and then an ill-structured
+with a single student. AutoTutor is an example of such a system,           question about the knowledge required for developing ethical and
+designed for a bot tutor to teach and prompt students to learn and         efective AI applications (see Apendix). After this, participants com-
+think more deeply about a learning topic [18]. Studies by Huang et         pleted a post-test survey similar to the pre-test survey, followed by
+al. and Jin et al. [21, 23] highlighted the potential of chatbots in im-   a semi-structured focus group discussion about their thoughts on
+proving learning outcomes by providing individualized scafolding           chatbot design.
+and feedback. However, less research has been conducted on how                We coded each of the student’s utterances using the ICAP frame-
+a bot could tutor and facilitate in a group setting. Survey papers         work to understand student engagement [11]. We further analyzed
+by Tan et al. [37] and Nixon et al. [33] suggest that AI could posi-       their responses to the open-ended question and the discussions
+tively impact group learning by encouraging collaborative learning         during the focus group interviews to gain insight into their views
+through engaging dialogues that enhance problem-solving, articu-           about the "bot". The results highlighted three key fndings: 1) All stu-
+lation, refection, and idea sharing. A more recent study by Ha [31]        dents preferred the chatbot’s stage transition behaviors, including
+investigated the role of bot facilitators for collaborative learning       initiating and wrapping up discussions. 2) Certain knowledge con-
+in small groups and their efect on group interactions and learning         struction facilitation behaviors, such as asking follow-up questions,
+outcomes. The major limitation of prior research on these chat-            posing doubt or disagreement, and building connections between
+bots is their lack of context-specifc adaptability due to rule-based       students’ ideas, might lead to more in-depth discussions. 3) Directly
+chatbot design. With advances in LLMs’ language understanding              addressing quieter individuals made the participant discouraged
+and generation capabilities, our study is the frst to investigate the      to participate, as aligned with previous studies [14]. Instead, pro-
+potential of LLM in facilitating small group collaborative learning        viding a general and friendly reminder to the whole group about
+with context-specifc human-like facilitation behaviors, adaptabil-         participation might be more efective.
+ity to various learning tasks and scenarios, and minimal coding
+requirements for testing various empirical collaborative learning          3.1.3 Iterative Design. To tailor our design to the needs of our
+frameworks.                                                                target users – high school and undergraduate students – we adopted
+                                                                           a participatory design approach. This involved fve undergraduate
+                                                                           students, including three from the Wizard-of-Oz study, in the design
+3 EDUCHAT PLATFORM                                                         and implementation process. Over two months, we held weekly
+3.1 Design process                                                         meetings to discuss design goals and design decisions.
+3.1.1 Design Goals. This chatbot is designed to facilitate group
+discussion and collaborative learning with three primary objectives.       3.2    EduChat Finalized System Features
+Firstly, drawing from previous AI research in group facilitation,          Instead of integrating the chatbot into an existing chat platform,
+the chatbot aims to promote inclusivity and balanced participa-            such as WhatsApp, Telegram [25], and Slack [43], we decided to
+tion [14, 25]. The bot will alert the group when certain individuals       implement a full web-based platform. This decision was guided
+dominate the conversation and gently remind quieter members                by two considerations. First, it has freedom for implementing new
+to contribute. Secondly, unlike most previous work, our chatbot            functionalities. Existing platforms often come with inherent limi-
+focuses on guiding the group through stages of discussion, en-             tations, including restrictions on customization, data access, and
+suring the completion of collaborative tasks. We aim to facilitate         integration with external tools. Building a web-based platform al-
+transitions through stages follwoing Tuckman’s stages of group             lows for better adaptability, enabling teachers to create rooms with
+===== PAGE 3 =====
+Advancing Knowledge Together                                                                         CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+customized discussion tasks and modifed bots. Second, this ap-           discussions. Secondly, during the discussion phase, the bot is de-
+proach aligns with our goal to use the platform as a prototype for       signed to ask follow-up questions, challenge students’ ideas, or
+future research in collaborative learning with AI. By building our       make connections between the ideas of two or more students. This
+own platform, we can experiment with and refne diferent chatbot          is intended to promote deeper conversations and more constructive
+design guided by collaborative learning theories and chatbot design      dialogue, drawing upon insights from prior research in collabo-
+frameworks.                                                              rative learning in small groups [11, 19, 32, 41]. Additionally, the
+   The system has two components, the bot and the web platform,          bot is designed to reiterate the topic when the conversation strays
+which we will describe in more detail below.                             of-topic. Finally, the bot is designed to remind the group about
+                                                                         inclusivity and equal participation, by prompting them to give more
+                                                                         opportunities to less-contributing participants.
+
+
+
+
+                                 (a)
+
+
+                                                                                                         (a)
+
+
+
+
+                                 (b)
+
+Figure 1: Chatroom Interface featuring the Bot: Bot behav-
+iors include opening up the conversation, asking follow-up
+questions, directing the conversation when it goes of-topic,                                             (b)
+reminding the group about equal participation, and prompt-
+ing the group to wrap up. Note that to clearly present bot               Figure 2: Platform Interface. (a) Page for teachers to create a
+behaviors, we have trimmed some messages in the original                 room and customize the discussion task and the bot name
+conversation.                                                            and chime-in frequency; (b) Page for students to join the
+                                                                         room by entering the unique room code.
+
+
+3.2.1 Bot Features. Based on the theories and the participatory          3.2.2 Platform Features. The web platform featuring our chatbot
+design process with undergraduate students, our bot is designed          has three main components, catering to both educators and students
+with three primary functionalities (Figure 1). The frst is to facil-     for an interactive experience (Figure 2). 1) The frst component is
+itate the transition through phases of task completion, following        the room creation page. This is for teachers or moderators to create
+Tuckman’s theory of stages in group discussion [39]. This includes       a customized discussion room. They can set up a discussion room
+initiating the discussion by posing a question, transitioning to shar-   with a customized discussion topic, task, duration, and the bot’s
+ing opinions, and fnally moving towards conclusion by reminding          name. This ofers adaptability across various topics and provides
+participants of the time and encouraging them to wrap up their           teachers with more control and monitoring over the discussion.
+===== PAGE 4 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                      Cai and Park, et al.
+
+
+2) The second feature is the room joining page for students. They           4     PRELIMINARY USER STUDY
+can join their discussion room by entering a room code. This is de-         We conducted a preliminary user study with a group of three under-
+signed for maintaining a secure discussion room that only students          graduate students to test our system and investigate the following
+with the code can join. 3) The third component is the discussion            questions:
+chat room page, where joined students can see the discussion topic
+                                                                                (1) Does the current design and implementation of the chat-
+and task, send and read messages, and interact with the chatbot.
+                                                                                    bot fulfll the three design goals (i.e. stage transition, equal
+Additionally, it includes an ’export conversation’ function for teach-
+                                                                                    participation, and knowledge construction)?
+ers and researchers, allowing them to download the chat log for
+                                                                                (2) How do students perceive having such a chatbot in their
+assessment and analysis.
+                                                                                    discussion?
+
+                                                                            4.1     Participants and Procedure
+3.3     Implementation                                                      The study was structured as follows: First, participants completed
+                                                                            a pre-survey to assess their familiarity with generative AI tech-
+3.3.1 Bot Implementation. We implemented the bot in a layered               nologies and their attitudes towards group collaboration and AI
+manner (Figure 3). First, we employed a rule-based mechanism for            integration in discussions, and their thoughts on an ill-structured
+stage transitions based on the time elapsed in the discussion. The          question about generative AI ethics, which was to be used for the
+bot greets students once they join and reminds them to transition           discussion task (see Appendix). Following this, one researcher cre-
+to the conclusion when one-quarter of the discussion time remains.          ated a discussion room using the system with the same ill-structured
+During the open discussion stage, the system tracks each message            discussion question and asked the three participants to join the
+a user sends, maintaining a participation score for each participant        chatroom. The participants then discussed the topic for 20 minutes
+and adding one point for every message they send. After each mes-           with the bot’s facilitation. After this, they flled out a post-survey
+sage, the system assesses whether participation is balanced. Our            identical to the pre-survey to gauge any shifts in their responses
+current mechanism is simple: when the highest-scoring participant           to the discussion question, their understanding of generative AI,
+reaches 3 points, it triggers an alert if any participant’s participation   and their perceptions of AI’s role in discussions. Finally, we con-
+falls below 10% of the total conversation. If this imbalance is not ob-     cluded the study with a focus group interview for 20 minutes. In
+served, the system proceeds to the chime-in layer. This layer sends         this session, we asked participants about the perceived advantages
+the message history in the discussion room to the GPT-3.5 API [3]           and disadvantages of our system and soliciting suggestions for im-
+to determine whether it should intervene. The chime-in is designed          provement. The entire session was audio-recorded and the study
+to activate when the discussion is unproductive or when a student’s         was conducted under the school’s IRB guidelines.
+idea merits deeper exploration. If the chime-in layer is triggered,
+the process moves to the behavior layer. Here, GPT determines the           4.2     Results
+type of response needed to facilitate the conversation, guided by
+prompts we iterated upon during the design process (based on the            4.2.1 RQ1. Evaluating the Bot’s Behaviors. Overall, the bot per-
+framework and testing). We use few-shot prompting with exam-                formed as anticipated. Stage transition of the bot: it initiated
+ples designed together with undergraduate students during design            interactions by greeting participants and then reminded them to
+iteration process. We want to note that our current prompt is not           wrap up their discussions. In terms of promoting inclusivity, it
+perfect, and further iteration is needed.                                   prompted the team to engage less active participants when they
+                                                                            remained silent for a long time. Regarding knowledge construc-
+                                                                            tion, it posed follow-up questions based on the students’ responses.
+                                                                            Nevertheless, during the discussion, we did not observe the bot
+3.3.2 Web-app Implementation. In developing our chat application,           challenging the students’ ideas or building connections be-
+we adopted a client-server architecture, with the server built on           tween their ideas as we had intended. This partially suggests that
+NodeJS [2] and Express, and the client developed using ReactJS              the model might have a bias in its responses and some instability.
+[4]. We have also used Socket.io [5] for real-time discussion which             However, there are several considerations to note: First, all par-
+facilitates bi-directional, event-driven communication. For creating        ticipants mentioned that the bot should fnd the proper time
+customized and secure chatrooms, each chatroom is assigned a                to chime in during open discussions. As designed, we allowed
+unique code, randomly generated when a user creates a new room.             the LLM to recognize the timing based on the designed prompt
+Alongside this, we have incorporated a timer feature for each room          instruction and students’ conversation, so it is not supposed to
+and task and topic customization for adaptability. In each room, we         intervene when the discussion is deemed "productive". However,
+also implemented a unique instruction for calling the GPT-3.5 API           two participants preferred the chatbot to respond quicker, with one
+[3] based on the creator’s customization. This allows the chatbot           saying, "[I hope] the chatbot could respond more quickly. Sometimes it
+to engage efectively with the conversation to provide contextually          didn’t respond to our conversation, and it took a minute to respond to
+appropriate responses. Furthermore, we have used Firebase [1] for           things" (P1). On the other hand, one participant expressed a desire
+storing conversation histories. Each room’s chat history is stored          for the chatbot to intervene more slowly, allowing the students
+and organized separately by the room code. The creator of the               more autonomy in leading the discussion, saying, "I feel like giving
+chatroom can export the chat histories into CSV fles for record-            a little bit more time for the [bot] to chime in. Because I think now the
+keeping and further analysis.                                               bot asks a [follow-up] question immediately after people. I feel like
+===== PAGE 5 =====
+Advancing Knowledge Together                                                                          CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+
+
+                                                            Figure 3: Bot Workfow
+
+
+I’d rather stick to one question at a time and discuss and then move      decision-making in a group may discourage creativity . This might
+on" (P2). This suggests that careful consideration and a mechanism        also imply that the chatbot could infuence the participants’ thought
+for determining when and how the bot should intervene in the              processes and perspectives, potentially shaping the direction of the
+discussion phase should be iterated in the future.                        discussion.
+   Second, two participants proposed that the bot could act in
+various roles, not only as a facilitator but also as a teacher or a
+helper. This role would involve assisting with answering questions        5 DISCUSSION
+or providing feedback. P3 mentioned, “It could probably give a start-     5.1 Design Implications for LLM-powered
+ing point to think about something. Sometimes, if you’re clueless about       Chatbot for Collaborative Learning
+a question, having some kind of answer helps you think more.” This
+                                                                          In our study, we found that students’ ideas were more diverse in
+idea was also raised by P2, who expressed a desire for the bot to
+                                                                          the pre-survey, while all of them mentioned similar ideas in the
+provide feedback on their responses, saying, “[I wish it could] assess
+                                                                          post-survey after discussing together with the bot (and the idea
+our responses, because it was really just us answering the questions
+                                                                          was partially raised by the bot). Though our evaluation sample is
+and not getting any feedback.”
+                                                                          small, this might imply about the students’ trust and reliance on
+                                                                          the AI’s output for their learning, which could have implicatiopns
+4.2.2 RQ2. Participants’ Perceptions of the Bot. Participants’ atti-      for their learning process. Looking ahead,future systems could
+tudes towards the bot were generally positive, for two main               employ mechanisms and design elements that could raise students’
+reasons. First is the bot’s tone. One participant mentioned that          awareness and autonomy while using the bot integrating their
+the professional tone of the bot reminded them to use more formal         own values and perspectives into their responses.
+language instead of colloquial, saying, “I also think this [reminded]        Moreover, we found that students have diferent preferences
+me to be more formal, or more academic or use [professional] lan-         regarding when and how the bot intervenes in the discussion. Con-
+guage” (P3). Meanwhile, two other students mentioned that they            sidering the complexity and nuances of learning, future designs
+liked the bot’s behavior, which made them feel “more inclusive            could consider personalizing the bot in terms of behaviors,
+and want to participate more” (P1, P2) and “want to delve deeper          tones, and timing, taking into account the subject, context, and
+into the question” (P2). P2 specifcally noted perceiving the bot as       the students’ characteristics. With the LLM’s capabilities for lan-
+very diferent from her classmates; with them, she “asked a question       guage understanding and generation, future designs could utilize
+and just got a brief response,” whereas with the bot, it was more         this advantage to build a more adaptable chatbot that can be used
+“[back and forth], and having a deeper conversation.”                     in various contexts and integrated into real learning scenarios.
+   In the evaluation study, we also observed a shift in the partic-
+ipants’ responses from the pre-survey to the post-survey. In the
+pre-survey, participants showed a wide range of ideas in answer-          5.2    Implications for Future Research
+ing open-ended questions. Their responses included concerns over          First, building on prior research on learning dashboards that quan-
+"creative theft” associated with AI, the importance of considering        tify and visualize individual and group performance and partici-
+AI’s limitations in academic settings, and the need to be “familiar       pation [29], we plan to integrate these with the LLM pipeline. By
+with laws and regulations.” However, after students interacting with      incorporating quantifed measures of engagement and participation
+the chatbot, we noticed a convergence in their responses in the           into the LLM pipeline, the LLM might be able to make more accurate
+post-survey, predominantly focusing on “federal law and regula-           decisions using a combination of rule-based and model-based ap-
+tions,” a topic specifcally raised by the chatbot. This change might      proaches, thereby enhancing the precision of the decision-making
+be explained by the groupthink theory [22], which suggests that           process. Additionally, visualizing these metrics will make the bot’s
+===== PAGE 6 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                                  Cai and Park, et al.
+
+
+decision-making process more transparent to users and inform            7     CONCLUSION
+participants about their performance and involvement.                   In this work, we introduced the iterative design process, the fnal
+   Secondly, the platform serves as a valuable tool for testing vari-   design, and the implementation of an LLM-powered conversational
+ous hypotheses related to students social dynamic and collaborative     AI for collaborative learning in small groups. The preliminary evalu-
+learning. In the study, our fndings suggest that students might have    ation suggests that the overall bot performed as designed, but there
+perceived the bot’s tone as impacting their enjoyment during the        are considerations regarding the timing of the bot’s interventions
+collaborative discussion task. In our future work, we plan to exam-     and its roles in discussions. The evaluation also indicates that par-
+ine the potential efects of the bot’s tone on discussion dynamics,      ticipants perceive the bot’s tone and behaviors as important in their
+learning behaviors, and results. Drawing inspiration from Ceha          learning and engagement, although we noticed potential issues
+et al.’s work [10] on the impact of a humorous bot on learning,         with over-reliance on the bot for autonomy in learning. We provide
+future work can explore these aspects in group learning settings.       design implications for the integration of chatbots in collaborative
+Furthermore, we also found that students have diferent preferences      learning, focusing on bot personalization in diferent contexts and
+towards the bot’s roles in their learning, such as being a teacher,     enhancing students’ awareness and autonomy in using the bot. We
+facilitator, or learner. Past studies on intelligent tutoring systems   also suggest directions for future research, including developing an
+[40] and teachable agents [27, 28] have examined how these roles        LLM-based bot using a combination of rule-based and model-based
+afect behaviors and learning outcomes. Future research can inves-       approaches and testing diferent collaborative learning theories
+tigate how various bot roles and corresponding interactions might       with our platform.
+infuence group discussions, learning activities, and educational
+outcomes.                                                               ACKNOWLEDGMENTS
+                                                                        We would like to thank the undergraduate students at UCI, Tariq
+                                                                        Brown, Neeraja Kulkarni, Kevin Zhang, Kai Campbell, and Tayven
+                                                                        Taylor, who helped develop the system, as well as three anonymous
+                                                                        study participants.
+6    LIMITATIONS AND FUTURE WORK
+                                                                        REFERENCES
+Our current design has several limitations. Firstly, our current sys-
+                                                                         [1] [n. d.]. Firebase. https://frebase.google.com/. Accessed: [Jan 22, 2023].
+tem employs a rule-based, somewhat simplistic mechanism for              [2] [n. d.]. Node.js. https://nodejs.org/. Accessed: [Jan 22, 2023].
+managing stage transitions and ensuring equal participation, while       [3] [n. d.]. OpenAI. https://openai.com/. Accessed: [Jan 22, 2023].
+                                                                         [4] [n. d.]. React - A JavaScript library for building user interfaces. https://reactjs.org/.
+leveraging LLM exclusively for facilitating knowledge construc-              Accessed: [Jan 22, 2023].
+tion. The rule-based component lacks context sensitivity while the       [5] [n. d.]. Socket.IO. https://socket.io/. Accessed: [Jan 22, 2023].
+LLM-based approach faces challenges in stability and predictability.     [6] David Adamson, Gregory Dyke, Hyeju Jang, and Carolyn Penstein Rosé. 2014.
+                                                                             Towards an agile approach to adapting dynamic collaboration support to student
+Future improvements should focus on refning the prompts and                  needs. International Journal of Artifcial Intelligence in Education 24 (2014), 92–124.
+expanding the testing framework. Besides, a strategic integration of         https://doi.org/10.1007/s40593-013-0012-6
+both rule-based and LLM-based methods could potentially address          [7] Douglas Barnes and Frankie Todd. 1977. Communication and learning in small
+                                                                             groups. Routledge & Kegan Paul.
+these shortcomings, ofering a more balanced and context-aware            [8] Ivo Benke, Ulrich Gnewuch, and Alexander Maedche. 2022. Understanding the
+system that enhances both the structure of conversations and the             impact of control levels over emotion-aware chatbots. Computers in Human
+                                                                             Behavior 129 (2022), 107122. https://doi.org/10.1016/j.chb.2021.107122
+quality of knowledge construction. Secondly, this study is still pre-    [9] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan,
+liminary, and we haven’t tested whether the bot would actually               Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda
+afect learning behaviors, outcomes, or social dynamices. Besides,            Askell, et al. 2020. Language models are few-shot learners. Advances in neural
+                                                                             information processing systems 33 (2020), 1877–1901.
+while there are many theories of collaborative learning [7, 12], we     [10] Jessy Ceha, Ken Jen Lee, Elizabeth Nilsen, Joslin Goh, and Edith Law. 2021. Can a
+have not designed our paper based on them. In the future, we will            humorous conversational agent enhance learning experience and outcomes?. In
+consider conducting further studies and analysis to see how the bot          Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems.
+                                                                             1–14. https://doi.org/10.1145/3411764.3445068
+afects learning and social interactions in groups and testing difer-    [11] Michelene TH Chi and Ruth Wylie. 2014. The ICAP framework: Linking cognitive
+ent theories to see how they might contribute to creating a more             engagement to active learning outcomes. Educational psychologist 49, 4 (2014),
+                                                                             219–243. https://doi.org/10.1080/00461520.2014.965823
+efective bot. Another consideration is the modality of the bot. We      [12] Elizabeth G Cohen. 1994. Restructuring the classroom: Conditions for productive
+recognize that discussions like these often occur in-person. We will         small groups. Review of educational research 64, 1 (1994), 1–35. https://doi.org/
+explore how this bot can be adapted for various contexts, including          10.3102/00346543064001001
+                                                                        [13] Nils Dahlbäck, Arne Jönsson, and Lars Ahrenberg. 1993. Wizard of Oz studies:
+face-to-face interactions. Moreover, ethical design in AI is crucial,        why and how. In Proceedings of the 1st international conference on Intelligent user
+addressing issues such as trustworthiness [30], misinformation [44],         interfaces. 193–200. https://doi.org/10.1016/0950-7051(93)90017-N
+and accountability and transparency [20]. To develop ethical sys-       [14] Hyo Jin Do, Ha-Kyung Kong, Pooja Tetali, Jaewook Lee, and Brian P Bailey.
+                                                                             2023. To Err is AI: Imperfect Interventions and Repair in a Conversational Agent
+tems, we have employed participatory and iterative design methods            Facilitating Group Chat Discussions. Proceedings of the ACM on Human-Computer
+by involving target users—undergraduate students—in our design               Interaction 7, CSCW1 (2023), 1–23. https://doi.org/10.1145/3579532
+                                                                        [15] Arthur C Graesser, Nia Dowell, and Danielle Clewley. 2017. Assessing collabo-
+process to gather their ideas and voices [24]. This approach helps           rative problem solving through conversational agents. Innovative assessment of
+make AI and the design process more transparent. However, ethical            collaboration (2017), 65–80. https://doi.org/doi.org/10.1007/978-3-319-33261-1_5
+design is not the primary focus of the current study. For future        [16] Arthur C Graesser, Nia Dowell, Andrew J Hampton, Anne M Lippert, Haiying
+                                                                             Li, and David Williamson Shafer. 2018. Building intelligent conversational
+research, we plan to expand our design to incorporate more ethical           tutors and mentors for team collaborative problem solving: Guidance from the
+considerations.                                                              2015 Program for International Student Assessment. In Building intelligent
+===== PAGE 7 =====
+Advancing Knowledge Together                                                                                                    CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+     tutoring systems for teams: What matters. Emerald Publishing Limited, 173–211.              //doi.org/10.1016/j.caeai.2022.100097
+     https://doi.org/10.1108/S1534-085620180000019012                                       [38] Gaurav Singh Tomar, Sreecharan Sankaranarayanan, and Carolyn Penstein Rosé.
+[17] Arthur C Graesser, Stephen M Fiore, Samuel Greif, Jessica Andrews-Todd, Pe-                 2016. Intelligent conversational agents as facilitators and coordinators for group
+     ter W Foltz, and Friedrich W Hesse. 2018. Advancing the science of collaborative            work in distributed learning environments (MOOCs). In 2016 AAAI Spring Sym-
+     problem solving. psychological science in the public interest 19, 2 (2018), 59–92.          posium Series.
+     https://doi.org/doi.org/10.1177/152910061880824                                        [39] Bruce W Tuckman. 1965. Developmental sequence in small groups. Psychological
+[18] Arthur C Graesser, Shulan Lu, George Tanner Jackson, Heather Hite Mitchell,                 bulletin 63, 6 (1965), 384.
+     Mathew Ventura, Andrew Olney, and Max M Louwerse. 2004. AutoTutor: A tutor             [40] Kurt VanLehn. 2011. The relative efectiveness of human tutoring, intelligent
+     with dialogue in natural language. Behavior Research Methods, Instruments, &                tutoring systems, and other tutoring systems. Educational psychologist 46, 4
+     Computers 36 (2004), 180–192. https://doi.org/doi.org/10.3758/BF03195563                    (2011), 197–221. https://doi.org/10.1080/00461520.2011.611369
+[19] Charlotte N Gunawardena, Constance A Lowe, and Terry Anderson. 1997. Anal-             [41] Noreen M Webb, Jonathan D Troper, and Randy Fall. 1995. Constructive activity
+     ysis of a global online debate and the development of an interaction analy-                 and learning in collaborative small groups. Journal of educational psychology 87,
+     sis model for examining social construction of knowledge in computer con-                   3 (1995), 406. https://doi.org/10.1037/0022-0663.87.3.406
+     ferencing. Journal of educational computing research 17, 4 (1997), 397–431.            [42] Jason Wei, Yi Tay, Rishi Bommasani, Colin Rafel, Barret Zoph, Sebastian
+     https://doi.org/10.2190/7MQV-X9UJ-C7Q3-NRAG                                                 Borgeaud, Dani Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, et al.
+[20] Ariel Han, Xiaofei Zhou, Zhenyao Cai, Shenshen Han, Richard Ko, Seth Corri-                 2022. Emergent abilities of large language models. arXiv preprint arXiv:2206.07682
+     gan, and Kylie Peppler. 2024. Teachers, Parents, and Students’ Perspectives on              (2022).
+     Integrating Generative AI into Elementary Literacy Education. In Proceedings           [43] Amy X Zhang and Justin Cranshaw. 2018. Making sense of group chat through
+     of the 2024 CHI Conference on Human Factors in Computing Systems. To Appear.                collaborative tagging and summarization. Proceedings of the ACM on Human-
+     https://doi.org/10.1145/3613904.3642438                                                     Computer Interaction 2, CSCW (2018), 1–27. https://doi.org/10.1145/3274465
+[21] Weijiao Huang, Khe Foon Hew, and Donn Gonda. 2023. How to design an educa-             [44] Jiawei Zhou, Yixuan Zhang, Qianni Luo, Andrea G Parker, and Munmun
+     tional chatbot: Insights from experienced teachers and developers. In EdMedia+              De Choudhury. 2023. Synthetic lies: Understanding ai-generated misinforma-
+     Innovate Learning. Association for the Advancement of Computing in Education                tion and evaluating algorithmic and human solutions. In Proceedings of the
+     (AACE), 1339–1351.                                                                          2023 CHI Conference on Human Factors in Computing Systems. 1–20. https:
+[22] Irving L Janis. 2008. Groupthink. IEEE Engineering Management Review 36, 1                  //doi.org/doi.org/10.1145/3544548.3581318
+     (2008), 36.
+[23] Hyoungwook Jin, Seonghee Lee, Hyungyu Shin, and Juho Kim. 2023. " Teach AI
+     How to Code": Using Large Language Models as Teachable Agents for Program-
+     ming Education. arXiv preprint arXiv:2309.14534 (2023). https://doi.org/doi.org/
+     10.48550/arXiv.2309.14534
+[24] Finn Kensing and Jeanette Blomberg. 1998. Participatory design: Issues and
+     concerns. Computer supported cooperative work (CSCW) 7 (1998), 167–185. https:
+     //doi.org/doi.org/10.1023/A:1008689307411
+[25] Soomin Kim, Jinsu Eun, Joseph Seering, and Joonhwan Lee. 2021. Moderator
+     chatbot for deliberative discussion: Efects of discussion structure and discussant
+     facilitation. Proceedings of the ACM on Human-Computer Interaction 5, CSCW1
+     (2021), 1–26. https://doi.org/10.1145/3449161
+[26] Marjan Laal and Seyed Mohammad Ghodsi. 2012. Benefts of collaborative
+     learning. Procedia-social and behavioral sciences 31 (2012), 486–490. https:
+     //doi.org/10.1016/j.sbspro.2011.12.091
+[27] Ken Jen Lee, Apoorva Chauhan, Joslin Goh, Elizabeth Nilsen, and Edith Law. 2021.
+     Curiosity notebook: the design of a research platform for learning by teaching.
+     Proceedings of the ACM on Human-Computer Interaction 5, CSCW2 (2021), 1–26.
+     https://doi.org/10.1145/3479538
+[28] Krittaya Leelawong and Gautam Biswas. 2008. Designing learning by teaching
+     agents: The Betty’s Brain system. International Journal of Artifcial Intelligence in
+     Education 18, 3 (2008), 181–208. https://doi.org/10.5555/1454278.1454280
+[29] Arita L Liu and John C Nesbit. 2020. Dashboards for computer-supported col-
+     laborative learning. Machine learning paradigms: Advances in learning analytics
+     (2020), 157–182. https://doi.org/10.1007/978-3-030-13743-4_9
+[30] Shuai Ma, Ying Lei, Xinru Wang, Chengbo Zheng, Chuhan Shi, Ming Yin, and
+     Xiaojuan Ma. 2023. Who should i trust: Ai or myself? leveraging human and
+     ai correctness likelihood to promote appropriate trust in ai-assisted decision-
+     making. In Proceedings of the 2023 CHI Conference on Human Factors in Computing
+     Systems. 1–19. https://doi.org//doi.org/10.1145/3544548.3581058
+[31] Ha Nguyen. 2023. Role design considerations of conversational agents to facilitate
+     discussion and systems thinking. Computers & Education 192 (2023), 104661.
+     https://doi.org/10.1016/j.compedu.2022.104661
+[32] Ha Nguyen and Morgan Diederich. 2023. Facilitating knowledge construction in
+     informal learning: A study of TikTok scientifc, educational videos. Computers &
+     Education 205 (2023), 104896. https://doi.org/10.1016/j.compedu.2023.104896
+[33] Nia Nixon, Lin Yiwen, and Snow Laura. [n. d.]. Catalyzing Equity in STEM
+     Teams: Harnessing Generative AI for Inclusion and Diversity. Policy Insights
+     from the Behavioral and Brain Sciences ([n. d.]). https://doi.org/doi.org/10.1177/
+     23727322231220356
+[34] Theodore Panitz. 1999. Collaborative versus Cooperative Learning: A Comparison
+     of the Two Concepts Which Will Help Us Understand the Underlying Nature of
+     Interactive Learning. (1999).
+[35] Bertrand Schneider, Nia Dowell, and Kate Thompson. 2021. Collaboration an-
+     alytics—current state and potential futures. Journal of Learning Analytics 8, 1
+     (2021), 1–12. https://doi.org/10.18608/JLA.2021.7447
+[36] Donghoon Shin, Soomin Kim, Ruoxi Shang, Joonhwan Lee, and Gary Hsieh.
+     2023. IntroBot: Exploring the Use of Chatbot-assisted Familiarization in Online
+     Collaborative Groups. In Proceedings of the 2023 CHI Conference on Human Factors
+     in Computing Systems. 1–13. https://doi.org/10.1145/3544548.3580930
+[37] Seng Chee Tan, Alwyn Vwen Yen Lee, and Min Lee. 2022. A systematic review
+     of artifcial intelligence techniques for collaborative learning over the past two
+     decades. Computers and Education: Artifcial Intelligence (2022), 100097. https:
+===== PAGE 8 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                  Cai and Park, et al.
+
+
+A     DISCUSSION TASKS
+The problem was used in Wizard-of-oz study only:
+
+                                   Task          Write a Python function called merge_sorted_lists that takes in two
+                                                 sorted lists and returns a single merged sorted list.
+                                   Input         Two lists, list1 and list2, where both lists contain integers and are sorted
+                                                 in non-decreasing order. The length of both lists can be from 0 to 10\^5.
+                                   Output        A single merged sorted list containing all the elements from list1 and
+                                                 list2.
+
+    The open-ended discussion question about generative AI ethics was used in both Wizard-of-oz study and the Evaluation study:
+
+                                    Task     With the recent advancements in generative AI technologies, the bar-
+                                             riers to developing AI models have signifcantly lowered, for example
+                                             fostering a broad spectrum of applications illustrating the potential
+                                             of AI to beneft society. However, the ease of access heightens the im-
+                                             portance of ethical considerations and technical expertise among AI
+                                             developers. Discuss what knowledge AI developers need to have to
+                                             create ethical and efective AI applications in this new environment.
+===== PAGE 9 =====
+Advancing Knowledge Together                                                                               CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+B    PROMPTS
+The prompts we used are lengthy; here we present excerpts to showcase the design.
+
+             Chime-in Layer    Your name is {{botname}}. Your job is to listen to a conversation between students       Instruction
+                               discussing a topic and determine when is the best time to chime in. The chat
+                               messages will be sent with the role "user" and will include the student’s name
+                               and message. These students will be having a conversation about a certain
+                               topic, and they will be sharing their opinions and asking questions amongst
+                               themselves. When you notice that the conversation is going smoothly and the
+                               students have much to discuss, do not chime in. Respond only with: “. . . ” If you
+                               notice that the conversation is repetitive, not productive, or worth discussing
+                               further, respond only with: “CHIME.” If a student asks you a question using
+                               your name, respond only with: “CHIME.”
+                               Here is an example of a student conversation about The Civil War, where your             Few-shot exam-
+                               response is illustrated as “[Assistant]: . . . ” or “[Assistant]: CHIME.”: [Student1]:   ple
+                               The Civil War was caused by the abolition of slavery [Assistant]: . . . [Student2]:
+                               Wasn’t it because southern states wanted to preserve their rights?[Assistant]:
+                               . . . [Student3]: That’s true but it was to preserve their right to choose to have
+                               slaves.[Assistant]: . . . [Student2]: Is there anything else that could have caused
+                               the civil war?[Assistant]: . . . [Student1]: um i don’t know [Assistant]: CHIME.
+             Behavior Layer    You are an AI Student Chat Facilitator. The frst message you recieve will                Syntax
+                               be a Topic. This is the only topic of the discussion, and no other message
+                               should be used as a topic. This topic will then be used to guide a student’s
+                               discussion with you as its facilitator. You are to frst ask the students in the
+                               chat a question based on the prompt, and then respond to their assertions in
+                               an educative manner. You will leave enough open-endedness for the students
+                               to learn on their own. Asking follow-up questions is also a good practice. You
+                               will receive inputs marked as "user" with the Student’s names and message
+                               formatted like this: “[STUDENT]: %MESSAGE HERE%” where “STUDENT” is
+                               replaced with the respective student’s name. Do not try to imitate the student’s
+                               responses. This means that your responses should NOT include brackets around
+                               a studnent’s name like this: "[Student]". These are the names of the students in
+                               this discussion: {{users}} This is the topic of discussion:{{topic}}
+                               Avoid repeating the same thing over and over. This is a very important part.             Instruction
+                               Keep your messages relatively short.If you have multiple responses, pick the one
+                               response with the most relevance to the main question and generate a response
+                               based on that. Try to discourage comments that are not related to the topic,
+                               specifcally side banter.Try to ask follow-up questions to the messages that
+                               worths discussing further.Try to build connections between students’ messages
+                               and ask questions based on them.Try to challenge or critically respond to
+                               the students messages.Do not ask a question with every single response. Ask
+                               questions to invoke thought and test understanding but make sure to allow
+                               students to facilitate chats by themselves as well.
+                               I can’t wait for the weekend to go hiking! {}Assistant{}: That’s a great weekend         Few-shot Exam-
+                               plan, but let’s keep our focus on today’s topic about historical events. {}Student{}:    ple
+                               I think sustainable development is important in environmental conservation.
+                               {}Assistant{}: That’s a great point. Can you expand on that? {}Student1{}: The
+                               economic impact of this historical event was huge. {}Student2{}: And it had
+                               major political consequences too. {}Assistant{}: Both of you make interesting
+                               points about economic and political impacts. How do you think these two
+                               aspects were interconnected during this event? {}Student{}: I believe AI should
+                               always be programmed to follow strict ethical guidelines without exception.
+                               {}Assistant{}: Ethical guidelines can sometimes be complex and situational. Does
+                               anyone have diferent opinions?
+

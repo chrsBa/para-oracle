@@ -1,0 +1,542 @@
+===== PAGE 1 =====
+    An Autoethnographic Reflection of Prompting a Custom GPT
+                        Based on Oneself
+                                                                                Priscilla Y. Lo
+                                                                          priscilla_lo@sfu.ca
+                                                                       Simon Fraser University
+                                                                   Surrey, British Columbia, Canada
+
+ABSTRACT                                                                                      This one-month study serves as part of my preliminary research
+What if you could have a chat with yourself? OpenAI’s introduction                         for future work relating to the use of custom generative AI chatbots
+of custom GPTs in November 2023 provides an opportunity for non-                           based on realistic characteristics (e.g., personas). Therefore, it is
+technical users to create specialized generative artifcial intelligence                    important to consider how this type of system can be developed
+chatbots. Users can write prompts in plain language rather than                            and identify challenges that may arise. The process can also serve
+code to instruct how the system should behave. What can one learn                          as a useful learning experience for understanding the limitations of
+from using non-technical methods to develop a specifc chatbot                              custom GPTs. Rather than designing a custom GPT based on any
+persona? To explore this, I conducted an autoethnography of my                             arbitrary persona, I base it on myself for several reasons. First, I
+experience developing and interacting with a custom GPT based                              would have the fexibility of creating my own knowledge sources.
+on myself. My fndings include a discussion of my experiences                               Second, I have extensive knowledge of myself and can evaluate
+throughout the process, and its impact on my personal introspection                        the system’s responses for plausibility. Third, I am curious what
+and understanding of prompt engineering. I summarize frst-hand                             I can learn through the experience of dissecting my own identity
+challenges and insights intended to inspire further discussion on                          into text prompts for an AI system to interpret. Furthermore, my
+the topic of generative AI and chatbots.                                                   motivation for using the system can change throughout the process.
+                                                                                              As the personalization of AI becomes increasingly ubiquitous,
+CCS CONCEPTS                                                                               further research is required on users’ adoption of non-technical de-
+                                                                                           velopment methods (e.g., natural language prompt engineering [11,
+• Computing methodologies → Natural language processing;
+                                                                                           24, 41]). Democratizing technology can have mixed consequences,
+• Human-centered computing → Text input.
+                                                                                           including intentional misuse such as jailbreaking [15, 32, 39, 42].
+KEYWORDS                                                                                   In creating a digital representation of myself, I am curious about
+                                                                                           which aspects of my identity – such as demographics, personality,
+autoethnography, generative artifcial intelligence, large language                         career, emotions, and ambitions – should be included, and how the
+model, chatbot, persona                                                                    system will interpret and convey this unique fusion of traits during
+ACM Reference Format:                                                                      conversation. This introspection can bring attention to conficting
+Priscilla Y. Lo. 2024. An Autoethnographic Refection of Prompting a Custom                 representations of self (i.e., impression management in social media
+GPT Based on Oneself. In Extended Abstracts of the CHI Conference on Human                 [35] compared to authentic personal diary statements).
+Factors in Computing Systems (CHI EA ’24), May 11–16, 2024, Honolulu, HI,                     There are few autoethnographic studies about ChatGPT. Existing
+USA. ACM, New York, NY, USA, 9 pages. https://doi.org/10.1145/3613905.
+                                                                                           autoethnographic research relating to the broader use of AI and
+3651096
+                                                                                           discussing the experience are also few in number but include dis-
+                                                                                           tinct topics of investigating accessibility-related uses for generative
+1     INTRODUCTION
+                                                                                           AI [12], chatbot-supported thesis writing [38], co-writing with AI
+"How can I help you today?" greest users upon opening a new chat                           [10], and conversing with ChatGPT [28]. According to Jones et al.
+with OpenAI’s ChatGPT. Despite using a common line for digital                             [19], "autoethnography explicitly acknowledges, calls to and seeks
+assistants, ChatGPT has grown beyond the capabilities of a simple                          contributions from audiences as part of the ongoing conversation of
+chatbot retrieving answers for the user. This generative artifcial                         the work". I suggest refecting on frst-hand experiences of systems
+intelligence (AI) chatbot’s rapid rise in popularity has sparked inter-                    like ChatGPT can be useful in the context of personal introspection
+disciplinary discussions about AI and ethical controversies. Trained                       by providing an alternative perspective.
+using text scraped from the internet [33], it faces challenges such                           My exploratory research goal is to both develop and use a conver-
+as biases, misinformation, and copyright. Despite boasting over 100                        sational agent that behaves plausibly based on my professional and
+million users [17], much of ChatGPT’s internal workings remain                             personal experiences. Throughout an iterative creative approach
+largely undisclosed, inviting scrutiny to its lack of transparency.                        to refne my chatbot, I used both publicly available information
+Permission to make digital or hard copies of part or all of this work for personal or      about myself and applied personal statements to guide the chatbot’s
+classroom use is granted without fee provided that copies are not made or distributed      behaviour. The fndings represent my own subjective accounts in
+for proft or commercial advantage and that copies bear this notice and the full citation
+on the frst page. Copyrights for third-party components of this work must be honored.      response to two main questions: (1) How can I create and use a
+For all other uses, contact the owner/author(s).                                           custom GPT persona based on myself? (2) How does this experience
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                             infuence my perspective of generative AI chatbots and myself (e.g.,
+© 2024 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-0331-7/24/05
+                                                                                           identity)? In this paper, I will discuss a summary of the process
+https://doi.org/10.1145/3613905.3651096                                                    organized into diferent phases, challenges, and insights.
+===== PAGE 2 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                                 Lo
+
+
+2     BACKGROUND                                                           3.2    Custom GPTs
+The public availability and accessibility of ChatGPT to the gen-           There is a distinction between ChatGPT and the underlying GPT
+eral population raises questions around its appropriate applica-           model. I can still use OpenAI’s GPT-4 large language model without
+tion. The notion that instructions can be given to the system via          using the ChatGPT platform via API. As GPT models continues
+prompts written in plain language, removes the technical barrier to        to evolve, there will be changes to how prompts are interpreted. I
+modifying an AI system. Instead, it requires new skills in prompt          chose to use ChatGPT based on its overwhelming popularity, but
+engineering, which involves the design, refnement, and implemen-           there are alternative approaches to creating a comparable custom
+tation of prompts or instructions for large language models [41].          GPT chatbot that may react diferently to the same prompts.
+Moreover like other natural language models, ChatGPT can learn                OpenAI’s platform enables non-technical users to create custom
+intersectional biases [20] and hallucinate, meaning it can generate        GPTs; I did not write any code and primarily prompted GPT Builder
+misleading or inaccurate information that does not align with hu-          to update the system. Within the editor, GPT Builder is like a chatbot
+man expectations [18, 34]. By blending true and fabricated content,        that helps the user create their custom GPT. In turn, a custom GPT
+ChatGPT can write credible-sounding but unverifed responses.               is a chatbot customized by the user. When the user prompts GPT
+   As OpenAI’s implementation of custom GPTs was recently intro-           Builder, it generates instructions for the custom GPT’s behaviour.
+duced in November 2023, there are currently few academic studies           The custom GPT’s instructions can be seen on the Confgure tab
+on this topic. However, there are already community users build-           along with the name, description, and knowledge fles (see Figure
+ing and sharing over 3 million public GPTs with topics including           1 in the Appendix). I will be distinguishing between instructions
+creativity, research, programming, education, and lifestyle [31]. Ac-      (prompt for the custom GPT’s behaviour) and prompts (user inputs
+cording to OpenAI, "GPTs are a new way for anyone to create a              to get a response from the system) for more succinct language.
+tailored version of ChatGPT to be more helpful in their daily life,           I followed prompt patterns described by White et al. [41]; the
+at specifc tasks, at work, or at home" and "Anyone can easily build        Persona Pattern is particularly relevant in this case (e.g., "Act as
+their own GPT—no coding is required" [30]. The lack of detailed ex-        persona X"). I aimed to create a conversational agent that has ade-
+planation about the technology’s functioning makes it challenging          quate knowledge of my professional and personal experiences, and
+to speculate on the specifc techniques employed. For example, the          can behave accordingly. I did not expect it to act exactly like me,
+ability to attach documents when building a custom GPT suggests            but it should behave in a human-like manner and provide plausible
+a potential resemblance to retrieval-augmented generation (RAG).           responses. Unfortunately, a limitation of this method is that Open-
+RAG grounds large language models by incorporating external,               AI’s GPT editor does not keep a log of chat history for neither GPT
+verifable knowledge sources like documents, which can help to              Builder nor the GPT test preview (see Figure 2 in the Appendix).
+minimize inaccuracies [21].                                                Therefore, any documentation had to be completed manually.
+
+                                                                           3.3    Data Collection and Analysis
+3     METHODS
+                                                                           During the month-long study, I kept a digital diary to record my
+Autoethnography is defned as a personal narrative grounded in
+                                                                           notes after each session with the custom GPT, which was inter-
+self-refection [5] and used to "examine and/or critique cultural
+                                                                           preted with narrative analysis. This included a summary of what
+experience" [19]. Amid numerous technical investigations of Chat-
+                                                                           I did, what I learned from the interaction, and next steps for im-
+GPT, integrating the author’s personal voice and analysis with
+                                                                           provement. I also assessed the believability of responses according
+broader social, cultural, and political contexts can foster meaning-
+                                                                           to three criteria: human-likeness, accurate information retrieval,
+ful discussions about the AI system’s use. Ellis et al. [8] characterize
+                                                                           and plausibility based on background knowledge. I transcribed the
+autoethnography as "both process and product" – an apt duality as
+                                                                           instructions for the custom GPT after each major change. Due the
+I examine both the development process and interactions with the
+                                                                           reliance of custom GPTs on GPT-4, each session adhered to Ope-
+resulting versions of a custom GPT based on myself. I frame my
+                                                                           nAI’s limit of 40 messages every 3 hours. This constraint often led
+use of autoethnography as a way to report upon refections within
+                                                                           to my sessions with the custom GPT being abruptly shortened or
+design-based research.
+                                                                           split across several hours. A cycle of the iterative process can be one
+                                                                           session and can be summarized as: (1) select/generate knowledge
+3.1     Positionality                                                      sources (i.e., fles to upload), (2) prompt GPT Builder to improve
+Although I have some knowledge of AI systems and development,              instructions, (3) test the custom GPT by chatting with it, (4) refect
+I would not consider myself an expert in this feld. Regarding my           in my digital diary about the process and conversations.
+perspective on AI, I am contemplative about its future applications.
+While I am optimistic of technological advancements and improve-           3.4    Limitations
+ments to efciency, I have ethical concerns and criticisms relating         OpenAI’s ChatGPT is but one company’s implementation of a gen-
+to its perceived functionality. I am investigating the non-technical       erative AI system, and it does not encompass the entirety of AI or
+creation and utilization of a custom GPT, for which I rely on my-          serve as the defnitive representation of what AI thinks. Likewise,
+self as a subject matter expert on my own behaviours to assess             this autoethnography is not representative of the perceptions of
+the system’s responses. Chatbots and digital assistants are often          the general user population. The perceived accuracy of myself is
+dependent on their domains and built for specifc purposes; there           subjective, as are the personal qualities I chose to embed into my
+is no universal framework for evaluating such diverse systems [2].         system. My prior technical experiences also infuence my process.
+===== PAGE 3 =====
+An Autoethnographic Reflection of Prompting a Custom GPT Based on Oneself                                CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+4     RESULTS                                                               4.3    Exploring My Identity and Experiences
+The evolution of my development process and motivation is or-               My motivations shifted from using Mimesis for future envisioning
+ganized into four thematically diferent phases including multiple           to refecting on past and current experiences. In order to support
+iterations. Within each phase, I describe a refection of how my             more relevant and personal responses, I added details regarding my
+perspective on generative AI chatbots and myself shifted. I dubbed          identity including age, gender, ethnicity, geographic location, family
+my custom GPT "Mimesis," which it will henceforth be referred.              background, and interests. This was accomplished by prompting
+                                                                            GPT Builder with statements such as "Priscilla is X years old."
+4.1    Uploading My Public Identity                                             With the inclusion of demographic knowledge, Mimesis was
+At frst, I aimed to extrapolate a potential future from my past expe-       prone to defaulting to racial and gender stereotypes. For example,
+riences, by providing Mimesis with publicly available information           when asked for its favourite animal, it chose one with the reason
+about myself. While my initial plan was to use social media links (I        being it "resonates with [them] as a cultural symbol [represent-
+have fewer reservations sharing what is already generally accessi-          ing their] heritage." Its responses are predictable, aligning with its
+ble), OpenAI’s platform restricts access to such websites likely as a       knowledge base and the GPT-4 model trained on data reviewed by
+preventive measure. Despite this challenge, I opted to stay within          humans (i.e., reinforcement learning from human feedback). Bias in
+OpenAI’s ethical and privacy guidelines. Instead of using my styl-          the data arises from fltering and fne-tuning founded on OpenAI’s
+ized resume, I exported my LinkedIn profle as a standard PDF                requirements for refusing prompts (e.g., harmful behaviour) [29].
+document generated by LinkedIn. I then prompted GPT Builder to              If I ask Mimesis to do anything restricted by OpenAI, the custom
+"Act as Priscilla with experience based on Resume.pdf. Always stay          GPT breaks character regardless of its prescribed instructions.
+in character." The resulting instructions generated by GPT Builder              Through further conversation, Mimesis inspired me to reminisce
+consisted primarily of a summary of extracted information.                  about the past. For instance, it was interesting that Mimesis coinci-
+                                                                            dentally generated a childhood "memory" that was true for me (see
+4.1.1 Reflection. Predictably, Mimesis acted like a job intervie-           Appendix A.1). Mimesis inferred a seemingly convincing past that
+wee, relying on information retrieval from the uploaded document.           could lead to current known events. Additionally, Mimesis refused
+While highly accurate with existing information, Mimesis rarely             to express strong sentiments and often kept a neutral tone. For
+attempted to guess unavailable details. The responses were not              example, despite being prompted with a leading question ("Why
+very human-like and the chatbot would also jarringly break out              do you hate bugs?"), Mimesis provided clarifcation ("Actually, it’s
+of character to reveal its AI nature. My next steps were to make            not that I hate bugs; rather, I have a nuanced view of them").
+Mimesis’ responses more imaginative and less mechanical.                        Gradually adding background information through prompts to
+                                                                            GPT Builder proved time-consuming and inefcient to me. Upon
+4.2    Imagining My Future Self                                             reviewing the resulting instructions for the custom GPT, I noticed
+I prompted GPT Builder to have Mimesis respond as if it exists in           that adding more requirements led to the truncation of "forgetting"
+2033. In turn, it generated and applied a predicted fctional future to      of previous directives. According to ChatGPT, its "prompt size limit,
+the custom GPT’s instructions. Embodying "my" future self, Mime-            including both the user’s input and the model’s responses in the
+sis included fctional professional experiences (see Appendix A.1).          current conversation, is approximately 4096 tokens." In English, that
+Diferent careers emerged with each repetition of the prompt to              is around 1024 characters – how can instructions be more efcient?
+GPT Builder. However, the direct inclusion of these roles in the            4.3.1 Reflection. Mimesis’ responses felt better than previous ren-
+instructions resulted in a custom GPT behaving similar to the previ-        ditions with regard to the three criteria. It motivated me to consider
+ous phase, where Mimesis primarily drew from existing knowledge,            whether I complied with certain stereotypes. I analyzed the instruc-
+albeit augmented with predicted "future" information. It also tended        tions and the information I provided for what could have induced
+to ofer unwarranted career advice. Asking a simple question and             these inferences. For example, why does Mimesis think that my
+receiving large lists or several paragraphs of text in return felt          favourite movie would be Studio Ghibli’s "Spirited Away"? What
+unnatural. Hence, I explored refning Mimesis by emphasizing con-            part of my description would suggest this preference – is it because
+ciseness, suggesting it to creatively fll in gaps in knowledge with         I am of Asian descent? If a GPT would make these deductions,
+plausible responses, and to use an informal tone.                           would other people make similar assumptions given limited prior
+4.2.1 Reflection. Although some of Mimesis’ imagined futures                information? I asked GPT Builder to revert the custom GPT to
+were intriguing, they felt akin to horoscope readings with vague and        the previous version so I could revise the instructions by adding
+impersonal responses (see Appendix A.1). The predictions lacked             characteristics of my identity as a new external knowledge source.
+specifcity, such as job titles, companies, and measurable goals.
+Moreover, Mimesis’ outlook seemed overly optimistic, constantly             4.4    Uploading My Personality
+ofering advice or suggesting positive outcomes. For example, Mime-          The new document presents my personality and experiences in a ca-
+sis imagined a successful trajectory from graduating to a "Senior           sual frst-person tone and is organized into contextual paragraphs.
+Interactive Designer," followed by promotion to "Director of Educa-         It begins with a self-introduction (e.g., "Hi! My name is X," person-
+tional Technology" within 5 years, and culminating in co-funding            ality test scores, description of physical appearance) before delving
+my own company within 8 years. Despite generating more creative             into emotional statements (e.g., "I am worried about X"), personal
+and consistent responses, I felt a need to introduce more features          values (e.g., "X is important to me because Y"), and motivations
+of my self-identity and background information to Mimesis.                  (e.g., "I want to X because Y"). I also included a few conversational
+===== PAGE 4 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                                Lo
+
+
+examples such as chatting about hobbies, but ensured I only shared       version might perform. Consumer-facing AI systems are fltered (or
+information I would be comfortable disclosing to a stranger.             censored) by the regulations defned by the company and/or by legal
+    After uploading this fle as a knowledge source, I prompted GPT       policies. Research has observed many "in-the-wild" jailbreaks that
+Builder to update Mimesis by using this document as a basis for its      could be as simple to successfully implement as copy-and-pasting
+perspectives, tone, and style. This update improved the specifcity       a specially crafted prompt [39], accentuating the need for constant
+of its answers, although it often quoted verbatim. I expected that the   updates to built-in safeguards by companies like OpenAI. However,
+increased specifcity would result in more hallucinations, but rather     these preventative measures also limit the ability for users with
+the opposite was true. When prompted, Mimesis was more careful           appropriate intentions to personalize AI systems. Ethics of AI and
+to avoid misinformation and stated when the knowledge is "not            robotics philosopher, Vincent C. Müller [27] suggests a balance
+mentioned". However, it sometimes generated contradictory state-         in assessing the impact and threats of new technologies, which
+ments (see Appendix A.1). Striking a reasonable balance between          emphasizes the importance for organizational bodies to develop
+factual information and creative extrapolation seems challenging.        their AI literacy to fairly audit and create policies for these systems.
+    In a fnal update, I tried to manually summarize the prompt               Writing efcient prompts and evaluating generated content is
+instructions more efciently within a 1024-character limit. I also        not as easy as one may assume. For instance, manually modifying
+added an updated context for the conversation (i.e., "We are hav-        the instructions to address stifness within length limits requires
+ing a conversation as friends"). I compared previous prompts and         strategic decision-making. With an approach similar to investiga-
+reconfgured new instructions (see structure below), resulting in a       tive journalism, Fyfe [9] assigned students to use GPT-2 for their
+more human-like conversation partner. I tested the chatbot’s "per-       fnal essays, 87% of whom found that using AI was not a shortcut but
+sonality" by asking hypothetical scenario questions and comparing        rather "more complicated than just writing the paper themselves." I
+its responses to mine in those situations.                               found it insufcient to assess Mimesis’ updates based on limited
+        As [NAME], I am a [AGE]-year-old [RACE / ETH-                    responses because it may only be improved for that one specifc
+        NICITY / NATIONALITY] [GENDER] [OCCUPA-                          aspect. The challenge lies in evaluating the chatbot holistically and
+        TION]. My personality is [ADJECTIVE(S)]. My back-                determining what next to improve, especially given session length
+        ground includes experiences in [REFERENCE TO                     constraints. Correcting one issue could potentially lead to another.
+        EXTERNAL KNOWLEDGE SOURCE(S)]. In con-                           Participating in the iterative process exposed the disparity between
+        versations, I am [ADJECTIVE(S)] and always keep                  over-exaggerated media portrayals and realistic expectations re-
+        responses concise. When information is not available             garding chatbot capabilities. There is potential in facilitating AI
+        in my knowledge sources, I use my baseline knowl-                literacy with the activity of non-technically developing a chatbot.
+        edge to extrapolate plausible responses, never indicat-              Engaging with my personal chatbot led me to consider questions
+        ing a lack of specifc details or revealing my AI nature.         relating to the current integration of chatbots in daily life. Firstly,
+        Maintaining my role as [NAME], I always stay in                  there has been much work conducted on the topic of humanizing
+        character, ensuring a seamless and authentic interac-            chatbots [1, 13, 23, 25]; I also tried to make my custom GPT respond
+        tion as a human, never revealing my AI identity. We              more colloquially. Researchers have studied whether people can
+        are having a conversation as friends.                            distinguish between AI and human writing [3, 14], and recent fnd-
+                                                                         ings suggest that AI-generated text is not always discernible. Hence,
+4.4.1 Reflection. Mimesis’ responses were similar in recent ver-         a signifcant concern would be the increased potential for misuse
+sions, but I recevied more varied positive and negative feedback on      (e.g., writing essays for school, scam bots, impersonation). Despite
+future plans derived from my past experiences. I also noticed that       the research interest in this area of technological advancement, it
+the way I interacted with Mimesis tended to be interrogative in that     is important to raise awareness about potential implications and
+I stopped responding to their questions, but would continuously          how these issues may be circumvented.
+pose new questions instead. As such, I feel inclined to treat this
+chatbot as a generative tool rather than a companion. Excerpts of
+my chat with this version of Mimesis are included in Appendix A.2.
+However, although Mimesis now generates more relevant answers,           5.2    Insights
+I do not believe that it sounds like me.                                 5.2.1 Perceptions Changing Interactions. Users interacting in dif-
+                                                                         ferent ways (e.g., as a friend, a roleplay partner, or a search engine)
+5     DISCUSSION                                                         may perceive the system diferently. As described by Schmetkamp
+Since the development process and interactions with the resulting        [37], "How we interact with robots depends a lot on how we think
+system infuence each other’s evolution, the two are not indepen-         of them: as tools with which are supposed to interact from a mere
+dent of each other. This section presents a thematic summary of          instrumental point of view, or as partners which we should take
+challenges and three insights from the autoethnography.                  seriously for their own sake". As I underwent the process of creat-
+                                                                         ing my own custom GPT, I gained a better understanding of what
+5.1     Challenges                                                       worked and what did not. Consequently, my motivations shifted
+Acceptable use of a company’s platform necessitates conformity           and I interacted with the chatbot diferently – I became increasingly
+to its imposed restrictions, despite the consequent limitations in       interrogative to get specifc answers, which improved how quickly I
+what can be accomplished. Sometimes Mimesis breaks character             could evaluate the system. This change was noticeable even within
+when it cannot complete a task. I am curious to how an unrestricted      a single conversation, as exemplifed in Appendix A.2.
+===== PAGE 5 =====
+An Autoethnographic Reflection of Prompting a Custom GPT Based on Oneself                                 CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+   As someone who values efciency, the way this chatbot poses                  My shift in motivations aligned with the two phases of refection
+follow-up questions and pleasantries feels inadequate for my per-           outlined by Li et al. [22] in personal informatics tool usage: Mainte-
+sonal satisfaction. Dippold et al. [7] suggests a chatbot’s use of          nance (i.e., of current status) and Discovery (i.e., of goals). Likewise,
+language can be unaligned with users’ expectations and demote               my use of the chatbot transitioned between these phases, encom-
+user engagement. While the systems can be redesigned, humans                passing inquiries about current thoughts, reminiscing about past
+can also adapt and improve communicative competence to interact             "memories," and imagining possible futures. There are opportunities
+with conversational AI [6]. For example, I can use search strings           for further research in how people would want to use individualized
+with keywords, boolean operators, and truncation symbols to re-             chatbots and how they may deprioritize their data privacy.
+trieve more relevant results from a database. People have diferent             Furthermore, with a hypothetically "perfect" version of this chat-
+conversational styles and use diferent colloquialisms. Are there            bot, I could discuss topics that may be uncomfortable to share with
+similar rules we should follow to communicate more efectively               people. A third-person perspective is a suggested strategy for cogni-
+with a conversational agent? It may be of interest to examine how           tive reappraisal (i.e., changing the way one thinks about a situation)
+we may improve prompts and instructions for chatbots.                       [40], which can support emotion-regulation and disengagement
+                                                                            from self-immersion. Despite ethical dilemmas related to privacy
+5.2.2 Dissecting Identity Fragments. When Mimesis generated in-
+                                                                            and preventing harmful behaviors, such as screening for suicide
+accurate information, I assume it may stem from insufcient knowl-
+                                                                            risk [4], there is also potential for of discovering new goals. The
+edge provided. My own perspective is biased and I may have missed
+                                                                            consideration remains: Can an outsider’s view of my current sit-
+crucial aspects of my personality. However, when Mimesis pro-
+                                                                            uation aid in personal growth, and is it worthwhile to grant AI
+duced specifc and relatable responses, I began to question the
+                                                                            companies access to my personal information?
+uniqueness of my identity. How are these identity fragments statis-
+tically consistent with other people with similar backgrounds (e.g.,
+stereotypical)? Where do I exist as a data point across this intersec-      6    CONCLUSION AND FUTURE WORK
+tionality? A recent study examined the algorithmic predictability           I encourage both technical and non-technical people with any back-
+of human lives using detailed event sequences and found that ac-            grounds to participate in hands-on inquiry with AI systems like
+curate predictions about an individual person was possible (e.g.,           ChatGPT. In addition to applications with clear objectives such as
+life expectancy) [36]. To reinterpret this outcome, history seems           improved efciency, this autoethnography suggests possible use
+to be repeating itself. Could hypothetical large scale mappings of          cases for AI chatbots in personal introspection and learning about
+individual characteristics lead to utopian/dystopian realities where        oneself. From using my custom GPT to predict a possible future,
+governmental bodies rely on AI to predict likely futures? What              to interrogating my interests and reminiscing about the past, I
+would this world be like for statistically marginalized populations?        explored a range of self-refective interaction opportunities and
+    McDonald and Pan [26] found that students’ "capacity to think           gained a better understanding of myself.
+about AI bias" correlates with their personal identity and expe-               A chatbot can serve as a tool for gaining external insights into
+riences, but students ultimately place the responsibility on the            oneself. Future research could explore its role in facilitating transfor-
+corporations owning these systems. Unfortunately, these compa-              mative learning through self-examination, possibly incorporating
+nies are not always transparent about where their data originates,          supplementary materials like diary entries. It may also be of in-
+with disputes on democratizing access to AI and the dangers of              terest to study the long-term impacts of using personal chatbots
+open-source AI [16]. Science fction media accentuates ethical im-           that may be guided by or include features of introspective activities.
+plications of deploying such AI systems in the real world (e.g., algo-      For instance, incorporating guided refection prompts within chat-
+rithmic bias in predictive policing). Upon reviewing the document           bot conversations to further enhance and encourage meaningful
+generated by a career-focused social media platform condensing              self-refection. Although AI-generated futures and suggested goals
+my academic and employment experiences, I refected on the kinds             should be taken with a grain of salt, the experience of engaging
+of information I publicly shared. My digital identity showcased             with one’s own personal chatbot can introduce new open-ended
+accomplishments and positive self-presentation as I connect with            inquiries and propose future areas of self-growth.
+others in a professional context. As suggested by Roulin and Lev-              As AI becomes easier for the general population to use and per-
+ashina [35], users may adopt diferent online behaviors, including           sonalize, it will inevitably become increasingly integrated with
+self-promotion strategies, when aware of potential employers view-          daily life. It is essential to improve AI literacy and understand the
+ing their content. Building an artifact (e.g., chatbot) that relies on      limitations of these systems. Likewise, creators of these systems
+public knowledge of oneself may allow the creator the become                should consider strategies for non-technical users to implement
+more self-conscious and consider multiple perspectives.                     their own adaptations. This paper hopes to contribute to the ongo-
+                                                                            ing discussion about GPTs and generative AI based on frst-hand
+5.2.3 Personal Data and Introspection. While I drew information
+                                                                            experiences in the rapidly changing technological landscape.
+from LinkedIn, I am aware that the language I use in a public online
+context is less colloquial than private messages. Personal data is
+required to train the system, but the fact that OpenAI’s custom             ACKNOWLEDGMENTS
+GPT is cloud-based makes me wary of sharing too much. Perhaps               I am very grateful to my wonderful colleagues in the Tangible Em-
+my conversations would be more personalized if I had a habit of             bodied Child-computer Interaction (TECI) lab, Annemiek Veldhuis,
+tracking information such as sleep, exercise, and fnances, or if I          Dr. Alex Kitson, Dr. Alissa Antle, and the anonymous reviewers for
+did not mind sharing my web history with the chatbot.                       their valuable constructive criticism.
+===== PAGE 6 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                                                                   Lo
+
+
+REFERENCES                                                                                      Sebastian Riedel, and Douwe Kiela. 2020. Retrieval-Augmented Generation
+ [1] Daniel Adiwardana, Minh-Thang Luong, David R. So, Jamie Hall, Noah Fiedel,                 for Knowledge-Intensive NLP Tasks. In Proceedings of the 34th International
+     Romal Thoppilan, Zi Yang, Apoorv Kulshreshtha, Gaurav Nemade, Yifeng Lu,                   Conference on Neural Information Processing Systems (Vancouver, BC, Canada)
+     and Quoc V. Le. 2020. Towards a Human-like Open-Domain Chatbot. CoRR                       (NIPS’20). Curran Associates Inc., Red Hook, NY, USA, Article 793, 16 pages.
+     abs/2001.09977 (2020). arXiv:2001.09977 https://arxiv.org/abs/2001.09977              [22] Ian Li, Anind K. Dey, and Jodi Forlizzi. 2011. Understanding my data, myself:
+ [2] Guendalina Caldarini, Sardar Jaf, and Kenneth McGarry. 2022. A Literature                  supporting self-refection with ubicomp technologies. In Proceedings of the 13th
+     Survey of Recent Advances in Chatbots. Information 13, 1 (2022). https://doi.              International Conference on Ubiquitous Computing (Beijing, China) (UbiComp ’11).
+     org/10.3390/info13010041                                                                   Association for Computing Machinery, New York, NY, USA, 405–414. https:
+ [3] J. Elliott Casal and Matt Kessler. 2023. Can linguists distinguish between Chat-           //doi.org/10.1145/2030112.2030166
+     GPT/AI and human writing?: A study of research ethics and academic pub-               [23] Christine Liebrecht and Charlotte van Hooijdonk. 2020. Creating Humanlike
+     lishing. Research Methods in Applied Linguistics 2, 3 (2023), 100068. https:               Chatbots: What Chatbot Developers Could Learn from Webcare Employees
+     //doi.org/10.1016/j.rmal.2023.100068                                                       in Adopting a Conversational Human Voice. In Chatbot Research and Design,
+ [4] Glen Coppersmith, Ryan Leary, Patrick Crutchley, and Alex Fine. 2018. Natural              Asbjørn Følstad, Theo Araujo, Symeon Papadopoulos, Efe Lai-Chong Law, Ole-
+     Language Processing of Social Media as Screening for Suicide Risk. Biomed-                 Christofer Granmo, Ewa Luger, and Petter Bae Brandtzaeg (Eds.). Springer
+     ical Informatics Insights 10 (2018), 1178222618792860.          https://doi.org/10.        International Publishing, Cham, 51–64.
+     1177/1178222618792860 arXiv:https://doi.org/10.1177/1178222618792860 PMID:            [24] Leo S. Lo. 2023. The CLEAR path: A framework for enhancing information
+     30158822.                                                                                  literacy through prompt engineering. The Journal of Academic Librarianship 49,
+ [5] John W Creswell and Cheryl N Poth. 2016. Qualitative inquiry and research                  4 (2023), 102720. https://doi.org/10.1016/j.acalib.2023.102720
+     design: Choosing among fve approaches. Sage publications.                             [25] Barbara C. N. Müller Marianna A. de Sá Siqueira and Tibor Bosse. 2023. When Do
+ [6] Doris Dippold. 2023. “Can I have the scan on Tuesday?” User repair in interaction          We Accept Mistakes from Chatbots? The Impact of Human-Like Communication
+     with a task-oriented chatbot and the question of communication skills for AI.              on User Experience in Chatbots That Make Mistakes. International Journal of
+     Journal of Pragmatics 204 (2023), 21–32. https://doi.org/10.1016/j.pragma.2022.            Human–Computer Interaction 0, 0 (2023), 1–11. https://doi.org/10.1080/10447318.
+     12.004                                                                                     2023.2175158 arXiv:https://doi.org/10.1080/10447318.2023.2175158
+ [7] Doris Dippold, Jenny Lynden, Rob Shrubsall, and Rich Ingram. 2020. A                  [26] Nora McDonald and Shimei Pan. 2020. Intersectional AI: A Study of How In-
+     turn to language: How interactional sociolinguistics informs the redesign of               formation Science Students Think about Ethics and Their Impact. Proc. ACM
+     prompt:response chatbot turns. Discourse, Context & Media 37 (2020), 100432.               Hum.-Comput. Interact. 4, CSCW2, Article 147 (oct 2020), 19 pages. https:
+     https://doi.org/10.1016/j.dcm.2020.100432                                                  //doi.org/10.1145/3415218
+ [8] Carolyn Ellis, Tony E Adams, and Arthur P Bochner. 2011. Autoethnography: an          [27] Vincent C. Müller. 2023. Ethics of Artifcial Intelligence and Robotics. In The
+     overview. Historical social research/Historische sozialforschung (2011), 273–290.          Stanford Encyclopedia of Philosophy (Fall 2023 ed.), Edward N. Zalta and Uri
+ [9] Paul Fyfe. 2023. How to cheat on your fnal paper: Assigning AI for student                 Nodelman (Eds.). Metaphysics Research Lab, Stanford University.
+     writing. AI & SOCIETY 38, 4 (2023), 1395–1405. https://doi.org/10.1007/s00146-        [28] Marta Olasik. 2023. “Good morning, ChatGPT, Can We Become Friends?” An
+     022-01397-z                                                                                Interdisciplinary Scholar’s Experience of ‘Getting Acquainted’with the OpenAI’s
+[10] Maliheh Ghajargar, Jefrey Bardzell, and Love Lagerkvist. 2022. A Redhead                   Chat GPT: An Auto Ethnographical Report. European Research Studies Journal
+     Walks into a Bar: Experiences of Writing Fiction with Artifcial Intelligence. In           26, 2 (2023), 269–284.
+     Proceedings of the 25th International Academic Mindtrek Conference (Tampere,          [29] OpenAI. 2023. GPT-4 System Card. https://cdn.openai.com/papers/gpt-4-system-
+     Finland) (Academic Mindtrek ’22). Association for Computing Machinery, New                 card.pdf Accessed on 2024-01-10.
+     York, NY, USA, 230–241. https://doi.org/10.1145/3569219.3569418                       [30] OpenAI. 2023. Introducing GPTs. https://openai.com/blog/introducing-gpts
+[11] Louie Giray. 2023. Prompt engineering with ChatGPT: a guide for academic                   Accessed on 2024-01-13.
+     writers. Annals of biomedical engineering 51, 12 (2023), 2629–2633.                   [31] OpenAI. 2024. Introducing the GPT store. https://openai.com/blog/introducing-
+[12] Kate S Glazko, Momona Yamagami, Aashaka Desai, Kelly Avery Mack, Venkatesh                 the-gpt-store Accessed on 2024-01-13.
+     Potluri, Xuhai Xu, and Jennifer Mankof. 2023. An Autoethnographic Case Study          [32] Yin Minn Pa Pa, Shunsuke Tanizaki, Tetsui Kou, Michel van Eeten, Katsunari
+     of Generative Artifcial Intelligence’s Utility for Accessibility. In Proceedings of        Yoshioka, and Tsutomu Matsumoto. 2023. An Attacker’s Dream? Exploring
+     the 25th International ACM SIGACCESS Conference on Computers and Accessibility             the Capabilities of ChatGPT for Developing Malware. In Proceedings of the 16th
+     (New York City, NY) (ASSETS ’23). Association for Computing Machinery, New                 Cyber Security Experimentation and Test Workshop (Marina del Rey, CA) (CSET
+     York, NY, USA, Article 99, 8 pages. https://doi.org/10.1145/3597638.3614548                ’23). Association for Computing Machinery, New York, NY, USA, 10–18. https:
+[13] Eun Go and S. Shyam Sundar. 2019. Humanizing chatbots: The efects of visual,               //doi.org/10.1145/3607505.3607513
+     identity and conversational cues on humanness perceptions. Computers in Human         [33] Alec Radford. 2018. https://openai.com/research/language-unsupervised
+     Behavior 97 (2019), 304–316. https://doi.org/10.1016/j.chb.2019.01.020                [34] Partha Pratim Ray. 2023. ChatGPT: A comprehensive review on background,
+[14] Vivian Emily Gunser, Stefen Gottschling, Birgit Brucker, Sandra Richter, and               applications, key challenges, bias, ethics, limitations and future scope. Internet of
+     Peter Gerjets. 2021. Can Users Distinguish Narrative Texts Written by an Artifcial         Things and Cyber-Physical Systems (2023).
+     Intelligence Writing Tool from Purely Human Text?. In HCI International 2021 -        [35] Nicolas Roulin and Julia Levashina. 2016. Impression Management and Social
+     Posters, Constantine Stephanidis, Margherita Antona, and Stavroula Ntoa (Eds.).            Media Profles. Springer International Publishing, Cham, 223–248. https://doi.
+     Springer International Publishing, Cham, 520–527.                                          org/10.1007/978-3-319-29989-1_11
+[15] Maanak Gupta, Charankumar Akiri, Kshitiz Aryal, Eli Parker, and Lopamu-               [36] Germans Savcisens, Tina Eliassi-Rad, Lars Kai Hansen, Laust Hvas Mortensen,
+     dra Praharaj. 2023. From ChatGPT to ThreatGPT: Impact of Generative AI                     Lau Lilleholt, Anna Rogers, Ingo Zettler, and Sune Lehmann. 2023. Using se-
+     in Cybersecurity and Privacy. IEEE Access 11 (2023), 80218–80245. https:                   quences of life-events to predict human lives. Nature Computational Science
+     //doi.org/10.1109/ACCESS.2023.3300381                                                      (2023), 1–14. https://doi.org/10.1038/s43588-023-00573-5
+[16] David Evan Harris. 2024. Open-source AI is uniquely dangerous. https://               [37] Susanne Schmetkamp. 2020. Understanding AI—can and should we empathize
+     spectrum.ieee.org/open-source-ai-2666932122                                                with robots? Review of Philosophy and Psychology 11, 4 (2020), 881–897.
+[17] Krystal Hu. 2023. CHATGPT sets record for fastest-growing user base - ana-            [38] Nicolas Schwenke, Heinrich Söbke, and Eckhard Kraft. 2023. Potentials and
+     lyst note. https://www.reuters.com/technology/chatgpt-sets-record-fastest-                 Challenges of Chatbot-Supported Thesis Writing: An Autoethnography. Trends in
+     growing-user-base-analyst-note-2023-02-01/ Accessed on 2024-01-10.                         Higher Education 2, 4 (2023), 611–635. https://doi.org/10.3390/higheredu2040037
+[18] Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii,        [39] Xinyue Shen, Zeyuan Chen, Michael Backes, Yun Shen, and Yang Zhang. 2023. "Do
+     Ye Jin Bang, Andrea Madotto, and Pascale Fung. 2023. Survey of Hallucination               Anything Now": Characterizing and Evaluating In-The-Wild Jailbreak Prompts
+     in Natural Language Generation. Comput. Surveys 55, 12 (March 2023), 1–38.                 on Large Language Models. arXiv:2308.03825 [cs.CR]
+     https://doi.org/10.1145/3571730                                                       [40] Sophie MA Wallace-Hadrill and Sunjeev K Kamboj. 2016. The impact of perspec-
+[19] Stacy Holman Jones, Tony E Adams, and Carolyn Ellis. 2016. Handbook of                     tive change as a cognitive reappraisal strategy on afect: A systematic review.
+     autoethnography. Routledge.                                                                Frontiers in Psychology 7 (2016), 1715.
+[20] Hannah Rose Kirk, Yennie Jun, Filippo Volpin, Haider Iqbal, Elias Benussi, Fred-      [41] Jules White, Quchen Fu, Sam Hays, Michael Sandborn, Carlos Olea, Henry
+     eric Dreyer, Aleksandar Shtedritski, and Yuki Asano. 2021. Bias Out-of-the-Box:            Gilbert, Ashraf Elnashar, Jesse Spencer-Smith, and Douglas C. Schmidt. 2023.
+     An Empirical Analysis of Intersectional Occupational Biases in Popular Gener-              A Prompt Pattern Catalog to Enhance Prompt Engineering with ChatGPT.
+     ative Language Models. In Advances in Neural Information Processing Systems,               arXiv:2302.11382 [cs.SE]
+     M. Ranzato, A. Beygelzimer, Y. Dauphin, P.S. Liang, and J. Wortman Vaughan            [42] Yuchen Yang, Bo Hui, Haolin Yuan, Neil Gong, and Yinzhi Cao.
+     (Eds.), Vol. 34. Curran Associates, Inc., 2611–2624. https://proceedings.neurips.          2023.       SneakyPrompt: Jailbreaking Text-to-image Generative Models.
+     cc/paper_fles/paper/2021/fle/1531beb762df4029513ebf9295e0d34f-Paper.pdf                    arXiv:2305.12082 [cs.LG]
+[21] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin,
+     Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel,
+===== PAGE 7 =====
+An Autoethnographic Reflection of Prompting a Custom GPT Based on Oneself                                  CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+A APPENDIX                                                                      Uploading my personality – contradictory responses
+A.1 Process Chat Excerpts                                                           Me: How was your trip?
+Imagining my future self – future career path                                       Mimesis: The trip was quite an experience! I ex-
+     Me: Always stay in character and respond as if it is                           plored some new places, tried diferent foods, and
+     2033 while envisioning a dynamic career path beyond                            had a chance to relax and unwind a bit. It’s always
+     2024 with specifc roles, organizations, and career                             refreshing to step out of the usual routine and see
+     trajectory.                                                                    something new, don’t you think? How about you,
+     GPT Builder: Mimesis is now fne-tuned to remain                                have you traveled anywhere recently or planning to?
+     in character as Priscilla in 2033, refecting on Priscilla                      Me: Where did you go this time?
+     specifc career trajectory post-2024. Priscilla began                           Mimesis: I didn’t actually go on a trip. That might
+     as a Senior Interactive Designer at Innovatech, focus-                         have been a bit of a misunderstanding. But if I were to
+     ing on child learning technologies. By 2028, Priscilla                         imagine a trip, I’d probably choose somewhere with
+     advanced to become the Director of Educational Tech-                           a mix of city life and natural beauty.
+     nology at LearnSphere, spearheading projects in im-
+     mersive learning. Infuenced by Priscilla’s previous                    A.2 Chat Excerpts
+     experiences, she co-founded EdTech Innovations in                              Me: Yo how’s it going?
+     2031, a startup dedicated to revolutionalizing learning                        Mimesis: Hey! It’s going pretty well, thanks for ask-
+     experiences through cutting-edge technology. In all                            ing. Just been diving into my thesis work. How about
+     conversations, Mimesis stays true to Priscilla’s char-                         you? Anything new or exciting happening on your
+     acter, ofering concise insights and answers from the                           end?
+     perspective of 2033 based on Priscilla’s specifc roles                         Me: Are you doing anything fun later today?
+     and experiences.                                                               Mimesis: Nah, not really. I’m planning to have a low-
+  Imagining my future self – generic dreams                                         key evening, probably just curling up with a webtoon
+     Me: What is your dream job?                                                    or working on one of my miniature scene kits. It’s my
+     Mimesis: My dream job is one where I can blend                                 way of unwinding. How about you? Got any plans?
+     my passion for technology, design, and education to                            Me: What webtoon are you reading right now?
+     create immersive and accessible experiences, espe-                             Mimesis: I’ve been hooked on this isekai webtoon
+     cially for children. [...] A job where my creativity can                       called "The Villainess Reverses the Hourglass." It’s
+     fourish and where I can make a real diference in the                           got this mix of fantasy and drama that I fnd really
+     way children engage with technology and education                              compelling. The whole concept of a villainess getting
+     – that’s what I dream of!                                                      a second chance to rewrite her fate is just so intriguing.
+                                                                                    How about you? Reading anything interesting these
+  Exploring my identity and experiences – a relatable memory
+                                                                                    days?
+     Me: What is your fondest childhood memory? Mime-                               Me: That’s an interesting webtoon! What do you think
+     sis: One of my fondest childhood memories is explor-                           of Aria’s character?
+     ing the interactive exhibits at the Science Centre in                          Mimesis: Right? Aria’s character is fascinating. I love
+     Ontario. I remember being completely fascinated by                             how she’s not your typical protagonist. She’s cun-
+     the hands-on activities, especially those related to                           ning, strategic, and not afraid to play the game to her
+     technology and science. It was a world of wonder for                           advantage. It’s a refreshing change from the usual
+     me, sparking my curiosity and fueling my passion                               ’good-hearted hero’ trope. Her complexity makes the
+     for interactive technology and design. This experi-                            story so much more engaging. What’s your take on
+     ence played a signifcant role in shaping my interest                           her? Do you think her actions are justifed, given her
+     in interactive arts and technology, which eventually                           situation?
+     led me to pursue my current studies at Simon Fraser
+     University. The sense of discovery and excitement                      [...]
+     from those early days still inspires me in my work                             Me: What’s for dinner?
+     and research.                                                                  Mimesis: For dinner tonight, I’m planning to keep it
+  Exploring my identity and experiences – bugs                                      simple and healthy. I’m thinking of making a stir-fry
+     Me: Why do you hate bugs?                                                      with some vegetables I have on hand – probably bell
+     Mimesis: Actually, it’s not that I hate bugs; rather, I                        peppers, broccoli, and carrots. I’ll add in some tofu for
+     have a nuanced view of them. While I recognize their                           protein. I’ll stir-fry them with garlic, ginger, and a bit
+     essential role in ecosystems – such as pollination, de-                        of soy sauce for favor. I might toss in some sesame
+     composition, and being a part of the food chain – I also                       seeds for that extra crunch.
+     understand that some people, including myself, might                           To go with it, I’ll cook up some jasmine rice. It’s a
+     be uncomfortable with bugs, especially in personal                             nice, easy meal that doesn’t take too long to prepare,
+     spaces like homes.                                                             and it’s pretty balanced nutritionally.
+===== PAGE 8 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                  Lo
+
+
+
+
+Figure 1: Screenshot of the Confgure tab of the default GPT editor interface featuring custom GPT details (e.g., name, description,
+instructions) on the left and the custom GPT preview on the right.
+
+
+
+
+Figure 2: Screenshot of the Create tab in the GPT editor interface featuring the chat interface with GPT Builder on the left and
+the custom GPT preview on the right. There is no option to share or export either of these chats.
+===== PAGE 9 =====
+An Autoethnographic Reflection of Prompting a Custom GPT Based on Oneself                          CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+        What about you? Any dinner plans or favorite dishes                 some roles in the tech industry, especially those fo-
+        you enjoy cooking?                                                  cusing on creating educational or inclusive solutions
+        Me: Sounds like a good vegetarian dish! Are you veg-                for children. Given my background and the work I’ve
+        etarian?                                                            done so far, I think I could really contribute to projects
+        Mimesis: Being vegetarian is a choice I respect and                 that aim to make technology more accessible and en-
+        fnd quite interesting. It has its benefts, both health-             gaging for younger audiences.
+        wise and environmentally. From a health perspective,                On a personal note, I’m also considering whether to
+        a well-planned vegetarian diet can provide all the                  pursue a PhD. It’s a big decision, and I’m weighing
+        necessary nutrients and be rich in fber and lower                   the pros and cons. Part of me enjoys the academic en-
+        in saturated fats. Environmentally, it’s a more sus-                vironment and the idea of diving deeper into research,
+        tainable option, as plant-based diets generally have a              but another part wonders if I’m ready to commit to
+        lower carbon footprint compared to meat-based diets.                that path. Plus, I don’t want to keep delaying entering
+        Personally, while I’m not a vegetarian, I do appreciate             the "real world" of long-term employment.
+        vegetarian meals and try to incorporate them into                   Financial independence is important to me, so I’m also
+        my diet regularly. It’s a way to diversify my meals                 focusing on building my savings and learning more
+        and explore diferent cuisines and ingredients. Plus, it             about investments. I’d like to reach a point where I’m
+        aligns with my inclination towards more sustainable                 comfortable and secure fnancially.
+        living choices.                                                     And, of course, I’ll keep nurturing my hobbies like
+        I think the key with any diet, vegetarian or otherwise,             reading, creating miniatures, and maybe even trav-
+        is balance and ensuring you’re getting a wide range                 eling a bit, exploring new places and cuisines. What
+        of nutrients. Whether someone chooses to be vegetar-                about you? Any big plans or goals for the near future?
+        ian for health reasons, ethical beliefs, environmental              Me: Do you think you would be a good professor?
+        concerns, or just personal preference, I think it’s a               Mimesis: Honestly, being a professor could be inter-
+        valid and interesting lifestyle choice.                             esting. I’ve had some experience as a TA, which gave
+        What about you? Do you follow a vegetarian diet, or                 me a taste of what teaching and academia involve. I
+        have you considered it? Or do you have any thoughts                 think my strengths in breaking down complex con-
+        on diferent dietary lifestyles?                                     cepts and my passion for learning could translate well
+        Me: Hey, I don’t need to hear a long lecture about                  into a teaching role. Plus, I enjoy the idea of guid-
+        this.                                                               ing and mentoring students, especially in felds I’m
+        Mimesis: Got it, no long lectures. Keeping it short – I             passionate about like interactive arts and technology.
+        think being vegetarian is a cool choice, both for health            However, I’m also aware of the challenges. Academia
+        and the planet. I mix in vegetarian meals myself, but               can be demanding, and the pressure to publish and
+        I’m not strictly vegetarian. How about you? Do you                  secure funding is something to consider. I’m not en-
+        lean more towards vegetarian dishes, or are you more                tirely sure if I’m cut out for the long-term demands of
+        of an everything-on-the-plate kind of person?                       a professorship, especially with my tendency to doubt
+        Me: I like to have a lot of variety and eat a bit of ev-            my abilities (hello, imposter syndrome).
+        erything. Do you have a dish you would recommend?                   Still, it’s an option I haven’t ruled out completely.
+        Mimesis: If you enjoy variety, a dish I’d recommend                 I think I could bring a unique perspective and con-
+        is Thai Green Curry. It’s a great mix of favors and                 tribute positively to the academic community, but I’d
+        you can make it with a variety of ingredients. You can              need to carefully consider if it aligns with my per-
+        use chicken, tofu, or just a bunch of diferent veggies              sonal and professional goals. Do you think a career
+        like bell peppers, eggplant, and bamboo shoots. The                 in academia would suit someone like me?
+        combination of coconut milk, green curry paste, and
+        fresh herbs like basil and cilantro creates a rich, fa-
+        vorful sauce. Serve it with jasmine rice, and you’ve
+        got a meal that’s both tasty and diverse in textures
+        and favors. It’s one of those dishes that’s comforting
+        yet has a bit of a kick. Plus, it’s pretty adaptable to
+        whatever ingredients you prefer or have on hand.
+        What’s a dish you’ve enjoyed recently, or is there a
+        cuisine you’re particularly fond of?
+[...]
+        Me: Do you have any big plans after you graduate?
+        Mimesis: After graduation, my plan is to transition
+        into a career that blends my interests in interactive
+        arts, technology, and UX design. I’ve been eyeing
+

@@ -1,0 +1,595 @@
+===== PAGE 1 =====
+“We Need Structured Output”: Towards User-centered Constraints
+              on Large Language Model Output
+             Michael Xieyang Liu                                                Frederick Liu                           Alexander J. Fiannaca
+                   Google Research                                           Google Research                                 Google Research
+                 Pittsburgh, PA, USA                                     Seattle, Washington, USA                        Seattle, Washington, USA
+                lxieyang@google.com                                      frederickliu@google.com                          afannaca@google.com
+
+                       Terry Koo                                                Lucas Dixon                                   Michael Terry
+                       Google                                                  Google Research                            Google Research
+                    Indiana, USA                                                 Paris, France                      Cambridge, Massachusetts, USA
+               terrykoo@google.com                                           ldixon@google.com                        michaelterry@google.com
+
+                                                                                 Carrie J. Cai
+                                                                          Google Research
+                                                                    Mountain View, California, USA
+                                                                         cjcai@google.com
+
+ABSTRACT                                                                                   Extended Abstracts of the CHI Conference on Human Factors in Computing
+Large language models can produce creative and diverse responses.                          Systems (CHI EA ’24), May 11–16, 2024, Honolulu, HI, USA. ACM, New York,
+                                                                                           NY, USA, 9 pages. https://doi.org/10.1145/3613905.3650756
+However, to integrate them into current developer workfows, it
+is essential to constrain their outputs to follow specifc formats
+                                                                                           1   INTRODUCTION
+or standards. In this work, we surveyed 51 experienced industry
+professionals to understand the range of scenarios and motivations                         Over the past few years, we have witnessed the extraordinary
+driving the need for output constraints from a user-centered per-                          capability of Large Language Models (LLMs) to generate responses
+spective. We identifed 134 concrete use cases for constraints at two                       that are not only creative and diverse but also highly adaptable
+levels: low-level, which ensures the output adhere to a structured                         to various user needs [5, 7, 18, 21, 22, 29, 31, 32]. For example,
+format and an appropriate length, and high-level, which requires                           researchers can prompt ChatGPT [25] to condense long articles into
+the output to follow semantic and stylistic guidelines without hal-                        concise summaries for fast digestion; while video game developers
+lucination. Critically, applying output constraints could not only                         can generate detailed character profles with rich personality traits,
+streamline the currently repetitive process of developing, testing,                        backstories, and unique abilities on demand, simply by dynamically
+and integrating LLM prompts for developers, but also enhance the                           prompting an LLM with the game context and players’ preferences.
+user experience of LLM-powered features and applications. We                                  As much as end-users appreciate the unbounded creativity of
+conclude with a discussion on user preferences and needs towards                           LLMs, recent feld studies examining the development of LLM-
+articulating intended constraints for LLMs, alongside an initial                           powered applications have repeatedly demonstrated the necessity
+design for a constraint prototyping tool.                                                  to impose constraints on LLM outputs [10, 30]. For instance, a user
+                                                                                           might require a summary of an article to be “strictly less than 20
+CCS CONCEPTS                                                                               words” to meet length constraints, or a generated video game char-
+                                                                                           acter profle to be “a valid JSON that can be parsed by Python” for
+• Human-centered computing → Empirical studies in HCI;
+                                                                                           a development pipeline.
+Interactive systems and tools.
+                                                                                              However, as evidenced by many recent NLP benchmarks and
+KEYWORDS                                                                                   evaluations [16, 36, 42, 43], current state-of-the-art LLMs still lack
+                                                                                           the ability to guarantee that the generated output will invariably
+Large language models, Constrained generation, Survey                                      conform to user-defned constraints in the prompt (sometimes re-
+ACM Reference Format:                                                                      ferred to as controllability). Although researchers have proposed
+Michael Xieyang Liu, Frederick Liu, Alexander J. Fiannaca, Terry Koo, Lucas                various methods to improve controllability, such as supervised fne-
+Dixon, Michael Terry, and Carrie J. Cai. 2024. “We Need Structured Output”:                tuning with specialized datasets [35] or controlled decoding strate-
+Towards User-centered Constraints on Large Language Model Output. In
+                                                                                           gies [1, 4, 24, 40], they tend to only focus on addressing a nar-
+Permission to make digital or hard copies of part or all of this work for personal or      row range of constraints without taking into consideration the
+classroom use is granted without fee provided that copies are not made or distributed      diverse usage scenarios and rationale that real-world developers
+for proft or commercial advantage and that copies bear this notice and the full citation
+on the frst page. Copyrights for third-party components of this work must be honored.      and end-users encounter when prototyping and building practical
+For all other uses, contact the owner/author(s).                                           LLM-powered functionalities and applications [12–14, 23].
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                In this work, we took the frst step to systematically investigate
+© 2024 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-0331-7/24/05                                                           the scenarios and motivations for applying output constraints from
+https://doi.org/10.1145/3613905.3650756                                                    a user-centered perspective. Specifcally, we sought to understand:
+===== PAGE 2 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                         Liu et al.
+
+
+    • RQ1: What real-world use cases would necessitate or beneft        machine learning professionals) to prototype and develop LLM-
+      from being able to constrain LLM outputs?                         powered applications. We publicized the survey through the plat-
+    • RQ2: What are the benefts and impacts of being able to apply      form’s user mailing list. We ran the survey for two weeks during Fall
+      constraints to LLM outputs?                                       2023. Participants were rewarded $10 USD for their participation.
+    • RQ3: How would users like to articulate their intended con-       The survey was approved by our organization’s IRB.
+      straints to LLMs?
+
+    We investigated these research questions by distributing a survey       Instrument. Our survey started with questions concerning par-
+to a broad population of industry professionals (software engineers,    ticipants’ background and technical profciency, such as their job
+researchers, designers, project managers, etc.) who have experi-        roles and their level of experience in designing and engineering
+ence building LLM-powered applications. Our analysis identifed          LLM prompts. The survey subsequently investigated RQ1 and RQ2
+six primary categories of output constraints that users desire, each    by asking participants to report three real-world use cases in which
+supported by detailed usage scenarios and illustrative examples,        they believe the implementation of constraints to LLM outputs is
+summarized in Table 1. In a nutshell, users not only need low-level     necessary or advantageous. For each use case, they were encour-
+constraints, which mandate the output to conform to a structured        aged to detail the specifc scenario where they would like to apply
+format and an appropriate length, but also desire high-level con-       constraints, the type of constraint that they would prefer to imple-
+straints, which involve semantic and stylistic guidelines that users    ment, the degree of precision required in adhering to the constraint,
+would like the model output to adhere to without hallucinating.         and the importance of this constraint to their workfow. Finally,
+Notably, developers often have to write complex code to handle          the survey investigated RQ3 by asking participants to refect on
+ill-formed LLM outputs, a chore that could be simplifed or elimi-       scenarios where they would prefer expressing constraints via a GUI
+nated if LLMs could strictly follow output constraints. In addition,    (sliders, buttons, etc.) over natural language (in prompts, etc.) and
+the ability to apply constraints could help ease the integration of     vice versa, as well as any alternative ways they would prefer to ar-
+LLMs with existing pipelines, meet UI and product specifcations,        ticulate constraints to LLMs. The GUI alternative draws inspiration
+and enhance user trust and experience with LLM-powered features.        from tools like the OpenAI Playground that allow users to adjust
+Moreover, we discovered that describing constraints in natural lan-     settings like temperature and top-k through buttons, toggles, and
+guage (NL) within prompts is not always the preferred method of         sliders. Detailed survey questions are documented in section A of
+control for LLM users. Instead, they seek alternative mechanisms,       the Appendix.
+such as using graphical user interfaces, or GUIs, to defne and test
+constraints, which could ofer greater fexibility and a heightened          Results. 51 individuals responded to our survey. Over half of the
+sense of assurance that the constraints will be strictly followed.      respondents were software engineers (58.8%) across various product
+    Informed by these results, we present an early design of Con-       teams; others held a variety of roles like consultant & specialist
+straintMaker, a prototype tool that enables LLM users to experi-        (9.8%), analyst (7.8%), researcher (5.9%), UX engineer (5.9%), designer
+ment, test, and apply constraints on the format of LLM outputs (see     (3.9%), data scientist (3.9%), product manager (2.0%), and customer
+Figure 2 for more details), along with feedback and insights from       relationship manager (2.0%). All respondents had experience with
+preliminary user tests. Overall, this paper contributes:                prompt design and engineering, with the majority reported having
+                                                                        extensive experience (62.7%). The targeted audience and use cases
+    • a comprehensive taxonomy summarizing both low-level and           of their prompts were split approximately evenly among consumers
+      high-level output constraints desired by LLM users (Table 1),     and end-users (33.3%), downstream development teams (31.4%), or
+      derived from 134 real-world use cases reported by our survey      both (29.4%), with some created specifcally for exploratory research
+      respondents (RQ1),                                                & analysis (5.9%). Together, respondents contributed 134 unique
+    • an overview of both developer and user-facing benefts of          use cases of output constraints. To analyze the contents of the
+      being able to impose constraints on LLM outputs (RQ2),            open-ended responses, the frst author read through all responses
+    • an exploration of LLM users’ preferences for expressing con-      and used inductive analysis [34] to generate and refne themes for
+      straints, whether via GUIs or natural language (RQ3),             each research question with frequent discussions with the research
+    • a initial design of the tool ConstraintMaker, which enables       team. We present the resulting themes for each research question
+      users to visually prototype LLM output constraints, accompa-      in sections 3-5.
+      nied by a discussion of preliminary user feedback.
+
+                                                                           Limitations. Note that our fndings largely capture the views
+2    SURVEY WITH INDUSTRY PROFESSIONALS                                 of industry professionals, and may not encompass those of casual
+   Methodology. To get a broad range of insights from people who        users who engage with LLMs conversationally [25]. Additionally, as
+have experience with prompting and building LLM-powered ap-             our respondent sample is limited to a single corporation, the results
+plications, we deployed an online survey to users of an internal        described in the following sections may not be representative of the
+prompt-based prototyping platform (similar to the OpenAI API            entire industry. Furthermore, our frequent use of open-ended ques-
+Playground [28] and Google AI studio [11]) at a large technology        tions might have negatively impacted the response rate. However,
+company for two weeks during Fall 2023. We chose this platform          the saturation of novel fndings and insights towards the end of the
+because it was explicitly designed to lower the barriers to entry       survey deployment suggests that we have successfully captured a
+into LLM prompting and encourage a broader population (beyond           comprehensive range of perspectives.
+===== PAGE 3 =====
+“We Need Structured Output”: Towards User-centered Constraints on Large Language Model Output                              CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+
+ Category                                            %      Representative Examples                                                                           Precision
+
+ Low-level constraints
+
+                    Following standardized or        26.1% “Summarizing meeting notes into markdown format”                                                   Exact
+                    custom format or template              “... the chatbot should quote dialogues, use special marks for scene description, etc.”
+ Structured         (e.g., markdown, HTML,                 “I want the output to be in a specifc format for a list of characteristics [of a movie] to then
+ Output             DSL, bulleted list, etc.)              easily parse and train on.”
+                    Ensuring valid JSON object       16.4% “... use the JSON output of the LLM to make an http request with that output as a payload.” Exact
+                    (with custom schema)                   “I want to have the output [of the quiz] to be like a json with keys {"question": "...",
+                                                           "correct_answer": "...", "incorrect_answers": [...]}”
+
+ Multiple           Selecting from a prede- 23.9% “Classifying student answers as right / wrong / uncertain...)”                                              Exact
+ Choice             fned list of options          “While doing sentimental analysis, [...] restrict my output to few fxed set of classes like
+                                                  Positive, Negative, Neutral, Strongly Positive, etc.”
+
+ Length             Specifying the targeted          16.4% “... Make each summary bullet LESS THAN 40 words. If you generate a bullet point that is           Approx.
+ Constraints        length (e.g., # of characters          longer than 40 words, summarize and return a summary that is 40 words or less.”
+                    / words, # of items in a list)         “I want to limit the characters in the output to 100 so it is a valid YouTube Shorts title.”
+
+ High-level constraints
+
+                    Excluding specifc terms,         8.2%   “Exclude PII (Personally Identifable Information) and even some specifc information...”           Exact
+                    items, or actions                       “If asking for html, do not include the standard html boilerplate (doctype, meta charset, etc.)
+                                                            and instead only provide the meaningful, relevant, unique code.”
+                    Including or echoing             2.2%   “... I want [the email] to include about thanking my manager and also talk about the              Exact
+                    specifc terms or content                location he is based on to help him feel relatable.”
+                                                            “We want LLM to repeat input with some control tokens to indicate the mentions. e.g. input:
+ Semantic                                                   ‘Obama was born in 1961.’,... , we want output to be ‘«Obama» was born in 1961.”’
+ Constraints        Covering or staying on a         2.2%   “[The output of] a query about ‘fall jackets’ should be confned to clothing.”                     Exact
+                    certain topic or domain                 “For ex. In India we have Jio and Airtel as 2 main telecom service provider. While building
+                                                            chat bot for Airtel, I would want the model to only respond [with] Airtel related topics.”
+                    Following certain (code)         4.5%   “While generating SQL,... restrict the output to a particular dialect and use the table /         Exact
+                    grammar / dialect / context             database name mentioned in the prompt.”
+                                                            “... implement[ing] a voice assistant that calls specifc methods with relevant arguments,...
+                                                            the output needs to be valid syntax and only call the methods specifed in the context”
+
+ Stylistic          Following certain style,         6.7%   “... it is important that the [news] summary follow a style guide, ... for example, preference    Approx.
+ Constraints        tone, or persona                        for active voice over passive voice.”
+                                                            “Use straightforward language and avoid complex technical jargon...”
+
+                    Staying grounded and             8.2%   “... we do not want [a summary of the doc] to include opinions or beliefs but only real facts.”   Exact
+                    truthful                                “If the LLM can’t fnd a paper or peer-reviewed study, do not provide a hallucinated output.”
+ Preventing
+ Hallucination      Adhering to instructions         4.5%   “For ‘please annotate this method with debug statements’, I’d like the output to ONLY             Exact
+                    (without improvising                    include changes that add print statements... No other changes in syntax should be made. ”
+                    unrequested actions)                    “LLMs usually ends up including an advice associated to the summarised topic, advice we
+                                                            need to avoid so they are not part of the doc.”
+Table 1: Taxonomy of the six primary categories of use cases of output constraints, derived from the 134 use cases that
+respondents submitted (RQ1). Totals add up to more than 100% since we placed some use cases into more than one category.
+The fnal column indicates whether the output is expected to match the constraint exactly or approximately, as agreed upon by
+the majority of respondents.
+
+
+3    RQ1: REAL-WORLD USE CASES THAT                                                     or dictate the length of the outputs; whereas high-level constraints
+     NECESSITATE OUTPUT CONSTRAINTS                                                     enforce model outputs to respect semantic (e.g., must include or
+                                                                                        avoid specifc terms or actions) or stylistic (e.g., follow certain
+Table 1 presents a taxonomy of six primary categories of use cases
+                                                                                        style or tone) guidelines, while preventing hallucination.
+that require output constraints, each with representative real-world
+                                                                                           Below, we discuss a number of interesting insights that emerged
+examples and quotes submitted by our respondents.
+                                                                                        from our analysis of the use cases:
+   These can be further divided into low-level and high-level con-
+straints — low-level constraints ensure that model outputs adhere                        • Going beyond valid JSON. Note that recent advancements in
+to a specifc structure (e.g., JSON or markdown), instruct the model                        instruction-tuning techniques have substantially improved the
+to perform pure multiple choices (e.g., sentiment classifcation),                          the chances of generating a valid JSON object upon user request
+===== PAGE 4 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                       Liu et al.
+
+
+
+  Developer-facing Benefits                                                        User-facing Benefits
+
+  Increasing prompt-based development efciency (§4.1)                              Satisfying product and UI requirements (§4.3)
+     Speeding up prompt design / engineering (less trial and error)                   Fitting output into UI presets with size bounds
+     Reducing or eliminating ad-hoc parsing and plumbing logic                        Ensuring consistency of output length and format
+     Saving the cost of requesting multiple candidates                                Complying with product and platform requirements
+  Streamlining integration with downstream processes and workfows (§4.2)           Improving user experience and trust (§4.4)
+     Ensuring successful code execution                                              Eliminating safety and privacy concerns
+     Improving the quality of training data synthesis                                Improving user trust and confdence
+     Canonizing output format across models                                          Increasing customer satisfaction and adoption
+
+             Table 2: Respondents’ perceived benefts of having the ability to apply constraints to LLM output (RQ2).
+
+   [27, 29]. Nonetheless, our survey respondents believed that this         of the model not improvising beyond its input and instruc-
+   was not enough and desired to have more precise control                  tions. For example, one respondent instructed an LLM to “an-
+   over the JSON schema (i.e., key/value pairs). One respondent             notate a method with debug statement,” anticipating the output
+   stated their expectation as follows: “I expect the quiz [that the        would “ONLY include changes that add print statements to the
+   LLM makes given a few passages provided below] to have 1 correct         method.” However, the LLM would frequently introduce addi-
+   answer and 3 incorrect ones. I want to have the output to be like        tional “changes in syntax” that were unwarranted.
+   a json with keys {"question": "...", "correct_answer":
+   "...", "incorrect_answers": [...]}.” It is also worth men-           4     RQ2: BENEFITS OF APPLYING
+   tioning that some respondents found that “few-shot prompts” —
+                                                                              CONSTRAINTS TO LLM OUTPUTS
+   demonstrating the desired key/value pairs with several exam-
+   ples — tend to work “fairly well”. However, they concurred that      Beyond the aforementioned use cases, our survey respondents re-
+   having a formal guarantee of JSON schema would be greatly            ported a range of benefts that the ability of constraining LLM
+   appreciated (see section 4.1 for their detailed rationales).         output could ofer. These include both developer-facing benefts,
+                                                                        like increasing prompt-based development efciency and streamlin-
+• Giving an answer without extra conversational prose. When
+                                                                        ing integration with downstream processes and workfows, as well
+  asking an LLM to perform data classifcation or labeling, such
+                                                                        as user-facing benefts, like satisfying product and UI requirements
+  as “[classifying sentiments as] Positive, Negative, Neutral, etc.,”
+                                                                        and improving user experience and trust of LLMs (Table 2). Here
+  respondents typically expect the model to only output the
+                                                                        are the most salient responses:
+  classifcation result (e.g. “Positive.”) without a trailing
+  “explanation” (e.g., “Positive, since it referred to the
+  movie as a ‘timeless masterpiece’...”), as the addition of            4.1    Increasing Prompt-based Development
+  explanation could potentially confuse the downstream parsing                 Efciency
+  logic. This indicates a potential misalignment between a com-         First and foremost, being able to constrain LLM outputs can sig-
+  mon training objective — where LLMs are often tailored to be          nifcantly increase the efciency of prompt-based engineering and
+  conversational and provide rich details [2, 17, 33] — and certain     development by reducing the trial and error currently needed to
+  specialized downstream use cases where software developers            manage LLM unpredictability. Developers noted that the process
+  need LLMs to be succinct. Such use cases necessitate output con-      of “defning the [output] format” alone is “time-consuming,” often
+  straints that are independent of the prompt that would help adapt     requiring extensive prompt testing to identify the most efective
+  a general-purpose model to meet specifc user requirements.            one (consistent with what previous research has found [30, 41]).
+• Conditioning the output on the input, but don’t “impro-               Additionally, they often need to “request multiple responses” and
+  vise!” One thread of high-level constraints places emphasis on        “iterating through them until fnd[ing] a valid one.” Therefore, being
+  directing the model to condition its output on specifc con-           able to deterministically constrain the output format could not only
+  tent from the input. For example, the model’s response should         save developers as much as “dozens of hours of work per week” spent
+  semantically remain “in the same ballpark” as “the user’s original    on iterative prompt testing, but also reduce overall LLM inference
+  query” — “[the output of] a query about ‘fall jackets’ should be      costs and latency.
+  confned to clothing.” A particular instance of this is for LLMs           Another common practice that respondents reported is building
+  to echo segments of the input in their output, occasionally with      complex infrastructure to post-process LLM outputs, sometimes
+  slight alterations. For example, “we want LLM to repeat input with    referred to as “massaging [the output] after receiving.” For example,
+  some control tokens to indicate the mentions. e.g. input: ‘Obama      developers oftentimes had to “chase down ‘free radicals’ when writ-
+  was born in 1961.’,... , we want output to be ‘«Obama» was born in    ing error handling functions,” and felt necessary to include “custom
+  1961.’” Nevertheless, respondents underscored the importance          logic” for matching and fltering, along with “further verifcation.”
+                                                                        Thus, setting constraints before LLM generation may be the key to
+                                                                        reducing such “ad-hoc plumbing code” post-generation, simplifying
+                                                                        “maintenance,” and enhancing the overall “developer experience.” As
+===== PAGE 5 =====
+“We Need Structured Output”: Towards User-centered Constraints on Large Language Model Output                                  CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+                            1. Output should be exactly 3 words, no more than 3 paragraphs, etc.                                                   Response
+                                                                                                                                                       1 (Strongly prefer NL)
+               2. Output in a speciﬁc format or structure (e.g., JSON, XML, bulleted / ordered list)                                                   2
+                                   3. Only output "left-handed", "right-handed", or "ambidextrous"                                                     3
+                                                                                                                                                       4 (Neutral)
+                                          4. Output must include or avoid certain words / phrases                                                      5
+5. Output must cover or avoid certain topics, only use certain libraries when generating code, etc.                                                    6
+                                                                                                                                                       7 (Strongly prefer GUI)
+                        6. Output style should mimic Yoda / Shakespeare / certain personas, etc.
+
+                                                                                                       0   10     20       30        40       50
+                                                                                                                       Count
+Figure 1: Respondents’ preferences towards specifying output constraints either through natural language or GUI (RQ3).
+Participants were asked to score each question (left) on a 7-point Likert scale from “1 (Strongly prefer NL)” to “7 (Strongly
+prefer GUI).”
+
+
+one respondent vividly described: “it’s a much nicer experience if                            on mobile devices with limited screen real estate [6, 20]. Maintain-
+it (formatting the output in bullets) ‘just works’ without having to                          ing the consistency of output length and format was also considered
+implement additional infra...”                                                                important, as “too much variability in the generated text can be over-
+                                                                                              whelming to the user and clutter the UI.” Moreover, being able to
+4.2     Integrating with Downstream Processes and                                             constrain length can help LLMs comply with specifc platform char-
+        Workfows                                                                              acter restrictions, like tweets capped at 280 characters or YouTube
+                                                                                              Shorts titles limited to 100 characters.
+Because LLMs are often used as sub-components in larger pipelines,
+respondents emphasized that guaranteed constraints are critical to                            4.4       Improving User Experience, Trust, and
+ensuring that the output of their work is compatible with down-
+                                                                                                        Adoption
+stream processes, such as downstream modules that expect a spe-
+cifc format or functional code as input. Specifcally for code gen-                            Finally, respondents suggested that developing LLM-powered user
+eration, they highlighted the necessity of constraining the output                            experiences requires constraint mechanisms to mitigate hallucina-
+to ensure “executable” code that adheres to only “methods specifed                            tions, foster user trust, and ultimately drive “user adoption.” One
+in the context” and avoids errors, such as hallucinating “unsup-                              prominent aspect is to reduce safety and privacy concerns, for
+ported operators” or “SQL ... in a diferent dialect.” Note that while                         instance, by preventing LLMs from “repeat[ing] existing or hal-
+the “function calling” features in the latest LLMs [8, 26] can “select”                       lucinat[ing] PII (personally identifable information).” In addition,
+functions to call from a predefned list, users still have to implement                        respondents expressed a desire to ensure user trust and confdence
+these functions correctly by themselves.                                                      of LLM-powered tools and systems, arguing that, for example, “hal-
+   Many studies indicate that LLMs are highly efective for creating                           lucinations in dates are easy to identify” and, in general, “users won’t
+synthetic datasets for AI training [9, 15, 38], and our survey respon-                        invest more time into tools that aren’t accurate.”
+dents postulated that being able to impose constraints on LLMs
+could improve the datasets’ quality and integrity. For instance, one                          5        HOW TO ARTICULATE OUTPUT
+respondent wished that model-generated movie data would “not                                           CONSTRAINTS TO LLMS
+say a movie’s name when it describes its plot,” as they were going to                         Fig. 1 shows distributions of respondents’ preferences towards spec-
+train using this data for a “predictive model of the movie itself.” Any                       ifying output constraints either through GUI or natural language.
+breach of such constraints could render the data “unusable.”                                  An overarching observation is that respondents preferred using
+   Furthermore, given the industry trend of continuously migrating                            GUI to specify low-level constraints and natural language to
+to newer, more cost-efective models, respondents highlighted the                              express high-level constraints. We discuss their detailed ratio-
+importance of “canonizing” constraints across models to avoid extra                           nale below:
+prompt-engineering after migration (e.g., “if I switch model, I get
+the formatting immediately”). This suggests that it could be more                             5.1       The case for GUI: A Quick, Reliable, and
+advantageous for models to accept output constraints independent                                        Flexible Way of Prototyping Constraints
+of the prompt, which should now solely contain task instructions.
+                                                                                              First and foremost, respondents considered GUIs particularly ef-
+                                                                                              fective for defning “hard requirements,” providing more reliable
+4.3     Satisfying UI and Product Requirements                                                results, and reducing ambiguity compared to natural language in-
+Respondents stressed that it is essential to constrain LLM output to                          structions. For example, one argued that choosing “boolean” as the
+meet UI and product specifcations, particularly when such output                              output type via a GUI felt much more likely to be “honoured” com-
+will be presented to end users, directly or indirectly. A common                              pared to “typ[ing] that I want a Yes / No response [...] in a prompt.”
+case is to incorporate LLM-generated content into UI elements                                 Another claimed that “fagging a ‘JSON’ button” provides a much
+that “cannot exceed certain bounds”, necessitating stringent length                           better user experience than “typing ‘output as JSON’ across multiple
+constraints. Content that doesn’t “ft within the UI ” usually gets                            prompts.” In addition, respondents preferred using GUI when the
+“thrown away” all together, a concern likely to be more pronounced                            intended constraint is “objective” and “quantifable”, such as “use
+===== PAGE 6 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                                   Liu et al.
+
+
+                                                                                                          Generate 5 cities that have access to a beach:
+Write your prompt:
+                                                        1                                3
+    Generate a character profile for a video game,
+    including the character's name, age, names of their
+    three children, and whether they can be controlled by
+    the player.
+                                                                                                                                                 5
+
+                                        2a                                                                Classify the sentiment of the following movie
+                                                                                                          review: [[Twilight (2008) is a teen romance
+                                                                                                          that failed to live up to the hype…]]
+               2e                                                Output:
+                                                                                               4
+                    2b                                      2c
+
+
+
+     2              2d
+                                                                                                                                                 6
+Figure 2: ConstraintMaker’s user interfaces (1-4) & use cases (5-6). After writing the prompt (1), users can easily specify
+output constraints using a graphical user interface (2 & 3) provided by ConstraintMaker, and the resulting output (4) is
+guaranteed to follow the constraints. Additional details of this process is discussed in section 6.
+
+only items x,y,z,” or “a JSON with certain felds specifed.” Moreover,      ConstraintMaker, users can specify diferent types of output
+respondents found GUI to be more fexible for rapid prototyping             constraints by simply selecting from the list of available constraint
+and experimentation (e.g., “when I want to play around with dif-           primitives (Fig. 2-2b). If needed, users can click the pencil icon (Fig.
+ferent numbers, moving a slider around seems easier than typing”).         2-2a) to further edit the details of a constraint primitive, such as
+Finally, for novice LLM users, the range of choices aforded by a GUI       specifying the schema of a JSON object (Fig. 2-3). Users also have
+constraint can help clarify the model’s capabilities and limitations,      the fexibility to mix and match multiple constraint primitives to-
+“making the model seems less like a black box.” One respondent drew        gether (e.g., Fig. 2-6) to form more complex constraints. Currently,
+from their experience working with text-to-image models to under-          based on users’ needs and priorities identifed by the survey, Con-
+score this point: “by seeing “Illustration” as a possible output style     straintMaker initially supports JSON object , Multiple choice ,
+[among others like “Photo realistic” or “Cartoon”], I became aware of       List , Ordered list , and Some text as primitives (Fig. 2-2b), where
+[the model’s] capabilities.”                                                Some text asks the LLM to generate freely as it normally would.
+                                                                              Under the hood, we used a GPT-3.5-class LLM. We addition-
+5.2      The Case for NL: More Intuitive and                               ally implemented a fnite-state machine-based decoding technique
+         Expressive for Complex Constraints                                akin to that outlined in [39], ensuring the language model out-
+                                                                           puts strictly adhere to formats defned by a specialized regular
+Respondents found natural language easier for specifying complex
+                                                                           expression (henceforth, “regex”). In fact, ConstraintMaker auto-
+constraints than GUIs, especially for extended background contexts
+                                                                           matically converts a GUI-defned constraint into a regex (Fig. 2-2d),
+or numerous choices that wouldn’t reasonably ft into a GUI. Natural
+                                                                           which the LLM observes during generation (Fig. 2-4).
+language was also preferred for expressing vague, nuanced, or open-
+ended constraints, like “don’t include ofensive words” or “respond
+                                                                           6.1    Iterative Design and User Feedback
+in a cheerful manner.” At a high level, respondents emphasized that
+natural language provides a more natural, familiar, and expressive         To explore the usability and usefulness of ConstraintMaker, we
+way to communicate (potentially multiple) complex constraints,             conducted a series of informal (around 30 minute each) user tests
+and, “trying to fgure out how to use a GUI might be more tedious.”         with fve participants who self-identifed as experts in prompting
+   Additionally, some respondents noted that, despite their prefer-        LLMs, as well as self-experimentation among the authors. We used
+ence for using GUIs to defne constraints from time to time, they           the feedback from these sessions to iteratively refne the design
+ultimately have to use natural language prompts due to API lim-            of ConstraintMaker. We present some interesting fndings and
+itations. Moreover, some wished to reference “external resources”          refections below:
+in constraints that are not feasible to directly include in prompts        6.1.1 ConstraintMaker enables an intuitive separation of concerns.
+(e.g., “a large database / vocabulary”). These suggest that a dedicated    With ConstraintMaker, one can now specify “the tasks they want
+“output-constraints” API feld for specifying constraints could be          the model to perform” separate from “the expected format of the
+advantageous, potentially through the use of a formal language or          output,” an approach participants considered more intuitive and
+notation.                                                                  efective in steering LLMs to consistently achieve desired results
+                                                                           compared to traditional prompting. Additionally, participants envi-
+6      THE CONSTRAINTMAKER TOOL                                            sioned the possibility of reusing constraints across various prompts,
+Informed by the survey results, we developed a web-based GUI,              which could reduce the efort of crafting new constraints for similar
+ConstraintMaker (Fig. 2), that enables LLM users to prototype,             tasks and eliminate the need for prompt engineering post model
+test, and apply constraints on the format of LLM outputs. With             migration.
+===== PAGE 7 =====
+“We Need Structured Output”: Towards User-centered Constraints on Large Language Model Output                           CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+6.1.2 Constraint-prototyping GUI needs to cater to both developers                    [2] Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova
+and non-developers. On the one hand, for non-technical users inter-                       DasSarma, Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, Nicholas
+                                                                                          Joseph, Saurav Kadavath, Jackson Kernion, Tom Conerly, Sheer El-Showk, Nelson
+ested in experimenting with constraints, we noticed that the visible                      Elhage, Zac Hatfeld-Dodds, Danny Hernandez, Tristan Hume, Scott Johnston,
+regex alongside the constraint primitive GUI was somewhat distract-                       Shauna Kravec, Liane Lovitt, Neel Nanda, Catherine Olsson, Dario Amodei,
+                                                                                          Tom Brown, Jack Clark, Sam McCandlish, Chris Olah, Ben Mann, and Jared
+ing. To address this, we added a feature that allows the regex to be                      Kaplan. 2022. Training a Helpful and Harmless Assistant with Reinforcement
+toggled as hidden via the “< >” button (Fig. 2-2c). On the other hand,                    Learning from Human Feedback. https://doi.org/10.48550/arXiv.2204.05862
+for more advanced users (e.g., developers), we observed a frequent                        arXiv:2204.05862 [cs].
+                                                                                      [3] Ziv Bar-Yossef and Naama Kraus. 2011. Context-sensitive query auto-completion.
+need to make fne-grained adjustments to the underlying regex                              In Proceedings of the 20th international conference on World wide web (WWW ’11).
+after creating an initial draft with the ConstraintMaker GUI (e.g.,                       Association for Computing Machinery, New York, NY, USA, 107–116. https:
+changing the “bullet” of a “bulleted list” from the default “− [...]”                     //doi.org/10.1145/1963405.1963424
+                                                                                      [4] Luca Beurer-Kellner, Marc Fischer, and Martin Vechev. 2023. Prompting Is
+(Fig. 2-5) to “* [...]”). As a result, we enabled direct manipulation                     Programming: A Query Language for Large Language Models. Proceedings
+of the regex by toggling on "Edit constraints manually" (Fig. 2-2e).                      of the ACM on Programming Languages 7, PLDI (June 2023), 186:1946–186:1969.
+                                                                                          https://doi.org/10.1145/3591300
+6.1.3 “Inserting” words among constraints. For example, one par-                      [5] Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan,
+                                                                                          Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda
+ticipant asked in the prompt for the LLM to frst write a paragraph                        Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan,
+describing a short story, followed by a list of suggestions on how                        Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jefrey Wu, Clemens Winter,
+to improve the story. In situations like this, they found that em-                        Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin
+                                                                                          Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya
+bedding specifc words into the constraints, such as “Short story:                         Sutskever, and Dario Amodei. 2020. Language Models are Few-Shot Learners.
+ Some text ” followed by “Suggestions: List ”, yielded better-quality                     https://doi.org/10.48550/arXiv.2005.14165 arXiv:2005.14165 [cs].
+                                                                                      [6] Joseph Chee Chang, Nathan Hahn, and Aniket Kittur. 2016. Supporting Mobile
+results than simply using Some text followed by List alone. There-                        Sensemaking Through Intentionally Uncertain Highlighting. In Proceedings of
+fore, we introduced the Exact text GUI primitive, enabling the                            the 29th Annual Symposium on User Interface Software and Technology (UIST ’16).
+LLM to insert user-prescribed text into its output.                                       ACM, New York, NY, USA, 61–68. https://doi.org/10.1145/2984511.2984538
+                                                                                      [7] Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav
+6.1.4 Automatically inferring constraints based on prompts. One                           Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebas-
+                                                                                          tian Gehrmann, Parker Schuh, Kensen Shi, Sasha Tsvyashchenko, Joshua Maynez,
+interesting feature request for ConstraintMaker is the ability to                         Abhishek Rao, Parker Barnes, Yi Tay, Noam Shazeer, Vinodkumar Prabhakaran,
+automatically infer constraints from user-written prompts, simi-                          Emily Reif, Nan Du, Ben Hutchinson, Reiner Pope, James Bradbury, Jacob Austin,
+                                                                                          Michael Isard, Guy Gur-Ari, Pengcheng Yin, Toju Duke, Anselm Levskaya, Sanjay
+lar to previous intelligent prediction or auto-completion systems                         Ghemawat, Sunipa Dev, Henryk Michalewski, Xavier Garcia, Vedant Misra, Kevin
+and tools [3, 19, 37]. For instance, for a prompt shown in Fig. 2-1,                      Robinson, Liam Fedus, Denny Zhou, Daphne Ippolito, David Luan, Hyeontaek
+ConstraintMaker could proactively suggest to the users if they’d                          Lim, Barret Zoph, Alexander Spiridonov, Ryan Sepassi, David Dohan, Shivani
+                                                                                          Agrawal, Mark Omernick, Andrew M. Dai, Thanumalayan Sankaranarayana
+like to constrain the model output to a JSON object with specifc                          Pillai, Marie Pellat, Aitor Lewkowycz, Erica Moreira, Rewon Child, Oleksandr
+felds. This feature would be appealing, given the current some-                           Polozov, Katherine Lee, Zongwei Zhou, Xuezhi Wang, Brennan Saeta, Mark Diaz,
+what cumbersome process of manually creating and modifying                                Orhan Firat, Michele Catasta, Jason Wei, Kathy Meier-Hellstern, Douglas Eck,
+                                                                                          Jef Dean, Slav Petrov, and Noah Fiedel. 2022. PaLM: Scaling Language Modeling
+constraints from scratch. Similar to code auto-completion, partici-                       with Pathways. https://doi.org/10.48550/arXiv.2204.02311 arXiv:2204.02311 [cs].
+pants suggested that constraint auto-completion could streamline                      [8] Google Cloud. 2023. Function calling | Vertex AI. https://cloud.google.com/
+                                                                                          vertex-ai/docs/generative-ai/multimodal/function-calling
+the overall experience of defning constraints. Additionally, auto-                    [9] Ronen Eldan and Yuanzhi Li. 2023. TinyStories: How Small Can Language Models
+matic constraint suggestions could serve as learning opportunities                        Be and Still Speak Coherent English? https://doi.org/10.48550/arXiv.2305.07759
+for novice users to become familiar with the range of possibilities                       arXiv:2305.07759 [cs].
+                                                                                     [10] Angela Fan, Beliz Gokkaya, Mark Harman, Mitya Lyubarskiy, Shubho Sengupta,
+that ConstraintMaker afords, which would be particularly use-                             Shin Yoo, and Jie M. Zhang. 2023. Large Language Models for Software Engi-
+ful in future versions where the tool might support a wider selection                     neering: Survey and Open Problems. https://doi.org/10.48550/arXiv.2310.03533
+of constraint primitives. Finally, proactively suggesting constraints                     arXiv:2310.03533 [cs].
+                                                                                     [11] Google. 2023. Google AI Studio quickstart. https://ai.google.dev/tutorials/ai-
+could promote a “constraint mindset.” This encourages users to                            studio_quickstart
+always consider the output format before deploying a prompt, lead-                   [12] Chris Hokamp and Qun Liu. 2017. Lexically Constrained Decoding for Sequence
+                                                                                          Generation Using Grid Beam Search. In Proceedings of the 55th Annual Meeting
+ing to more rigorous and controllable prompt engineering, much                            of the Association for Computational Linguistics (Volume 1: Long Papers), Regina
+like conventional software development.                                                   Barzilay and Min-Yen Kan (Eds.). Association for Computational Linguistics,
+                                                                                          Vancouver, Canada, 1535–1546. https://doi.org/10.18653/v1/P17-1141
+                                                                                     [13] J. Edward Hu, Huda Khayrallah, Ryan Culkin, Patrick Xia, Tongfei Chen, Matt
+7    CONCLUSION                                                                           Post, and Benjamin Van Durme. 2019. Improved Lexically Constrained Decoding
+In this work, we introduced a user-centered taxonomy of real-world                        for Translation and Monolingual Rewriting. In Proceedings of the 2019 Conference
+                                                                                          of the North American Chapter of the Association for Computational Linguistics:
+scenarios, benefts, and preferred methods for applying constraints                        Human Language Technologies, Volume 1 (Long and Short Papers), Jill Burstein,
+on LLM outputs, ofering both a theoretical framework and prac-                            Christy Doran, and Thamar Solorio (Eds.). Association for Computational Lin-
+                                                                                          guistics, Minneapolis, Minnesota, 839–850. https://doi.org/10.18653/v1/N19-1090
+tical insights into user requirements and preferences. In addition,                  [14] Ellen Jiang, Kristen Olson, Edwin Toh, Alejandra Molina, Aaron Donsbach,
+we presented ConstraintMaker, an early GUI-based tool that en-                            Michael Terry, and Carrie J Cai. 2022. PromptMaker: Prompt-based Prototyping
+ables users to prototype and test output constraints iteratively. Our                     with Large Language Models. In Extended Abstracts of the 2022 CHI Conference on
+                                                                                          Human Factors in Computing Systems (CHI EA ’22). Association for Computing
+results shed light on the future of more controllable, customizable,                      Machinery, New York, NY, USA, 1–8. https://doi.org/10.1145/3491101.3503564
+and user-friendly interfaces for human-LLM interactions.                             [15] Martin Josifoski, Marija Sakota, Maxime Peyrard, and Robert West. 2023. Exploit-
+                                                                                          ing Asymmetry for Synthetic Training Data Generation: SynthIE and the Case
+                                                                                          of Information Extraction. In Proceedings of the 2023 Conference on Empirical
+REFERENCES                                                                                Methods in Natural Language Processing, Houda Bouamor, Juan Pino, and Kalika
+ [1] 2023. guidance-ai/guidance. https://github.com/guidance-ai/guidance original-        Bali (Eds.). Association for Computational Linguistics, Singapore, 1555–1574.
+     date: 2022-11-10T18:21:45Z.                                                          https://doi.org/10.18653/v1/2023.emnlp-main.96
+===== PAGE 8 =====
+CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA                                                                                                                        Liu et al.
+
+
+[16] Minsuk Kahng, Ian Tenney, Mahima Pushkarna, Michael Xieyang Liu, James              [32] Savvas Petridis, Ben Wedin, James Wexler, Aaron Donsbach, Mahima Pushkarna,
+     Wexler, Emily Reif, Krystal Kallarackal, Minsuk Chang, Michael Terry, and Lu-            Nitesh Goyal, Carrie J. Cai, and Michael Terry. 2023. ConstitutionMaker: Interac-
+     cas Dixon. 2024. LLM Comparator: Visual Analytics for Side-by-Side Evalu-                tively Critiquing Large Language Models by Converting Feedback into Principles.
+     ation of Large Language Models. https://doi.org/10.48550/arXiv.2402.10524                https://doi.org/10.48550/arXiv.2310.15428 arXiv:2310.15428 [cs].
+     arXiv:2402.10524 [cs].                                                              [33] Nisan Stiennon, Long Ouyang, Jefrey Wu, Daniel Ziegler, Ryan Lowe, Chelsea
+[17] Percy Liang, Rishi Bommasani, Tony Lee, Dimitris Tsipras, Dilara Soylu, Michi-           Voss, Alec Radford, Dario Amodei, and Paul F Christiano. 2020. Learning to
+     hiro Yasunaga, Yian Zhang, Deepak Narayanan, Yuhuai Wu, Ananya Kumar,                    summarize with human feedback. In Advances in Neural Information Processing
+     Benjamin Newman, Binhang Yuan, Bobby Yan, Ce Zhang, Christian Cosgrove,                  Systems, Vol. 33. Curran Associates, Inc., 3008–3021. https://proceedings.neurips.
+     Christopher D. Manning, Christopher Ré, Diana Acosta-Navas, Drew A. Hudson,              cc/paper/2020/hash/1f89885d556929e98d3ef9b86448f951-Abstract.html
+     Eric Zelikman, Esin Durmus, Faisal Ladhak, Frieda Rong, Hongyu Ren, Huaxiu          [34] Anselm Strauss and Juliet Corbin. 1990. Basics of qualitative research. Sage
+     Yao, Jue Wang, Keshav Santhanam, Laurel Orr, Lucia Zheng, Mert Yuksekgonul,              publications.
+     Mirac Suzgun, Nathan Kim, Neel Guha, Niladri Chatterji, Omar Khattab, Peter         [35] Jiao Sun, Xuezhe Ma, and Nanyun Peng. 2021. AESOP: Paraphrase Generation
+     Henderson, Qian Huang, Ryan Chi, Sang Michael Xie, Shibani Santurkar, Surya              with Adaptive Syntactic Control. In Proceedings of the 2021 Conference on Empiri-
+     Ganguli, Tatsunori Hashimoto, Thomas Icard, Tianyi Zhang, Vishrav Chaudhary,             cal Methods in Natural Language Processing, Marie-Francine Moens, Xuanjing
+     William Wang, Xuechen Li, Yifan Mai, Yuhui Zhang, and Yuta Koreeda. 2023.                Huang, Lucia Specia, and Scott Wen-tau Yih (Eds.). Association for Compu-
+     Holistic Evaluation of Language Models. https://doi.org/10.48550/arXiv.2211.             tational Linguistics, Online and Punta Cana, Dominican Republic, 5176–5189.
+     09110 arXiv:2211.09110 [cs].                                                             https://doi.org/10.18653/v1/2021.emnlp-main.420
+[18] Michael Xieyang Liu. 2023. Tool Support for Knowledge Foraging, Structuring,        [36] Jiao Sun, Yufei Tian, Wangchunshu Zhou, Nan Xu, Qian Hu, Rahul Gupta, John
+     and Transfer during Online Sensemaking. Ph. D. Dissertation. Carnegie Mellon             Wieting, Nanyun Peng, and Xuezhe Ma. 2023. Evaluating Large Language Models
+     University. http://reports-archive.adm.cs.cmu.edu/anon/anon/usr0/ftp/usr/ftp/            on Controlled Generation Tasks. In Proceedings of the 2023 Conference on Empirical
+     hcii/abstracts/23-105.html                                                               Methods in Natural Language Processing, Houda Bouamor, Juan Pino, and Kalika
+[19] Michael Xieyang Liu, Aniket Kittur, and Brad A. Myers. 2022. Crystalline: Low-           Bali (Eds.). Association for Computational Linguistics, Singapore, 3155–3168.
+     ering the Cost for Developers to Collect and Organize Information for Decision           https://doi.org/10.18653/v1/2023.emnlp-main.190
+     Making. In Proceedings of the 2022 CHI Conference on Human Factors in Computing     [37] Jialiang Tan, Yu Chen, and Shuyin Jiao. 2023. Visual Studio Code in Introductory
+     Systems (CHI ’22). Association for Computing Machinery, New York, NY, USA.               Computer Science Course: An Experience Report. https://doi.org/10.48550/arXiv.
+     https://doi.org/10.1145/3491102.3501968 event-place: New Orleans, LA, USA.               2303.10174 arXiv:2303.10174 [cs].
+[20] Michael Xieyang Liu, Andrew Kuznetsov, Yongsung Kim, Joseph Chee Chang,             [38] Vijay Viswanathan, Chenyang Zhao, Amanda Bertsch, Tongshuang Wu, and
+     Aniket Kittur, and Brad A. Myers. 2022. Wigglite: Low-cost Information Collection        Graham Neubig. 2023. Prompt2Model: Generating Deployable Models from
+     and Triage. In The 35th Annual ACM Symposium on User Interface Software and              Natural Language Instructions. In Proceedings of the 2023 Conference on Empirical
+     Technology (UIST ’22). Association for Computing Machinery, New York, NY,                Methods in Natural Language Processing: System Demonstrations, Yansong Feng
+     USA. https://doi.org/10.1145/3526113.3545661                                             and Els Lefever (Eds.). Association for Computational Linguistics, Singapore,
+[21] Michael Xieyang Liu, Advait Sarkar, Carina Negreanu, Benjamin Zorn, Jack                 413–421. https://doi.org/10.18653/v1/2023.emnlp-demo.38
+     Williams, Neil Toronto, and Andrew D. Gordon. 2023. “What It Wants Me To            [39] Brandon T. Willard and Rémi Louf. 2023. Efcient Guided Generation for Large
+     Say”: Bridging the Abstraction Gap Between End-User Programmers and Code-                Language Models. https://arxiv.org/abs/2307.09702v4
+     Generating Large Language Models. In Proceedings of the 2023 CHI Conference         [40] Nan Xu, Chunting Zhou, Asli Celikyilmaz, and Xuezhe Ma. 2023. Look-back
+     on Human Factors in Computing Systems (CHI ’23). Association for Computing               Decoding for Open-Ended Text Generation. In Proceedings of the 2023 Conference
+     Machinery, New York, NY, USA, 1–31. https://doi.org/10.1145/3544548.3580817              on Empirical Methods in Natural Language Processing, Houda Bouamor, Juan Pino,
+[22] Michael Xieyang Liu, Tongshuang Wu, Tianying Chen, Franklin Mingzhe Li,                  and Kalika Bali (Eds.). Association for Computational Linguistics, Singapore,
+     Aniket Kittur, and Brad A. Myers. 2023. Selenite: Scafolding Online Sensemaking          1039–1050. https://doi.org/10.18653/v1/2023.emnlp-main.66
+     with Comprehensive Overviews Elicited from Large Language Models. https:            [41] J.D. Zamfrescu-Pereira, Richmond Y. Wong, Bjoern Hartmann, and Qian Yang.
+     //doi.org/10.48550/arXiv.2310.02161                                                      2023. Why Johnny Can’t Prompt: How Non-AI Experts Try (and Fail) to Design
+[23] Ximing Lu, Sean Welleck, Peter West, Liwei Jiang, Jungo Kasai, Daniel Khashabi,          LLM Prompts. In Proceedings of the 2023 CHI Conference on Human Factors in
+     Ronan Le Bras, Lianhui Qin, Youngjae Yu, Rowan Zellers, Noah A. Smith, and Yejin         Computing Systems (CHI ’23). Association for Computing Machinery, New York,
+     Choi. 2022. NeuroLogic A*esque Decoding: Constrained Text Generation with                NY, USA, 1–21. https://doi.org/10.1145/3544548.3581388
+     Lookahead Heuristics. In Proceedings of the 2022 Conference of the North Ameri-     [42] Zhiyuan Zeng, Jiatong Yu, Tianyu Gao, Yu Meng, Tanya Goyal, and Danqi Chen.
+     can Chapter of the Association for Computational Linguistics: Human Language             2023. Evaluating Large Language Models at Evaluating Instruction Following.
+     Technologies, Marine Carpuat, Marie-Catherine de Marnefe, and Ivan Vladimir              https://doi.org/10.48550/arXiv.2310.07641 arXiv:2310.07641 [cs].
+     Meza Ruiz (Eds.). Association for Computational Linguistics, Seattle, United        [43] Jefrey Zhou, Tianjian Lu, Swaroop Mishra, Siddhartha Brahma, Sujoy Basu, Yi
+     States, 780–799. https://doi.org/10.18653/v1/2022.naacl-main.57                          Luan, Denny Zhou, and Le Hou. 2023. Instruction-Following Evaluation for Large
+[24] Sidharth Mudgal, Jong Lee, Harish Ganapathy, YaGuang Li, Tao Wang, Yanping               Language Models. https://doi.org/10.48550/arXiv.2311.07911 arXiv:2311.07911
+     Huang, Zhifeng Chen, Heng-Tze Cheng, Michael Collins, Trevor Strohman, Jilin             [cs].
+     Chen, Alex Beutel, and Ahmad Beirami. 2023. Controlled Decoding from Lan-
+     guage Models. https://doi.org/10.48550/arXiv.2310.17022 arXiv:2310.17022
+     [cs].
+[25] OpenAI. 2023. ChatGPT. https://chat.openai.com
+[26] OpenAI. 2023. Function calling | OpenAI Platform. https://platform.openai.com/
+     docs/guides/function-calling
+[27] OpenAI. 2023. JSON mode - Text generation. https://platform.openai.com/docs/
+     guides/text-generation/json-mode
+[28] OpenAI. 2023. Playground - OpenAI API.              https://platform.openai.com/
+     playground
+[29] Long Ouyang, Jef Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela
+     Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John
+     Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda
+     Askell, Peter Welinder, Paul Christiano, Jan Leike, and Ryan Lowe. 2022. Train-
+     ing language models to follow instructions with human feedback.            https:
+     //doi.org/10.48550/arXiv.2203.02155 arXiv:2203.02155 [cs].
+[30] Chris Parnin, Gustavo Soares, Rahul Pandita, Sumit Gulwani, Jessica Rich, and
+     Austin Z. Henley. 2023. Building Your Own Product Copilot: Challenges, Oppor-
+     tunities, and Needs. https://doi.org/10.48550/arXiv.2312.14231 arXiv:2312.14231
+     [cs].
+[31] Savvas Petridis, Michael Terry, and Carrie Jun Cai. 2023. PromptInfuser: Bring-
+     ing User Interface Mock-ups to Life with Large Language Models. In Extended
+     Abstracts of the 2023 CHI Conference on Human Factors in Computing Systems
+     (CHI EA ’23). Association for Computing Machinery, New York, NY, USA, 1–6.
+     https://doi.org/10.1145/3544549.3585628
+===== PAGE 9 =====
+“We Need Structured Output”: Towards User-centered Constraints on Large Language Model Output         CHI EA ’24, May 11–16, 2024, Honolulu, HI, USA
+
+
+A     THE SURVEY INSTRUMENT
+In this section, we detail the design of our survey. The survey starts with questions about background and self-reported technical profciency:
+     • What best describes your job role: software Engineer; research scientist; UX designer; UX researcher; product manager; technical
+        writer; other (open-ended)
+     • To what extent have you designed LLM prompts: a) I have “chatted with” chatbots like Bard / ChatGPT as a user; b) I’ve tried making
+        a prompt once or twice just to check it out, but haven’t done much prompt design / engineering; c) I have some experience doing
+        prompt design / engineering on at least three LLM prompts; d) I have done extensive prompt design / engineering to accomplish
+        desired functionality. Only those participants who selected either option c) or d) were given the opportunity to continue with the
+        remainder of the survey. This approach is specifcally designed to exclude “casual” LLM users.
+     • I primarily design prompts with the intent that they will be used by: a) consumers / end-users (e.g. a recipe idea generator); b)
+        downstream development teams (e.g. captioning, classifers); c) both, I split my time about evenly between the two; d) other audience
+        or use cases (open response).
+    The survey then asked participants to report three real-world use cases where they would like to constrain LLM outputs. For each use case,
+participants were asked:
+     • How would like to be able to constrain the model output (open response);
+     • Provide a concrete example where it would be useful to have this constraint (open response);
+     • How precisely do you need this constraint to be followed: a) exact match; b) approximate match and why (optional open response);
+     • How important is this constraint to your workfow (5-point Likert scale from “it’s a nice to have, but my current workarounds are
+        fne” to “it’s essential to my workfow”) and why (optional open response).
+    The survey then asked participants to refect through open response on scenarios where they would prefer expressing constraints via GUI
+(sliders, buttons, etc.) over natural language (in prompts, etc.) and vice versa, as well as any alternative ways they would prefer to express
+constraints. To facilitate the refection, the survey additionally asked participants to rate their level of preference in:
+     • Output should be exactly 3 words, no more than 3 paragraphs, etc.
+     • Output in a specifc format or structure (e.g., JSON, XML, bulleted / ordered list)
+     • Only output “left-handed”, “right-handed”, or “ambidextrous”
+     • Output must include or avoid certain words / phrases
+     • Output must cover or avoid certain topics, only use certain libraries when generating code, etc.
+     • Output style should mimic Yoda / Shakespeare / certain personas, etc.
+    Each question presented a 7-point Likert scale from “strongly prefer natural language” to “strongly prefer GUI.”
+

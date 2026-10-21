@@ -1,0 +1,473 @@
+===== PAGE 1 =====
+ Exploring the Use of Large Language Models for Improving the
+                   Awareness of Mindfulness
+                    Harsh Kumar                                                    Yiyi Wang                                    Jiakai Shi
+               University of Toronto                               University of Toronto Mississauga                      University of Toronto
+             Toronto, Ontario, Canada                                Mississauga, Ontario, Canada                            Toronto, Canada
+              harsh@cs.toronto.edu                                  yiyiw.wang@mail.utoronto.ca                        jiakai.shi@mail.utoronto.ca
+
+                   Ilya Musabirov                                              Norm A.S. Farb                            Joseph Jay Williams
+             University of Toronto                                 University of Toronto Mississauga                     University of Toronto
+               Toronto, Canada                                       Mississauga, Ontario, Canada                           Toronto, Canada
+           imusabirov@cs.toronto.edu                                  norman.farb@utoronto.ca                           williams@cs.toronto.edu
+
+
+
+
+Figure 1: Overall design of the experiment - 2x2x2 factorial design for Information Chatbot, Tutorial Video and Reflection
+Chatbot, with participants assigned to one of the conditions for a between-subjects design.
+ABSTRACT                                                                                    people learn about mindfulness. We investigate the potential bene-
+Teachable self-help techniques, such as mindfulness, can reduce                             fits of using Large Language Models (LLMs) to improve awareness
+anxiety and improve mental well-being outcomes. However, people                             and willingness to practice these techniques, building on a video-
+lack proper awareness of such techniques. In this work, we explore                          based intervention to introduce mindfulness. We designed a pilot
+the design space of using online dissemination channels to help                             between subjects randomized factorial experiment of 2 (Informa-
+                                                                                            tional Chatbot: present vs. absent) x 2 (Tutorial Video: present vs.
+Permission to make digital or hard copies of part or all of this work for personal or       absent) x 2 (Reflection Chatbot: present vs. absent). Our prelimi-
+classroom use is granted without fee provided that copies are not made or distributed       nary findings suggest that interaction with either of the chatbots
+for profit or commercial advantage and that copies bear this notice and the full citation   improved the participants’ intent to practice Mindfulness again,
+on the first page. Copyrights for third-party components of this work must be honored.
+For all other uses, contact the owner/author(s).                                            and the tutorial video improved the participants’ reported overall
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                             experience of the exercise. This highlights the potential promise
+© 2023 Copyright held by the owner/author(s).                                               and outlines the directions for exploring the use of LLM-based
+ACM ISBN 978-1-4503-9422-2/23/04.
+https://doi.org/10.1145/3544549.3585614                                                     chatbots for awareness-related interventions.
+===== PAGE 2 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                                            Kumar, et al.
+
+
+CCS CONCEPTS                                                                     text about Mindfulness was shown. We also found that the number
+• Human-centered computing → Natural language interfaces;                        of participants who rated the lowest score for their overall experi-
+Interaction design; Laboratory experiments; Field studies.                       ence is 0 when introducing any type of chatbot (see Section 4. This
+                                                                                 highlights the promise of exploring the use of LLM-based chatbots
+KEYWORDS                                                                         for awareness-related interventions.
+mental well-being, GPT-3, factorial experiment, large language
+models                                                                           2     RELATED WORK
+ACM Reference Format:                                                            In this section, we look at some existing literature related to mind-
+Harsh Kumar, Yiyi Wang, Jiakai Shi, Ilya Musabirov, Norm A.S. Farb, and Joseph   fulness and web-based interventions, followed by a look at some
+Jay Williams. 2023. Exploring the Use of Large Language Models for Im-           applications of LLMs.
+proving the Awareness of Mindfulness. In Extended Abstracts of the 2023
+CHI Conference on Human Factors in Computing Systems (CHI EA ’23),
+April 23–28, 2023, Hamburg, Germany. ACM, New York, NY, USA, 7 pages.
+                                                                                 2.1    Mindfulness and Web-based Interventions
+https://doi.org/10.1145/3544549.3585614                                          The Mindfulness to Meaning Theory (MMT) proposes a practical
+                                                                                 approach to human flourishing by combining insights from mindful-
+                                                                                 ness and cognitive reappraisal [17]. Rather than simply focusing on
+1    INTRODUCTION
+                                                                                 outcomes such as flourishing or stress reduction, MMT emphasizes
+Mindfulness is a quality, while meditation is a practice [20]. Kabat-            the development of specific skills, such as decentering and positive
+Zinn [20, 21] defines mindfulness as non-judgmental awareness of                 reappraisal, which improve well-being [18]. MMT recognizes the
+the present moment. To cultivate mindful awareness, attention must               value of mindfulness and stress mindset, but suggests that these
+be combined with a non-judgmental orientation towards and open-                  strategies work best in combination, with decentering providing
+ness to the flow of one’s experiences [27]. Mindfulness is associated            flexibility in appraisal and positive re-appraisal providing meaning
+with many benefits to mental health, as well as other positive at-               and purpose. There is a limited amount of research on the com-
+tributes [38]. Teachable mindfulness techniques can reduce anxiety               bined effects of decentering and positive reappraisal, but each has
+[19, 22], promote awareness of thoughts, emotions, and sensations                independent benefits.
+[4, 15], aid in the development of adaptive regulatory strategies                   The use of online mindfulness interventions has grown rapidly
+[2, 14], and cultivate goals and action commitment [10, 39].                     in the past decade, with a recent meta-analysis identifying 97 online
+    However, people lack proper awareness of improving their men-                mindfulness-based interventions [35]; the analysis suggested that
+tal well-being by practicing techniques such as mindfulness. Increas-            online MBIs show moderate effects on depression, stress, and dispo-
+ing awareness of such techniques beyond traditional therapeutic                  sitional mindfulness with small effects on anxiety and well-being.
+settings is an important task. Recently, developments in large lan-              Mak et al. [26] implemented an 8-week internet-based mindfulness
+guage model (LLM)-based conversational agents reopen the design                  intervention in university students and found significant improve-
+space to explore whether designers can use conversational agents                 ments in mindfulness and mental well-being of students. Similarly,
+as intervention components to increase awareness and readiness                   students who reported a more frequent use of app-based mind-
+to engage in mental well-being techniques [5, 9].                                fulness meditation (that is, Headspace) demonstrated improved
+    In this work, we explore the design space of using online dis-               psychological symptoms and college adjustment [16]. Successful
+semination channels to help people learn about mindfulness. We                   implementation of online and app-based mindfulness interventions
+investigate the potential benefits of using chatbots based on large              strengthened the possibility of using online mindfulness interven-
+language models (LLMs) to improve awareness and readiness to                     tions to support students during the pandemic.
+engage, building on an established video-based intervention [38].                   Digital tools (e.g., computers and mobile phones) provide a
+    Participants recruited through Amazon Mechanical Turk were                   method of supporting people’s mental health outside of clinical
+evenly divided under different conditions of a factorial experiment              settings [23]. In a recent online mindfulness study, researchers suc-
+of 2 (Informational Chatbot: present vs. absent) x 2 (Tutorial Video:            cessfully supported students’ mental health and coping strategies
+present vs. absent) x 2 (Reflection Chatbot: present vs. absent) for             with brief online mindfulness interventions [38].
+an ablation-style study to investigate the complex combination of
+all these different elements, varying whether or not one of these
+components is present. Our findings indicate that both chatbots,                 2.2    Application of Large Language Models
+the one programmed to provide information related to Mindfulness                 LLMs have been applied in a wide range of contexts within the HCI
+(InformationalChatbot) and the other initialized to help participants            community to design assistive technologies that generate human-
+reflect, improved the participants’ ratings of their intent to practice          like logical and intellectual responses to prompts [5, 9]. These mod-
+Mindfulness again after undergoing the exercises. The tutorial video             els have been extensively applied to support writing tasks [33]
+showed an improvement in the self-reported "overall experience"                  such as story writing [42], user-adapted semantic description gen-
+of the participants.                                                             eration [34] and help curate emails [6]. In other domains, such as
+    We found that the introduction of any kind of interaction (tuto-             helping users with their mental health, researchers have shown
+rial video or chatbot) improved the participants’ intent to practice             the potential of using LLMs for improving the mood of users [24]
+mindfulness again, and increased their overall experience of the                 and help computer science undergraduate students manage their
+whole exercise, compared to the baseline condition where only a                  mental well-being through interactions with chatbots [25]. Models
+===== PAGE 3 =====
+Exploring the Use of Large Language Models for Improving the Awareness of Mindfulness                               CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+like GPT-3 [5] can be "prompted" with few examples to produce                           3.2    Factor 2 - Tutorial Video
+coherent results for various use cases [13].                                            The training video was adapted from an existing study [38], which
+                                                                                        was based on mindfulness-based interventions, introducing partici-
+                                                                                        pants to mindfulness meditation, and featuring exercises to focus
+3     EXPERIMENT DESIGN AND METHODS                                                     attention on the internal sensation of the body or breath with a
+In this study, we conducted a pilot experiment to explore ways                          curious, non-judgmental attitude. Because the main objective of
+to answer the following questions: 1) How do LLM-based chatbot                          the study was to test whether we can introduce people to the world
+interventions compare to existing video-based methods for improv-                       of mindfulness, participants were shown only one training video,
+ing mental health awareness; 2) Are LLM-based chatbots increasing                       mindful breathing, which is one of the most fundamental mindful-
+the effectiveness of existing video-based awareness methods; and                        ness sessions.
+3) What types of LLM-based chatbot are most effective in different
+contexts.                                                                               3.3    Factor 3 - Reflection Chatbot
+   To answer these, we designed a randomized factorial experiment
+                                                                                        The purpose of this chatbot is to help participants reflect on their
+of 2 (InformChatbot: present vs. absent) x 2 (InformVideo: present
+                                                                                        knowledge of mindfulness, and plan when they would perform
+vs. absent) x 2 (ReflectionChatbot: present vs. absent) between sub-
+                                                                                        Mindfulness exercises daily. Existing research has shown an im-
+jects. We used an ablation-style study, where we investigated the
+                                                                                        provement in learning outcomes for students when asked to reflect
+complex combination of all these different elements by varying
+                                                                                        on their metacognitive strategies and beliefs [31, 41]. To enable this
+whether or not one of these components is present. The design of
+                                                                                        reflection, we follow a similar procedure mentioned in Section 3.1
+the experiment is shown in Figure 1.
+                                                                                        to program a GPT-3 based chatbot using the following prompt:
+   We recruit participants from Amazon Mechanical Turk (AMT),
+which has been used frequently in social and behavioral science                                The following is a conversation with a Mindfulness
+studies [3, 7]. We use GPT-3 carefully programmed using the zero-                              instructor. The instructor asks open-ended reflection
+shot learning approach to design both chatbots in the study [5, 24,                            questions to the Human to solidify the Human’s un-
+32], described in detail in Sections 3.1 and 3.3.                                              derstanding of Mindfulness and helps them plan when
+                                                                                               they can practice Mindfulness in their daily lives. The
+                                                                                               instructor has a sense of humour, is fair, and empa-
+3.1     Factor 1 - Informational Chatbot                                                       thetic.
+The purpose of this chatbot is to provide information related to                        Furthermore, we add the first message from the bot to the initial
+mindfulness to the participant through dialogues. Computer pro-                         prompt saying "Hello. I am an AI agent designed to act as your
+grams designed to replicate the teaching of human teachers have                         Mindfulness instructor. I am here to help you reflect on your learnings.
+been studied for decades [8, 36, 37]. LLMs have shown potential                         How can I help you?", which was also displayed to the participants.
+in supporting in-context few-shot learning through prompting -                          We also provided some sample messages to participants that they
+one can prompt the model with few input and output exemplars                            could use to initialize the dialogue with the chatbot (for example,
+of the desired task, and the model predicts the next sequence of                        Can you help me plan when I can practice Mindfulness?). Section 4.1
+responses [5, 9, 24, 40, 43]. Based on the previous literature related                  shows an example conversation one of the participants had with
+to prompting [13, 24], learning [11], and repeated tests, we designed                   this chatbot.
+the following input prompt for the GPT-3 model:
+                                                                                        3.4    Participants
+        The following is a conversation with a Mindfulness
+        instructor. The instructor teaches and provides infor-                          We obtained 209 responses to our Qualtrics survey through partici-
+        mation about different mindfulness activities to the                            pants recruited from Amazon Mechanical Turk [12]. After filtering
+        Human. The instructor explains different activities                             out random respondents with our attention checks, we had 189
+        clearly and provides examples wherever possible. The                            valid responses. The demographic information of the participants
+        instructor has a sense of humor, is fair, and is empa-                          is shown in Table 1. The participants came from a variety of back-
+        thetic.                                                                         grounds and most had some previous experience with mindfulness
+                                                                                        meditation (93.12%). Each participant was randomly assigned to
+   We use OpenAI guidelines to ensure that the prompt includes                          one of the eight (2x2x2) experimental conditions (see Section 3),
+an identity, intent, and behavior of the model while generating re-                     where they spent a maximum of 20 minutes doing the assigned
+sponses [1]. Along with the input prompt, the model was initialized                     activities and 10 minutes answering the follow-up questions.
+with the first message from the bot to the user that said "Hello. I
+am an AI agent designed to act as your Mindfulness instructor. I can                    3.5    Procedures
+answer any questions you might have related to Mindfulness. How                         Participants from MTurk were directed to a Qualtrics survey [30].
+can I help you?". Participants were shown some sample prompts                           They were informed about the purpose of the study, to explore and
+they could use to start the conversation, such as "Can you help me                      compare various ways of introducing mindfulness and eventually
+learn about Mindfulness?". Section 4.1 shows a conversation one                         helping people lead happier lives. They were also provided with
+of the study participants had with a chatbot initialized with this                      contact information for crisis management centers in case they
+prompt.                                                                                 felt emotional distress while completing the survey (See Section
+===== PAGE 4 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                                                                                                                                                                             Kumar, et al.
+
+
+                  Total Participants = 189                                   mental health resources at the beginning of the survey (e.g., The
+  Age                     18-25 (9.52%), 25-34 (48.68%), 35-44               National Suicide Prevention Lifeline information).
+                          (22.22%), 45-54 (14.29%), 55-64
+                          (3.70%), 65+ (1.59%)                               4          PRELIMINARY RESULTS
+  Gender                  Male (53.44%), Female (46.56%)                     In this section, we report descriptive results of the comparison,
+  Employment              Full-time (95.24%), Part-time                      informing further larger-sample confirmatory study.
+                          (1.06%), Student (1.06%), Retired
+                          (2.64%)                                            4.1               Descriptive Quantitative Results
+  Marital Status          Married/cohabitant (79.89%),                       Figure 2 A and B show the distribution of % of participants by
+                          Partner but not living together                    ratings for each factor and their levels.
+                          (0.53%), Single/divorced (19.58%)                     Informational Chatbot We observe a decrease in the num-
+  Education               High School graduate (2.65%), Some                 ber of participants who indicated they were "Not likely at all" to
+                          college credit with no degree                      practice Mindfulness exercises after undergoing the exercises for
+                          (4.76%), Associate degree (1.59%),                 participants who were assigned to the InformationChatbot condi-
+                          Bachelor’s degree (66.67%),                        tion (Figure 2A). Interaction with InstructionChatbot does not seem
+                          Master’s degree (20.63%),                          to largely affect the positive part of the spectrum of ratings. For the
+                          Professional degree (2.64%),                       overall experience, differences appear to be inside each part of the
+                          Doctorate degree (1.06%)                           spectrum without apparent changes in the proportions of positive
+  Annual Income           Less than $10K (1.06%), 10-49K                     and negative ratings.
+                          (33.33%), 50-99K (54.50%), 100K+                      Tutorial Video Participants assigned to the TutorialVideo con-
+                          (11.11%)                                           dition showed a slight increase in positive ratings (score of 5, 6 or
+  Ethnicity               White/Caucasian (84.66%),                          7 out of 7) when asked about their overall experience, compared
+                          Black/African American (2.12%),                    to those who were not assigned to the video arm. The apparent
+                          American Indian/Native American                    effect appears to be less pronounced for the participants’ intention
+                          or Alaska Native (1.06%), Asian                    to practice mindfulness again.
+                          (11.11%), Prefer not to say (0.53%)                   Reflection Chatbot For participants assigned to the Reflection-
+  Mindfulness Experience Yes (93.12%), No (6.88%)                            Chatbot condition, we observe a notable decrease in participants
+   Table 1: Demographic information of the participants.                     who rated the lowest possible value ("Not likely at all") and an
+                                                                             increase in the number of participants who gave a positive score
+                                                                             for intention to practice mindfulness again (Figure 2A). This is in
+                                                                             line with existing research on the role of reflection in promoting be-
+3.7). We also implemented multiple attention checks to filter out            havior change [28, 29]. Interaction with ReflectionChatbot did not
+low-quality responders.                                                      have a notable effect on the overall experience of the participants.
+
+3.6     Dependent Variables                                                      ... how likely are you to practice Mindfulness
+                                                                                  after undergoing these learning exercises?
+                                                                                                                                                                                           Please rate your overall experience
+
+
+Dependent variables were measured after the participant completed
+                                                                                 A: % participants, by factor                                                                              B: % participants, by factor
+
+                                                                                    InformationChatbot    4.6      9.2           24.1                    35.6                 23               InformationChatbot         3.4     8                 36.8                     32.2        17.2
+
+
+all assigned exercises (see Section 3).                                          No InformationChatbot       10.8 2.9 7.8          16.7                 35.3                24.5           No InformationChatbot
+                                                                                                                                                                                                                          0
+                                                                                                                                                                                                                           2    12.7
+
+                                                                                                                                                                                                                                              25
+                                                                                                                                                                                                                                                  27.5
+
+                                                                                                                                                                                                                                                                50
+                                                                                                                                                                                                                                                                       37.3
+
+                                                                                                                                                                                                                                                                                    75
+                                                                                                                                                                                                                                                                                         19.6
+
+                                                                                                                                                                                                                                                                                                 100
+
+    Overall experience Participants were randomly assigned to
+                                                                                                         0                    25                  50                 75              100
+
+
+                                                                                         TutorialVideo       6.81.1              20.5                    39.8                 20.5                   TutorialVideo        3.4 8                   35.2                      33           20.5
+
+
+one of eight (2x2x2) experimental conditions after which they were                    No TutorialVideo       8.9 3 3 6.9           19.8                 31.7                26.7                 No TutorialVideo
+                                                                                                                                                                                                                          0
+                                                                                                                                                                                                                           2 3 12.9
+
+                                                                                                                                                                                                                                              25
+                                                                                                                                                                                                                                                    28.7
+
+                                                                                                                                                                                                                                                                50
+                                                                                                                                                                                                                                                                            36.6
+
+                                                                                                                                                                                                                                                                                    75
+                                                                                                                                                                                                                                                                                          16.8
+
+                                                                                                                                                                                                                                                                                                 100
+
+asked to rate, on a scale of 1 (Terrible) to 7 (Excellent), their overall
+                                                                                                         0                    25                  50                 75              100
+
+
+                                                                                     ReflectionChatbot    4.3 9.7             21.5                     38.7                 24.7                ReflectionChatbot         1.1 11.8                32.3                  35.5             18.3
+
+
+experience of undergoing this exercise.                                           No ReflectionChatbot       11.5 4.2      7.3       18.8                 32.3               22.9
+                                                                                                                                                                                             No ReflectionChatbot         4.2
+
+                                                                                                                                                                                                                          0
+                                                                                                                                                                                                                                  9.4
+
+                                                                                                                                                                                                                                              25
+                                                                                                                                                                                                                                                   31.2
+
+                                                                                                                                                                                                                                                                50
+                                                                                                                                                                                                                                                                        34.4
+
+                                                                                                                                                                                                                                                                                    75
+                                                                                                                                                                                                                                                                                         18.8
+
+                                                                                                                                                                                                                                                                                                 100
+
+    Intent to practice mindfulness Since our focus was to in-
+                                                                                                         0                    25                  50                 75              100
+
+
+                                                                                                                         Not likely at all        3      5       Extremely likely
+
+crease awareness of Mindfulness and increase the chances that                                                            2                        4      6
+
+
+
+
+participants practice mindfulness on their own after undergoing               C: % participants, by information mode                                                                       D: % participants, by information mode
+
+
+
+this exercise, they were asked to rate on a scale of 1 (not likely at all)       No information          17.2         10.3 3.4 6.9        13.8           20.7              27.6            No information    3.4      13.8                   27.6                     34.5               17.2
+
+
+
+
+to 7 (extremely likely) "How likely are you to practice Mindfulness           Any information        6.2 1.6 8.6          21.1                         40.6                   21.1         Any information   3.1    8.6                    34.4                       32.8               19.5
+
+
+
+after undergoing these learning exercises?".                                            Any bot      6.2 3.1 9.4            21.9                  28.1                    31.2                    Any bot          15.6                 25                           43.8                 15.6
+
+
+
+                                                                                                    0                    25                      50                 75               100                     0                        25                   50                      75            100
+
+
+3.7     Ethical Considerations
+Research related to mental health raises several ethical issues,             Figure 2: Overall summary of the distribution of ratings for
+the most notable being the fact that experimental interventions              each dependent variables.
+can induce negative emotions, whether intentionally during self-
+reflection or unintentionally due to misinterpretation of informa-              Another formative question is how the introduction of any bot
+tion. To mitigate this risk, we warn crowdworkers that they may              or information compares to the baseline condition of no informa-
+encounter disturbing content and actively inform them of their               tion. We combine the observations in the following manner. "No
+right to stop completing the survey. They were also provided key             information" indicates the condition without InstructionChatbot,
+===== PAGE 5 =====
+Exploring the Use of Large Language Models for Improving the Awareness of Mindfulness                              CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+TutorialVideo, and ReflectionChatbot (see Figures 2 C and D). In                              Perhaps when I have a meeting with my boss.
+this condition, the participant only gets a block of text that de-                          Æ That’s a great idea! Being mindful in meetings can help you
+scribes Mindfulness and its benefits, representative of how a lot                             be more present and aware of the discussion, which can help
+of information is shared on social media through text. This gives                             you contribute more effectively. When do you think you’ll
+us the opportunity to explore the use of videos and chatbots to                               next be in a situation where you could use mindfulness?
+increase the effectiveness of these messages. "Any information"                               Well, what about when I am around loud children? Is that a
+combines all observations which had at least a video or one of the                            situation that it wouldn’t necessarily be helpful?
+chatbots. "Any bot" includes observations that had at least one bot                         Æ There is no right or wrong answer when it comes to using
+but no video.                                                                                 mindfulness – it is entirely up to you and what you feel
+   Intent to practice Mindfulness again Percentage of partici-                                would be helpful in any given situation. If you think mindful-
+pants who said they were "Not likely at all" to practice mindfulness                          ness could help you manage your stress levels around loud
+again is notably decreased with the introduction of any form of                               children, then give it a try! There is no harm in doing so.
+information (video or chatbot). The number of participants who                             The following is a sample conversation from a participant who
+provided a positive score also increased with the introduction of                       interacted with the InformationalChatbot in the study 3.1.
+any form of information/interaction. This suggests that there is a
+potential promise of using chatbots or videos for awareness-related                           Let’s do some mindfulness!
+interventions to increase the chances of positive behavior change                           Æ Sounds great! There are many different mindfulness activi-
+in participants.                                                                              ties you can do. For example, you can focus on your breath,
+   Overall experience Participants in "Any information" condi-                                or you can focus on a particular object. You can also do a
+tions reported an increase in positive ratings for their overall expe-                        body scan, where you focus on each part of your body from
+rience, compared to participants in "No information" condition. The                           head to toe.
+introduction of any type of bot (InstructionChatbot or Reflection-                            Where do we start?
+Chatbot) reduced the number of participants who gave the lowest                             Æ We can start with a breathing exercise. Breathing is a great
+rating to 0.                                                                                  way to calm the mind and focus on the present moment.
+                                                                                              Let’s go!
+                                                                                            Æ Okay, let’s start by focusing on your breath. Simply close
+4.2     Qualitative Experience Description                                                    your eyes and focus on the sensation of your breath entering
+InformationalChatbot vs ReflectionChatbot We see qualitative                                  and leaving your body. Don’t try to control your breath,
+differences in the dialogues generated by both bots. For Instruc-                             simply observe it.
+tionChatbot, the bot generated 299 words per session on average,                              Done.
+compared to the participant typing 35 words on average. This is in                          Æ How was that?
+contrast to the ReflectionBot, where the bot generated compara-                               Good.
+tively less words (255) but elicited more responses from the user                           Æ I’m glad you found it helpful! Mindfulness can be a great
+(44 words) on average.                                                                        way to reduce stress and focus on the present moment.
+   The following is an example conversation one of the participants
+had with ReflectionChatbot. The bot was programmed using the                            5     CONCLUSION AND FUTURE WORK
+prompts in 3.3.
+                                                                                        In this work, we explored the design space of using online dis-
+     What situations in life could I use mindfulness?                                   semination channels to help people learn about Mindfulness. We
+   Æ You can use mindfulness in any situation where you want                            investigated the potential benefits of using Large Language Models
+     to be more present and aware. For example, you might use                           (LLMs) based chatbots to improve the awareness and readiness to
+     mindfulness when you’re eating, walking, or interacting                            engage, building on an established video-based intervention. In
+     with others. When would you like to try using mindfulness?                         summary, we explore three key insights. First, we investigate the
+     I think it could be good in stressful situations. I think it could                 value of a tutorial video showing users how to do mindful breathing
+     help ease the stress and calm my nerves.                                           exercises. Second, we investigate the potential role of information
+   Æ That sounds like a great idea! Mindfulness can help you                            related to mindfulness being explained via chatbot. Third, using
+     stay present and aware in stressful situations, which can                          another chatbot to encourage people to reflect on what they know
+     help you manage your stress more effectively. When do                              about mindfulness and plan when to practice it next.
+     you think you’ll next be in a situation where you could use                           Through this formative study, we collected a dataset of quali-
+     mindfulness?                                                                       tative responses to several questions to derive design insights for
+     I have to take my husband to a physical therapy session,                           future deployments. We also collected a repository of conversation
+     which is hard on him. Do you think it would help in that                           logs between participants and two differently programmed GPT-3
+     situation?                                                                         chatbots. All of this will help inform the next set of larger-scale
+   Æ Mindfulness can definitely help in that situation! It can help                     deployments. Our work relied on using a survey for participants
+     you be more present and aware of your husband’s needs and                          recruited from Mechanical Turk that raises questions about the
+     feelings, which can make the experience more supportive                            representativeness of the sample and the quality of the responses.
+     and helpful for him. When do you think you’ll next be in a                         For example, 93.12% of the participants reported some previous
+     situation where you could use mindfulness?                                         experience with mindfulness, which requires diversification of the
+===== PAGE 6 =====
+CHI EA ’23, April 23–28, 2023, Hamburg, Germany                                                                                                                    Kumar, et al.
+
+
+sample and taking into account previous experience. We also plan                         [15] Norman AS Farb, Zindel V Segal, Helen Mayberg, Jim Bean, Deborah McKeon,
+to conduct semi-structured interviews to have richer exploratory                              Zainab Fatima, and Adam K Anderson. 2007. Attending to the present: mindful-
+                                                                                              ness meditation reveals distinct neural modes of self-reference. Social cognitive
+studies on what the participants with and without the previous                                and affective neuroscience 2, 4 (2007), 313–322.
+mindfulness experience see as the main value of different chatbot                        [16] Jayde AM Flett, Tamlin S Conner, Benjamin C Riordan, Tess Patterson, and
+                                                                                              Harlene Hayne. 2020. App-based mindfulness meditation for psychological
+modes. Among the explorations is also the question of whether and                             distress and adjustment to college in incoming university students: a pragmatic,
+how the interaction with different chatbot modes differs in the eyes                          randomised, waitlist-controlled trial. Psychology & health 35, 9 (2020), 1049–1074.
+of the participants.                                                                     [17] Eric L Garland, Norman A Farb, Philippe R Goldin, and Barbara L Fredrickson.
+                                                                                              2015. The mindfulness-to-meaning theory: Extensions, applications, and chal-
+                                                                                              lenges at the attention–appraisal–emotion interface. Psychological Inquiry 26, 4
+ACKNOWLEDGMENTS                                                                               (2015), 377–387.
+                                                                                         [18] Judith Glück and Susan Bluck. 2013. The MORE life experience model: A theory
+We would like to thank Huayin Luo, Ege Mert Akin, Xinyuan Wang,                               of the development of personal wisdom. In The scientific study of personal wisdom.
+Harry Zhang, Raymond Zhang, and Yi Wang for helping with the                                  Springer, 75–97.
+                                                                                         [19] Ditte Hoffmann, Charlotte Ulrikka Rask, Erik Hedman-Lagerlöf, Jens Søndergaard
+preprocessing of the data and proofreading the manuscript. We                                 Jensen, and Lisbeth Frostholm. 2021. Efficacy of internet-delivered acceptance
+also thank Mohi Reza and the reviewers for their detailed feedback                            and commitment therapy for severe health anxiety: results from a randomized,
+                                                                                              controlled trial. Psychological medicine 51, 15 (2021), 2685–2695.
+which helped to improve this manuscript. We acknowledge the sup-                         [20] Jon Kabat-Zinn. 1994.              Catalyzing movement towards a more
+port of the Natural Sciences and Engineering Research Council of                              contemplative/sacred-appreciating/non-dualistic society. In Meeting of
+Canada (NSERC) (#RGPIN-2019-06968) and the Office of Naval Re-                                the working group.
+                                                                                         [21] Jon Kabat-Zinn. 2003. Mindfulness-based interventions in context: past, present,
+search (ONR) (#N00014-21-1-2576) grants awarded to Dr. Williams,                              and future. (2003).
+and the SSHRC Insight Grants (43520220146) awarded to Dr. Farb. In                       [22] Bassam Khoury, Tania Lecomte, Guillaume Fortin, Marjolaine Masse, Phillip
+addition, we acknowledge a gift from the Microsoft AI for Accessibil-                         Therien, Vanessa Bouchard, Marie-Andrée Chapleau, Karine Paquin, and Stefan G
+                                                                                              Hofmann. 2013. Mindfulness-based therapy: a comprehensive meta-analysis.
+ity program that, in part, supported this work (http://aka.ms/ai4a).                          Clinical psychology review 33, 6 (2013), 763–771.
+                                                                                         [23] Rachel Kornfield, Jonah Meyerhoff, Hannah Studd, Ananya Bhattacharjee,
+                                                                                              Joseph Jay Williams, Madhu Reddy, and David C Mohr. 2022. Meeting Users
+REFERENCES                                                                                    Where They Are: User-centered Design of an Automated Text Messaging Tool to
+ [1] Open AI. 2022. Open AI API Documentation. https://beta.openai.com/docs/                  Support the Mental Health of Young Adults. In CHI Conference on Human Factors
+     guides/completion/prompt-design                                                          in Computing Systems. 1–16.
+ [2] Alon Alkoby, Ruthie Pliskin, Eran Halperin, and Nava Levit-Binnun. 2019. An         [24] Harsh Kumar, Ilya Musabirov, Jiakai Shi, Adele Lauzon, Kwan Kiu Choy, Ofek
+     eight-week mindfulness-based stress reduction (MBSR) workshop increases reg-             Gross, Dana Kulzhabayeva, and Joseph Jay Williams. 2022. Exploring The Design
+     ulatory choice flexibility. Emotion 19, 4 (2019), 593.                                   of Prompts For Applying GPT-3 based Chatbots: A Mental Wellbeing Case Study
+ [3] Frank R Bentley, Nediyana Daskalova, and Brooke White. 2017. Comparing the               on Mechanical Turk. https://doi.org/10.48550/ARXIV.2209.11344
+     reliability of Amazon Mechanical Turk and Survey Monkey to traditional market       [25] Harsh Kumar, Kunzhi Yu, Andrew Chung, Jiakai Shi, and Joseph Jay Williams.
+     research surveys. In Proceedings of the 2017 CHI conference extended abstracts on        2023. Exploring The Potential of Chatbots to Provide Mental Well-Being Sup-
+     human factors in computing systems. 1092–1099.                                           port for Computer Science Students. In Proceedings of the 54th ACM Tech-
+ [4] Elisabeth S Blanke, Mirjam J Schmidt, Michaela Riediger, and Annette Brose.              nical Symposium on Computer Science Education V. 2 (Toronto ON, Canada)
+     2020. Thinking mindfully: How mindfulness relates to rumination and reflection           (SIGCSE 2023). Association for Computing Machinery, New York, NY, USA, 1339.
+     in daily life. Emotion 20, 8 (2020), 1369.                                               https://doi.org/10.1145/3545947.3576285
+ [5] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan,              [26] Winnie WS Mak, Amy TY Chan, Eliza YL Cheung, Cherry LY Lin, and Karin CS
+     Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda               Ngai. 2015. Enhancing Web-based mindfulness training for mental health pro-
+     Askell, et al. 2020. Language models are few-shot learners. Advances in neural           motion with the health action process approach: randomized controlled trial.
+     information processing systems 33 (2020), 1877–1901.                                     Journal of Medical Internet Research 17, 1 (2015), e3746.
+ [6] ERIN BUEHLER, PATRICK CLARY, ANDY COENEN, AARON DONSBACH,                           [27] Adam Moore and Peter Malinowski. 2009. Meditation, mindfulness and cognitive
+     TIFFANIE N HORNE, MICHAL LAHAV, ROBERT MACDONALD, RAIN BREAW                             flexibility. Consciousness and cognition 18, 1 (2009), 176–186.
+     MICHAELS, AJIT NARAYANAN, JOEL RILEY PUSHKARNA, et al. 2022. LaMPost:               [28] Bernd Ploderer, Wolfgang Reitberger, Harri Oinas-Kukkonen, and Julia van
+     Design and Evaluation of an AI-assisted Email Writing Prototype for Adults with          Gemert-Pijnen. 2014. Social interaction and reflection for behaviour change.
+     Dyslexia. (2022).                                                                        , 1667–1676 pages.
+ [7] Michael Buhrmester, Tracy Kwang, and Samuel D Gosling. 2016. Amazon’s               [29] Nora Ptakauskaite, Anna L Cox, and Nadia Berthouze. 2018. Knowing what
+     Mechanical Turk: A new source of inexpensive, yet high-quality data? (2016).             you’re doing or knowing what to do: how stress management apps support
+ [8] Jaime R Carbonell. 1970. AI in CAI: An artificial-intelligence approach to               reflection and behaviour change. In Extended Abstracts of the 2018 CHI Conference
+     computer-assisted instruction. IEEE transactions on man-machine systems 11, 4            on Human Factors in Computing Systems. 1–6.
+     (1970), 190–202.                                                                    [30] Qualtrics. 2002. Qualtrics. https://www.qualtrics.com/
+ [9] Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav             [31] Chris Quintana, Meilan Zhang, and Joseph Krajcik. 2018. A framework for
+     Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Se-                  supporting metacognitive aspects of online inquiry through software-based
+     bastian Gehrmann, et al. 2022. Palm: Scaling language modeling with pathways.            scaffolding. In Educational Psychologist. Routledge, 235–244.
+     arXiv preprint arXiv:2204.02311 (2022).                                             [32] Laria Reynolds and Kyle McDonell. 2021. Prompt programming for large language
+[10] Kimberly A Coffey and Marilyn Hartman. 2008. Mechanisms of action in the                 models: Beyond the few-shot paradigm. In Extended Abstracts of the 2021 CHI
+     inverse relationship between mindfulness and psychological distress. Comple-             Conference on Human Factors in Computing Systems. 1–7.
+     mentary health practice review 13, 2 (2008), 79–91.                                 [33] Bradley Robinson. 2022. Speculative Propositions for Digital Writing Under the
+[11] Bridget Cooper, Paul Brna, and Alex Martins. 2000. Effective affective in intel-         New Autonomous Model of Literacy. Postdigital Science and Education (2022),
+     ligent systems–building on evidence of empathy in teaching and learning. In              1–19.
+     International Workshop on Affective Interactions. Springer, 21–34.                  [34] Javier Sevilla Salcedo, Laura Martín Galván, Jose C Castillo, Álvaro Castro-
+[12] John A Cunningham, Alexandra Godinho, and Vladyslav Kushnir. 2017. Using                 González, and Miguel A Salichs. 2023. User-Adapted Semantic Description
+     Mechanical Turk to recruit participants for internet intervention research: expe-        Generation Using Natural Language Models. In International Symposium on
+     rience from recruitment for four trials targeting hazardous alcohol consumption.         Ambient Intelligence. Springer, 134–144.
+     BMC medical research methodology 17, 1 (2017), 1–7.                                 [35] Marion Sommers-Spijkerman, Judith Austin, Ernst Bohlmeijer, Wendy Pots, et al.
+[13] Hai Dang, Lukas Mecke, Florian Lehmann, Sven Goller, and Daniel Buschek. 2022.           2021. New evidence in the booming field of online mindfulness: an updated
+     How to Prompt? Opportunities and Challenges of Zero- and Few-Shot Learning               meta-analysis of randomized controlled trials. JMIR mental health 8, 7 (2021),
+     for Human-AI Interaction in Creative Applications of Generative Models. https:           e28168.
+     //doi.org/10.48550/ARXIV.2209.01390                                                 [36] Robert A Sottilare, Arthur Graesser, Xiangen Hu, and Heather Holden. 2013.
+[14] Norman AS Farb, Zindel V Segal, and Adam K Anderson. 2013. Mindfulness                   Design recommendations for intelligent tutoring systems: Volume 1-learner modeling.
+     meditation training alters cortical representations of interoceptive attention.          Vol. 1. US Army Research Laboratory.
+     Social cognitive and affective neuroscience 8, 1 (2013), 15–26.
+===== PAGE 7 =====
+Exploring the Use of Large Language Models for Improving the Awareness of Mindfulness                                   CHI EA ’23, April 23–28, 2023, Hamburg, Germany
+
+
+[37] Kurt VanLehn. 2006. The behavior of tutoring systems. International journal of          language models. arXiv preprint arXiv:2201.11903 (2022).
+     artificial intelligence in education 16, 3 (2006), 227–265.                        [41] Longkai Wu and Chee-Kit Looi. 2012. Agent prompts: Scaffolding for produc-
+[38] Yiyi Wang and Norman AS Farb. 2022. Web-based training for post-secondary               tive reflection in an intelligent learning environment. Journal of Educational
+     student well-being during the pandemic: a randomized trial. Anxiety, Stress, &          Technology & Society 15, 1 (2012), 339–353.
+     Coping (2022), 1–17.                                                               [42] Ann Yuan, Andy Coenen, Emily Reif, and Daphne Ippolito. 2022. Wordcraft:
+[39] Yiyi Wang, Jonathan Tarbox, Amanda N Chastain, and Michael J Cameron. 2020.             Story Writing With Large Language Models. In 27th International Conference on
+     The effects of bilingual acceptance and commitment training (ACT) on exercise           Intelligent User Interfaces. 841–852.
+     in bilingual international university students. Journal of Contextual Behavioral   [43] Denny Zhou, Nathanael Schärli, Le Hou, Jason Wei, Nathan Scales, Xuezhi Wang,
+     Science 18 (2020), 1–8.                                                                 Dale Schuurmans, Olivier Bousquet, Quoc Le, and Ed Chi. 2022. Least-to-Most
+[40] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Ed Chi, Quoc Le,                Prompting Enables Complex Reasoning in Large Language Models. arXiv preprint
+     and Denny Zhou. 2022. Chain of thought prompting elicits reasoning in large             arXiv:2205.10625 (2022).
+

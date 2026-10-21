@@ -10,6 +10,17 @@ __pycache__/
 # Claude Code local settings
 .claude/settings.local.json
 
+# Secrets (API keys)
+.env
+.env.*
+!.env.example
+
 # Large source PDFs (285 MB) and downloaded caches
 launch-site-files/
 cache/
+
+# Raw interview material (recordings, transcripts, signed consent forms, pseudonym key)
+research/raw/
+
+# Course PDFs stay local (copyrighted, ~100 MB); only the page-marked .txt extractions are committed
+course-material/**/*.pdf
