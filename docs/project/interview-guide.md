@@ -90,12 +90,12 @@ The review in section 4 refers to the 2026-10-20 version and its numbering.
 ### 2.1 Interviews conducted (status 2026-10-30)
 
 - **8 interviews with pilots are done** (raw bundle; Google Doc tab "Data Insights"; pitch slide 3). Interviewers: Andy and Christoph (meetings.md, meeting #3).
-- **Raw material** is on the team OneDrive. Locally it goes in `research/raw/interviews/`, one folder per participant; this folder is gitignored. The bundle holds:
-  - 7 interview write-ups as `.docx`;
+- **Raw material** is on the team OneDrive, one folder per participant. It is kept outside the repo. The bundle holds:
+  - 7 MS Teams transcripts as `.docx`;
   - 1 audio recording (`.aac`) with a PDF transcript;
   - 4 signed consent forms (PDF).
 - **Consent gap:** the bundle has signed forms for only 4 of the 8 interviews. The handout says that "without a consent form, the data are not valid" (handout p. 1). Get the other 4 forms from the interviewers before using those interviews.
-- **Not pseudonymised yet.** There is no pseudonym key and no P1–P8 text in the repo. Sections 6 and 7 describe the next steps.
+- **Pseudonymised findings** (P1–P8, made 2026-10-30 from copies with the names replaced by a script) are in [CLAUDE.md](../../CLAUDE.md), "Interview findings". There is no corrected transcript or input corpus in the repo yet. Sections 6 and 7 describe the next steps.
 - **Conflict between the guide and the consent form:**
   - The consent form says the interview "lasted about 30 minutes and was recorded as written notes" (tab "Declaration").
   - The guide says 15–25 min with video recording and transcription.
@@ -104,7 +104,7 @@ The review in section 4 refers to the 2026-10-20 version and its numbering.
   Check that every recorded participant consented to the recording.
 - **Raw transcript in the Google Doc:** the tab "questionnaire - french" has a speaker-labelled interview transcript below the translated guide. Treat it as raw material. Don't copy it into the repo or into an LLM prompt before it is pseudonymised.
 - **First insights** (tab "Data Insights"):
-  - all 8 pilots would find an AI helpful for planning a flight;
+  - all 8 pilots would find an AI helpful for planning a flight. The transcripts show 5 Yes and 3 Conditional (see CLAUDE.md, "Interview findings");
   - planning is the most time-consuming step;
   - pilots, especially novices, are often not confident that they combined the factors correctly.
 

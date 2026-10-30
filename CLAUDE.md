@@ -17,16 +17,12 @@ It will be a **chat assistant for planning paragliding trips in the Swiss Alps**
 **Status (2026-10-30):**
 - This repo holds data-collection scripts and their outputs.
 - The chat app does not exist yet. The pitch deck has a UI mockup (slide 5).
-- **Step 1 interviews are done:** 8 pilots were interviewed.
-  - The raw files are local only, in `research/raw/` (gitignored).
+- **Step 1 interviews are done:** 8 pilots were interviewed. The findings are in "Interview findings" below.
+  - The raw files are kept outside the repo.
   - Signed consent forms exist for only 4 of the 8.
-  - Nothing is pseudonymised yet, and there is no input corpus yet.
+  - There is no formal input corpus yet.
   - Details are in [docs/project/interview-guide.md](docs/project/interview-guide.md) §2.1.
-- **First insights:**
-  - all 8 pilots would find an AI helpful for planning;
-  - planning is the most time-consuming step;
-  - novices are often unsure that they combined the factors correctly.
-- **The 30.10 campus pitch deck** is in [presentations/](presentations/).
+- **The 30.10 campus pitch** deck and talking points are in [presentations/](presentations/).
 - **Next in the course method:** the input corpus, then step 2 (gold standard).
 - The current state and all decisions are in [docs/project/meetings.md](docs/project/meetings.md).
 
@@ -44,6 +40,81 @@ Sessions are Fridays, 14:00–18:00. Caveats are in [docs/course/course-overview
 
 The prototype counts for 20%.
 
+## Interview findings (8 pilots, pseudonymised)
+
+**Source:** the 8 MS Teams transcripts. They were summarised on 2026-10-30 from copies in which a script had replaced the names with P1–P8. One LLM pass did the coding. The Burnair count and the quotes below were spot-checked against the transcripts; the other counts are unverified. Re-check before citing them in the paper.
+
+**Who:**
+- 6 of 8 have a new licence (a few weeks to about a year; for example "about 30 flights").
+- P4 is intermediate. P8 is experienced and knows the flight-school side.
+- Flying: mostly hike & fly and pleasure flights; a few want to do thermals or XC.
+- Language: 7 interviews in English, P8 in French.
+- **The sample skews towards newly licensed pilots. That is the natural target user.**
+
+**Tools:** Burnair (7 of 8), MeteoSwiss, the SHV app, Windy, Meteoblue, DABS or the airspace map. Pilots also check whether a school or other pilots are flying, phone friends and look again at the launch. P2 and P8 call watching other pilots a trap.
+
+**Decision factors:**
+- wind strength (8);
+- clouds (8);
+- wind direction (7);
+- general weather and rain (7);
+- launch and landing suitability (7);
+- travel distance (5);
+- lee and turbulence (5);
+- Föhn, wind by altitude, airspace, and knowing the site (4 each);
+- time available and thermals (3 each).
+
+**Pain points:**
+- sources are scattered and combined by hand (6): "four or five applications" (P5), "put your puzzle pieces together on your own" (P2);
+- weather changes and forecasts are uncertain (6);
+- pilots are unsure how to read the data or whether they checked everything (5);
+- planning is time-consuming or tedious (4);
+- local effects such as valley wind and lee are hard to foresee (4);
+- existing apps are incomplete or overloaded (4).
+
+**Wished features:**
+- everything in one view (7);
+- "where can I fly in this weather?" suggestions (5);
+- a map-based view (5);
+- explanations of why a site is or isn't suggested (4);
+- site hazards and alternatives nearby (4);
+- airspace, DABS and NOTAM (3);
+- an interactive checklist (3);
+- a review of the pilot's own plan, as a "trainer" (3);
+- the best time window (3);
+- a score or difficulty rating (3);
+- public transport (2);
+- hike & fly routes (2).
+
+**Attitude to an AI assistant:**
+- 5 Yes (P2, P3, P4, P5, P7) and 3 Conditional (P1, P6, P8); nobody said No.
+- P1 and P6 were not asked directly.
+- 5 would double-check its output, and trust has to be earned.
+- 3 want to keep the decision themselves rather than get a bare go/no-go.
+- P8 warns that numbers miss what you feel on site, and that pilots may blame the tool.
+- **So the pitch line "8/8 find AI helpful" is only partly supported.** The accurate version: "all 8 see value; 5 without conditions, 3 conditionally".
+
+**Design implications** (inference):
+- Explain every ranking and show all the factors, not a green light.
+- Frame the output as decision support: the pilot decides.
+- Offer a plan-check or checklist mode for new pilots.
+- Search by weather first ("where is it okay?"), on a map.
+- Include public transport.
+
+**Candidate inputs for the corpus** (verbatim unless marked; `<region>` replaces identifying places):
+- P1: "In <region>, where is the best spot to fly today, and why?"
+- P1: "What do I have to check? What's important about this spot? What are the dangerous things?"
+- P2: "Is my thought process safe? Did I make a good decision?"
+- P2 (paraphrase): "Where I am right now, within two hours by public transport, which takeoff suits me best for freestyle, XC or hike & fly?"
+- P3: "I want to go flying. Where is it okay in this weather?"
+- P4 (paraphrase): "How are the wind conditions that day, and when is the best time period to take off?"
+- P5: "Where are the starting points where I can go flying with the weather which is coming up, and is it flyable or not?"
+- P5: "What could be the reasons why we could not go flying?"
+- P6 (paraphrase): "The model shows a strong thermal day but no valley wind. What does that mean?"
+- P7: "Hey, where can I go flying from what to what time? What is not an option?"
+- P7: "Is it possible to combine two different flights with the time window I have?"
+- P8 (translated from French): "Got any advice for me?"
+
 ## Repository map
 
 ```
@@ -53,12 +124,11 @@ airspace_briefing.py          SHV airspace API + DABS + swisstopo/BAFU -> airspa
 output/                       generated data, committed; airspace corpus = 2026-10-15 snapshot without DABS
 docs/                         team knowledge base (index: docs/README.md)
 course-material/              page-marked .txt extractions of the course PDFs (the PDFs themselves are not in git)
-presentations/                team slide decks (Canva PDF exports) with page-marked .txt extractions
-research/raw/                 raw interview material, gitignored (see Privacy below)
+presentations/                team slide decks (Canva PDF exports) with page-marked .txt extractions, pitch talking points
 ```
 
 Not in git:
-- `research/raw/interviews/`: the raw interview write-ups, the recording and the signed consent forms, one folder per participant. They are on the team OneDrive; ask Andy or Christoph.
+- **Raw interviews** (Teams transcripts, one recording, signed consent forms) are kept outside the repo, on the team OneDrive; ask Andy or Christoph. The pseudonymised findings are in "Interview findings" below.
 - `launch-site-files/`: ~285 MB of source PDFs; ask Christoph.
 - `cache/`
 - `course-material/**/*.pdf`: the course PDFs are kept local only; get them from the course platform or a teammate.
@@ -164,9 +234,9 @@ These apply to any prompt or code that gives flying advice.
   - API keys (put them in `.env`);
   - personal contact data.
 - Only pseudonymised (P1…Pn) and consented text may go into the repo or into any LLM prompt, including Claude Code sessions.
-  - **Don't open the files in `research/raw/`.** Moving or listing them is fine.
-  - The same applies to the raw transcript in the Google Doc tab "questionnaire - french".
-- Keep raw material outside git. `research/raw/` is gitignored for this. Check `git status` before committing anything near `research/`.
+  - Never read raw interview files or the raw transcript in the Google Doc tab "questionnaire - french" as they are. First make copies outside the repo in which a script has replaced every name with P1–P8.
+  - Script replacement misses things: misspelled surnames, other first names, partners, friends and instructors. Never write a name, home site, club, employer or distinctive incident into the repo.
+- Keep raw material outside the repo folder. `research/raw/` is gitignored as a safety net. Check `git status` before committing anything near `research/`.
 - **The consent form promises** that recordings and transcripts are accessible only to the research team, and that identifying details are removed in transcripts and outputs. Details are in interview-guide.md §5.
 - **The course PDFs are copyrighted course material. The repo must stay private.**
 - **SHV/FSVL data is "all rights reserved".** Get written consent before showing it publicly.

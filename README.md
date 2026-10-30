@@ -16,8 +16,7 @@ This is the group project of Andy, Christoph, Lukas, Maria and Suruchi for the U
 |---|---|
 | [`docs/`](docs/README.md) | Knowledge base: course overview and deadlines, interview guide, A2UI and architecture research, data sources, the paper guide |
 | [`course-material/`](course-material/) | Searchable `.txt` versions of the course slides, learning material and example CHI papers. The PDFs are not in git; put your own copies next to the `.txt` files with the same name |
-| [`presentations/`](presentations/) | Our slide decks (PDF plus searchable `.txt`) |
-| `research/raw/` | Raw interview material. It is gitignored and local only; get the files from the team OneDrive |
+| [`presentations/`](presentations/) | Our slide decks (PDF plus searchable `.txt`) and pitch talking points |
 | `*.py`, [`output/`](output/) | Data scripts and their outputs (see [docs/project/data-pipeline.md](docs/project/data-pipeline.md)) |
 | [`Links.txt`](Links.txt) | Links to the team's Google Drive documents |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions that Claude Code reads automatically in every session |
@@ -36,5 +35,5 @@ The team Google Doc (meeting notes, interview guide) is linked in [docs/project/
 ## Rules that matter
 
 - **The repo must stay private.** It contains copyrighted course material.
-- **Never commit** interview recordings, transcripts, signed consent forms or API keys. Use `research/raw/` (gitignored) and `.env` (gitignored).
+- **Never commit** interview recordings, transcripts, signed consent forms or API keys. Keep raw interviews outside the repo (team OneDrive) and keys in `.env` (gitignored). Pseudonymised interview findings are in `CLAUDE.md`.
 - **Para-Oracle is not an official flight briefing.** Pilots must check DABS and NOTAM and decide themselves.
