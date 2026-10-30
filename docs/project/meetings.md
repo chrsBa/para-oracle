@@ -1,10 +1,14 @@
 # Team meetings and decisions
 
-_Last updated 2026-10-20. Sources: the team Google Doc "Seminar Project" ([link](https://docs.google.com/document/d/1hyTtFOLWdJ95Rq2lDU__fnl36da5Ul0WIUhgQYTdufQ/edit)). The Google Doc is the canonical, editable record; this file is a snapshot so Claude Code sessions have the context. When decisions change, update both._
+_Last updated 2026-10-30. Sources: the team Google Doc "Seminar Project" ([link](https://docs.google.com/document/d/1hyTtFOLWdJ95Rq2lDU__fnl36da5Ul0WIUhgQYTdufQ/edit)), tabs "Meetings" and "Data Insights", read 2026-10-30; the pitch deck [`presentations/2026-10-30_campus-pitch.pdf`](../../presentations/2026-10-30_campus-pitch.pdf). The Google Doc is the canonical, editable record; this file is a snapshot so Claude Code sessions have the context. When decisions change, update both._
 
 ## Team
 
-Andy, Christoph, Lukas, Maria, Suruchi. Team name: not decided yet.
+Andy, Christoph, Lukas, Maria, Suruchi. Team name: **ParaOracle** (Google Doc, meeting #1).
+
+**Google Doc tabs:** Meetings, Questionnaire, Declaration (consent form), Slides (empty), questionnaire - french, Data Insights. The interview guide and consent form are summarised in [interview-guide.md](interview-guide.md).
+
+**Other team channels** (Google Doc, "Resources"): this Git repo; the MS Teams channel "General | Para Oracle Project Group". The "Presentation Link" field is empty.
 
 ## Meeting #1: 15.10.2026
 
@@ -19,28 +23,73 @@ Andy, Christoph, Lukas, Maria, Suruchi. Team name: not decided yet.
 
 **Decision: Paragliding Planner** (this repo, "Para-Oracle").
 
-**Tasks**
+**Tasks** (status as of 2026-10-30)
 
 | Done | Task | Owner |
 |---|---|---|
 | ✅ | Check if data is actually available for paragliding (this led to this repo's scrapers) | Christoph, all |
 | ✅ | Structure the interview questions (see [interview-guide.md](interview-guide.md)) | Andy |
-| ⬜ | Make the consent declaration for signature | Suruchi |
-| ⬜ | Think about the features | Lukas |
-| ⬜ | Find people for paragliding interviews | Andy, Christoph |
-| ⬜ | Structure the slides for the pitch (2-minute campus pitch on Fri 30.10.2026) | Maria |
+| ✅ | Make the consent declaration for signature (Google Doc tab "Declaration") | Suruchi |
+| ✅ | Think about the features (feature set agreed in meeting #2; inference) | Lukas |
+| ✅ | Find people for paragliding interviews (8 interviews done, see [interview-guide.md](interview-guide.md) §2.1) | Andy, Christoph |
+| ✅ | Structure the slides for the pitch (2-minute campus pitch on Fri 30.10.2026) | Maria |
 
 ## Meeting #2: Wed 21.10.2026, 15:30
 
+**Final product:** an interactive map with:
+- wind speed and direction;
+- weather;
+- temperature (marked with "?" in the notes);
+- a separate layer with airspace restrictions;
+- a personal-limits toggle (wind speed);
+- public transport information;
+- wind information (lee, "Rohn").
+
+**Optional:** temperature, hiking info.
+
+## Meeting #3
+
+The Google Doc dates it "15:30, 21/10/2026", the same as meeting #2; the real date is unclear.
+
+| Task | Owner |
+|---|---|
+| Final slides | Maria |
+| Design of the UI slide | Lukas |
+| Interviews | Andy, Christoph |
+| Data-insights-from-interviews slide | Suruchi |
+
+All four were delivered in the pitch deck (inference from the deck's content).
+
+## Meeting #4: Thu 29.10.2026, 18:00
+
 No notes yet.
+
+## Interview insights (Google Doc tab "Data Insights")
+
+- "8 out of 8 pilots find an AI that helpful to plan their flight" (verbatim).
+- Planning is the most time-consuming step. Pilots, especially novices, are often not confident that they combined the factors correctly.
+- The heading "Viability of the project" has no content yet.
+
+## Pitch deck (30.10.2026)
+
+[`presentations/2026-10-30_campus-pitch.pdf`](../../presentations/2026-10-30_campus-pitch.pdf), made in Canva, 5 slides. The searchable text is in [`presentations/2026-10-30_campus-pitch.txt`](../../presentations/2026-10-30_campus-pitch.txt).
+
+1. Title: "Para-Oracle. A chat-based flight-planning assistant for paragliding in the Swiss Alps."
+2. The problem: pilots must combine wind and gusts, the weather forecast, launch sites and their orientation, and local site conditions.
+3. Interview results: planning is very time-consuming and uncertain, especially for novices; 8/8 interviewed pilots find AI helpful for planning flights.
+4. Our solution: collect (weather APIs, launch-site data, pilot profile and preferences) → a prompt-engineered LLM that compares, personalises and explains → an interactive map that colours sites by suitability and explains the ranking.
+5. UI mockup: chat with GO / MARGINAL / NO-GO sites within the pilot's limits, a trip-details column (flyable window, conditions, airspace, public transport, to-dos) and a map with wind, thermals, airspace and a time slider.
 
 ## Decision log
 
 | Date | Decision | Status |
 |---|---|---|
 | 15.10.2026 | Project topic: paragliding trip planner with interactive chat UI | Decided |
+| 15.10.2026 | Team name: ParaOracle | Decided |
 | 15.10.2026 | UI protocol: A2UI | Stated in meeting #1. Architecture details still open; proposal in [generative-ui-a2ui.md](generative-ui-a2ui.md) |
+| 21.10.2026 | Final product: an interactive map with wind, weather, airspace layer, personal-limits toggle, public transport and lee/"Rohn" wind info (meeting #2) | Decided |
+| 30.10.2026 | Pitch framing: compare, personalise, explain; sites ranked by suitability for the pilot's profile (pitch slide 4) | Presented; not recorded as a decision in the Google Doc |
 | — | LLM provider and model | Open. The course says "GPT-powered app" (slides p. 87); ask the TA whether other providers are fine |
 | — | Back-end and front-end stack | Open. The existing data code is Python |
 | — | Weather data source | Open. Recommendation in [data-sources.md](data-sources.md) |
-| — | Coverage (Swiss Alps only, or the wider Alps) | Open |
+| — | Coverage (Swiss Alps only, or the wider Alps) | Open. The pitch says "Swiss Alps" |

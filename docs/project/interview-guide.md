@@ -1,6 +1,6 @@
 # Interview guide and step 1–2 workflow
 
-_Last updated 2026-10-20. Sources: team Google Doc "Seminar Project" ([link](https://docs.google.com/document/d/1hyTtFOLWdJ95Rq2lDU__fnl36da5Ul0WIUhgQYTdufQ/edit), snapshot 2026-10-20); `course-material/learning-material/how-to-conduct-interviews_handout.pdf` (cited as "handout p. N"); `course-material/slides/prompt-engineering-uzh-2026_slides-part-1.pdf` (cited as "slides p. N", PDF page); `course-material/learning-material/chatterji-2025_how-people-use-chatgpt_nber-w34255.pdf` (cited as "Chatterji et al. 2025, PDF p. N")._
+_Last updated 2026-10-30 (sections 2 and 5; the rest reflects 2026-10-20). Sources: team Google Doc "Seminar Project" ([link](https://docs.google.com/document/d/1hyTtFOLWdJ95Rq2lDU__fnl36da5Ul0WIUhgQYTdufQ/edit), tabs "Questionnaire", "Declaration", "questionnaire - french" and "Data Insights", snapshot 2026-10-30); the raw interview bundle from the team OneDrive (downloaded 2026-10-30, file list only); `course-material/learning-material/how-to-conduct-interviews_handout.pdf` (cited as "handout p. N"); `course-material/slides/prompt-engineering-uzh-2026_slides-part-1.pdf` (cited as "slides p. N", PDF page); `course-material/learning-material/chatterji-2025_how-people-use-chatgpt_nber-w34255.pdf` (cited as "Chatterji et al. 2025, PDF p. N")._
 
 Working document for steps 1 (problem understanding) and 2 (solution understanding) of the Human-Centered Prompting (HCP) method: course requirements, the team's current interview guide, the course handout, a review of our guide against it, data protection, and how interviews turn into the input corpus and the gold standard. Course context: [course-overview.md](../course/course-overview.md). Team decisions and task owners: [meetings.md](meetings.md).
 
@@ -22,7 +22,15 @@ Working document for steps 1 (problem understanding) and 2 (solution understandi
 
 ## 2. Current team guide (snapshot)
 
-The canonical, editable version lives in the team Google Doc "Seminar Project", section "Questionnaire": https://docs.google.com/document/d/1hyTtFOLWdJ95Rq2lDU__fnl36da5Ul0WIUhgQYTdufQ/edit. Below is a verbatim copy as of 2026-10-20; only heading levels were adapted. The lettering (A, C, D, E, F; there is no B) is as in the original. Edit the Google Doc first, then refresh this snapshot. Owner of the question structure: Andy ([meetings.md](meetings.md)).
+The canonical, editable version lives in the team Google Doc "Seminar Project", section "Questionnaire": https://docs.google.com/document/d/1hyTtFOLWdJ95Rq2lDU__fnl36da5Ul0WIUhgQYTdufQ/edit. Below is a verbatim copy as of 2026-10-30; only heading levels and list numbering were adapted. The lettering (A, C, D, E, F, G; there is no B) is as in the original. Edit the Google Doc first, then refresh this snapshot. Owner of the question structure: Andy ([meetings.md](meetings.md)).
+
+**Changes since the 2026-10-20 snapshot:**
+- A is now 1–2 min instead of 2 min.
+- The old C2 ("Which information did you look at … and where did you get it from?", with a list of sources) was removed, so the old C3 and C4 are now C2 and C3.
+- A new F asks for the participant's opinion on an AI assistant. The old F (trust) is now G.
+- The tab "questionnaire - french" holds a French translation of this guide.
+
+The review in section 4 refers to the 2026-10-20 version and its numbering.
 
 > **Interview Guide: Information Gathering for Paragliding**
 >
@@ -45,16 +53,15 @@ The canonical, editable version lives in the team Google Doc "Seminar Project", 
 >
 > **2. Interview questions**
 >
-> **A. Background and user group (2 min)**
+> **A. Background and user group (1-2 min)**
 > 1. How often do you fly?
 > 2. What kind of flying do you do (Hike & Fly, XC, Acro, Pleasure Flights)?
 > 3. What is your experience level and where do you usually fly?
 >
 > **C. Walkthrough of a concrete flight (5-10 min, core part)**
-> 1. Think of the last time you went flying. Can you walk me through it from the first planning step moment until you were in the air?
-> 2. Which information did you look at (e.g. wind, location), and where did you get it from? (apps, websites, forecasts, weather stations, webcams, other pilots, clubs, groups)
-> 3. What are the main factors in your decision process which influence if you go flying and where
-> 4. What tools and user interface elements are important for you to assess the named factors?
+> 1. Think of the last time you went flying. Can you walk me through it from the first planning step until you were in the air?
+> 2. What are the main factors in your decision process which influence if you go flying and where
+> 3. What tools and user interface elements are important for you to assess the named factors?
 >
 > **Follow-ups to use throughout:** Why? What exactly do you mean? Can you give an example? What happens next? Who does that? How often does that happen? What prompted you to do that?
 >
@@ -69,12 +76,37 @@ The canonical, editable version lives in the team Google Doc "Seminar Project", 
 > 1. When you want to know if a day is flyable, what questions do you ask yourself or other pilots?
 > 2. If you could ask a knowledgeable assistant anything before a flight, what would you ask? Give some examples
 >
-> **F. Optional, if time allows**
+> **F. AI Assistant Opinion, if time allows (2-3min)**
+> 1. Would you find an AI assistant useful to find potential launch sites?
+> 2. What features would you like such an assistant to have?
+>
+> **G. Optional, if time allows**
 > 1. How much do you trust the sources you use, and what makes you trust them or not?
 >
 > **3. Conclusion (2–3 min)**
 > - "From your perspective, is there anything else important about this process that we haven't discussed?"
 > - Clarify open points and thank them.
+
+### 2.1 Interviews conducted (status 2026-10-30)
+
+- **8 interviews with pilots are done** (raw bundle; Google Doc tab "Data Insights"; pitch slide 3). Interviewers: Andy and Christoph (meetings.md, meeting #3).
+- **Raw material** is on the team OneDrive. Locally it goes in `research/raw/interviews/`, one folder per participant; this folder is gitignored. The bundle holds:
+  - 7 interview write-ups as `.docx`;
+  - 1 audio recording (`.aac`) with a PDF transcript;
+  - 4 signed consent forms (PDF).
+- **Consent gap:** the bundle has signed forms for only 4 of the 8 interviews. The handout says that "without a consent form, the data are not valid" (handout p. 1). Get the other 4 forms from the interviewers before using those interviews.
+- **Not pseudonymised yet.** There is no pseudonym key and no P1–P8 text in the repo. Sections 6 and 7 describe the next steps.
+- **Conflict between the guide and the consent form:**
+  - The consent form says the interview "lasted about 30 minutes and was recorded as written notes" (tab "Declaration").
+  - The guide says 15–25 min with video recording and transcription.
+  - At least one interview has an audio recording.
+
+  Check that every recorded participant consented to the recording.
+- **Raw transcript in the Google Doc:** the tab "questionnaire - french" has a speaker-labelled interview transcript below the translated guide. Treat it as raw material. Don't copy it into the repo or into an LLM prompt before it is pseudonymised.
+- **First insights** (tab "Data Insights"):
+  - all 8 pilots would find an AI helpful for planning a flight;
+  - planning is the most time-consuming step;
+  - pilots, especially novices, are often not confident that they combined the factors correctly.
 
 ## 3. Course handout guidance (condensed)
 
@@ -194,7 +226,19 @@ Announce "about 30 minutes" when recruiting and aim for 25, or keep 25 minutes a
 
 ## 5. Consent and data protection
 
-**Rule:** no interview data without a consent form; the handout states that without one the data are not valid (handout p. 1). Owner of the consent declaration: Suruchi (open task, [meetings.md](meetings.md)). Whether UZH provides a template or has ethics requirements for recordings is an open question (section 10).
+**Rule:** no interview data without a consent form; the handout states that without one the data are not valid (handout p. 1). Owner of the consent declaration: Suruchi ([meetings.md](meetings.md)). Whether UZH provides a template or has ethics requirements for recordings is an open question (section 10).
+
+**The team's form** (Google Doc tab "Declaration", snapshot 2026-10-30; signed copies are in the raw bundle, section 2.1) covers:
+- purpose: academic research only, including theses, articles, reports, talks and teaching;
+- quotes attributed only by a pseudonym or a general description;
+- removal of names, contact details and identifying details (exact site, company name, distinctive incidents) in transcripts and outputs;
+- storage: recordings and transcripts accessible only to the research team;
+- sharing of anonymised transcripts with other researchers only with the participant's consent;
+- withdrawal within 3 months of the interview, after which the data are deleted.
+
+**Gap (inference):** the form does not mention that anonymised input texts may be sent to external LLM APIs, which step 3 requires (see the proposal below). Ask the TA whether the "academic research" purpose covers this, or add it for future participants.
+
+The section below is the proposal from 2026-10-20, kept for reference.
 
 **The consent form should state** (handout p. 3, plus team proposals):
 - purpose: UZH seminar project, team names, a contact person;
@@ -214,7 +258,7 @@ Announce "about 30 minutes" when recruiting and aim for 25, or keep 25 minutes a
 | Pseudonym key (name ↔ Pn) | Separate restricted file | Interviewer plus one teammate | With the transcripts |
 | Pseudonymised notes, findings, corpus | Google Doc; repo `research/` | Team; repo collaborators | May be kept |
 
-**Never commit** recordings, raw or identifiable transcripts, signed consent forms, the pseudonym key, or screenshots showing names or faces to the GitHub repo, even though it is private: git history is permanent and collaborator access can grow. Only pseudonymised, consented text snippets enter the repo (section 7). A guard rule such as `research/raw/` in `.gitignore` is suggested (proposal; `.gitignore` currently has no such rule).
+**Never commit** recordings, raw or identifiable transcripts, signed consent forms, the pseudonym key, or screenshots showing names or faces to the GitHub repo, even though it is private: git history is permanent and collaborator access can grow. Only pseudonymised, consented text snippets enter the repo (section 7). `research/raw/` is gitignored for this ([.gitignore](../../.gitignore)).
 
 **Anonymising before anything enters the repo or an LLM prompt:** remove names of people, clubs, home towns, exact home locations and contact details. Public launch-site names can stay, because they are needed for the task, unless a combination (home launch + club + rating) would identify the person. For WhatsApp or forum texts, keep only the participant's own message and strip other people's names; for public forum posts by non-participants, store no usernames or URLs in the repo. This follows the precedent of scrubbing PII before classification and reporting only aggregates (Chatterji et al. 2025, PDF p. 9–11).
 

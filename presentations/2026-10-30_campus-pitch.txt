@@ -1,0 +1,35 @@
+===== PAGE 1 =====
+PARA-ORACLE
+A chat-based flight-planning assistant for paragliding in the Swiss Alps
+
+
+
+                                                 PREPARATED BY: ANDY, CHRISTOPH, LUKAS,
+PITCH DECK
+                                                                         MARIA, SURUCHI
+===== PAGE 2 =====
+1. THE PROBLEM
+Planning a Paragliding Flight is Complex
+Pilots must combine information from multiple sources:
+
+ 🌬 Wind & gusts
+ 🌦 Weather forecast
+ 🗺 Launch sites & orientation
+ ⛰ Local/site conditions
+===== PAGE 3 =====
+2.INTERVIEW RESULTS
+Planning is very time-consuming & uncertain, especially for
+novice Pilots.
+
+
+
+8/8
+interviewed pilots find AI helpful
+for planning flights
+===== PAGE 4 =====
+3. OUR SOLUTION
+A chat-based flight-planning assistant for paragliding in the Swiss Alps
+[Image-only content, described by hand: three boxes joined by arrows. 1. COLLECT: weather APIs / forecasts; paragliding launch-site data; pilot profile & preferences. 2. AI PLANNING ASSISTANT: prompt-engineered LLM; compare, personalize, explain. 3. INTERACTIVE MAP: launch sites coloured more suitable / use caution / lower compatibility, with an explanation such as "Site A ranks higher because the forecast wind direction is more compatible with the launch orientation..."]
+===== PAGE 5 =====
+[Image-only content, described by hand: UI mockup of a "Niederhorn day trip" plan. Left: chat with three sites ranked within the pilot's limits (GO / MARGINAL / NO-GO), wind-by-altitude chart and follow-up questions such as the last train home. Middle: trip details with a GO window, launch and landing, conditions at noon, airspace (TMA, DABS check), public transport and a to-do list. Right: map with wind arrows, thermals, airspace polygons, the planned route and a time slider. Footer: "Not an official briefing. Check DABS and NOTAM; the pilot decides."]
+

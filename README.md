@@ -4,7 +4,11 @@ A chat assistant for planning paragliding trips in the Swiss Alps. It combines c
 
 This is the group project of Andy, Christoph, Lukas, Maria and Suruchi for the UZH seminar *Prompt Engineering: Innovation through Generative AI* (autumn 2026).
 
-**Status (2026-10-20):** we have data scripts for Swiss launch and landing sites, hike&fly routes and airspace briefings. The chat app is not built yet. Next milestone: the **2-minute pitch on Fri 30.10.2026**.
+**Status (2026-10-30):**
+- We have data scripts for Swiss launch and landing sites, hike&fly routes and airspace briefings.
+- We have interviewed 8 pilots.
+- The 2-minute pitch deck for Fri 30.10.2026 is in [`presentations/`](presentations/).
+- The chat app is not built yet.
 
 ## Where things are
 
@@ -12,6 +16,8 @@ This is the group project of Andy, Christoph, Lukas, Maria and Suruchi for the U
 |---|---|
 | [`docs/`](docs/README.md) | Knowledge base: course overview and deadlines, interview guide, A2UI and architecture research, data sources, the paper guide |
 | [`course-material/`](course-material/) | Searchable `.txt` versions of the course slides, learning material and example CHI papers. The PDFs are not in git; put your own copies next to the `.txt` files with the same name |
+| [`presentations/`](presentations/) | Our slide decks (PDF plus searchable `.txt`) |
+| `research/raw/` | Raw interview material. It is gitignored and local only; get the files from the team OneDrive |
 | `*.py`, [`output/`](output/) | Data scripts and their outputs (see [docs/project/data-pipeline.md](docs/project/data-pipeline.md)) |
 | [`Links.txt`](Links.txt) | Links to the team's Google Drive documents |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions that Claude Code reads automatically in every session |
