@@ -1,0 +1,84 @@
+:host {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 1rem;
+  background: var(--po-surface);
+  border-bottom: 1px solid var(--po-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo {
+  display: block;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.badge {
+  padding: 0.125rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--po-accent);
+  background: color-mix(in srgb, var(--po-accent) 10%, transparent);
+}
+
+.tagline {
+  font-size: 0.875rem;
+  color: var(--po-text-muted);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: clamp(340px, 34%, 520px) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.chat {
+  min-height: 0;
+  background: var(--po-surface);
+  border-right: 1px solid var(--po-border);
+}
+
+.map {
+  min-height: 0;
+}
+
+@media (max-width: 760px) {
+  .tagline {
+    display: none;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 38dvh minmax(0, 1fr);
+  }
+
+  .map {
+    order: -1;
+  }
+
+  .chat {
+    border-top: 1px solid var(--po-border);
+    border-right: 0;
+  }
+}

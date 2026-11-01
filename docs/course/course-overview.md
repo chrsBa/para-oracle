@@ -378,7 +378,7 @@ Every required artefact from §3–§5 with a **suggested** repo location. None 
 
 **Step 6 and phase 3: prototype**
 - [ ] Deployed prototype using the selected prompts (p. 29) → suggested `app/`
-- [ ] `requirements.txt` with all packages and versions (p. 32) → repo root; e.g. generated with `uv export --format requirements.txt --no-hashes -o requirements.txt` (suggestion)
+- [ ] `requirements.txt` with all packages and versions (p. 32) → repo root, exported from the app backend with `cd app/backend && uv export --format requirements.txt --no-hashes --no-emit-project -o ../../requirements.txt` (see `app/README.md`)
 - [ ] Documented code and setup instructions (p. 32) → suggested `README.md` at the repo root
 - [ ] User feedback mechanisms in the UI (p. 32) → `app/`
 - [ ] Technical test report (pp. 71, 85) → suggested `evaluation/technical-test-report.md`

@@ -1,0 +1,51 @@
+/* Global tokens and resets. Component styles live next to their components. */
+:root {
+  color-scheme: light;
+  --po-canvas: #f4f6f8;
+  --po-surface: #ffffff;
+  --po-border: #e2e6eb;
+  --po-text: #18212b;
+  --po-text-muted: #5b6776;
+  --po-accent: #1d5fd1;
+  --po-danger-bg: #fdecec;
+  --po-danger-text: #8a1c1c;
+  --po-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--po-font);
+  color: var(--po-text);
+  background: var(--po-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * CopilotKit's prebuilt chat shows controls that do nothing yet: the "+" tools menu is empty
+ * without attachments or browser tools, the thumbs aren't wired to feedback logging, and
+ * <copilot-chat> has no handler for editing a sent message. Remove a selector once its feature exists.
+ */
+copilot-chat-tools-menu,
+copilot-chat-assistant-message-thumbs-up-button,
+copilot-chat-assistant-message-thumbs-down-button,
+copilot-chat-user-message-edit-button {
+  display: none;
+}
+
+/* Its typography styles wrap inline code in literal backticks. */
+copilot-chat code::before,
+copilot-chat code::after {
+  content: none;
+}
