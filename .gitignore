@@ -24,3 +24,6 @@ research/raw/
 
 # Course PDFs stay local (copyrighted, ~100 MB); only the page-marked .txt extractions are committed
 course-material/**/*.pdf
+
+# Test caches
+.pytest_cache/

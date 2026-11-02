@@ -1,6 +1,6 @@
 # Data sources for Para-Oracle
 
-_Last updated 2026-10-20. Sources: provider documentation and terms pages (URLs inline), live API requests sent on 2026-10-20 (marked "verified live"), and the repo outputs `output/startplaetze.csv`, `output/landeplaetze.csv`, `output/sites.json` and the script `airspace_briefing.py`._
+_Last updated 2026-11-02. Sources: provider documentation and terms pages (URLs inline), live API requests sent on 2026-10-20, 2026-11-01 and 2026-11-02 (marked "verified live"), the Open-Meteo server source at commit 70a118d7 (https://github.com/open-meteo/open-meteo, file paths inline), and the repo outputs `output/startplaetze.csv`, `output/landeplaetze.csv`, `output/sites.json` and the script `airspace_briefing.py`._
 
 This is the reference for the weather, wind, launch-site, airspace, map and logistics data behind Para-Oracle's Swiss/Alpine paragliding planner. It also defines how forecast wind is matched to a launch's allowed wind sectors. Anything not verified is marked **(unverified)**, conclusions drawn from the evidence are marked **(inference)**, and team decisions without an external source are marked **(team assumption)**. Related docs: [data-pipeline.md](data-pipeline.md) (scripts, schemas, data-quality issues) and [generative-ui-a2ui.md](generative-ui-a2ui.md) (in-chat UI).
 
@@ -83,6 +83,20 @@ This is the reference for the weather, wind, launch-site, airspace, map and logi
 
   _n/t = not tested._
 - **Multi-model behaviour:** with several `models` in one call, each key gets a model suffix, e.g. `wind_speed_10m_meteoswiss_icon_ch1`. Several lat/lon pairs in one call return a JSON array (both verified live).
+- **Grid requests and time handling** (verified live 2026-11-01 for the map's wind layer, `app/backend/para_oracle/wind.py`):
+  - A form-encoded `POST https://api.open-meteo.com/v1/forecast` takes hundreds of points in one call (a 264-point grid answered in 0.5 s). GET with ~1,000 points fails with HTTP 414. POST is in the server source (`ForecastapiController.swift`) but not in the docs pages.
+  - Cost is locations × max(1, variables × models / 10 × max(1, days / 14)) weighted calls, so 3 variables of one model for 7 days cost 1 call per point (pricing-page calculator; the server uses the same formula). The wind layer's request (3 hourly variables, `meteoswiss_icon_seamless`, 7 days) costs exactly 1 weighted call per location (verified live 2026-11-02).
+  - **At most 1,000 locations per request:** a 1,001-point POST answered HTTP 400 (verified live 2026-11-02). The server also rejects a single request whose weight exceeds the hourly limit of 5,000 (`Sources/App/Helper/Vapor/ApiKeyManager.swift`, `withApiParameter`).
+  - **How the free-tier limiter counts** (`Sources/App/Helper/Vapor/RateLimiter.swift` and `ApiKeyManager.swift`, `withFreeApiRateLimiter`, at commit 70a118d7): it checks *before* a request and rejects it (429) only if a window's usage has **already reached** its limit, then adds the request's weight when it completes. An error answer costs 1 call ("Some users do infinite retries on errors!"). The windows are fixed buckets, not sliding: a minute bucket starts at the second of the client's first request, and the hour and day buckets are clock hours and UTC days shifted by that second. Requests from one IP also run one at a time by default (`CONCURRENCY_LIMIT` 1, hard limit 5; production values **unverified**). The app paces itself on this (see `app/README.md`, "Wind layer"): chunks of ≤ 599 locations, one at a time, waiting while its own call ledger shows 600 calls within the last 60 s.
+  - **Time axis:** with `forecast_days` the hourly axis starts at 00:00 of the day the request arrives (in the requested `timezone`), so two requests sent either side of midnight get different axes. `start_date`/`end_date` fix it: a one-location request with `timezone=GMT`, `start_date=2026-11-01` (already yesterday) and `end_date=2026-11-07` answered 168 hours from 2026-11-01 00:00 UTC (verified live 2026-11-02). The wind layer sends one start date for all chunks of a fetch.
+  - **No `X-RateLimit-*` headers in production** (verified live 2026-11-02), although the server source sets them after each request (**inference:** stripped in front of the API servers). Clients must count their own calls.
+  - **MeteoSwiss grids:** Open-Meteo stores ICON-CH1 at 0.01° and ICON-CH2 at 0.02° on a rotated grid. With `cell_selection=nearest` each requested point returns its nearest cell, and the returned `latitude`/`longitude` are that cell's. Cell centres are irregular in geographic coordinates, so two requested points occasionally return the **same cell** (verified live 2026-11-02); the wind layer shows such a cell once.
+  - **Run cadence** (from `meta.json`, 2026-11-02): ICON-CH1 runs every 3 h and is available ~2 h after its initialisation; ICON-CH2 runs every 6 h (00/06/12/18 UTC) and is available ~3 h after, i.e. ~1 h after the ICON-CH1 run of the same time. The wind layer therefore refetches on new ICON-CH1 runs only.
+  - `timezone=Europe/Zurich` applies the offset valid at request time to the whole answer and ignores DST: hours before the 25 Oct change and summer days come back an hour off. Request GMT (`timeformat=unixtime`) and convert in code with `zoneinfo`. The docs say the same ("DST changes within the requested range are ignored").
+  - Hours past a model's horizon, and dates inside the accepted range that the API no longer holds, come back as HTTP 200 with `null` values, not an error. The Forecast API accepts start dates about 93 days back but holds only about the last month of MeteoSwiss data; older days come from the Historical Forecast API (MeteoSwiss back to 2025-07-28, free tier).
+  - `meteoswiss_icon_seamless` is ICON-CH1 up to the CH1 run + 30 h, a 3 h linear blend, then ICON-CH2 to the CH2 run + 120 h. Earlier hours of today come from earlier runs.
+  - Answers carry no model run time. `https://api.open-meteo.com/data/<model>/static/meta.json` gives `last_run_initialisation_time` and `last_run_availability_time` (unix seconds); metadata calls are not counted against the limits (https://open-meteo.com/en/docs/model-updates). The servers are eventually consistent, so wait about 10 minutes after availability.
+  - ICON-CH still has no 80/120/180 m or pressure-level wind (all null). DWD's ICON-D2, ICON-EU and ICON Global switch to native grids after 30 Nov 2026 (https://open-meteo.com/en/docs/dwd-api): the model IDs stay, but cell positions and values may shift. Re-test winds aloft before the 11 Dec presentation.
 - **Coverage:** ICON-CH1 and ICON-D2 both returned data at Chamonix, Innsbruck, the Dolomites and Briançon (verified live), so both cover the wider Alps.
 - **Terms** (https://open-meteo.com/en/terms, https://open-meteo.com/en/pricing, https://open-meteo.com/en/licence):
   - Free tier is non-commercial only: under 10,000 calls/day, 5,000/hour, 600/minute, about 300,000/month. Limits apply per IP and per application; the terms warn that apps on shared hosts (Vercel, Netlify, Render) may be rate-limited earlier.
@@ -95,7 +109,7 @@ This is the reference for the weather, wind, launch-site, airspace, map and logi
 ### 4.2 MeteoSwiss Open Government Data (OGD)
 
 - **Terms:** CC BY 4.0, credit "Source: MeteoSwiss" (the credit must not suggest MeteoSwiss endorses the app). No numeric rate limit, but excessive use and high-frequency re-downloading of the same content are prohibited and can lead to blocking. Warnings may only be reproduced promptly and unaltered. https://opendatadocs.meteoswiss.ch/general/terms-of-use
-- **Access:** file downloads through the FSDI STAC API `https://data.geo.admin.ch/api/stac/v1/`. Per-request APIs are in development: an OGC EDR API for ICON-CH1/2 (beta) and an OGC Feature API for local forecasts (beta), both "until the end of the current year" (2026). https://opendatadocs.meteoswiss.ch/general/roadmap
+- **Access:** file downloads through the FSDI STAC API `https://data.geo.admin.ch/api/stac/v1/`. Per-request APIs are in development: an OGC EDR API for ICON-CH1/2 (beta) and an OGC Feature API for local forecasts (beta), both "until the end of the current year" (2026). https://opendatadocs.meteoswiss.ch/general/roadmap. As of 2026-11-01 neither is public: no base URL is published, the changelog up to 1.2.3 (2026-10-23) announces no API, and the roadmap image from 2026-08-20 runs the "ICON via Polytope REST API (Beta)" bar past January 2027. MeteoSwiss's Polytope server needs a token it issues internally (verified live).
 - **NWP** (https://opendatadocs.meteoswiss.ch/e-forecast-data/e2-e3-numerical-weather-forecasting-model):
   - ICON-CH1-EPS: ~1 km, 11 members, 33 h, every 3 h; collection `ch.meteoschweiz.ogd-forecasting-icon-ch1`.
   - ICON-CH2-EPS: ~2.1 km, 21 members, 120 h, every 6 h; collection `ch.meteoschweiz.ogd-forecasting-icon-ch2`. (Open-Meteo rounds this to 0.02° / ~2 km.)
@@ -276,7 +290,7 @@ Example launch: **Amisbühl/Beatenberg** (ParaglidingEarth: 46.7022 N, 7.82306 E
 https://api.open-meteo.com/v1/forecast?latitude=46.7022&longitude=7.8231&elevation=1310
  &hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,precipitation,
          cape,convective_inhibition,freezing_level_height,cloud_cover_low,cloud_cover_mid,cloud_cover_high
- &models=meteoswiss_icon_ch1,meteoswiss_icon_ch2&timezone=Europe%2FZurich&forecast_days=2&wind_speed_unit=kmh
+ &models=meteoswiss_icon_ch1,meteoswiss_icon_ch2&timezone=GMT&timeformat=unixtime&forecast_days=2&wind_speed_unit=kmh
 ```
 
 **B. Wind at 10 m / 80 m / 850 hPa / 700 hPa, gusts, CAPE, rain probability, lightning (ICON-D2)**, all non-null (verified live; `updraft` tested separately):
@@ -286,9 +300,9 @@ https://api.open-meteo.com/v1/forecast?latitude=46.7022&longitude=7.8231&elevati
          wind_speed_850hPa,wind_direction_850hPa,wind_speed_700hPa,wind_direction_700hPa,
          geopotential_height_850hPa,geopotential_height_700hPa,cape,precipitation_probability,
          lightning_potential,updraft
- &models=dwd_icon_d2&timezone=Europe%2FZurich&forecast_days=2
+ &models=dwd_icon_d2&timezone=GMT&timeformat=unixtime&forecast_days=2
 ```
-A and B can be merged with `models=meteoswiss_icon_ch1,dwd_icon_d2`; every key then carries a model suffix.
+Both ask for GMT unix times on purpose: `timezone=Europe/Zurich` ignores DST (§4.1), so convert to Swiss time in code. A and B can be merged with `models=meteoswiss_icon_ch1,dwd_icon_d2`; every key then carries a model suffix.
 
 **C. Boundary-layer height and lifted index (GFS only):** `...&hourly=boundary_layer_height,lifted_index&models=gfs_seamless`
 
@@ -374,7 +388,7 @@ Build one "Sources" component in the chat UI that lists every source used in the
 - **SHV consent:** will the SHV grant written permission for the Infotafeln data and the airspace API in a public demo, and who on the team contacts them?
 - **Coverage:** Swiss-only MVP, or the wider Alps (FR, AT, IT)? Wider coverage needs ParaglidingEarth, OpenAIP (key, CC BY-NC) and non-Swiss station sources.
 - **Thresholds:** which go/no-go values (mean wind, gusts, gust spread, LPI, CAPE, föhn gradient, upper-wind lee risk) and which pilot validates them?
-- **Upper-air ICON-CH:** when will Open-Meteo add ICON-CH 80 m and pressure-level winds, and when is the MeteoSwiss EDR API beta (planned for end of 2026) usable? Until then ICON-D2 supplies winds aloft.
+- **Upper-air ICON-CH:** when will Open-Meteo add ICON-CH 80 m and pressure-level winds, and when is the MeteoSwiss EDR API beta usable (still not public on 2026-11-01; the roadmap bar runs into 2027)? Until then ICON-D2 supplies winds aloft, on DWD's native grid from 1 Dec 2026.
 - **Open-Meteo timeouts** (`best_match`, `forecast_days=3`, 2026-10-20): transient or not? Re-test before relying on multi-day requests.
 - **meteoblue commercial terms:** current page says commercial use included, older pages say non-commercial.
 - **ParaglidingEarth share-alike:** exact attribution wording, and whether a derived normalised site DB must be released CC BY-SA.

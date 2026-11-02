@@ -197,7 +197,7 @@ Sources: slides p. 29–33 and p. 87.
   - Keep prompts as versioned files.
   - Log every run: prompt version, model, parameters, input id, output.
   - State hypotheses as "If [variable], then [result], because [rationale]" (slides p. 78).
-- **The prototype needs a `requirements.txt` with all versions pinned** (slides p. 32). Generate it with `uv export --format requirements.txt --no-hashes -o requirements.txt`.
+- **The prototype needs a `requirements.txt` with all versions pinned** (slides p. 32). It is exported from the app backend, which also lists the root scripts' packages: `cd app/backend && uv export --format requirements.txt --no-hashes --no-emit-project -o ../../requirements.txt`. Running `uv export` at the repo root would overwrite it with the scripts' packages only.
 - **The UI is graded** on being intuitive and professional, and on having user-feedback mechanisms.
 
 ## App architecture
