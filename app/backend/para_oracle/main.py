@@ -1,16 +1,25 @@
-"""FastAPI app. CopilotKit in the browser talks AG-UI to POST /agent."""
+"""FastAPI app. CopilotKit in the browser talks AG-UI to POST /agent; the map reads /api/layers/*."""
 
-from fastapi import FastAPI, Request
+import math
+from datetime import date
+from typing import Annotated, Any
+
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic_ai.ui.ag_ui import AGUIAdapter
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
-from starlette.responses import Response
+from starlette.responses import JSONResponse, Response
 
 from .agent import build_agent
-from .settings import load_settings
+from .settings import REPO_ROOT, load_settings
+from .wind import DayUnavailable, WindStore, WindUnavailable, utc_iso, utc_now, wind_response
+from .wind_detail import LEVELS, DetailPaused, DetailStore, DetailUnavailable, TooManyPoints
 
 settings = load_settings()
 agent = build_agent(settings)
+wind_store = WindStore(REPO_ROOT / "cache" / "wind")
+wind_detail_store = DetailStore(wind_store)
 
 app = FastAPI(title="Para-Oracle")
 # The defaults allow only GET, so the browser's preflight for POST /agent would fail.
@@ -23,6 +32,9 @@ app.add_middleware(
 # Binding to 127.0.0.1 keeps out other machines; checking the Host header also stops a web page
 # that rebinds its own hostname to 127.0.0.1 from driving /agent and spending the API key.
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+# A wind day is ~100 kB of JSON. Starlette leaves text/event-stream alone by default, so /agent
+# still streams token by token.
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
 @app.post("/agent")
@@ -33,3 +45,80 @@ async def run_agent(request: Request) -> Response:
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "model": settings.model, "prompt": settings.prompt}
+
+
+DATE_PATTERN = r"^\d{4}-\d{2}-\d{2}$"
+
+
+def parse_date(text: str) -> date:
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        raise HTTPException(422, f"{text} is not a calendar date") from None
+
+
+def no_day(error: DayUnavailable, date_: str) -> HTTPException:
+    available = ", ".join(d.isoformat() for d in error.days) or "none"
+    return HTTPException(404, f"No wind forecast for {date_}. Available days: {available}.")
+
+
+@app.get("/api/layers/wind")
+async def wind_layer(
+    date_: Annotated[str | None, Query(alias="date", pattern=DATE_PATTERN, description="Swiss local date")] = None,
+) -> dict[str, Any]:
+    """10 m wind on the grid for one Swiss local day, 06:00-20:00 (no date: the next day with
+    hours still to come)."""
+    day = None if date_ is None else parse_date(date_)
+    try:
+        snapshot, stale = await wind_store.current()
+    except WindUnavailable as error:
+        raise HTTPException(503, str(error)) from None
+    try:
+        return wind_response(snapshot, stale, day, utc_now())
+    except DayUnavailable as error:
+        if day is None:
+            # Nothing from today on (an old cache, say): missing data, not a wrong date.
+            why = "The cached wind forecast has no hours from today on and Open-Meteo didn't answer."
+            if not stale:
+                why = "Open-Meteo's wind forecast has no hours from today on."
+            raise HTTPException(503, f"{why} Try again in a minute.") from None
+        raise no_day(error, date_) from None
+
+
+@app.get("/api/layers/wind/detail", response_model=None)
+async def wind_detail_layer(
+    date_: Annotated[str, Query(alias="date", pattern=DATE_PATTERN, description="Swiss local date")],
+    south: float,
+    west: float,
+    north: float,
+    east: float,
+    level: Annotated[int, Query(description="3: 0.05° (map zoom 9), 4: 0.025° (zoom 10 on)")],
+) -> dict[str, Any] | JSONResponse:
+    """The finer points the base grid lacks, inside the box, on the base day's hours. Fetched
+    on demand within a daily budget; 429 with `retry_at` when that is spent."""
+    day = parse_date(date_)
+    if not all(math.isfinite(v) for v in (south, west, north, east)):
+        raise HTTPException(422, "The box must be finite numbers.")
+    if not (south < north and west < east):
+        raise HTTPException(422, "The box needs south < north and west < east.")
+    if level not in LEVELS:
+        raise HTTPException(422, f"level must be one of {', '.join(map(str, LEVELS))}.")
+    try:
+        points = wind_detail_store.points(south, west, north, east, level)
+        return await wind_detail_store.day(day, points, level, utc_now())
+    except TooManyPoints as error:
+        raise HTTPException(422, str(error)) from None
+    except WindUnavailable as error:
+        raise HTTPException(503, str(error)) from None
+    except DayUnavailable as error:
+        raise no_day(error, date_) from None
+    except DetailPaused as error:
+        wait = max(1, math.ceil(error.retry_at - wind_detail_store.clock()))
+        return JSONResponse(
+            {"detail": str(error), "retry_at": utc_iso(error.retry_at)},
+            status_code=429,
+            headers={"Retry-After": str(wait)},
+        )
+    except DetailUnavailable as error:
+        headers = None if error.retry_after is None else {"Retry-After": str(max(1, math.ceil(error.retry_after)))}
+        raise HTTPException(503, str(error), headers=headers) from None

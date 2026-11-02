@@ -70,7 +70,8 @@
 
   .workspace {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 38dvh minmax(0, 1fr);
+    /* The map row holds the map and its time bar. */
+    grid-template-rows: 52dvh minmax(0, 1fr);
   }
 
   .map {

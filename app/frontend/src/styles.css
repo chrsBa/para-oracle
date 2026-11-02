@@ -49,3 +49,12 @@ copilot-chat code::before,
 copilot-chat code::after {
   content: none;
 }
+
+/*
+ * The map keeps its credits expanded (Open-Meteo's licence), so on a narrow map they wrap. Keep
+ * them beside the scale bar (at most 100 px wide) instead of on top of it.
+ */
+app-map-panel .maplibregl-ctrl-bottom-right {
+  max-width: calc(100% - 120px);
+}
+
