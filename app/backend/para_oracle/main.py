@@ -13,13 +13,24 @@ from starlette.responses import JSONResponse, Response
 
 from .agent import build_agent
 from .settings import REPO_ROOT, load_settings
+from .tools.model_compare import ModelComparison, comparison_tool
+from .tools.wind_aloft import ABOVE_SEA_M, REGION_ABOVE_GROUND_M, WindAloft, aloft_tools
+from .tools.wind_near_ground import HEIGHTS_M as NEAR_GROUND_M
+from .tools.wind_near_ground import WindNearGround, near_ground_tool
 from .wind import DayUnavailable, WindStore, WindUnavailable, utc_iso, utc_now, wind_response
 from .wind_detail import LEVELS, DetailPaused, DetailStore, DetailUnavailable, TooManyPoints
 
 settings = load_settings()
-agent = build_agent(settings)
 wind_store = WindStore(REPO_ROOT / "cache" / "wind")
 wind_detail_store = DetailStore(wind_store)
+# The same ledger as the map: one Open-Meteo minute limit per IP, and one request at a time.
+model_comparison = ModelComparison(wind_store.ledger)
+wind_aloft_store = WindAloft(wind_store.ledger)
+near_ground_store = WindNearGround(wind_store.ledger, wind_store)
+agent = build_agent(
+    settings,
+    tools=[comparison_tool(model_comparison), *aloft_tools(wind_aloft_store), near_ground_tool(near_ground_store)],
+)
 
 app = FastAPI(title="Para-Oracle")
 # The defaults allow only GET, so the browser's preflight for POST /agent would fail.
@@ -122,3 +133,22 @@ async def wind_detail_layer(
     except DetailUnavailable as error:
         headers = None if error.retry_after is None else {"Retry-After": str(max(1, math.ceil(error.retry_after)))}
         raise HTTPException(503, str(error), headers=headers) from None
+
+
+@app.get("/api/layers/wind-aloft")
+def wind_aloft_layer(
+    date_: Annotated[str, Query(alias="date", pattern=DATE_PATTERN, description="Swiss local date")],
+    height_m: int,
+    above: Annotated[str, Query(pattern="^(sea|ground)$")],
+) -> dict[str, Any]:
+    """Wind at one height on the points the agent has fetched: 10-200 m above ground from the fine
+    grid, the other heights from the 0.2° grid. Cached points only; this never calls Open-Meteo,
+    so an empty `points` means the agent hasn't asked for that area yet."""
+    day = parse_date(date_)
+    if above == "ground" and height_m in NEAR_GROUND_M:
+        return near_ground_store.layer(day, height_m)
+    heights = ABOVE_SEA_M if above == "sea" else REGION_ABOVE_GROUND_M
+    if height_m not in heights:
+        allowed = heights if above == "sea" else (*NEAR_GROUND_M, *REGION_ABOVE_GROUND_M)
+        raise HTTPException(422, f"height_m above {above} must be one of {', '.join(map(str, allowed))}.")
+    return wind_aloft_store.layer(day, height_m, above)

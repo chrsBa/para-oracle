@@ -2,7 +2,7 @@
 
 The chat-and-map prototype. An Angular 22 frontend shows CopilotKit's chat next to a MapLibre map; a FastAPI backend runs a Pydantic AI agent on Claude. The browser talks to the backend over AG-UI (`POST /agent`).
 
-**Status:** chat, swisstopo base map and a wind layer (arrows plus a day and hour picker under the map). The agent has no tools yet and no trip plan.
+**Status:** chat, swisstopo base map and a wind layer (arrows plus a day and hour picker under the map). The agent has four wind tools (prompt `v1`): a model comparison at a point (`compare_wind_models`), a wind profile at a point (`get_wind_profile`), and region summaries near the ground on a fine grid (`get_wind_near_ground`) and aloft on a coarse one (`get_wind_aloft_region`). No trip plan yet.
 
 ## Run it
 
@@ -37,15 +37,18 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `ANTHROPIC_API_KEY` | (none) | Your key. `.env` is gitignored; never commit it. |
 | `PARA_MODEL` | `claude-haiku-5-5` | A Claude model id, or `test`. Haiku 5.5 while building, Opus 5.5 for the demo. |
 | `PARA_EFFORT` | `low` | `low`, `medium` or `high`. |
-| `PARA_PROMPT` | `v0` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
+| `PARA_PROMPT` | `v1` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `app/backend/para_oracle/main.py` | FastAPI: `POST /agent` (AG-UI), `GET /api/layers/wind`, `GET /api/layers/wind/detail`, `GET /api/health` |
+| `app/backend/para_oracle/main.py` | FastAPI: `POST /agent` (AG-UI), `GET /api/layers/wind`, `GET /api/layers/wind/detail`, `GET /api/layers/wind-aloft`, `GET /api/health` |
 | `app/backend/para_oracle/wind.py` | Wind grid from Open-Meteo: fetch, cache, Swiss-time day slices (`GET /api/layers/wind`) |
 | `app/backend/para_oracle/wind_detail.py` | Finer arrows for zoomed-in views: per-run cache and the 2,500-calls/24 h detail budget (`GET /api/layers/wind/detail`) |
+| `app/backend/para_oracle/tools/model_compare.py` | Agent tool `compare_wind_models`: 10 m wind of five models at one point, spread and agreement per hour, 30-min cache, the agent's 1,400-calls/24 h budget |
+| `app/backend/para_oracle/tools/wind_aloft.py` | Agent tools `get_wind_profile` and `get_wind_aloft_region`: wind at heights above sea level and ground, nearest DWD ICON level; 3 h column cache |
+| `app/backend/para_oracle/tools/wind_near_ground.py` | Agent tool `get_wind_near_ground`: 10/100/200 m above ground on a 0.025-0.1° grid; 10 m from the map's ICON-CH1 grid where it has the point |
 | `app/backend/para_oracle/open_meteo_calls.py` | Persistent ledger of Open-Meteo forecast calls, minute pacing, budget checks |
 | `app/backend/para_oracle/data/wind_mask_ch10km.json` | The 0.1° lattice points within 10 km of Switzerland (border © swisstopo) |
 | `app/backend/scripts/build_wind_mask.py` | One-off builder of that mask from swisstopo's national border |
@@ -86,3 +89,23 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 - **Call ledger and pacing:** every forecast request (base or detail, failed ones too) is entered in `cache/wind/open-meteo-calls.json` with its time, calls and kind, pruned to 24 h and kept across restarts (`open_meteo_calls.py`). Requests go out one at a time in chunks of at most 599 locations (Open-Meteo allows 1,000), and a chunk waits (up to ~62 s) while the ledger shows 600 calls within the last minute. All chunks of a fetch ask for the same `start_date`/`end_date`, so they share one time axis even when midnight UTC falls between them. Read timeouts are not retried (the server may have charged the whole chunk); only 5xx answers and failed connections are. Ledger entries dated in the future (a clock set back) count as made now.
 - **Arrows** point downwind: a west wind (from 270°) points east. Colour and length both show the speed class. The classes (`app/frontend/src/app/map/wind/wind-classes.ts`) are team heuristics, not flying limits; have an experienced pilot review them.
 - Click an arrow for exact values: speed, gusts, direction it blows from, and the elevation of the model cell.
+
+### Model comparison (agent tool)
+
+- **What:** `compare_wind_models(latitude, longitude, date)` (`app/backend/para_oracle/tools/model_compare.py`) asks Open-Meteo once for 10 m wind speed, gusts and direction from ICON-CH1, ICON-CH2 (MeteoSwiss), ICON-D2 (DWD), AROME HD (Météo-France) and ECMWF IFS 0.25°, for one Swiss day, 06:00–20:00. It returns every model's values per hour, the spread among the four high-resolution models (speed range, gust range, width of the direction arc across 360°/0°, leaving out models below 5 km/h) and an agreement rating per hour: good, fair, poor, or "too few models" when fewer than three have data (beyond ICON-CH1's ~33 h horizon, say). ECMWF is shown as a reference only: its 25 km terrain differs from the fine models in the mountains for that reason alone. The thresholds (`THRESHOLDS`, `CALM_KMH`) are **team heuristics**; have an experienced pilot review them.
+- **Why:** disagreement between models is a reliability signal. Six of eight interviewed pilots named uncertain forecasts as a pain point. Agreement says how sure the models are, not whether it is flyable.
+- **Runs:** each model's run comes from its free `meta.json` and is named only if it had settled (10 min after availability) before the fetch; otherwise `run` is null.
+- **Cost:** Open-Meteo weighs a request as max(1, variables × models / 10) per location (`calculateQueryWeight` in open-meteo's `ForecastApiResult.swift`): 3 × 5 / 10 = 1.5, entered in the ledger as 2 calls of kind `agent`. The agent's tools together may spend `AGENT_DAILY_CALLS = 3,000` per rolling 24 h (a team setting in `open_meteo_calls.py`), and never more than leaves `MAP_RESERVE` (two base grid fetches, 1,514 calls) of the IP's 10,000 after everything spent in the last 24 h (`agent_free_at`). The base grid refreshes only when the map asks for it (no background loop, no polling), so its ~6,060 a day is a worst case that nights without users don't reach. Requests share the map's ledger lock and minute pacing, are tried once, and the same point (to 0.001°) and day is answered from memory for 30 minutes.
+- **Coordinates:** the tool takes coordinates only. Prompt `v1` tells the agent to ask the pilot for them and never estimate them; a site lookup tool comes later.
+- **Size:** one answer is ~2,400 tokens.
+
+### Wind at heights (agent tools)
+
+- **Heights** (team choice, 2026-11-04): 1,000-4,000 m above sea level in 500 m steps, and 10, 100, 200, 500 and 1,000 m above ground. 06:00-20:00 Swiss time.
+- **No interpolation** (team decision, 2026-11-04): each height takes the nearest model height, the higher one on a tie (wind mostly grows with height, so that errs towards caution), and every value names the model height it comes from. Open-Meteo has no level between 800 hPa (~2,040 m) and 700 hPa (~3,120 m), so 2,500 m above sea level takes the value from ~2,050 m, and at a launch at ~1,900 m, 500 m above ground takes the 180 m wind. An inversion or shear in that layer goes unseen; only raw ICON-CH1 model levels (MeteoSwiss OGD GRIB) would close the gap.
+- **Near the ground (`wind_near_ground.py`, `get_wind_near_ground(box, date, limit_kmh?)`):** 10, 100 and 200 m above ground on the finest lattice whose points within 10 km of Switzerland number at most 700: 0.025° for a valley, 0.05° for a larger area, 0.1° for all of Switzerland (646 points). Finer than 0.025° would add nothing: ICON-D2's grid is 2.2 km. 10 m is MeteoSwiss ICON-CH1/CH2, the map's model, read from the map's base grid where it has the point (all 0.1° points) at no cost and fetched otherwise; 100 m is DWD ICON's 120 m and 200 m its 180 m. Today up to 4 days ahead (ICON-CH2's horizon). Each request has at most 4 variables of one model, so 1 call per point: a point costs 1 (on the base grid) or 2, a 0.15° valley box at 0.025° ~98, all of Switzerland 646. The model gets a summary (~400 tokens): per height the strongest wind with place and hour, the median and the points over the pilot's limit, plus the strongest 10 m gust.
+- **Aloft (`wind_aloft.py`):** DWD ICON (`icon_seamless`: ICON-D2 for ~48 h, then ICON-EU and ICON global). Per point and hour, a column of the 10/80/120/180 m winds (at the point's terrain plus that height) and the 900/850/800/700/600 hPa levels at their geopotential heights (metres above sea level, per hour). Pressure levels at or below terrain + 180 m are dropped: there the model extrapolates under the real terrain. Terrain is Open-Meteo's `elevation` of the point (90 m elevation model). Heights below the terrain come back as null. 23 variables weigh 2.3 calls per location (7 days cost the same as 1). Today up to 5 days ahead.
+  - **`get_wind_profile(latitude, longitude, date)`:** all heights at one point, ~1,100 tokens, 3 calls.
+  - **`get_wind_aloft_region(box, date, limit_kmh?)`:** 1,000-4,000 m above sea level and 500 and 1,000 m above ground on the 0.2° lattice within 10 km of Switzerland (164 points, 378 calls), as a summary (~900 tokens). A height above sea level less than 200 m above a point's terrain (`NEAR_GROUND_M`, team decision 2026-11-04) is left out at that point, in the summary and on the map, and counted as `points_near_ground`: that close to the ground the 0.2° grid is too coarse, and `get_wind_near_ground` covers it. The point profile keeps every height.
+- **Cache:** columns are kept per point for 3 h (ICON-D2 runs every 3 h); the profile and the aloft region share theirs. A request that doesn't fit the budget is refused whole.
+- **Map:** `GET /api/layers/wind-aloft?date=&height_m=&above=sea|ground` returns the cached points at one height (10-200 m above ground from the fine grid, the rest from the 0.2° grid) and never calls Open-Meteo, so it is empty until the agent has asked for that area. It is meant for the A2UI map component; the frontend doesn't draw it yet.

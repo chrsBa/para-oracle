@@ -1,6 +1,8 @@
-"""The chat agent: Claude, or Pydantic AI's TestModel, with a versioned system prompt."""
+"""The chat agent: Claude, or Pydantic AI's TestModel, with a versioned system prompt and tools."""
 
+from collections.abc import Callable, Sequence
 from pathlib import Path
+from typing import Any
 
 from pydantic_ai import Agent
 from pydantic_ai.models.anthropic import AnthropicModel, AnthropicModelSettings
@@ -21,14 +23,16 @@ def load_prompt(version: str) -> str:
     return (PROMPTS_DIR / f"{version}.md").read_text(encoding="utf-8")
 
 
-def build_agent(settings: Settings) -> Agent:
+def build_agent(settings: Settings, tools: Sequence[Callable[..., Any]] = ()) -> Agent:
     instructions = load_prompt(settings.prompt)
     if settings.model == "test":
-        return Agent(TestModel(custom_output_text=TEST_REPLY), instructions=instructions)
+        # TestModel calls every tool by default, which would reach Open-Meteo from the tests.
+        return Agent(TestModel(custom_output_text=TEST_REPLY, call_tools=[]), instructions=instructions, tools=tools)
     # AnthropicModel reads ANTHROPIC_API_KEY and fails at startup without it.
     return Agent(
         AnthropicModel(settings.model),
         instructions=instructions,
+        tools=tools,
         model_settings=AnthropicModelSettings(
             anthropic_effort=settings.effort,
             anthropic_cache=True,
