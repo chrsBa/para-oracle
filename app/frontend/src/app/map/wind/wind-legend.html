@@ -1,0 +1,36 @@
+<!-- Stale data opens it even on phones: that notice must not hide behind a closed summary. -->
+<details [open]="wide || !!staleLine()">
+  <summary>
+    Wind 10 m above ground
+    @if (staleLine()) {
+      <span class="stale old">· old data</span>
+    }
+  </summary>
+  <ul class="classes">
+    @for (item of classes; track item.id) {
+      <li>
+        <svg width="38" height="14" viewBox="-19 -7 38 14" aria-hidden="true">
+          <polygon [attr.points]="item.points" [attr.fill]="item.fill" />
+        </svg>
+        {{ item.label }}
+      </li>
+    }
+  </ul>
+  <p>Arrows point downwind. Zoom in for denser arrows, down to ~2.5 km.</p>
+  @if (modelLine(); as line) {
+    <p>{{ line }}</p>
+  }
+  @if (detailLine(); as line) {
+    <p>{{ line }}</p>
+  }
+  @if (staleLine(); as line) {
+    <p class="stale">{{ line }}</p>
+  }
+  <p class="fine">
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener"
+      >Weather data by Open-Meteo.com</a
+    >
+    · Source: MeteoSwiss
+  </p>
+  <p class="fine">Classes are team heuristics, not flying limits.</p>
+</details>

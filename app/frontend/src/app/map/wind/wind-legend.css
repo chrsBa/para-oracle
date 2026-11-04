@@ -1,0 +1,55 @@
+details {
+  max-width: 15rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.5rem;
+  font: 0.75rem/1.35 var(--po-font);
+  color: var(--po-text);
+  background: color-mix(in srgb, var(--po-surface) 94%, transparent);
+  box-shadow:
+    0 0 0 1px var(--po-border),
+    0 1px 4px rgb(0 0 0 / 0.08);
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+ul {
+  margin: 0.375rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+polygon {
+  stroke: #0b2a52;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+p {
+  margin: 0.25rem 0 0;
+}
+
+.fine {
+  color: var(--po-text-muted);
+}
+
+.stale {
+  color: var(--po-danger-text);
+}
+
+/* Only needed while closed; open, the full stale line says it. */
+details[open] .old {
+  display: none;
+}
+
+a {
+  color: var(--po-accent);
+}
