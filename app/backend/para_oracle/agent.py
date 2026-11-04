@@ -1,10 +1,14 @@
 """The chat agent: Claude, or Pydantic AI's TestModel, with a versioned system prompt."""
 
+from pathlib import Path
+
 from pydantic_ai import Agent
 from pydantic_ai.models.anthropic import AnthropicModel, AnthropicModelSettings
 from pydantic_ai.models.test import TestModel
 
-from .settings import REPO_ROOT, Settings
+from .settings import Settings
+
+PROMPTS_DIR = Path(__file__).parent / "prompts" / "agent"
 
 # Identifiers in backticks: the chat's markdown renderer reads a bare "_" as the start of italics.
 TEST_REPLY = (
@@ -14,7 +18,7 @@ TEST_REPLY = (
 
 
 def load_prompt(version: str) -> str:
-    return (REPO_ROOT / "prompts" / "agent" / f"{version}.md").read_text(encoding="utf-8")
+    return (PROMPTS_DIR / f"{version}.md").read_text(encoding="utf-8")
 
 
 def build_agent(settings: Settings) -> Agent:

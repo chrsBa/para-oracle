@@ -7,7 +7,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-# All repo paths (prompts/, output/, cache/, logs/) hang off this, never off the working directory.
+# All repo paths (output/, cache/, logs/) hang off this, never off the working directory.
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -18,7 +18,7 @@ class Settings:
     effort: str
     """Claude's effort level, one of EFFORTS."""
     prompt: str
-    """System prompt version, read from prompts/agent/<prompt>.md."""
+    """System prompt version, read from para_oracle/prompts/agent/<prompt>.md."""
     cors_origins: tuple[str, ...]
 
 

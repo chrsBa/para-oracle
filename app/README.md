@@ -26,7 +26,7 @@ The browser calls the backend on the page's own origin: `ng serve` forwards `/ag
 
 Without a key, set `PARA_MODEL=test` in `.env`: Pydantic AI's TestModel answers with a fixed text, at no cost.
 
-`--reload` restarts the backend when code in `para_oracle/` changes. It doesn't watch `.env` or `prompts/`, and the prompt is read at startup, so restart uvicorn after editing either.
+`--reload` restarts the backend when code in `para_oracle/` changes. It only watches `.py` files, not `.env` or the prompts in `para_oracle/prompts/`, and the prompt is read at startup, so restart uvicorn after editing either.
 
 ## Settings in `app/backend/.env`
 
@@ -37,7 +37,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `ANTHROPIC_API_KEY` | (none) | Your key. `.env` is gitignored; never commit it. |
 | `PARA_MODEL` | `claude-haiku-5-5` | A Claude model id, or `test`. Haiku 5.5 while building, Opus 5.5 for the demo. |
 | `PARA_EFFORT` | `low` | `low`, `medium` or `high`. |
-| `PARA_PROMPT` | `v0` | System prompt version: `prompts/agent/<version>.md` at the repo root. |
+| `PARA_PROMPT` | `v0` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
 
 ## Layout
 
@@ -50,13 +50,13 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `app/backend/para_oracle/data/wind_mask_ch10km.json` | The 0.1° lattice points within 10 km of Switzerland (border © swisstopo) |
 | `app/backend/scripts/build_wind_mask.py` | One-off builder of that mask from swisstopo's national border |
 | `app/backend/para_oracle/agent.py` | The Pydantic AI agent and its Claude settings |
+| `app/backend/para_oracle/prompts/agent/` | Versioned system prompts (`PARA_PROMPT`) |
 | `app/backend/para_oracle/settings.py` | Environment settings and `REPO_ROOT` |
 | `app/backend/tests/` | pytest; runs on the TestModel, never calls Claude |
 | `app/frontend/src/app/chat/` | CopilotKit chat and the error banner |
 | `app/frontend/src/app/map/` | MapLibre map with the swisstopo light base map |
 | `app/frontend/src/app/map/wind/` | Wind arrows, legend, popup and the time bar under the map |
 | `app/frontend/src/app/forecast/` | The app's one selected date and hour (`ForecastTime`), Swiss-time helpers |
-| `prompts/agent/` | Versioned system prompts |
 | `requirements.txt` (repo root) | Pinned Python packages for the course, exported from `app/backend` |
 
 ## Checks
