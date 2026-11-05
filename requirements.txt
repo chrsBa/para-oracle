@@ -16,13 +16,18 @@ anyio==4.16.0
     # via
     #   anthropic
     #   httpx2
+    #   openai
     #   pydantic-ai-slim
     #   pydantic-graph
     #   starlette
+certifi==2026.10.23
+    # via requests
 cffi==2.1.1 ; platform_python_implementation != 'PyPy'
     # via cryptography
 charset-normalizer==3.5.2
-    # via pdfminer-six
+    # via
+    #   pdfminer-six
+    #   requests
 click==8.5.0
     # via uvicorn
 colorama==0.4.6 ; sys_platform == 'win32'
@@ -47,6 +52,7 @@ httpx2==2.16.0
     # via
     #   anthropic
     #   genai-prices
+    #   openai
     #   para-oracle-backend
     #   pydantic-ai-slim
 httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscripten'
@@ -55,16 +61,21 @@ idna==3.20
     # via
     #   anyio
     #   httpx2
+    #   requests
 iniconfig==2.3.1
     # via pytest
 jiter==0.18.0
-    # via anthropic
+    # via
+    #   anthropic
+    #   openai
 logfire-api==5.4.0
     # via pydantic-graph
 numpy==2.4.6 ; python_full_version < '3.12'
     # via shapely
 numpy==2.5.4 ; python_full_version >= '3.12'
     # via shapely
+openai==3.46.0
+    # via pydantic-ai-slim
 opentelemetry-api==1.45.2
     # via
     #   anthropic
@@ -90,6 +101,7 @@ pydantic==2.14.2
     #   anthropic
     #   fastapi
     #   genai-prices
+    #   openai
     #   pydantic-ai-slim
     #   pydantic-graph
 pydantic-ai-slim==2.63.0
@@ -105,14 +117,22 @@ pypdfium2==5.14.0
     #   para-oracle-backend
     #   pdfplumber
 pytest==9.2.0
+regex==2026.9.29
+    # via tiktoken
+requests==2.34.2
+    # via tiktoken
 shapely==2.2.0
     # via para-oracle-backend
 sniffio==1.3.1
-    # via anthropic
+    # via
+    #   anthropic
+    #   openai
 starlette==1.10.0
     # via
     #   fastapi
     #   pydantic-ai-slim
+tiktoken==0.14.0
+    # via pydantic-ai-slim
 truststore==0.10.5 ; sys_platform != 'emscripten'
     # via
     #   httpcore2
@@ -123,6 +143,7 @@ typing-extensions==4.16.0
     #   anyio
     #   fastapi
     #   httpx2
+    #   openai
     #   opentelemetry-api
     #   pydantic
     #   pydantic-core
@@ -134,5 +155,7 @@ typing-inspection==0.4.4
     #   pydantic
     #   pydantic-ai-slim
     #   pydantic-graph
+urllib3==2.8.0
+    # via requests
 uvicorn==0.54.0
     # via para-oracle-backend

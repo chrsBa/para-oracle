@@ -1,17 +1,17 @@
 # Para-Oracle app
 
-The chat-and-map prototype. An Angular 22 frontend shows CopilotKit's chat next to a MapLibre map; a FastAPI backend runs a Pydantic AI agent on Claude. The browser talks to the backend over AG-UI (`POST /agent`).
+The chat-and-map prototype. An Angular 22 frontend shows CopilotKit's chat next to a MapLibre map; a FastAPI backend runs a Pydantic AI agent on Claude or on a local model served by [Ollama](https://ollama.com). The browser talks to the backend over AG-UI (`POST /agent`).
 
 **Status:** chat, swisstopo base map and a wind layer (arrows plus a day and hour picker under the map). The agent has four wind tools (prompt `v1`): a model comparison at a point (`compare_wind_models`), a wind profile at a point (`get_wind_profile`), and region summaries near the ground on a fine grid (`get_wind_near_ground`) and aloft on a coarse one (`get_wind_aloft_region`). No trip plan yet.
 
 ## Run it
 
-You need Node 24 LTS, 24.15 or newer (`node -v`; `app/frontend/.nvmrc` pins 24, and Angular 22.2 also runs on 22.22.3+ and 26), [uv](https://docs.astral.sh/uv/) (`brew install uv`; it installs Python if needed) and an Anthropic API key.
+You need Node 24 LTS, 24.15 or newer (`node -v`; `app/frontend/.nvmrc` pins 24, and Angular 22.2 also runs on 22.22.3+ and 26), [uv](https://docs.astral.sh/uv/) (`brew install uv`; it installs Python if needed) and a model: an Anthropic API key, or Ollama for a local model (see [Choosing a model](#choosing-a-model)).
 
 Once, from the repo root:
 
 ```bash
-(cd app/backend && uv sync && cp .env.example .env)   # then put your key into app/backend/.env
+(cd app/backend && uv sync && cp .env.example .env)   # then set the model (and key) in app/backend/.env
 (cd app/frontend && npm ci)
 ```
 
@@ -24,19 +24,41 @@ cd app/frontend && npx ng serve   # then open http://localhost:4200
 
 The browser calls the backend on the page's own origin: `ng serve` forwards `/agent` and `/api` to uvicorn on 127.0.0.1:8000 (`app/frontend/proxy.conf.json`), so the dev setup needs no CORS.
 
-Without a key, set `PARA_MODEL=test` in `.env`: Pydantic AI's TestModel answers with a fixed text, at no cost.
-
 `--reload` restarts the backend when code in `para_oracle/` changes. It only watches `.py` files, not `.env` or the prompts in `para_oracle/prompts/`, and the prompt is read at startup, so restart uvicorn after editing either.
+
+## Choosing a model
+
+Set `PARA_MODEL` in `app/backend/.env` and restart the backend. `GET /api/health` (http://127.0.0.1:8000/api/health) shows which model and prompt are loaded.
+
+| `PARA_MODEL` | Needs | Use it for |
+|---|---|---|
+| `claude-haiku-5-5` | `ANTHROPIC_API_KEY` | Building: fast and cheap |
+| `claude-opus-5-5` | `ANTHROPIC_API_KEY` | The demo: best answers |
+| `ollama:<name>`, e.g. `ollama:gemma4:31b` | Ollama running locally, no key | Experiments without API costs, and comparing models |
+| `test` | Nothing | UI work: Pydantic AI's TestModel answers with a fixed text, at no cost |
+
+**A local model with Ollama:**
+
+1. Install Ollama (`brew install ollama`, or the app from [ollama.com](https://ollama.com)) and make sure it is running (`ollama list` answers).
+2. Pull a model that supports tool calls: `ollama pull gemma4:31b` (19 GB).
+3. Set `PARA_MODEL=ollama:gemma4:31b` in `app/backend/.env`. The name after `ollama:` must match `ollama list` exactly, including the size tag (`31b`).
+4. If Ollama runs on another machine or port, set `OLLAMA_BASE_URL` (default `http://localhost:11434/v1`).
+
+Things to know about local models:
+- `PARA_EFFORT` and prompt caching are Claude-only; Ollama models ignore them.
+- They are much slower: one wind question on `gemma4:31b` took about 4 minutes on a laptop (2026-11-05).
+- They call the wind tools less reliably than Claude (for example with a wrong date). Check that every answer is grounded in tool output before trusting a model for the demo.
 
 ## Settings in `app/backend/.env`
 
-Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. Variables already set in your shell win over `.env`. If the backend uses the wrong key or model, run `unset ANTHROPIC_API_KEY PARA_MODEL PARA_EFFORT PARA_PROMPT` and start it again.
+Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. Variables already set in your shell win over `.env`. If the backend uses the wrong key or model, run `unset ANTHROPIC_API_KEY PARA_MODEL PARA_EFFORT PARA_PROMPT OLLAMA_BASE_URL` and start it again.
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | (none) | Your key. `.env` is gitignored; never commit it. |
-| `PARA_MODEL` | `claude-haiku-5-5` | A Claude model id, or `test`. Haiku 5.5 while building, Opus 5.5 for the demo. |
-| `PARA_EFFORT` | `low` | `low`, `medium` or `high`. |
+| `PARA_MODEL` | `claude-haiku-5-5` | A Claude model id, `ollama:<name>` for a local [Ollama](https://ollama.com) model (e.g. `ollama:gemma4:31b`, after `ollama pull gemma4:31b`; no Anthropic key needed), or `test`. Haiku 5.5 while building, Opus 5.5 for the demo. |
+| `PARA_EFFORT` | `low` | `low`, `medium` or `high`. Ollama models ignore it. |
+| `OLLAMA_BASE_URL` | `http://localhost:11434/v1` | Ollama's OpenAI-compatible endpoint, used only for `ollama:` models. |
 | `PARA_PROMPT` | `v1` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
 
 ## Layout
@@ -52,7 +74,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `app/backend/para_oracle/open_meteo_calls.py` | Persistent ledger of Open-Meteo forecast calls, minute pacing, budget checks |
 | `app/backend/para_oracle/data/wind_mask_ch10km.json` | The 0.1° lattice points within 10 km of Switzerland (border © swisstopo) |
 | `app/backend/scripts/build_wind_mask.py` | One-off builder of that mask from swisstopo's national border |
-| `app/backend/para_oracle/agent.py` | The Pydantic AI agent and its Claude settings |
+| `app/backend/para_oracle/agent.py` | The Pydantic AI agent: Claude with its settings, a local Ollama model, or the TestModel |
 | `app/backend/para_oracle/prompts/agent/` | Versioned system prompts (`PARA_PROMPT`) |
 | `app/backend/para_oracle/settings.py` | Environment settings and `REPO_ROOT` |
 | `app/backend/tests/` | pytest; runs on the TestModel, never calls Claude |

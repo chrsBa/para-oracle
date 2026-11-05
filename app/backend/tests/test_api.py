@@ -3,7 +3,9 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from para_oracle.agent import TEST_REPLY
+from pydantic_ai.models.openai import OpenAIChatModel
+
+from para_oracle.agent import TEST_REPLY, build_agent
 from para_oracle.main import app
 from para_oracle.settings import load_settings
 
@@ -82,3 +84,15 @@ def test_empty_settings_fall_back_to_defaults(monkeypatch):
         monkeypatch.setenv(name, "")
     settings = load_settings()
     assert (settings.model, settings.effort, settings.prompt) == ("claude-haiku-5-5", "low", "v1")
+
+
+def test_ollama_model_builds_without_an_anthropic_key(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setenv("PARA_MODEL", "ollama:gemma4:31b")
+    monkeypatch.setenv("OLLAMA_BASE_URL", "")
+    settings = load_settings()
+    assert settings.ollama_base_url == "http://localhost:11434/v1"
+    model = build_agent(settings).model
+    assert isinstance(model, OpenAIChatModel)
+    assert model.model_name == "gemma4:31b"
+    assert model.base_url.rstrip("/") == "http://localhost:11434/v1"
