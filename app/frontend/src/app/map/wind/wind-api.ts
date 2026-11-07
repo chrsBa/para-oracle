@@ -90,9 +90,13 @@ export class WindData {
    * The loaded day. While the next day loads it keeps the last one, so the arrows, the slider and
    * the popup aren't torn down on every day switch; an error clears it.
    */
-  readonly day = linkedSignal<{ value: WindDay | undefined; loading: boolean }, WindDay | undefined>({
+  readonly day = linkedSignal<
+    { value: WindDay | undefined; loading: boolean },
+    WindDay | undefined
+  >({
     source: this.loaded,
-    computation: (loaded, previous) => loaded.value ?? (loaded.loading ? previous?.value : undefined),
+    computation: (loaded, previous) =>
+      loaded.value ?? (loaded.loading ? previous?.value : undefined),
   }).asReadonly();
 
   /** The selected hour of the loaded day. */
@@ -150,7 +154,11 @@ export class WindData {
  * The hour index to show once a day has loaded: the current Swiss hour on the first load of
  * today (pass `now` only then), otherwise the previous index clamped into range.
  */
-export function startHourIndex(day: Pick<WindDay, 'date' | 'hours'>, previous: number, now: Date | null): number {
+export function startHourIndex(
+  day: Pick<WindDay, 'date' | 'hours'>,
+  previous: number,
+  now: Date | null,
+): number {
   if (now && day.date === swissDate(now) && day.hours.length) {
     const current = swissHour(now);
     const index = day.hours.findIndex((hour) => swissHour(new Date(hour.time)) === current);

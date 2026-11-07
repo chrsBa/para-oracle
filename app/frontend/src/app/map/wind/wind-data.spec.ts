@@ -1,13 +1,21 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting, type TestRequest } from '@angular/common/http/testing';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+  type TestRequest,
+} from '@angular/common/http/testing';
 import { BACKEND_URL } from '../../backend-url';
 import { ForecastTime } from '../../forecast/forecast-time';
 import { WindData, type WindDay } from './wind-api';
 
 const URL = `${BACKEND_URL}/api/layers/wind`;
 
-function windDay(date: string, hourCount: number, days = ['2026-11-02', '2026-11-03', '2026-11-04']): WindDay {
+function windDay(
+  date: string,
+  hourCount: number,
+  days = ['2026-11-02', '2026-11-03', '2026-11-04'],
+): WindDay {
   return {
     date,
     days,
@@ -54,7 +62,9 @@ describe('WindData', () => {
     // Only Date is faked: the first load of today starts at the current Swiss hour.
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-11-02T09:20:00Z')); // 10:20 Swiss
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
     http = TestBed.inject(HttpTestingController);
     time = TestBed.inject(ForecastTime);
     wind = TestBed.inject(WindData);
@@ -136,7 +146,10 @@ describe('WindData', () => {
     expect(wind.days()).toHaveLength(3);
     time.date.set('2026-11-09');
     const request = await expectRequest('2026-11-09');
-    request.flush({ detail: 'No wind forecast for 2026-11-09.' }, { status: 404, statusText: 'Not Found' });
+    request.flush(
+      { detail: 'No wind forecast for 2026-11-09.' },
+      { status: 404, statusText: 'Not Found' },
+    );
     await settle();
 
     expect(wind.resource.status()).toBe('error');

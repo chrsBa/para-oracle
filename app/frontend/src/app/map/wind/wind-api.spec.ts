@@ -56,7 +56,9 @@ describe('describeWindError', () => {
   it("doesn't repeat the prefix when the detail already has it", () => {
     const error = new HttpErrorResponse({
       status: 503,
-      error: { detail: "Wind data is unavailable: Open-Meteo didn't answer and nothing is cached." },
+      error: {
+        detail: "Wind data is unavailable: Open-Meteo didn't answer and nothing is cached.",
+      },
     });
     expect(describeWindError(error)).toBe(
       "Wind data is unavailable: Open-Meteo didn't answer and nothing is cached.",
