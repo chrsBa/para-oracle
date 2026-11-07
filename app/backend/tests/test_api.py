@@ -96,3 +96,15 @@ def test_ollama_model_builds_without_an_anthropic_key(monkeypatch):
     assert isinstance(model, OpenAIChatModel)
     assert model.model_name == "gemma4:31b"
     assert model.base_url.rstrip("/") == "http://localhost:11434/v1"
+
+
+def test_agent_knows_the_swiss_date():
+    from datetime import UTC, datetime
+
+    from para_oracle.agent import date_instruction
+
+    # 23:30 UTC is already the next day in Zurich.
+    assert date_instruction(datetime(2026, 11, 5, 23, 30, tzinfo=UTC)) == (
+        "Today is Friday 2026-11-06 in Switzerland. The next days: Saturday 2026-11-07, "
+        "Sunday 2026-11-08, Monday 2026-11-09, Tuesday 2026-11-10."
+    )
