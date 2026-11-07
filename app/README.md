@@ -67,7 +67,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `PARA_MODEL` | `claude-haiku-5-5` | A Claude model id, `ollama:<name>` for a local [Ollama](https://ollama.com) model (e.g. `ollama:gemma4:31b`, after `ollama pull gemma4:31b`; no Anthropic key needed), or `test`. Haiku 5.5 while building, Opus 5.5 for the demo. |
 | `PARA_EFFORT` | `low` | `low`, `medium` or `high`. Ollama models ignore it. |
 | `OLLAMA_BASE_URL` | `http://localhost:11434/v1` | Ollama's OpenAI-compatible endpoint, used only for `ollama:` models. |
-| `PARA_PROMPT` | `v1` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
+| `PARA_PROMPT` | `v2` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
 
 ## Layout
 

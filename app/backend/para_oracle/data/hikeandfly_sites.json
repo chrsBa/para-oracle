@@ -1,0 +1,682 @@
+{
+ "source": "hikeandfly.com routes located with swisstopo search, height service and swissBOUNDARIES3D 2025, © swisstopo",
+ "created": "2026-11-05",
+ "rule": "a place named like the route within 20 km of the trailhead with terrain within 150 m of the route's height, or the only one anywhere within 50 m",
+ "routes": {
+  "abgschütz": {
+   "lat": 46.78041,
+   "lon": 8.23575,
+   "matched": "Pass Abgschütz (OW) - Kerns",
+   "terrain_m": 2229,
+   "trailhead": "Ort Melchsee-Frutt (OW) - Kerns",
+   "km_from_trailhead": 2.6,
+   "canton": "OW",
+   "district": null,
+   "municipality": "Kerns"
+  },
+  "allalinhorn": {
+   "lat": 46.04609,
+   "lon": 7.89459,
+   "matched": "Alpiner Gipfel Allalinhorn (VS) - Saas-Fee",
+   "terrain_m": 4028,
+   "trailhead": "Saas-Grund (VS)",
+   "km_from_trailhead": 11.8,
+   "canton": "VS",
+   "district": "Visp",
+   "municipality": "Saas-Fee"
+  },
+  "alp-mora": {
+   "lat": 46.85427,
+   "lon": 9.36052,
+   "matched": "Gebiet Alp Mora (GR) - Trin",
+   "terrain_m": 2199,
+   "trailhead": "Ort Bargis (GR) - Flims",
+   "km_from_trailhead": 3.4,
+   "canton": "GR",
+   "district": "Imboden",
+   "municipality": "Trin"
+  },
+  "ammertenspitz": {
+   "unmatched": "no single place named like 'Ammertenspitz' at 2612 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "arvi": {
+   "lat": 46.8875,
+   "lon": 8.33483,
+   "matched": "Grat Arvigrat (NW) - Wolfenschiessen",
+   "terrain_m": 1997,
+   "trailhead": "Ortsteil Sand (OW) - Kerns",
+   "km_from_trailhead": 4.1,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Wolfenschiessen"
+  },
+  "ballehochst": {
+   "lat": 46.63105,
+   "lon": 7.858,
+   "matched": "Gipfel Bällehöchst (BE) - Saxeten",
+   "terrain_m": 2095,
+   "trailhead": "Übrige Bahnen Sulwald (BE) - Lauterbrunnen",
+   "km_from_trailhead": 2.5,
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Saxeten"
+  },
+  "bishorn": {
+   "lat": 46.1179,
+   "lon": 7.71491,
+   "matched": "Alpiner Gipfel Bishorn (VS) - Turtmann-Unterems",
+   "terrain_m": 4149,
+   "trailhead": "Ort Zinal (VS) - Anniviers",
+   "km_from_trailhead": 7.1,
+   "canton": "VS",
+   "district": "Leuk",
+   "municipality": "Turtmann-Unterems"
+  },
+  "bluemlisalphutte": {
+   "lat": 46.51019,
+   "lon": 7.77162,
+   "matched": "Gebaeude Blüemlisalphütte SAC (BE) - Kandersteg",
+   "terrain_m": 2834,
+   "trailhead": "Übrige Bahnen Oeschinen (Bergstation) (BE) - Kandersteg",
+   "km_from_trailhead": 5.7,
+   "canton": "BE",
+   "district": "Frutigen-Niedersimmental",
+   "municipality": "Kandersteg"
+  },
+  "brandlen": {
+   "lat": 46.90435,
+   "lon": 8.40888,
+   "matched": "Ort Brändlen (NW) - Wolfenschiessen",
+   "terrain_m": 1215,
+   "trailhead": "Wolfenschiessen (NW)",
+   "km_from_trailhead": 7.4,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Wolfenschiessen"
+  },
+  "breithorn": {
+   "lat": 45.94101,
+   "lon": 7.74773,
+   "matched": "Alpiner Gipfel Breithorn (VS) - Zermatt",
+   "terrain_m": 4158,
+   "trailhead": "Gondelbahn 3S Zermatt Trockener Steg-Klein Matterhorn (VS) - Zermatt",
+   "km_from_trailhead": 2.3,
+   "canton": "VS",
+   "district": "Visp",
+   "municipality": "Zermatt"
+  },
+  "breitlauenen": {
+   "unmatched": "no single place named like 'Breitlauenen' at 1568 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "brunni-tumpfeli": {
+   "unmatched": "no single place named like 'Brunni Tümpfeli' at 1800 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "buelen": {
+   "lat": 47.4147,
+   "lon": 9.52892,
+   "matched": "Ort Büelen (AI) - Oberegg",
+   "terrain_m": 1066,
+   "trailhead": "Ort Grafenort (OW) - Engelberg",
+   "km_from_trailhead": 106.4,
+   "canton": "AI",
+   "district": null,
+   "municipality": "Oberegg"
+  },
+  "buochserhorn": {
+   "lat": 46.94559,
+   "lon": 8.42875,
+   "matched": "Gipfel Buochserhorn (NW) - Oberdorf (NW)",
+   "terrain_m": 1806,
+   "trailhead": "Dallenwil (NW)",
+   "km_from_trailhead": 5.8,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Oberdorf (NW)"
+  },
+  "capanna-albagno": {
+   "lat": 46.22249,
+   "lon": 8.95637,
+   "matched": "Gebaeude Capanna Albagno (TI) - Bellinzona",
+   "terrain_m": 1873,
+   "trailhead": "Übrige Bahnen Mornera (TI) - Bellinzona",
+   "km_from_trailhead": 2.4,
+   "canton": "TI",
+   "district": "Bellinzona",
+   "municipality": "Bellinzona"
+  },
+  "chaiserstuel": {
+   "lat": 46.87718,
+   "lon": 8.46795,
+   "matched": "Gipfel Chaiserstuel (NW) - Wolfenschiessen",
+   "terrain_m": 2400,
+   "trailhead": "Staudamm Bannalp (NW) - Wolfenschiessen",
+   "km_from_trailhead": 3.3,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Wolfenschiessen"
+  },
+  "chli-aubrig": {
+   "lat": 47.10751,
+   "lon": 8.86223,
+   "matched": "Gipfel Chli Aubrig (SZ) - Vorderthal",
+   "terrain_m": 1642,
+   "trailhead": "Ort Sattelegg (SZ) - Einsiedeln",
+   "km_from_trailhead": 2.6,
+   "canton": "SZ",
+   "district": "March",
+   "municipality": "Vorderthal"
+  },
+  "cima-della-trosa": {
+   "lat": 46.21024,
+   "lon": 8.79049,
+   "matched": "Gipfel Cima della Trosa (TI) - Avegno Gordevio",
+   "terrain_m": 1869,
+   "trailhead": "Ort Cardada (TI) - Locarno",
+   "km_from_trailhead": 1.8,
+   "canton": "TI",
+   "district": "Vallemaggia",
+   "municipality": "Avegno Gordevio"
+  },
+  "diechterhorn": {
+   "unmatched": "no single place named like 'Diechterhorn' at 3388 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "diethelm": {
+   "lat": 47.06083,
+   "lon": 8.8839,
+   "matched": "Gipfel Diethelm (SZ) - Innerthal",
+   "terrain_m": 2099,
+   "trailhead": "Ort Ochsenboden (SZ) - Unteriberg",
+   "km_from_trailhead": 2.6,
+   "canton": "SZ",
+   "district": "March",
+   "municipality": "Innerthal"
+  },
+  "engstligengrat": {
+   "unmatched": "no single place named like 'Engstligengrat' at 2659 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "frundenhutte": {
+   "lat": 46.48365,
+   "lon": 7.74187,
+   "matched": "Gebaeude Fründenhütte SAC (BE) - Kandersteg",
+   "terrain_m": 2560,
+   "trailhead": "See Oeschinensee (BE) - Kandersteg",
+   "km_from_trailhead": 2.0,
+   "canton": "BE",
+   "district": "Frutigen-Niedersimmental",
+   "municipality": "Kandersteg"
+  },
+  "fulen": {
+   "lat": 46.91828,
+   "lon": 8.71503,
+   "matched": "Gipfel Fulen (SZ) - Riemenstalden",
+   "terrain_m": 2491,
+   "trailhead": "Gebaeude Alphotel Biel-Kinzig (UR) - Bürglen (UR)",
+   "km_from_trailhead": 2.6,
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Riemenstalden"
+  },
+  "furenalp": {
+   "lat": 46.80138,
+   "lon": 8.46878,
+   "matched": "Übrige Bahnen Fürenalp (OW) - Engelberg",
+   "terrain_m": 1844,
+   "trailhead": "Engelberg (OW)",
+   "km_from_trailhead": 3.6,
+   "canton": "OW",
+   "district": null,
+   "municipality": "Engelberg"
+  },
+  "furggabuel": {
+   "unmatched": "no single place named like 'Furggabül' at 2174 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "gantrisch": {
+   "lat": 46.70476,
+   "lon": 7.4506,
+   "matched": "Gipfel Gantrisch (BE) - Rüschegg",
+   "terrain_m": 2176,
+   "trailhead": "Huegelzug Gurnigel (BE) - Blumenstein,Rüschegg,Riggisberg,Rüeggisberg,Wattenwil",
+   "km_from_trailhead": 5.3,
+   "canton": "BE",
+   "district": "Bern-Mittelland",
+   "municipality": "Rüschegg"
+  },
+  "gemsfairenstock": {
+   "unmatched": "no single place named like 'Gemsfairenstock' at 2972 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "generoso-clericetti": {
+   "lat": 45.92819,
+   "lon": 9.0189,
+   "matched": "Gebaeude Ristorante Generoso (TI) - Castel San Pietro",
+   "terrain_m": 1610,
+   "trailhead": "Ort Muggio (TI) - Breggia",
+   "km_from_trailhead": 3.3,
+   "canton": "TI",
+   "district": "Mendrisio",
+   "municipality": "Castel San Pietro"
+  },
+  "gibel": {
+   "unmatched": "no single place named like 'Gibel' at 2036 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "giri": {
+   "lat": 46.90361,
+   "lon": 8.43265,
+   "matched": "Felskopf Giri (NW) - Wolfenschiessen",
+   "terrain_m": 1923,
+   "trailhead": "Ort Brändlen (NW) - Wolfenschiessen",
+   "km_from_trailhead": 1.8,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Wolfenschiessen"
+  },
+  "glecksteinhutte": {
+   "lat": 46.62511,
+   "lon": 8.09651,
+   "matched": "Gebaeude Glecksteinhütte SAC (BE) - Grindelwald",
+   "terrain_m": 2317,
+   "trailhead": "Gebaeude Hotel Wetterhorn (BE) - Grindelwald",
+   "km_from_trailhead": 2.1,
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Grindelwald"
+  },
+  "grafimattstand": {
+   "lat": 46.87299,
+   "lon": 8.32809,
+   "matched": "Gipfel Gräfimattstand (OW) - Kerns",
+   "terrain_m": 2049,
+   "trailhead": "Gebiet Gummenalp (BE) - Hofstetten bei Brienz",
+   "km_from_trailhead": 21.8,
+   "canton": "OW",
+   "district": null,
+   "municipality": "Kerns"
+  },
+  "gross-spannort": {
+   "lat": 46.78677,
+   "lon": 8.5246,
+   "matched": "Alpiner Gipfel Gross Spannort (UR) - Erstfeld",
+   "terrain_m": 3196,
+   "trailhead": "Gebaeude Spannorthütte SAC (UR) - Attinghausen",
+   "km_from_trailhead": 1.8,
+   "canton": "UR",
+   "district": null,
+   "municipality": "Erstfeld"
+  },
+  "grutschalp": {
+   "lat": 46.59658,
+   "lon": 7.891,
+   "matched": "Uebrige Bahnen Grütschalp (BE) - Lauterbrunnen",
+   "terrain_m": 1484,
+   "trailhead": "Lauterbrunnen (BE)",
+   "km_from_trailhead": 4.9,
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Lauterbrunnen"
+  },
+  "haldigrat": {
+   "lat": 46.90304,
+   "lon": 8.43987,
+   "matched": "Gebaeude Berggasthaus Haldigrat (NW) - Wolfenschiessen",
+   "terrain_m": 1930,
+   "trailhead": "Ort Niederrickenbach (NW) - Oberdorf (NW)",
+   "km_from_trailhead": 3.0,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Wolfenschiessen"
+  },
+  "hoch-gumme": {
+   "unmatched": "no single place named like 'Höchst Gumme' at 2205 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "hochstollen": {
+   "lat": 46.77339,
+   "lon": 8.23852,
+   "matched": "Gipfel Hochstollen (OW) - Kerns",
+   "terrain_m": 2481,
+   "trailhead": "Übrige Bahnen Planplatten (BE) - Hasliberg",
+   "km_from_trailhead": 4.2,
+   "canton": "OW",
+   "district": null,
+   "municipality": "Kerns"
+  },
+  "hohgant": {
+   "unmatched": "no single place named like 'Hogant' at 2164 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "klimsenhorn": {
+   "lat": 46.98323,
+   "lon": 8.25017,
+   "matched": "Gipfel Klimsenhorn (NW) - Hergiswil (NW)",
+   "terrain_m": 1907,
+   "trailhead": "Ort Alpnachstad (OW) - Alpnach",
+   "km_from_trailhead": 3.9,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Hergiswil (NW)"
+  },
+  "luegibruggli": {
+   "lat": 46.68802,
+   "lon": 7.81832,
+   "matched": "Gebaeude Restaurant Luegibrüggli (BE) - Unterseen",
+   "terrain_m": 934,
+   "trailhead": "Interlaken (BE)",
+   "km_from_trailhead": 4.6,
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Unterseen"
+  },
+  "lutersee": {
+   "lat": 46.84604,
+   "lon": 8.34322,
+   "matched": "Gebiet Lutersee (OW,NW) - Kerns,Wolfenschiessen",
+   "terrain_m": 1474,
+   "trailhead": "Ort Grafenort (OW) - Engelberg",
+   "km_from_trailhead": 3.6,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Wolfenschiessen"
+  },
+  "madone": {
+   "lat": 46.23361,
+   "lon": 8.65873,
+   "matched": "Gipfel Madone (TI) - Maggia",
+   "terrain_m": 2018,
+   "trailhead": "Ort Cardada (TI) - Locarno",
+   "km_from_trailhead": 10.9,
+   "canton": "TI",
+   "district": "Vallemaggia",
+   "municipality": "Maggia"
+  },
+  "monte-bar": {
+   "lat": 46.10778,
+   "lon": 9.01189,
+   "matched": "Gipfel Monte Bar (TI) - Capriasca",
+   "terrain_m": 1816,
+   "trailhead": "Bas-Intyamon (FR)",
+   "km_from_trailhead": 155.9,
+   "canton": "TI",
+   "district": "Lugano",
+   "municipality": "Capriasca"
+  },
+  "monte-lema": {
+   "lat": 46.04075,
+   "lon": 8.83321,
+   "matched": "Gebaeude Radar meteorologico Monte Lema (TI) - Lema",
+   "terrain_m": 1604,
+   "trailhead": "Ort Miglieglia (TI) - Lema",
+   "km_from_trailhead": 2.5,
+   "canton": "TI",
+   "district": "Lugano",
+   "municipality": "Lema"
+  },
+  "monte-tamaro": {
+   "unmatched": "no single place named like 'Monte Tamaro' at 1511 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "morgenberghorn": {
+   "lat": 46.6222,
+   "lon": 7.79355,
+   "matched": "Hauptgipfel Morgenberghorn (BE) - Leissigen",
+   "terrain_m": 2248,
+   "trailhead": "Ort Mülenen (BE) - Aeschi bei Spiez",
+   "km_from_trailhead": 7.9,
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Leissigen"
+  },
+  "musenalp": {
+   "lat": 46.929,
+   "lon": 8.44349,
+   "matched": "Gebaeude Alpbeizli Musenalp (NW) - Oberdorf (NW)",
+   "terrain_m": 1748,
+   "trailhead": "Dallenwil (NW)",
+   "km_from_trailhead": 5.9,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Oberdorf (NW)"
+  },
+  "niederbauen": {
+   "lat": 46.94303,
+   "lon": 8.5449,
+   "matched": "Gebiet Niederbauen (NW) - Emmetten",
+   "terrain_m": 1573,
+   "trailhead": "Emmetten (NW)",
+   "km_from_trailhead": 1.9,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Emmetten"
+  },
+  "niederhorn": {
+   "lat": 46.71169,
+   "lon": 7.77678,
+   "matched": "Hauptgipfel Niederhorn (BE) - Sigriswil",
+   "terrain_m": 1964,
+   "trailhead": "Beatenberg (BE)",
+   "km_from_trailhead": 3.0,
+   "canton": "BE",
+   "district": "Thun",
+   "municipality": "Sigriswil"
+  },
+  "piet": {
+   "lat": 47.03745,
+   "lon": 8.84116,
+   "matched": "Gipfel Piet (SZ) - Unteriberg",
+   "terrain_m": 1965,
+   "trailhead": "Ort Weglosen (SZ) - Unteriberg",
+   "km_from_trailhead": 3.0,
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Unteriberg"
+  },
+  "piz-sardona": {
+   "lat": 46.92273,
+   "lon": 9.2516,
+   "matched": "Alpiner Gipfel Piz Sardona|Surenstock (SG) - Pfäfers",
+   "terrain_m": 3057,
+   "trailhead": "Gebaeude Sardonahütte SAC (SG) - Pfäfers",
+   "km_from_trailhead": 2.0,
+   "canton": "SG",
+   "district": "Sarganserland",
+   "municipality": "Pfäfers"
+  },
+  "planplatten": {
+   "lat": 46.73795,
+   "lon": 8.2563,
+   "matched": "Übrige Bahnen Planplatten (BE) - Hasliberg",
+   "terrain_m": 2204,
+   "trailhead": "Luftseilbahn Meiringen - Reuti (BE) - Meiringen,Hasliberg",
+   "km_from_trailhead": 4.3,
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Hasliberg"
+  },
+  "pointe-de-cray": {
+   "lat": 46.48696,
+   "lon": 7.10034,
+   "matched": "Gipfel Pointe de Cray (VD) - Rossinière",
+   "terrain_m": 2070,
+   "trailhead": "Château-d'Oex (VD)",
+   "km_from_trailhead": 4.7,
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Rossinière"
+  },
+  "pointe-ronde": {
+   "lat": 46.04093,
+   "lon": 7.02005,
+   "matched": "Hauptgipfel Pointe Ronde (VS) - Martigny-Combe",
+   "terrain_m": 2655,
+   "trailhead": "Pass Col de la Forclaz (VS) - Trient",
+   "km_from_trailhead": 2.4,
+   "canton": "VS",
+   "district": "Martigny",
+   "municipality": "Martigny-Combe"
+  },
+  "rauflihore": {
+   "lat": 46.53283,
+   "lon": 7.48263,
+   "matched": "Gipfel Bluttlighore|Rauflihore (BE) - St. Stephan",
+   "terrain_m": 2323,
+   "trailhead": "Fliessgewaesser Fildrich (BE) - Diemtigen",
+   "km_from_trailhead": 7.3,
+   "canton": "BE",
+   "district": "Obersimmental-Saanen",
+   "municipality": "St. Stephan"
+  },
+  "rheinwaldhorn": {
+   "lat": 46.49375,
+   "lon": 9.0402,
+   "matched": "Alpiner Gipfel Rheinwaldhorn (GR) - Rheinwald",
+   "terrain_m": 3401,
+   "trailhead": "Ort Dangio (TI) - Blenio",
+   "km_from_trailhead": 6.7,
+   "canton": "GR",
+   "district": "Viamala",
+   "municipality": "Rheinwald"
+  },
+  "rinderalp": {
+   "lat": 46.81485,
+   "lon": 8.44532,
+   "matched": "Lokalname swisstopo Rinderalp (OW) - Engelberg",
+   "terrain_m": 1658,
+   "trailhead": "Stans (NW)",
+   "km_from_trailhead": 17.0,
+   "canton": "OW",
+   "district": null,
+   "municipality": "Engelberg"
+  },
+  "risetenstock": {
+   "lat": 46.90852,
+   "lon": 8.48124,
+   "matched": "Gipfel Risetenstock (UR) - Isenthal",
+   "terrain_m": 2290,
+   "trailhead": "Ort Klewenalp (NW) - Beckenried",
+   "km_from_trailhead": 3.5,
+   "canton": "UR",
+   "district": null,
+   "municipality": "Isenthal"
+  },
+  "rohrbachstein": {
+   "unmatched": "no single place named like 'Rohrbachstein' at 2900 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "ruogig": {
+   "lat": 46.90304,
+   "lon": 8.6882,
+   "matched": "Übrige Bahnen Ruogig (UR) - Bürglen (UR)",
+   "terrain_m": 1726,
+   "trailhead": "Bürglen (UR)",
+   "km_from_trailhead": 0.9,
+   "canton": "UR",
+   "district": null,
+   "municipality": "Bürglen (UR)"
+  },
+  "schiltgrat": {
+   "lat": 46.55762,
+   "lon": 7.87386,
+   "matched": "Grat Schiltgrat (BE) - Lauterbrunnen",
+   "terrain_m": 2098,
+   "trailhead": "Ort Mürren (BE) - Lauterbrunnen",
+   "km_from_trailhead": 1.4,
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Lauterbrunnen"
+  },
+  "schimbrig": {
+   "unmatched": "no single place named like 'Schimbrig' at 1815 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "schonegg": {
+   "unmatched": "no single place named like 'Schönegg' at 2041 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "schwalmis": {
+   "lat": 46.91854,
+   "lon": 8.49352,
+   "matched": "Gipfel Schwalmis (NW) - Emmetten",
+   "terrain_m": 2246,
+   "trailhead": "Ort Klewenalp (NW) - Beckenried",
+   "km_from_trailhead": 2.7,
+   "canton": "NW",
+   "district": null,
+   "municipality": "Emmetten"
+  },
+  "strahlhorn": {
+   "lat": 46.01321,
+   "lon": 7.90199,
+   "matched": "Alpiner Gipfel Strahlhorn (VS) - Saas-Almagell",
+   "terrain_m": 4190,
+   "trailhead": "Saas-Fee (VS)",
+   "km_from_trailhead": 8.0,
+   "canton": "VS",
+   "district": "Visp",
+   "municipality": "Saas-Almagell"
+  },
+  "tanzbödeli": {
+   "unmatched": "no single place named like 'Tanzbödeli' at 2130 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "vilan": {
+   "lat": 47.01257,
+   "lon": 9.60313,
+   "matched": "Hauptgipfel Vilan (GR) - Seewis im Prättigau",
+   "terrain_m": 2375,
+   "trailhead": "Übrige Bahnen Malans (Älplibahn Talstation) (GR) - Malans",
+   "km_from_trailhead": 3.8,
+   "canton": "GR",
+   "district": "Prättigau/Davos",
+   "municipality": "Seewis im Prättigau"
+  },
+  "wannehörli": {
+   "lat": 46.53674,
+   "lon": 7.29432,
+   "matched": "Gipfel Wannehörli (BE) - Zweisimmen",
+   "terrain_m": 1942,
+   "trailhead": "Ort Saanenmöser (BE) - Saanen",
+   "km_from_trailhead": 2.5,
+   "canton": "BE",
+   "district": "Obersimmental-Saanen",
+   "municipality": "Zweisimmen"
+  },
+  "wasenegg": {
+   "lat": 46.54895,
+   "lon": 7.85497,
+   "matched": "Grat Wasenegg (BE) - Lauterbrunnen",
+   "terrain_m": 2210,
+   "trailhead": "Ort Mürren (BE) - Lauterbrunnen",
+   "km_from_trailhead": 3.1,
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Lauterbrunnen"
+  },
+  "weissfluhjoch": {
+   "lat": 46.83277,
+   "lon": 9.80575,
+   "matched": "Offenes Gebaeude Bergrestaurant Weissfluhjoch (GR) - Davos",
+   "terrain_m": 2656,
+   "trailhead": "Ort Schatzalp (GR) - Davos",
+   "km_from_trailhead": 3.5,
+   "canton": "GR",
+   "district": "Prättigau/Davos",
+   "municipality": "Davos"
+  },
+  "wildstrubel": {
+   "lat": 46.40031,
+   "lon": 7.52864,
+   "matched": "Alpiner Gipfel Wildstrubel (VS) - Leukerbad",
+   "terrain_m": 3243,
+   "trailhead": "Lenk (BE)",
+   "km_from_trailhead": 6.8,
+   "canton": "VS",
+   "district": "Leuk",
+   "municipality": "Leukerbad"
+  },
+  "wirzwelihorn": {
+   "unmatched": "no single place named like 'Wirzwelihorn' at 1417 m (± 150 m within 20 km of the trailhead, or ± 50 m anywhere)"
+  },
+  "zugerberg": {
+   "lat": 47.14612,
+   "lon": 8.53528,
+   "matched": "Huegelzug Zugerberg (ZG) - Baar,Zug,Walchwil,Unterägeri",
+   "terrain_m": 933,
+   "trailhead": "Zug (ZG)",
+   "km_from_trailhead": 1.2,
+   "canton": "ZG",
+   "district": null,
+   "municipality": "Zug"
+  }
+ }
+}

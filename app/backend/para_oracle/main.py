@@ -12,7 +12,9 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import JSONResponse, Response
 
 from .agent import build_agent
+from .launch_sites import load_hikeandfly, load_sites
 from .settings import REPO_ROOT, load_settings
+from .tools.launch_sites import LaunchWind, launch_sites_tools
 from .tools.model_compare import ModelComparison, comparison_tool
 from .tools.wind_aloft import ABOVE_SEA_M, REGION_ABOVE_GROUND_M, WindAloft, aloft_tools
 from .tools.wind_near_ground import HEIGHTS_M as NEAR_GROUND_M
@@ -27,9 +29,21 @@ wind_detail_store = DetailStore(wind_store)
 model_comparison = ModelComparison(wind_store.ledger)
 wind_aloft_store = WindAloft(wind_store.ledger)
 near_ground_store = WindNearGround(wind_store.ledger, wind_store)
+launch_wind = LaunchWind(
+    [
+        *load_sites(REPO_ROOT / "output" / "sites.json"),
+        *load_hikeandfly(REPO_ROOT / "output" / "hikeandfly_routes_ch.json"),
+    ],
+    wind_store.ledger,
+)
 agent = build_agent(
     settings,
-    tools=[comparison_tool(model_comparison), *aloft_tools(wind_aloft_store), near_ground_tool(near_ground_store)],
+    tools=[
+        *launch_sites_tools(launch_wind),
+        comparison_tool(model_comparison),
+        *aloft_tools(wind_aloft_store),
+        near_ground_tool(near_ground_store),
+    ],
 )
 
 app = FastAPI(title="Para-Oracle")

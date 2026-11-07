@@ -28,3 +28,17 @@ mgl-map {
 .stale {
   color: var(--po-danger-text);
 }
+
+.fits {
+  color: #14532d;
+  font-weight: 600;
+}
+
+.kind {
+  font-weight: 600;
+  color: var(--po-text-muted);
+}
+
+.popup a {
+  color: var(--po-accent);
+}

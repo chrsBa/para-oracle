@@ -1,0 +1,71 @@
+@if (summary(); as info) {
+  <section class="card" aria-label="Launch sites">
+    <header>
+      <strong>Launch sites · {{ info.day }}</strong>
+      <button
+        type="button"
+        (click)="launchSites.clear()"
+        aria-label="Remove launch sites from the map"
+      >
+        ✕
+      </button>
+    </header>
+    <ul>
+      <li>
+        <ng-container *ngTemplateOutlet="roseIcon; context: { $implicit: colours.fits }" />
+        {{ info.at ? 'Fits at ' + info.at : 'Fits' }}: {{ info.fitsNow }}
+      </li>
+      <li>
+        <ng-container *ngTemplateOutlet="roseIcon; context: { $implicit: colours.no_fit }" />
+        {{ info.at ? "Doesn't fit at " + info.at : "Doesn't fit" }}: {{ info.noFitNow }}
+      </li>
+    </ul>
+    <ul class="kinds">
+      <li>
+        <svg width="14" height="14" viewBox="-6 -6 12 12" aria-hidden="true">
+          <circle r="2.5" [attr.fill]="colours.fits.edge" stroke="#fff" stroke-width="1.5" />
+        </svg>
+        SHV/FSVL launch site
+      </li>
+      <li>
+        <svg width="14" height="14" viewBox="-6 -6 12 12" aria-hidden="true">
+          <polygon
+            [attr.points]="summit"
+            [attr.fill]="colours.fits.edge"
+            stroke="#fff"
+            stroke-width="1.5"
+          />
+        </svg>
+        Hike &amp; fly route (launch reached on foot)
+      </li>
+    </ul>
+    <p>Fit at some searched hour: {{ info.fits }} of {{ info.total }}.</p>
+    <p>
+      Wedges point to where the wind may come from for the launch (SHV/FSVL poster). Green only when
+      the wind at that hour comes from a wedge and stays below both limits.
+    </p>
+    <p>
+      The arrow is the forecast wind for the hour on the time bar. It starts at the launch and
+      points downwind: fitting wind leaves opposite the wedge, tailwind crosses it.
+    </p>
+    @if (info.otherDay) {
+      <p class="note">Pick {{ info.day }} on the time bar to see these arrows.</p>
+    }
+    <p>{{ info.limits }}, from the launch's side, {{ info.hours }} in daylight.</p>
+    <p>Click a launch for details.</p>
+    <p class="fine">Only wind is checked. Sites: SHV/FSVL. Limits are team heuristics.</p>
+  </section>
+}
+
+<ng-template #roseIcon let-colour>
+  <svg width="20" height="20" [attr.viewBox]="rose.viewBox" aria-hidden="true">
+    <polygon
+      [attr.points]="rose.wedge"
+      [attr.fill]="colour.wedge"
+      [attr.stroke]="colour.edge"
+      fill-opacity="0.85"
+      stroke-width="1"
+    />
+    <circle r="2.5" [attr.fill]="colour.edge" />
+  </svg>
+</ng-template>

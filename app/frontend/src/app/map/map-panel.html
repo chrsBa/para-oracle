@@ -6,13 +6,14 @@
   [attributionControl]="attribution"
   (mapLoad)="onMapLoad($event)"
   (moveEnd)="reportView()"
-  (mapClick)="selected.set(null)"
+  (mapClick)="selected.set(null); selectedSite.set(null)"
 >
   <!-- No compass: the map can't be rotated (keepNorthUp). -->
   <mgl-control mglNavigation position="top-right" [showCompass]="false" />
   <mgl-control mglScale position="bottom-left" unit="metric" />
   <mgl-control position="top-left">
     <app-wind-legend />
+    <app-launch-sites-legend />
   </mgl-control>
 
   @for (image of arrowImages; track image.id) {
@@ -20,6 +21,11 @@
   }
   <mgl-geojson-source id="wind" [data]="frame()" [attribution]="windAttribution" />
   <mgl-geojson-source id="wind-detail" [data]="detailFrame()" [attribution]="windAttribution" />
+  @for (icon of launchSiteIcons(); track icon.id) {
+    <mgl-image [id]="icon.id" [data]="icon.data" [options]="launchIconOptions" />
+  }
+  <mgl-geojson-source id="launch-sites" [data]="launchSiteData()" />
+  <mgl-geojson-source id="launch-site-wind" [data]="launchWindData()" />
   @if (mapLoaded()) {
     <mgl-layer
       id="wind-arrows"
@@ -28,7 +34,7 @@
       [before]="firstSymbolLayerId()"
       [layout]="layout"
       [filter]="filter"
-      (layerClick)="select('base', $event.features)"
+      (layerClick)="select('base', $event.features, $event.point)"
       (layerMouseEnter)="setCursor('pointer')"
       (layerMouseLeave)="setCursor('')"
     />
@@ -40,9 +46,38 @@
       [before]="firstSymbolLayerId()"
       [layout]="layout"
       [filter]="filter"
-      (layerClick)="select('detail', $event.features)"
+      (layerClick)="select('detail', $event.features, $event.point)"
       (layerMouseEnter)="setCursor('pointer')"
       (layerMouseLeave)="setCursor('')"
+    />
+    <!-- The agent's launch sites, above the arrows and the base map's labels. -->
+    <mgl-layer
+      id="launch-sites"
+      type="symbol"
+      source="launch-sites"
+      [layout]="launchSiteLayout"
+      (layerClick)="selectSite($event.features)"
+      (layerMouseEnter)="setCursor('pointer')"
+      (layerMouseLeave)="setCursor('')"
+    />
+    <!-- Each launch's forecast arrow, starting at the launch, with the wind layer's arrows and colours. -->
+    <mgl-layer
+      id="launch-site-wind"
+      type="symbol"
+      source="launch-site-wind"
+      [layout]="launchWindLayout"
+      (layerClick)="selectSite($event.features)"
+      (layerMouseEnter)="setCursor('pointer')"
+      (layerMouseLeave)="setCursor('')"
+    />
+    <mgl-layer
+      id="launch-site-labels"
+      type="symbol"
+      source="launch-sites"
+      [minzoom]="9"
+      [layout]="launchLabelLayout"
+      [paint]="launchLabelPaint"
+      [filter]="launchLabelFilter"
     />
   }
 
@@ -76,6 +111,67 @@
         @if (info.fetched) {
           <p class="stale">Old data, fetched {{ info.fetched }}: Open-Meteo didn't answer</p>
         }
+      </div>
+    </mgl-popup>
+  }
+
+  @if (sitePopup(); as site) {
+    <mgl-popup
+      [lngLat]="site.lngLat"
+      [closeOnClick]="false"
+      [focusAfterOpen]="false"
+      [offset]="12"
+      maxWidth="17rem"
+      (popupClose)="selectedSite.set(null)"
+    >
+      <div class="popup">
+        <p>
+          <strong>{{ site.name }}</strong>
+        </p>
+        <p class="kind">{{ site.kind }}</p>
+        <p class="when">
+          {{ site.area }}
+          @if (site.details) {
+            · {{ site.details }}
+          }
+        </p>
+        @if (site.now; as now) {
+          <p>
+            <strong>{{ now.time }}:</strong> {{ now.wind }}
+          </p>
+          @if (now.fits) {
+            <p class="fits">Fits at this hour</p>
+          } @else {
+            <p class="stale">Doesn't fit at this hour: {{ now.why }}</p>
+          }
+        }
+        @if (site.fits) {
+          <p>Fits in the search: {{ site.hours }}</p>
+          @if (site.wind) {
+            <p>{{ site.wind }}</p>
+          }
+          @if (site.direction) {
+            <p>Wind {{ site.direction }}</p>
+          }
+        } @else {
+          <p>Fits at no searched hour</p>
+          @if (site.failing) {
+            <p class="cell">Hours failing: {{ site.failing }}</p>
+          }
+        }
+        @if (site.hike; as hike) {
+          <p>{{ hike.route }}</p>
+          @if (hike.url) {
+            <p><a [href]="hike.url" target="_blank" rel="noopener">Route on hikeandfly.com</a></p>
+          }
+          @if (hike.locatedAs) {
+            <p class="cell">Launch placed at: {{ hike.locatedAs }} (matched by name and height)</p>
+          }
+        }
+        @if (site.poster) {
+          <p class="cell">Launch directions given: {{ site.poster }}</p>
+        }
+        <p class="cell">Daylight {{ site.daylight }}</p>
       </div>
     </mgl-popup>
   }
