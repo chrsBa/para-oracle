@@ -1,6 +1,6 @@
 # Team meetings and decisions
 
-_Last updated 2026-11-05 (decision log). Sources: the team Google Doc "Seminar Project" ([link](https://docs.google.com/document/d/1hyTtFOLWdJ95Rq2lDU__fnl36da5Ul0WIUhgQYTdufQ/edit)), tabs "Meetings" and "Data Insights", read 2026-10-30; the pitch deck [`presentations/2026-10-30_campus-pitch.pdf`](../../presentations/2026-10-30_campus-pitch.pdf). The Google Doc is the canonical, editable record; this file is a snapshot so Claude Code sessions have the context. When decisions change, update both._
+_Last updated 2026-11-07 (decision log). Sources: the team Google Doc "Seminar Project" ([link](https://docs.google.com/document/d/1hyTtFOLWdJ95Rq2lDU__fnl36da5Ul0WIUhgQYTdufQ/edit)), tabs "Meetings" and "Data Insights", read 2026-10-30; the pitch deck [`presentations/2026-10-30_campus-pitch.pdf`](../../presentations/2026-10-30_campus-pitch.pdf). The Google Doc is the canonical, editable record; this file is a snapshot so Claude Code sessions have the context. When decisions change, update both._
 
 ## Team
 
@@ -90,6 +90,7 @@ No notes yet.
 | 21.10.2026 | Final product: an interactive map with wind, weather, airspace layer, personal-limits toggle, public transport and lee/"Rohn" wind info (meeting #2) | Decided |
 | 30.10.2026 | Pitch framing: compare, personalise, explain; sites ranked by suitability for the pilot's profile (pitch slide 4) | Presented; not recorded as a decision in the Google Doc |
 | 05.11.2026 | Launch-site proposals (agent tool `find_launch_sites`): a launch fits when the wind blows from one of its poster sectors, the mean wind is below 30 km/h and the gusts are below 35 km/h, in at least one hour from 09:00 to 18:00; the pilot can change all of these. Without other wishes the agent proposes every launch that fits, without asking for coordinates (Christoph, in a Claude Code session) | Implemented on `feat/data-loading`; the limits are team heuristics, to be reviewed by an experienced pilot. Not yet in the Google Doc |
+| 07.11.2026 | Disclaimer text in the app and the agent prompt: "This briefing may be incomplete or even incorrect. The user is responsible to verify all presented information. All liability is disclaimed." It replaces "Not an official briefing. Check DABS and NOTAM; the pilot decides." (Christoph, in a Claude Code session) | Implemented on `feat/data-loading` (prompts v3 and v4; v1 and v2 keep the old text). Not yet in the Google Doc |
 | — | LLM provider and model | Open. The course says "GPT-powered app" (slides p. 87); ask the TA whether other providers are fine |
 | — | Back-end and front-end stack | Open. The existing data code is Python |
 | — | Weather data source | Open. Recommendation in [data-sources.md](data-sources.md) |

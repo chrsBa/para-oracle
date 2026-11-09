@@ -20,7 +20,8 @@ export const appConfig: ApplicationConfig = {
     provideCopilotChatLabels({
       welcomeMessageText: 'Where would you like to fly?',
       chatInputPlaceholder: 'Ask about your flying day…',
-      chatDisclaimerText: 'Not an official briefing. Check DABS and NOTAM; the pilot decides.',
+      chatDisclaimerText:
+        'This briefing may be incomplete or even incorrect. The user is responsible to verify all presented information. All liability is disclaimed.',
     }),
     // MapLibre 6 loads its worker from this file; angular.json copies it next to the app.
     provideMaplibreWorker('maplibre-gl-worker.mjs'),
