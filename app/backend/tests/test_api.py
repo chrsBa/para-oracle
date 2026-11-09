@@ -92,7 +92,9 @@ def test_ollama_model_builds_without_an_anthropic_key(monkeypatch):
     monkeypatch.setenv("OLLAMA_BASE_URL", "")
     settings = load_settings()
     assert settings.ollama_base_url == "http://localhost:11434/v1"
-    model = build_agent(settings).model
+    agent = build_agent(settings)
+    assert agent.model_settings == {"temperature": 0.5}
+    model = agent.model
     assert isinstance(model, OpenAIChatModel)
     assert model.model_name == "gemma4:31b"
     assert model.base_url.rstrip("/") == "http://localhost:11434/v1"

@@ -10,6 +10,7 @@ from pydantic_ai.models.anthropic import AnthropicModel, AnthropicModelSettings
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.models.test import TestModel
 from pydantic_ai.providers.ollama import OllamaProvider
+from pydantic_ai.settings import ModelSettings
 
 from .settings import OLLAMA_PREFIX, Settings
 from .wind import SWISS
@@ -21,6 +22,10 @@ TEST_REPLY = (
     "This is a test reply from Pydantic AI's TestModel. "
     "Set `PARA_MODEL` to a Claude or `ollama:` model in `app/backend/.env` for real answers."
 )
+
+# Without it Ollama uses the model's own default, often 1.0, at which small models drift, e.g. into
+# the German of the launch-site data.
+OLLAMA_TEMPERATURE = 0.5
 
 
 def load_prompt(version: str) -> str:
@@ -47,11 +52,17 @@ def build_agent(settings: Settings, tools: Sequence[Callable[..., Any]] = ()) ->
         return Agent(TestModel(custom_output_text=TEST_REPLY, call_tools=[]), instructions=instructions, tools=tools)
     if settings.model.startswith(OLLAMA_PREFIX):
         # Ollama's OpenAI-compatible endpoint; no key, no prompt cache, and PARA_EFFORT does not apply.
+        # It ignores a per-request context size (num_ctx); that is set on the Ollama server (app/README.md).
         model = OpenAIChatModel(
             settings.model.removeprefix(OLLAMA_PREFIX),
             provider=OllamaProvider(base_url=settings.ollama_base_url),
         )
-        return Agent(model, instructions=instructions, tools=tools)
+        return Agent(
+            model,
+            instructions=instructions,
+            tools=tools,
+            model_settings=ModelSettings(temperature=OLLAMA_TEMPERATURE),
+        )
     # AnthropicModel reads ANTHROPIC_API_KEY and fails at startup without it.
     return Agent(
         AnthropicModel(settings.model),

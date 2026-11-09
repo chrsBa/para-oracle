@@ -54,6 +54,8 @@ Set `PARA_MODEL` in `app/backend/.env` and restart the backend. `GET /api/health
 
 Things to know about local models:
 - `PARA_EFFORT` and prompt caching are Claude-only; Ollama models ignore them.
+- The backend sends temperature 0.5. Without it Ollama uses the model's default (often 1.0), at which small models drift, for example into the German of the launch-site data.
+- Raise Ollama's context length: Ollama app → Settings → Context length, 64k or the model's maximum (`ollama show <name>`); or start the server with `OLLAMA_CONTEXT_LENGTH=65536 ollama serve`. The default (automatic: 32k on one team laptop, 2026-11-09) overflows in long chats with several tool calls, and Ollama then silently drops the start of the conversation, system prompt included (log: `truncated = 1` in `~/.ollama/logs/server.log`). The OpenAI-compatible endpoint ignores a per-request `num_ctx`. Check with `ollama ps` (column `CONTEXT`).
 - They are much slower: one wind question on `gemma4:31b` took about 4 minutes on a laptop (2026-11-05).
 - They call the wind tools less reliably than Claude (for example with a wrong date). Check that every answer is grounded in tool output before trusting a model for the demo.
 
