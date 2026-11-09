@@ -6,7 +6,7 @@ const PIXEL_RATIO = 2;
 const SHAFT_WIDTH = 2.5;
 const HEAD_WIDTH = 9;
 const HEAD_LENGTH = 8;
-const EDGE = 'rgba(11, 42, 82, 0.9)';
+const EDGE = 'rgba(31, 41, 55, 0.9)';
 
 /** Image options for `<mgl-image>`. Keep the object constant: ngx re-adds the image when it changes. */
 export const ARROW_IMAGE_OPTIONS = { pixelRatio: PIXEL_RATIO, sdf: false };
@@ -34,7 +34,8 @@ export function arrowOutline(length: number): [number, number][] {
 
 /**
  * Draws one class's arrow for the map. A white outer rim and a thin dark edge keep the light
- * blues visible on lakes and shaded slopes. MapLibre takes no SVG icons, hence the canvas.
+ * fills (yellow above all) visible on lakes and shaded slopes. MapLibre takes no SVG icons,
+ * hence the canvas.
  * Returns undefined without a 2D context (jsdom in tests).
  */
 export function drawArrow(windClass: WindClass): ImageData | undefined {
