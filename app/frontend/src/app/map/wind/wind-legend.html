@@ -1,5 +1,5 @@
-<!-- Stale data opens it even on phones: that notice must not hide behind a closed summary. -->
-<details [open]="wide || !!staleLine()">
+<!-- Closed by default, so it doesn't cover the map. Stale data opens it: that notice must not hide behind a closed summary. -->
+<details [open]="!!staleLine()">
   <summary>
     Wind 10 m above ground
     @if (staleLine()) {

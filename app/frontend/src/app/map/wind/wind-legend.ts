@@ -5,9 +5,6 @@ import { WindData, type WindDay, type WindHour } from './wind-api';
 import { sameInstant, WindDetail } from './wind-detail';
 import { WIND_CLASSES } from './wind-classes';
 
-/** Narrow screens start with the legend closed, so it doesn't cover half the map. */
-const WIDE_QUERY = '(min-width: 761px)';
-
 /** The legend's SVG arrows point right (east): the map outline turned 90° clockwise. */
 function legendArrow(length: number): string {
   return arrowOutline(length)
@@ -76,7 +73,6 @@ export class WindLegend {
   private readonly wind = inject(WindData);
   private readonly detail = inject(WindDetail);
 
-  protected readonly wide = typeof matchMedia === 'function' && matchMedia(WIDE_QUERY).matches;
   protected readonly classes = WIND_CLASSES.map((windClass) => ({
     ...windClass,
     points: legendArrow(windClass.length),

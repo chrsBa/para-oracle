@@ -5,14 +5,108 @@
     <span class="badge">Prototype</span>
   </div>
   <span class="tagline">Plan a paragliding day in the Swiss Alps</span>
+  <div class="pane-toggles" role="group" aria-label="Panels">
+    @for (id of panes; track id) {
+      <button
+        type="button"
+        [attr.aria-pressed]="!isCollapsed(id)"
+        [attr.aria-controls]="'pane-' + id"
+        [disabled]="!isCollapsed(id) && !canCollapse(id)"
+        [title]="
+          isCollapsed(id)
+            ? 'Show ' + labels[id]
+            : canCollapse(id)
+              ? 'Hide ' + labels[id]
+              : 'At least one panel stays open'
+        "
+        (click)="toggle(id)"
+      >
+        {{ labels[id] }}
+      </button>
+    }
+  </div>
 </header>
 
-<main class="workspace">
-  <section class="chat" aria-label="Chat">
-    <app-chat-panel />
-  </section>
-  <!-- No label here: MapLibre already marks its canvas as the "Map" region. -->
-  <div class="map">
-    <app-map-panel />
-  </div>
+<main class="workspace" #workspace [class.resizing]="resizing() !== null">
+  @for (id of panes; track id) {
+    <section
+      class="pane"
+      [id]="'pane-' + id"
+      [attr.data-pane]="id"
+      [class]="id"
+      [class.collapsed]="isCollapsed(id)"
+      [class.filler]="filler() === id"
+      [style.--pane-width.px]="layout().widths[id]"
+      [style.--pane-min.px]="minWidth[id]"
+      [attr.aria-label]="id === 'map' ? null : labels[id]"
+    >
+      @if (isCollapsed(id)) {
+        <button
+          type="button"
+          class="rail"
+          [attr.aria-label]="'Show ' + labels[id]"
+          [attr.aria-expanded]="false"
+          (click)="toggle(id)"
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" />
+          </svg>
+          <span class="rail-label">{{ labels[id] }}</span>
+        </button>
+      }
+      <!-- Hidden, not removed: a collapsed pane keeps the chat history and the map's state. -->
+      <div class="pane-body" [hidden]="isCollapsed(id)">
+        @switch (id) {
+          @case ('chat') {
+            <app-chat-panel />
+            <app-pane-hide
+              class="corner"
+              [label]="labels.chat"
+              [disabled]="!canCollapse('chat')"
+              (hide)="toggle('chat')"
+            />
+          }
+          @case ('trip') {
+            <app-trip-panel>
+              <app-pane-hide
+                paneControl
+                [label]="labels.trip"
+                [disabled]="!canCollapse('trip')"
+                (hide)="toggle('trip')"
+              />
+            </app-trip-panel>
+          }
+          @case ('map') {
+            <!-- No label on this pane: MapLibre already marks its canvas as the "Map" region. -->
+            <app-map-panel>
+              <app-pane-hide
+                paneControl
+                [label]="labels.map"
+                [onMap]="true"
+                [disabled]="!canCollapse('map')"
+                (hide)="toggle('map')"
+              />
+            </app-map-panel>
+          }
+        }
+      </div>
+    </section>
+    @if (hasSplitter(id)) {
+      <div
+        class="splitter"
+        [class.active]="resizing() === id"
+        role="separator"
+        tabindex="0"
+        aria-orientation="vertical"
+        [attr.aria-controls]="'pane-' + id"
+        [attr.aria-label]="'Resize ' + labels[id]"
+        [attr.aria-valuenow]="layout().widths[id]"
+        [attr.aria-valuemin]="minWidth[id]"
+        title="Drag to resize, double-click to reset"
+        (pointerdown)="startResize(id, $event)"
+        (keydown)="resizeByKey(id, $event)"
+        (dblclick)="resetWidth(id)"
+      ></div>
+    }
+  }
 </main>

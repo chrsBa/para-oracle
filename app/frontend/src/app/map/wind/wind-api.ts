@@ -142,10 +142,25 @@ export class WindData {
           this.defaultDay.set(day.date);
           this.time.date.set(day.date);
         }
-        const now = firstLoad ? new Date() : null;
-        this.time.hourIndex.set(startHourIndex(day, this.time.hourIndex(), now));
+        const requested = hourIndexOf(day, this.time.requestedTime());
+        if (requested >= 0) {
+          this.time.hourIndex.set(requested);
+          this.time.requestedTime.set(null);
+        } else {
+          const now = firstLoad ? new Date() : null;
+          this.time.hourIndex.set(startHourIndex(day, this.time.hourIndex(), now));
+        }
         firstLoad = false;
       });
+    });
+    // A time requested for the day already shown; another day's time waits for its day to load.
+    effect(() => {
+      const time = this.time.requestedTime();
+      const index = hourIndexOf(untracked(this.day), time);
+      if (index >= 0) {
+        this.time.hourIndex.set(index);
+        this.time.requestedTime.set(null);
+      }
     });
   }
 }
@@ -170,6 +185,15 @@ export function startHourIndex(
     return now.getTime() < Date.parse(day.hours[0].time) ? 0 : day.hours.length - 1;
   }
   return Math.max(0, Math.min(previous, day.hours.length - 1));
+}
+
+/** The index of the hour at `time` (ISO) in `day`, or -1. */
+export function hourIndexOf(day: Pick<WindDay, 'hours'> | undefined, time: string | null): number {
+  if (!day || !time) {
+    return -1;
+  }
+  const instant = Date.parse(time);
+  return day.hours.findIndex((hour) => Date.parse(hour.time) === instant);
 }
 
 /** One line for the time bar when the wind request fails. */

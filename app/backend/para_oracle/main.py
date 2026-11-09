@@ -18,7 +18,9 @@ from .routes import RoutePlanner
 from .settings import REPO_ROOT, load_settings
 from .tools.airspace import airspace_tools
 from .tools.launch_sites import LaunchWind, launch_sites_tools
-from .tools.routes import route_tools
+from .geocode import GeocodeUnavailable, PlaceNotFound
+from .routes import NoRoute, RouteUnavailable
+from .tools.routes import plan_trip, route_tools
 from .tools.model_compare import ModelComparison, comparison_tool
 from .tools.wind_aloft import ABOVE_SEA_M, REGION_ABOVE_GROUND_M, WindAloft, aloft_tools
 from .tools.wind_near_ground import HEIGHTS_M as NEAR_GROUND_M
@@ -193,3 +195,33 @@ async def airspace_layer(
         return await airspace_store.layer(day)
     except AirspaceUnavailable as error:
         raise HTTPException(503, str(error)) from None
+
+
+@app.get("/api/route-to-launch")
+async def route_to_launch(
+    latitude: float,
+    longitude: float,
+    name: str,
+    travel: str = "public_transport",
+    up: str = "auto",
+    from_place: str | None = None,
+    from_latitude: float | None = None,
+    from_longitude: float | None = None,
+    date_: Annotated[str | None, Query(alias="date", pattern=DATE_PATTERN, description="Swiss local date")] = None,
+    time: Annotated[str | None, Query(pattern=r"^\d{2}:\d{2}$", description="HH:MM Swiss time")] = None,
+    arrive_by: bool = False,
+) -> dict[str, Any]:
+    """The trip panel's "Getting there": the same trip as the agent's `plan_route_to_launch`
+    (to the bottom, up, the walk to the launch), with `route` for the map. No LLM involved."""
+    try:
+        result, route = await plan_trip(
+            route_planner, travel, latitude, longitude, name, up, from_place,
+            from_latitude, from_longitude, None, date_, time, arrive_by,
+        )
+    except (NoRoute, PlaceNotFound) as error:
+        raise HTTPException(404, f"{str(error)[:1].upper()}{str(error)[1:]}.") from None
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from None
+    except (RouteUnavailable, GeocodeUnavailable) as error:
+        raise HTTPException(503, str(error)) from None
+    return {"result": result, "route": route}

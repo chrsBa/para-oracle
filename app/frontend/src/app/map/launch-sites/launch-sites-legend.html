@@ -1,59 +1,70 @@
 @if (summary(); as info) {
+  <!-- Collapses instead of closing: the launches stay until the agent sends new ones. -->
   <section class="card" aria-label="Launch sites">
-    <header>
-      <strong>Launch sites · {{ info.day }}</strong>
-      <button
-        type="button"
-        (click)="launchSites.clear()"
-        aria-label="Remove launch sites from the map"
-      >
-        ✕
-      </button>
-    </header>
-    <ul>
-      <li>
-        <ng-container *ngTemplateOutlet="roseIcon; context: { $implicit: colours.fits }" />
-        {{ info.at ? 'Fits at ' + info.at : 'Fits' }}: {{ info.fitsNow }}
-      </li>
-      <li>
-        <ng-container *ngTemplateOutlet="roseIcon; context: { $implicit: colours.no_fit }" />
-        {{ info.at ? "Doesn't fit at " + info.at : "Doesn't fit" }}: {{ info.noFitNow }}
-      </li>
-    </ul>
-    <ul class="kinds">
-      <li>
-        <svg width="14" height="14" viewBox="-6 -6 12 12" aria-hidden="true">
-          <circle r="2.5" [attr.fill]="colours.fits.edge" stroke="#fff" stroke-width="1.5" />
-        </svg>
-        SHV/FSVL launch site
-      </li>
-      <li>
-        <svg width="14" height="14" viewBox="-6 -6 12 12" aria-hidden="true">
-          <polygon
-            [attr.points]="summit"
-            [attr.fill]="colours.fits.edge"
-            stroke="#fff"
-            stroke-width="1.5"
-          />
-        </svg>
-        Hike &amp; fly route (launch reached on foot)
-      </li>
-    </ul>
-    <p>Fit at some searched hour: {{ info.fits }} of {{ info.total }}.</p>
-    <p>
-      Wedges point to where the wind may come from for the launch (SHV/FSVL poster). Green only when
-      the wind at that hour comes from a wedge and stays below both limits.
-    </p>
-    <p>
-      The arrow is the forecast wind for the hour on the time bar. It starts at the launch and
-      points downwind: fitting wind leaves opposite the wedge, tailwind crosses it.
-    </p>
-    @if (info.otherDay) {
-      <p class="note">Pick {{ info.day }} on the time bar to see these arrows.</p>
-    }
-    <p>{{ info.limits }}, from the launch's side, {{ info.hours }} in daylight.</p>
-    <p>Click a launch for details.</p>
-    <p class="fine">Only wind is checked. Sites: SHV/FSVL. Limits are team heuristics.</p>
+    <button
+      type="button"
+      class="visibility"
+      [attr.aria-pressed]="!launchSites.visible()"
+      (click)="launchSites.toggleVisible()"
+    >
+      {{ launchSites.visible() ? 'Hide' : 'Show' }}
+    </button>
+    <details [open]="open()" (toggle)="open.set($any($event.target).open)">
+      <summary>
+        Launch sites · {{ info.day }}
+        <span class="count">
+          @if (!launchSites.visible()) {
+            · hidden
+          } @else {
+            · {{ info.fitsNow }} of {{ info.total }} fit{{ info.at ? ' at ' + info.at : '' }}
+          }
+        </span>
+      </summary>
+      <ul>
+        <li>
+          <ng-container *ngTemplateOutlet="roseIcon; context: { $implicit: colours.fits }" />
+          {{ info.at ? 'Fits at ' + info.at : 'Fits' }}: {{ info.fitsNow }}
+        </li>
+        <li>
+          <ng-container *ngTemplateOutlet="roseIcon; context: { $implicit: colours.no_fit }" />
+          {{ info.at ? "Doesn't fit at " + info.at : "Doesn't fit" }}: {{ info.noFitNow }}
+        </li>
+      </ul>
+      <ul class="kinds">
+        <li>
+          <svg width="14" height="14" viewBox="-6 -6 12 12" aria-hidden="true">
+            <circle r="2.5" [attr.fill]="colours.fits.edge" stroke="#fff" stroke-width="1.5" />
+          </svg>
+          SHV/FSVL launch site
+        </li>
+        <li>
+          <svg width="14" height="14" viewBox="-6 -6 12 12" aria-hidden="true">
+            <polygon
+              [attr.points]="summit"
+              [attr.fill]="colours.fits.edge"
+              stroke="#fff"
+              stroke-width="1.5"
+            />
+          </svg>
+          Hike &amp; fly route (launch reached on foot)
+        </li>
+      </ul>
+      <p>Fit at some searched hour: {{ info.fits }} of {{ info.total }}.</p>
+      <p>
+        Wedges point to where the wind may come from for the launch (SHV/FSVL poster). Green only
+        when the wind at that hour comes from a wedge and stays below both limits.
+      </p>
+      <p>
+        The arrow is the forecast wind for the hour on the time bar. It starts at the launch and
+        points downwind: fitting wind leaves opposite the wedge, tailwind crosses it.
+      </p>
+      @if (info.otherDay) {
+        <p class="note">Pick {{ info.day }} on the time bar to see these arrows.</p>
+      }
+      <p>{{ info.limits }}, from the launch's side, {{ info.hours }} in daylight.</p>
+      <p>Click a launch for details.</p>
+      <p class="fine">Only wind is checked. Sites: SHV/FSVL. Limits are team heuristics.</p>
+    </details>
   </section>
 }
 

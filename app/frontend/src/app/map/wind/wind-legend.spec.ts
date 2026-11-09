@@ -93,18 +93,6 @@ describe('WindLegend', () => {
     return fixture.nativeElement.querySelector('details');
   }
 
-  beforeEach(() => {
-    // A phone: the legend starts closed.
-    vi.stubGlobal(
-      'matchMedia',
-      vi.fn(() => ({ matches: false })),
-    );
-  });
-
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
   it('says that zooming in shows denser arrows', () => {
     detail.set(undefined);
     expect(render(false).textContent).toContain('Zoom in for denser arrows, down to ~2.5 km.');
@@ -128,13 +116,13 @@ describe('WindLegend', () => {
     expect(details.textContent).not.toContain('Finer arrows:');
   });
 
-  it('starts closed on phones when the data is fresh', () => {
+  it('starts closed when the data is fresh', () => {
     const details = render(false);
     expect(details.open).toBe(false);
     expect(details.querySelector('summary')?.textContent).not.toContain('old data');
   });
 
-  it('opens on phones and marks the summary when the data is stale', () => {
+  it('opens and marks the summary when the data is stale', () => {
     const details = render(true);
     expect(details.open).toBe(true);
     expect(details.querySelector('summary')?.textContent).toContain('old data');

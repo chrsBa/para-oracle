@@ -6,6 +6,7 @@ import {
   inject,
   linkedSignal,
   signal,
+  untracked,
 } from '@angular/core';
 import {
   ControlComponent,
@@ -44,6 +45,7 @@ import {
   directionRange,
   failingText,
   launchSiteBounds,
+  firstFitTime,
   launchHour,
   launchHourIndex,
   launchIcons,
@@ -310,22 +312,19 @@ export class MapPanel {
 
   /** Coloured by the time bar's hour, like the arrows: green only when that hour fits. */
   protected readonly launchSiteData = computed(() => {
-    const result = this.launchSites.result();
+    const result = this.launchSites.shown();
     return launchSiteFeatures(result, launchHourIndex(result, this.wind.hour()?.time));
   });
-  protected readonly launchSiteIcons = computed(() => launchIcons(this.launchSites.result()));
+  protected readonly launchSiteIcons = computed(() => launchIcons(this.launchSites.shown()));
   /** Each launch's forecast arrow for the time bar's hour, when the result has that hour. */
   protected readonly launchWindData = computed(() =>
-    launchWindFrame(this.launchSites.result(), this.wind.hour()?.time),
+    launchWindFrame(this.launchSites.shown(), this.wind.hour()?.time),
   );
-  /** The clicked launch's index in the result; a new result closes its popup. */
-  protected readonly selectedSite = linkedSignal<unknown, number | null>({
-    source: this.launchSites.result,
-    computation: () => null,
-  });
+  /** The selected launch (clicked on the map or in the trip panel); a new result closes its popup. */
+  protected readonly selectedSite = this.launchSites.selected;
   protected readonly sitePopup = computed(() => {
     const index = this.selectedSite();
-    const site = index === null ? undefined : this.launchSites.result()?.sites[index];
+    const site = index === null ? undefined : this.launchSites.shown()?.sites[index];
     if (!site) {
       return null;
     }
@@ -333,7 +332,7 @@ export class MapPanel {
       Boolean,
     );
     const time = this.wind.hour()?.time;
-    const hour = launchHour(site, launchHourIndex(this.launchSites.result(), time));
+    const hour = launchHour(site, launchHourIndex(this.launchSites.shown(), time));
     return {
       lngLat: [site.longitude, site.latitude] as [number, number],
       name: site.name,
@@ -455,7 +454,20 @@ export class MapPanel {
         this.airspace.requestedDate.set(null);
       }
     });
-    // A new result: frame its launches, and show the wind of its day if the map has that day.
+    // A launch picked in the trip panel: bring it into view if it is off screen.
+    effect(() => {
+      const index = this.launchSites.selected();
+      const site = index === null ? undefined : untracked(this.launchSites.result)?.sites[index];
+      if (!site || !this.mapLoaded() || !this.map) {
+        return;
+      }
+      const lngLat: [number, number] = [site.longitude, site.latitude];
+      if (!this.map.getBounds().contains(lngLat)) {
+        this.map.easeTo({ center: lngLat });
+      }
+    });
+    // A new result: frame its launches, and show the wind of its day if the map has that day, at
+    // the hour its flyable window starts.
     effect(() => {
       const result = this.launchSites.result();
       const bounds = launchSiteBounds(result);
@@ -463,8 +475,9 @@ export class MapPanel {
         return;
       }
       this.map?.fitBounds(bounds, { padding: 64, maxZoom: 11 });
-      if (this.wind.days().includes(result.date)) {
+      if (untracked(this.wind.days).includes(result.date)) {
         this.time.date.set(result.date);
+        this.time.requestedTime.set(firstFitTime(result));
       }
     });
     // A new route, or one shown again: frame it, start and launch included.

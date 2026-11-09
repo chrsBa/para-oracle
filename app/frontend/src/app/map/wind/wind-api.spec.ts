@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { describeWindError, startHourIndex, type WindHour } from './wind-api';
+import { describeWindError, hourIndexOf, startHourIndex, type WindHour } from './wind-api';
 
 function hours(date: string, offset: string): WindHour[] {
   return Array.from({ length: 15 }, (_, i) => ({
@@ -33,6 +33,21 @@ describe('startHourIndex', () => {
     expect(startHourIndex(day, 5, new Date('2026-11-01T13:00:00Z'))).toBe(5);
     expect(startHourIndex({ date: day.date, hours: day.hours.slice(0, 4) }, 9, null)).toBe(3);
     expect(startHourIndex({ date: day.date, hours: [] }, 9, null)).toBe(0);
+  });
+});
+
+describe('hourIndexOf', () => {
+  const day = { hours: hours('2026-11-02', '+01:00') };
+
+  it('finds the hour at the same instant, whatever the offset', () => {
+    expect(hourIndexOf(day, '2026-11-02T10:00:00+01:00')).toBe(4);
+    expect(hourIndexOf(day, '2026-11-02T09:00:00Z')).toBe(4);
+  });
+
+  it('is -1 for another day, no time or no day', () => {
+    expect(hourIndexOf(day, '2026-11-03T10:00:00+01:00')).toBe(-1);
+    expect(hourIndexOf(day, null)).toBe(-1);
+    expect(hourIndexOf(undefined, '2026-11-02T10:00:00+01:00')).toBe(-1);
   });
 });
 

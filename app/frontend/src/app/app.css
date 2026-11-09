@@ -47,39 +47,218 @@
   color: var(--po-text-muted);
 }
 
-.workspace {
-  display: grid;
-  grid-template-columns: clamp(340px, 34%, 520px) minmax(0, 1fr);
-  min-height: 0;
+.pane-toggles {
+  display: flex;
+  margin-left: auto;
+  padding: 2px;
+  border: 1px solid var(--po-border);
+  border-radius: 0.5rem;
+  background: var(--po-canvas);
 }
 
-.chat {
-  min-height: 0;
+.pane-toggles button {
+  padding: 0.25rem 0.625rem;
+  border: 0;
+  border-radius: 0.375rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--po-text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.pane-toggles button[aria-pressed='true'] {
+  color: var(--po-text);
   background: var(--po-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.pane-toggles button:disabled {
+  cursor: default;
+}
+
+.pane-toggles button:focus-visible,
+.rail:focus-visible,
+.splitter:focus-visible {
+  outline: 2px solid var(--po-accent);
+  outline-offset: -2px;
+}
+
+/* Panes side by side: open ones keep their set width, the rightmost open one takes the rest. */
+.workspace {
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pane {
+  position: relative;
+  display: flex;
+  flex: 0 1 var(--pane-width);
+  min-width: var(--pane-min);
+  min-height: 0;
   border-right: 1px solid var(--po-border);
 }
 
-.map {
+.pane.filler {
+  flex: 1 1 0;
+  border-right: 0;
+}
+
+.pane.collapsed {
+  flex: 0 0 2.25rem;
+  min-width: 0;
+  background: var(--po-surface);
+}
+
+.pane-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
   min-height: 0;
 }
 
+.pane-body[hidden] {
+  display: none;
+}
+
+/* The chat has no header, so its hide button floats in the corner. */
+.corner {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+}
+
+.chat {
+  background: var(--po-surface);
+}
+
+.trip {
+  background: var(--po-canvas);
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 0;
+  border: 0;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--po-text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.rail:hover {
+  color: var(--po-text);
+  background: var(--po-canvas);
+}
+
+.rail-label {
+  writing-mode: vertical-rl;
+}
+
+/* A wide grab area over the panes' shared border; the line shows on hover and while dragging. */
+.splitter {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 0;
+  width: 0;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.splitter::before {
+  content: '';
+  position: absolute;
+  inset: 0 -4px;
+}
+
+.splitter::after {
+  content: '';
+  position: absolute;
+  inset: 0 -2px 0 -3px;
+  background: transparent;
+  transition: background-color 120ms;
+}
+
+.splitter:hover::after,
+.splitter.active::after,
+.splitter:focus-visible::after {
+  background: var(--po-accent);
+}
+
+/* While dragging, the map and chat must not swallow the pointer or select text. */
+.workspace.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.workspace.resizing .pane-body {
+  pointer-events: none;
+}
+
+/* Phones: the panes stack (map, trip, chat) and only collapse; their widths don't apply. */
 @media (max-width: 760px) {
   .tagline {
     display: none;
   }
 
   .workspace {
-    grid-template-columns: minmax(0, 1fr);
-    /* The map row holds the map and its time bar. */
-    grid-template-rows: 52dvh minmax(0, 1fr);
+    flex-direction: column;
   }
 
-  .map {
-    order: -1;
+  .splitter {
+    display: none;
   }
 
-  .chat {
-    border-top: 1px solid var(--po-border);
+  /* Open panes share the height by weight; collapsed ones shrink to their bar. */
+  .pane,
+  .pane.filler {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 8rem;
     border-right: 0;
+    border-bottom: 1px solid var(--po-border);
+  }
+
+  .pane.map {
+    order: 1;
+    flex-grow: 5;
+  }
+
+  .pane.trip {
+    order: 2;
+    flex-grow: 2;
+  }
+
+  .pane.chat {
+    order: 3;
+    flex-grow: 4;
+  }
+
+  .pane.collapsed {
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .rail {
+    flex-direction: row;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .rail svg {
+    transform: rotate(90deg);
+  }
+
+  .rail-label {
+    writing-mode: horizontal-tb;
   }
 }

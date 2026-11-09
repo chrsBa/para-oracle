@@ -1,4 +1,4 @@
-import { signal } from '@angular/core';
+import { linkedSignal, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { MapGeoJSONFeature } from 'maplibre-gl';
 import { ForecastTime } from '../forecast/forecast-time';
@@ -164,7 +164,14 @@ describe('MapPanel popup', () => {
       providers: [
         { provide: WindData, useValue: { day } },
         { provide: WindDetail, useValue: { day: detail, setView: vi.fn() } },
-        { provide: LaunchSites, useValue: { result: launchResult } },
+        {
+          provide: LaunchSites,
+          useValue: {
+            result: launchResult,
+            shown: launchResult,
+            selected: linkedSignal({ source: launchResult, computation: () => null }),
+          },
+        },
         AIRSPACE_OFF,
         NO_ROUTE,
       ],
@@ -269,7 +276,14 @@ describe('MapPanel launch site popup', () => {
           useValue: { day: signal(undefined), days: signal([]), hour: windHour },
         },
         { provide: WindDetail, useValue: { day: signal(undefined), setView: vi.fn() } },
-        { provide: LaunchSites, useValue: { result: launchResult } },
+        {
+          provide: LaunchSites,
+          useValue: {
+            result: launchResult,
+            shown: launchResult,
+            selected: linkedSignal({ source: launchResult, computation: () => null }),
+          },
+        },
         AIRSPACE_OFF,
         NO_ROUTE,
       ],

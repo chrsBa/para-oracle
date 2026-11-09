@@ -10,6 +10,10 @@
 >
   <!-- No compass: the map can't be rotated (keepNorthUp). -->
   <mgl-control mglNavigation position="top-right" [showCompass]="false" />
+  <!-- The app's button that collapses the map pane, under the zoom buttons. -->
+  <mgl-control position="top-right">
+    <ng-content select="[paneControl]" />
+  </mgl-control>
   <mgl-control mglScale position="bottom-left" unit="metric" />
   <mgl-control position="top-left">
     <app-wind-legend />

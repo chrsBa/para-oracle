@@ -1,4 +1,4 @@
-import { DestroyRef, Injectable, inject, signal } from '@angular/core';
+import { computed, DestroyRef, Injectable, inject, linkedSignal, signal } from '@angular/core';
 import type { AbstractAgent } from '@ag-ui/client';
 import { CopilotKit } from '@copilotkit/angular';
 import type { FeatureCollection, Point } from 'geojson';
@@ -29,6 +29,8 @@ export interface LaunchSite {
   };
   name: string;
   area: string;
+  /** How to reach the launch, from the SHV/FSVL poster, in the poster's language. */
+  access?: string;
   /** Canton code and municipality (swisstopo boundaries); null if not known. */
   canton?: string | null;
   municipality?: string | null;
@@ -188,6 +190,14 @@ export function launchHourIndex(
   return result.hours.findIndex((hour) => Date.parse(hour) === instant);
 }
 
+/** The first of the result's hours in which any launch fits: where its flyable window starts. */
+export function firstFitTime(result: LaunchSitesResult | null): string | null {
+  const index = (result?.hours ?? []).findIndex((_, i) =>
+    result!.sites.some((site) => site.hourly?.[i]?.[3] === true),
+  );
+  return index >= 0 ? result!.hours![index] : null;
+}
+
 export function launchHour(site: LaunchSite | undefined, index: number): LaunchHour | null {
   const [speed, direction, gusts, fits, why] = site?.hourly?.[index] ?? [];
   if (speed == null || direction == null) {
@@ -302,6 +312,21 @@ export function failingText(failing: LaunchSite['hours_failing']): string | null
 @Injectable({ providedIn: 'root' })
 export class LaunchSites {
   readonly result = signal<LaunchSitesResult | null>(null);
+  /**
+   * The selected launch's index in the result, shared by the map's popup and the trip panel;
+   * a new result clears it.
+   */
+  readonly selected = linkedSignal<LaunchSitesResult | null, number | null>({
+    source: this.result,
+    computation: () => null,
+  });
+  /** Whether the launches are drawn on the map. Hiding keeps the result; a new result shows it. */
+  readonly visible = linkedSignal<LaunchSitesResult | null, boolean>({
+    source: this.result,
+    computation: () => true,
+  });
+  /** The result while it is shown on the map, else null: what the map layers draw. */
+  readonly shown = computed(() => (this.visible() ? this.result() : null));
 
   constructor() {
     const watched = new WeakSet<AbstractAgent>();
@@ -327,7 +352,7 @@ export class LaunchSites {
     inject(DestroyRef).onDestroy(() => subscription.unsubscribe());
   }
 
-  clear(): void {
-    this.result.set(null);
+  toggleVisible(): void {
+    this.visible.update((visible) => !visible);
   }
 }

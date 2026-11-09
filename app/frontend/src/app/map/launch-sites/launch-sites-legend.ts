@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ForecastTime } from '../../forecast/forecast-time';
 import { dayLabel, swissDate } from '../../forecast/swiss-time';
 import { LAUNCH_COLOURS, ROSE_RADIUS, SUMMIT_TRIANGLE, wedgePoints } from './launch-site-icon';
@@ -17,6 +17,8 @@ import { launchHourIndex, LaunchSites, statusAt } from './launch-sites';
 })
 export class LaunchSitesLegend {
   protected readonly launchSites = inject(LaunchSites);
+  /** Kept here, not in the template, so collapsing survives the card's re-renders. */
+  protected readonly open = signal(true);
   private readonly time = inject(ForecastTime);
   private readonly wind = inject(WindData);
 

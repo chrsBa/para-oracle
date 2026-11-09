@@ -76,7 +76,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 
 | Path | What |
 |---|---|
-| `app/backend/para_oracle/main.py` | FastAPI: `POST /agent` (AG-UI), `GET /api/layers/wind`, `GET /api/layers/wind/detail`, `GET /api/layers/wind-aloft`, `GET /api/layers/airspace`, `GET /api/health` |
+| `app/backend/para_oracle/main.py` | FastAPI: `POST /agent` (AG-UI), `GET /api/layers/wind`, `GET /api/layers/wind/detail`, `GET /api/layers/wind-aloft`, `GET /api/layers/airspace`, `GET /api/route-to-launch`, `GET /api/health` |
 | `app/backend/para_oracle/wind.py` | Wind grid from Open-Meteo: fetch, cache, Swiss-time day slices (`GET /api/layers/wind`) |
 | `app/backend/para_oracle/wind_detail.py` | Finer arrows for zoomed-in views: per-run cache and the 2,500-calls/24 h detail budget (`GET /api/layers/wind/detail`) |
 | `app/backend/para_oracle/tools/model_compare.py` | Agent tool `compare_wind_models`: 10 m wind of five models at one point, spread and agreement per hour, 30-min cache, the agent's 1,400-calls/24 h budget |
@@ -94,7 +94,9 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `app/backend/para_oracle/prompts/agent/` | Versioned system prompts (`PARA_PROMPT`) |
 | `app/backend/para_oracle/settings.py` | Environment settings and `REPO_ROOT` |
 | `app/backend/tests/` | pytest; runs on the TestModel, never calls Claude |
+| `app/frontend/src/app/layout/` | The chat, trip and map panes: widths dragged at the splitters (arrow keys too; double-click resets), collapsing with the arrow in each pane's top-right corner (`pane-hide.ts`; the map's sits under the zoom buttons) or the top-bar toggles, reopening from the collapsed rail, remembered in `localStorage`; on phones the panes stack and only collapse |
 | `app/frontend/src/app/chat/` | CopilotKit chat, the error banner, and the location prompt (`location/`, frontend tool `ask_device_location`) |
+| `app/frontend/src/app/trip/` | Trip panel between chat and map: day, limits, best window and the launches that fit, as dashboard tiles and a list; a click selects the launch on the map |
 | `app/frontend/src/app/map/` | MapLibre map with the swisstopo light base map |
 | `app/frontend/src/app/map/wind/` | Wind arrows, legend, popup and the time bar under the map |
 | `app/frontend/src/app/map/airspace/` | Airspace layer (on demand), its legend with the on/off button, and the click popup |
@@ -171,6 +173,8 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 1. **To the bottom** (`travel`): by car or bike (`car`, `bike`, `road_bike`, `mountain_bike`, `e_bike`; openrouteservice on OpenStreetMap), by public transport (`public_transport`; transport.opendata.ch, no key), or `none` when the pilot is already there. The bottom comes from the Swiss timetable's best connection to the launch's coordinates: the valley station of its first lift (cable car, cog railway, funicular, chair lift), or its last stop where no lift goes. The pilot can name another (`bottom_place`: a car park, a trailhead).
 2. **Up** (`up`): `lift` takes the timetable's lift from the valley station (queried by station id) after the arrival there; `hike` routes on foot along swisstopo's official hiking trails (`trails.route_on_trails`: the trail sections in a box around bottom and launch, joined where their ends meet within 3 m, shortest way by Dijkstra, start and launch snapped to the nearest trail within 600 m; no key needed), with openrouteservice's `foot-hiking` only as a fallback when the trails don't connect and a key is set; the ascent and descent from swisstopo's height profile along it (swissALTI3D; the service wants LV95, converted with swisstopo's approximate formulas), the walking time from DIN 33466 (4 km/h, 300 m/h up, 500 m/h down, no breaks; a team assumption from 2026-11-07, not reviewed by a pilot) and the trail grades from swisstopo (only alpine trails are marked; OpenStreetMap's SAC scale on the fallback); `auto` takes the lift where there is one.
 3. **The walk to the launch** from the top station, as the timetable gives it.
+
+**Getting there in the trip panel:** once a launch is selected (in the trip panel or on the map), the panel's "Getting there" card (`app/frontend/src/app/trip/getting-there/`) shows the poster's access text (`access`, in the poster's language) and plans the trip with `GET /api/route-to-launch`: the same `plan_trip` as the agent's tool, no LLM. It plans by itself when the start is known (the last start typed there, kept in localStorage, or the device's location with "Always use my location"; the "Use my location" box is the pilot's consent), aiming to arrive at the launch's first fitting hour when that is at least 3 hours ahead, else leaving now. The trip is drawn on the map like the agent's.
 
 **Place names** (`geocode.py`): municipalities, postcodes, stations (timetable), Swiss Names places, addresses, in that order; a result counts only if it holds the name as whole words (accents and ü/ue folded), since swisstopo's search is fuzzy (it ranked "Péry-La Heutte" first for "Hüttenberg"). For a route's start, of several places of that name the one nearest the launch wins.
 

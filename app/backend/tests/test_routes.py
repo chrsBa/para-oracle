@@ -491,6 +491,25 @@ def test_of_several_places_the_one_nearest_the_launch(monkeypatch):
     assert "TG" in first.label
 
 
+def test_route_endpoint_plans_like_the_tool(fake_http):
+    from fastapi.testclient import TestClient
+
+    from para_oracle.main import app
+
+    fake_http.answers = {"transport.opendata.ch": timetable}
+    client = TestClient(app, base_url="http://127.0.0.1")
+    params = {"latitude": 46.9793, "longitude": 8.2552, "name": "Pilatus Kulm", "travel": "public_transport", "from_place": "Luzern", "date": "2026-11-08", "time": "08:00"}
+    answer = client.get("/api/route-to-launch", params=params)
+    assert answer.status_code == 200
+    body = answer.json()
+    assert [step["by"] for step in body["result"]["steps"]] == ["public_transport", "lift"]
+    assert body["route"]["to"]["name"] == "Pilatus Kulm" and body["route"]["legs"]
+    assert client.get("/api/route-to-launch", params={**params, "travel": "plane"}).status_code == 422
+    fake_http.answers = {"transport.opendata.ch": {"connections": []}}
+    missing = client.get("/api/route-to-launch", params={**params, "from_place": "Nowhere"})
+    assert missing.status_code == 404 and "connection" in missing.json()["detail"]
+
+
 def test_launches_carry_the_posters_access_text():
     from para_oracle.launch_sites import load_sites
     from para_oracle.settings import REPO_ROOT

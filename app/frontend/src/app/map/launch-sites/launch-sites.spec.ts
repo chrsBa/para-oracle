@@ -3,6 +3,7 @@ import { CopilotKit } from '@copilotkit/angular';
 import {
   ceilingText,
   failingText,
+  firstFitTime,
   statusAt,
   launchHour,
   launchWindFrame,
@@ -76,6 +77,34 @@ describe('launch site helpers', () => {
       [9.5, 46.2],
     ]);
     expect(launchSiteBounds({ ...RESULT, sites: [] })).toBeNull();
+  });
+
+  it('finds the first hour in which any launch fits', () => {
+    const hours = [
+      '2026-11-06T09:00:00+01:00',
+      '2026-11-06T10:00:00+01:00',
+      '2026-11-06T11:00:00+01:00',
+    ];
+    const a = {
+      ...site('A', 7.8, 46.7, 'fits'),
+      hourly: [
+        [5, 180, 10, false],
+        [5, 180, 10, false],
+        [5, 180, 10, true],
+      ],
+    };
+    const b = {
+      ...site('B', 8.4, 46.9, 'fits'),
+      hourly: [
+        [40, 180, 50, false],
+        [5, 180, 10, true],
+        [5, 180, 10, true],
+      ],
+    };
+    expect(firstFitTime({ ...RESULT, hours, sites: [a, b] as LaunchSite[] })).toBe(hours[1]);
+    expect(firstFitTime({ ...RESULT, hours, sites: [site('C', 9.5, 46.2, 'no_fit')] })).toBeNull();
+    expect(firstFitTime(RESULT)).toBeNull();
+    expect(firstFitTime(null)).toBeNull();
   });
 
   it('names the failing hours', () => {
@@ -180,8 +209,13 @@ describe('LaunchSites', () => {
     onCustomEvent?.({ event: { name: 'launch_sites', value: RESULT } });
     expect(launchSites.result()?.sites.length).toBe(3);
 
-    launchSites.clear();
-    expect(launchSites.result()).toBeNull();
+    // Hiding keeps the result; a new result is shown again.
+    launchSites.toggleVisible();
+    expect(launchSites.shown()).toBeNull();
+    expect(launchSites.result()?.sites.length).toBe(3);
+    onCustomEvent?.({ event: { name: 'launch_sites', value: { ...RESULT, result_id: 'def' } } });
+    expect(launchSites.visible()).toBe(true);
+    expect(launchSites.shown()?.result_id).toBe('def');
   });
 });
 
