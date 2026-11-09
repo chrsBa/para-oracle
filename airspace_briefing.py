@@ -25,6 +25,7 @@ import datetime as dt
 import json
 import math
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -75,12 +76,20 @@ def http_get(url, timeout=30):
         return r.read()
 
 
-def cached(name, url, max_age, refresh=False):
-    """Return (path, fetched_at) of url cached under CACHE/name, refetching when stale."""
+def cached(name, url, max_age, refresh=False, stale_ok=False):
+    """Return (path, fetched_at) of url cached under CACHE/name, refetching when stale.
+
+    With stale_ok, a failed refetch falls back to the old file (with a warning on stderr)."""
     path = CACHE / name
     if refresh or not path.exists() or time.time() - path.stat().st_mtime > max_age:
         CACHE.mkdir(exist_ok=True)
-        data = http_get(url)
+        try:
+            data = http_get(url)
+        except (OSError, urllib.error.URLError) as e:
+            if not (stale_ok and path.exists()):
+                raise
+            print(f"warning: {url} failed ({e}); using the cached copy", file=sys.stderr)
+            return path, dt.datetime.fromtimestamp(path.stat().st_mtime, dt.timezone.utc)
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_bytes(data)
         tmp.replace(path)
@@ -222,7 +231,9 @@ def parse_dabs(path):
             in_table = False
             for line in text.splitlines():
                 line = line.strip()
-                if line.startswith(("Page ", "For detailed", "! New or changed")):
+                # "Activities not shown on the DABS Chart Side" heads a second table: without
+                # it, the header lines would be appended to the last row's text.
+                if line.startswith(("Page ", "For detailed", "! New or changed", "Activities not shown")):
                     in_table, cur = False, None
                     continue
                 if m := DABS_ROW.match(line):
@@ -277,8 +288,12 @@ def dabs_for(date, refresh=False):
             raise RuntimeError("DABS is only published for today and tomorrow")
         d = parse_dabs(path)
         d["url"] = url
+        if d["date"] is None:
+            d["error"] = f"no DABS for {date} yet (tomorrow's is published at about 16:00 LT)"
         if d["date"] != date.isoformat():
-            d["error"] = f"DABS file is for {d['date']}, not {date} (tomorrow's is published at 16:00 LT)"
+            d.setdefault("error", f"DABS file is for {d['date']}, not {date} (tomorrow's is published at 16:00 LT)")
+            if date >= today:
+                path.unlink(missing_ok=True)  # else the wrong file would be served for DABS_MAX_AGE
         return d
     except Exception as e:
         return {"date": date.isoformat(), "error": f"DABS unavailable: {e}", "items": []}
@@ -315,12 +330,12 @@ def valid_on(props, date):
 
 
 class Airspace:
-    def __init__(self, refresh=False, date=None):
+    def __init__(self, refresh=False, date=None, stale_ok=False):
         self.date = date or (dt.datetime.now(TZ).date() if TZ else dt.date.today())
         self.sources = {}
         self.layers = {}
         for kind in ("airspaces", "wildlife"):
-            path, fetched = cached(f"shv-{kind}.json", SHV_API + kind, SHV_MAX_AGE, refresh)
+            path, fetched = cached(f"shv-{kind}.json", SHV_API + kind, SHV_MAX_AGE, refresh, stale_ok)
             feats = [f for f in json.loads(path.read_text())["features"]
                      if valid_on(f["properties"], self.date)]
             geoms = [to_lv95(shape(f["geometry"])) for f in feats]
