@@ -69,18 +69,20 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `PARA_MODEL` | `claude-haiku-5-5` | A Claude model id, `ollama:<name>` for a local [Ollama](https://ollama.com) model (e.g. `ollama:gemma4:31b`, after `ollama pull gemma4:31b`; no Anthropic key needed), or `test`. Haiku 5.5 while building, Opus 5.5 for the demo. |
 | `PARA_EFFORT` | `low` | `low`, `medium` or `high`. Ollama models ignore it. |
 | `OLLAMA_BASE_URL` | `http://localhost:11434/v1` | Ollama's OpenAI-compatible endpoint, used only for `ollama:` models. |
-| `PARA_PROMPT` | `v2` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
+| `PARA_PROMPT` | `v3` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `app/backend/para_oracle/main.py` | FastAPI: `POST /agent` (AG-UI), `GET /api/layers/wind`, `GET /api/layers/wind/detail`, `GET /api/layers/wind-aloft`, `GET /api/health` |
+| `app/backend/para_oracle/main.py` | FastAPI: `POST /agent` (AG-UI), `GET /api/layers/wind`, `GET /api/layers/wind/detail`, `GET /api/layers/wind-aloft`, `GET /api/layers/airspace`, `GET /api/health` |
 | `app/backend/para_oracle/wind.py` | Wind grid from Open-Meteo: fetch, cache, Swiss-time day slices (`GET /api/layers/wind`) |
 | `app/backend/para_oracle/wind_detail.py` | Finer arrows for zoomed-in views: per-run cache and the 2,500-calls/24 h detail budget (`GET /api/layers/wind/detail`) |
 | `app/backend/para_oracle/tools/model_compare.py` | Agent tool `compare_wind_models`: 10 m wind of five models at one point, spread and agreement per hour, 30-min cache, the agent's 1,400-calls/24 h budget |
 | `app/backend/para_oracle/tools/wind_aloft.py` | Agent tools `get_wind_profile` and `get_wind_aloft_region`: wind at heights above sea level and ground, nearest DWD ICON level; 3 h column cache |
 | `app/backend/para_oracle/tools/wind_near_ground.py` | Agent tool `get_wind_near_ground`: 10/100/200 m above ground on a 0.025-0.1° grid; 10 m from the map's ICON-CH1 grid where it has the point |
+| `app/backend/para_oracle/airspace.py` | Airspace and DABS per day through the root script `airspace_briefing.py`: point briefings, ceilings, the map layer (`GET /api/layers/airspace`) |
+| `app/backend/para_oracle/tools/airspace.py` | Agent tools `get_airspace_briefing`, `get_airspace_ceilings`, `get_dabs`, `show_airspace_on_map` |
 | `app/backend/para_oracle/open_meteo_calls.py` | Persistent ledger of Open-Meteo forecast calls, minute pacing, budget checks |
 | `app/backend/para_oracle/data/wind_mask_ch10km.json` | The 0.1° lattice points within 10 km of Switzerland (border © swisstopo) |
 | `app/backend/scripts/build_wind_mask.py` | One-off builder of that mask from swisstopo's national border |
@@ -91,6 +93,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `app/frontend/src/app/chat/` | CopilotKit chat and the error banner |
 | `app/frontend/src/app/map/` | MapLibre map with the swisstopo light base map |
 | `app/frontend/src/app/map/wind/` | Wind arrows, legend, popup and the time bar under the map |
+| `app/frontend/src/app/map/airspace/` | Airspace layer (on demand), its legend with the on/off button, and the click popup |
 | `app/frontend/src/app/forecast/` | The app's one selected date and hour (`ForecastTime`), Swiss-time helpers |
 | `requirements.txt` (repo root) | Pinned Python packages for the course, exported from `app/backend` |
 
@@ -141,3 +144,17 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
   - **`get_wind_aloft_region(box, date, limit_kmh?)`:** 1,000-4,000 m above sea level and 500 and 1,000 m above ground on the 0.2° lattice within 10 km of Switzerland (164 points, 378 calls), as a summary (~900 tokens). A height above sea level less than 200 m above a point's terrain (`NEAR_GROUND_M`, team decision 2026-11-04) is left out at that point, in the summary and on the map, and counted as `points_near_ground`: that close to the ground the 0.2° grid is too coarse, and `get_wind_near_ground` covers it. The point profile keeps every height.
 - **Cache:** columns are kept per point for 3 h (ICON-D2 runs every 3 h); the profile and the aloft region share theirs. A request that doesn't fit the budget is refused whole.
 - **Map:** `GET /api/layers/wind-aloft?date=&height_m=&above=sea|ground` returns the cached points at one height (10-200 m above ground from the fine grid, the rest from the 0.2° grid) and never calls Open-Meteo, so it is empty until the agent has asked for that area. It is meant for the A2UI map component; the frontend doesn't draw it yet.
+
+## Airspace
+
+- **Data:** the SHV/FSVL airspace API v2 (GeoJSON: CTR, TMA, CTA, R and D areas, glider sectors, airfields, wildlife agreements) and the day's **DABS** PDF (skybriefing.com for today and, from about 16:00, tomorrow). Both come through the repo root's `airspace_briefing.py`, which also holds the ceiling logic; `app/backend/para_oracle/airspace.py` imports it by path and runs its blocking calls in threads. Files are cached in `cache/` at the repo root: SHV data 7 days (if the SHV doesn't answer, the old file is used), the DABS 1 h; the backend also keeps each day's index 1 h and its DABS 10 min in memory. Terrain for limits above ground comes from swisstopo's height service, one call per point.
+- **Licence:** SHV/FSVL data is "all rights reserved": written consent is needed before any public demo ([data-sources.md](../docs/project/data-sources.md) §1). The map credits "© SHV-FSVL airspace data · DABS: skybriefing.com" while the layer is on.
+- **Ceiling:** the lowest floor of an always-active controlled or restricted airspace overhead, in metres above sea level (flight levels by the standard atmosphere; "X m AMSL or Y m AGL, whichever is higher" with the terrain at the point). HX, MIL ON and DABS areas lower it only at times (`conditional_ceilings`). For days after tomorrow there is no DABS yet, so DABS areas have "status unknown".
+- **Agent tools** (`tools/airspace.py`), today up to 5 days ahead, Switzerland only:
+  - `get_airspace_briefing(latitude, longitude, date, radius_km=5)`: ceiling, conditional ceilings, every airspace overhead and nearby, DABS/NOTAM items nearby, SHV wildlife agreements and BAFU ground zones (~1,500 tokens).
+  - `get_airspace_ceilings(points, date)`: ceilings for up to 25 named points, to compare areas or launches, plus airspaces from the ground within 2 km.
+  - `get_dabs(date)`: every DABS activation of today or tomorrow, in Swiss and UTC time.
+  - `show_airspace_on_map(date, latitude?, longitude?)`: switches the map's airspace layer on (AG-UI CUSTOM event `airspace`) and zooms to the point. The briefing tools never switch the layer on.
+- **Warnings at proposed launches:** `find_launch_sites` checks the airspace of every launch it proposes (`airspace.site_airspace`, all in code, from the cached SHV data and the day's DABS, no HTTP per launch) and adds `airspace` to it: the ceiling, the higher ceilings that apply only at times, and `warnings` at three levels. **danger:** the launch lies inside an airspace from below its height, or a DABS activation, HX or MIL ON zone over it reaches down to it. **caution:** a ceiling less than 500 m above the launch, DABS activations and other DABS items within 5 km, and controlled or restricted airspace within 5 km whose floor is GND or less than 1,000 m above the launch. **info:** SHV wildlife agreements within 5 km. The 5 km, 500 m and 1,000 m (`NEAR_KM`, `LOW_CEILING_M`, `NEAR_FLOOR_MARGIN_M` in `airspace.py`) are team heuristics (2026-11-07) for a pilot to review. The launch's altitude is the poster's, or else Open-Meteo's terrain at the launch. The result's top-level `airspace` names the DABS used (or `dabs_missing` for days without one) and the nationwide DABS items once. The agent gets every warning for the best 10 launches and the danger ones plus counts for the rest (`AIRSPACE_DETAIL`); the map's launch popup shows all. Prompt `v3` tells the agent to give every danger and caution warning with each launch it proposes. If the airspace data is unavailable, the wind result still comes back, with `airspace.error`.
+- **Map layer** (`GET /api/layers/airspace?date=`, ~90 kB gzipped): off by default; the "Show airspace" button in the legend column (or the agent) switches it on, and only then is it loaded, for the time bar's day. Each airspace is tinted by its floor band (from the ground, then below 1,500 m up to 4,000 m and higher); the lowest floors are drawn on top. Solid lines are always active, dashed ones only at times (HX, MIL ON), red ones DABS activations (solid in the time bar's hour, dashed at other hours), grey dashed ones DABS areas not active that day. Floors are labelled from zoom 9. A click on the map lists every airspace at that spot, lowest floor first, with limits, status, DABS times and frequency; with the layer on, a click opens a wind arrow's popup only within 10 px of the arrow's centre. The floor bands are display classes, not flying advice.
+- Not an official briefing: only AIP, DABS and NOTAM are binding. NOTAMs outside the DABS have no free API; the legend, the popup and the agent point the pilot to them.

@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { CopilotKit } from '@copilotkit/angular';
 import {
+  ceilingText,
   failingText,
   statusAt,
   launchHour,
@@ -181,5 +182,21 @@ describe('LaunchSites', () => {
 
     launchSites.clear();
     expect(launchSites.result()).toBeNull();
+  });
+});
+
+describe('ceilingText', () => {
+  it('names the ceiling and the lower ones at times', () => {
+    expect(
+      ceilingText({
+        ceiling_m: 4550,
+        ceiling_by: 'CTA Zurich Alps',
+        conditional_ceilings: [{ m: 3950, by: 'CTA Zurich Alps MIL ON', when: 'when MIL ON' }],
+        warnings: [],
+      }),
+    ).toBe('Ceiling 4550 m (CTA Zurich Alps); lower at times: 3950 m when MIL ON');
+    expect(ceilingText({ ceiling: 'none in the data', warnings: [] })).toBe(
+      'No always-active airspace over the launch in the data',
+    );
   });
 });

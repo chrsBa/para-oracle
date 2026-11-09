@@ -6,13 +6,14 @@
   [attributionControl]="attribution"
   (mapLoad)="onMapLoad($event)"
   (moveEnd)="reportView()"
-  (mapClick)="selected.set(null); selectedSite.set(null)"
+  (mapClick)="onMapClick($event)"
 >
   <!-- No compass: the map can't be rotated (keepNorthUp). -->
   <mgl-control mglNavigation position="top-right" [showCompass]="false" />
   <mgl-control mglScale position="bottom-left" unit="metric" />
   <mgl-control position="top-left">
     <app-wind-legend />
+    <app-airspace-legend />
     <app-launch-sites-legend />
   </mgl-control>
 
@@ -26,6 +27,46 @@
   }
   <mgl-geojson-source id="launch-sites" [data]="launchSiteData()" />
   <mgl-geojson-source id="launch-site-wind" [data]="launchWindData()" />
+  <!-- Only while the airspace is on, so its credit shows only then. -->
+  @if (airspace.visible()) {
+    <mgl-geojson-source id="airspace" [data]="airspaceData()" [attribution]="airspaceAttribution" />
+  }
+  @if (mapLoaded() && airspace.visible()) {
+    <!-- Under the wind arrows, which are added before the airspace when it is switched on later. -->
+    <mgl-layer
+      id="airspace-fill"
+      type="fill"
+      source="airspace"
+      before="wind-arrows"
+      [paint]="airspaceFillPaint"
+    />
+    <mgl-layer
+      id="airspace-line"
+      type="line"
+      source="airspace"
+      before="wind-arrows"
+      [paint]="airspaceLinePaint"
+      [filter]="airspaceSolidFilter"
+    />
+    <mgl-layer
+      id="airspace-line-dashed"
+      type="line"
+      source="airspace"
+      before="wind-arrows"
+      [paint]="airspaceDashedPaint"
+      [filter]="airspaceDashedFilter"
+    />
+    <mgl-layer
+      id="airspace-labels"
+      type="symbol"
+      source="airspace"
+      before="wind-arrows"
+      [minzoom]="9"
+      [layout]="airspaceLabelLayout"
+      [paint]="airspaceLabelPaint"
+      [filter]="airspaceLabelFilter"
+    />
+  }
   @if (mapLoaded()) {
     <mgl-layer
       id="wind-arrows"
@@ -115,6 +156,46 @@
     </mgl-popup>
   }
 
+  @if (airspacePopup(); as spot) {
+    <mgl-popup
+      [lngLat]="spot.lngLat"
+      [closeOnClick]="false"
+      [focusAfterOpen]="false"
+      [offset]="8"
+      maxWidth="19rem"
+      (popupClose)="airspaceSelection.set(null)"
+    >
+      <div class="popup airspace">
+        <p class="kind">Airspace here, lowest floor first</p>
+        @for (row of spot.rows; track $index) {
+          <div class="row" [style.border-left-color]="row.colour">
+            <p>
+              <strong>{{ row.name }}</strong>
+            </p>
+            <p class="when">{{ row.type }} · {{ row.limits }}</p>
+            @if (row.dabs; as dabs) {
+              <p [class.stale]="dabs.now">
+                DABS: {{ dabs.times }}{{ dabs.now ? ' (active at this hour)' : '' }}
+              </p>
+            } @else if (row.status) {
+              <p>{{ row.status }}</p>
+            }
+            @if (row.contact) {
+              <p class="cell">{{ row.contact }}</p>
+            }
+            @if (row.info) {
+              <p class="cell">{{ row.info }}</p>
+            }
+          </div>
+        }
+        <p class="cell">
+          This briefing may be incomplete or even incorrect. The user is responsible to verify all
+          presented information. All liability is disclaimed.
+        </p>
+      </div>
+    </mgl-popup>
+  }
+
   @if (sitePopup(); as site) {
     <mgl-popup
       [lngLat]="site.lngLat"
@@ -167,6 +248,16 @@
           @if (hike.locatedAs) {
             <p class="cell">Launch placed at: {{ hike.locatedAs }} (matched by name and height)</p>
           }
+        }
+        @if (site.airspace; as airspace) {
+          <p class="kind">Airspace</p>
+          @for (warning of airspace.warnings; track $index) {
+            <p [class]="'warning ' + warning.level">{{ warning.text }}</p>
+          }
+          @if (!airspace.warnings.length) {
+            <p class="cell">No airspace limit found over the launch or within 5 km.</p>
+          }
+          <p class="cell">{{ airspace.ceiling }}. Check DABS and NOTAM.</p>
         }
         @if (site.poster) {
           <p class="cell">Launch directions given: {{ site.poster }}</p>

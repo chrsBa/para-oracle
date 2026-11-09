@@ -12,6 +12,18 @@ import {
 import { WindData, type WindDay, type WindPointProperties } from './wind/wind-api';
 import { WindDetail, type WindDetailDay } from './wind/wind-detail';
 import { LaunchSites, type LaunchSitesResult } from './launch-sites/launch-sites';
+import { AirspaceLayer } from './airspace/airspace';
+
+/** The airspace layer, switched off. */
+const AIRSPACE_OFF = {
+  provide: AirspaceLayer,
+  useValue: {
+    visible: signal(false),
+    day: signal(undefined),
+    focus: signal(null),
+    requestedDate: signal(null),
+  },
+};
 
 const HOURS = ['2026-11-02T06:00:00+01:00', '2026-11-02T07:00:00+01:00'];
 
@@ -141,6 +153,7 @@ describe('MapPanel popup', () => {
         { provide: WindData, useValue: { day } },
         { provide: WindDetail, useValue: { day: detail, setView: vi.fn() } },
         { provide: LaunchSites, useValue: { result: launchResult } },
+        AIRSPACE_OFF,
       ],
     });
     TestBed.inject(ForecastTime).hourIndex.set(1);
@@ -244,6 +257,7 @@ describe('MapPanel launch site popup', () => {
         },
         { provide: WindDetail, useValue: { day: signal(undefined), setView: vi.fn() } },
         { provide: LaunchSites, useValue: { result: launchResult } },
+        AIRSPACE_OFF,
       ],
     });
     launchResult.set(result);

@@ -37,7 +37,7 @@ def load_settings() -> Settings:
     return Settings(
         model=os.environ.get("PARA_MODEL") or "claude-haiku-5-5",
         effort=effort,
-        prompt=os.environ.get("PARA_PROMPT") or "v2",
+        prompt=os.environ.get("PARA_PROMPT") or "v3",
         ollama_base_url=os.environ.get("OLLAMA_BASE_URL") or "http://localhost:11434/v1",
         cors_origins=("http://localhost:4200", "http://127.0.0.1:4200"),
     )

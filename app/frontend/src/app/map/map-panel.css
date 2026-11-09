@@ -42,3 +42,33 @@ mgl-map {
 .popup a {
   color: var(--po-accent);
 }
+
+.airspace {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.row {
+  margin: 0.375rem 0;
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--po-border);
+}
+
+.warning {
+  padding-left: 0.375rem;
+  border-left: 3px solid var(--po-border);
+}
+
+.warning.danger {
+  border-left-color: #b71c1c;
+  color: var(--po-danger-text);
+  font-weight: 600;
+}
+
+.warning.caution {
+  border-left-color: #ef6c00;
+}
+
+.warning.info {
+  color: var(--po-text-muted);
+}

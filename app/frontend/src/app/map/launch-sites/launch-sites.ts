@@ -55,10 +55,33 @@ export interface LaunchSite {
    * "why not" lists the reasons (HOUR_REASONS keys) an hour doesn't fit.
    */
   hourly?: [number | null, number | null, number | null, boolean, string[]?][];
+  /**
+   * Only for "fits": the ceiling over the launch and the airspace warnings for it and within 5 km
+   * (backend airspace.site_airspace). Missing when the airspace couldn't be checked.
+   */
+  airspace?: LaunchAirspace;
   /** Only for "no_fit": hours that failed, by reason. */
   hours_failing?: Partial<
     Record<'wind_direction' | 'wind_speed' | 'gusts' | 'no_data' | 'dark', number>
   >;
+}
+
+export interface LaunchAirspace {
+  ceiling_m?: number;
+  ceiling_by?: string;
+  /** Set when no always-active airspace lies over the launch. */
+  ceiling?: string;
+  conditional_ceilings?: { m: number; by: string; when: string }[];
+  warnings: { level: 'danger' | 'caution' | 'info'; text: string }[];
+}
+
+/** The ceiling line of a launch's popup. */
+export function ceilingText(airspace: LaunchAirspace): string {
+  if (airspace.ceiling_m === undefined) {
+    return 'No always-active airspace over the launch in the data';
+  }
+  const others = (airspace.conditional_ceilings ?? []).map((c) => `${c.m} m ${c.when}`).join(', ');
+  return `Ceiling ${airspace.ceiling_m} m (${airspace.ceiling_by})${others ? `; lower at times: ${others}` : ''}`;
 }
 
 export interface LaunchSitesResult {

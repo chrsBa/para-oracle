@@ -10,7 +10,14 @@ from para_oracle.launch_sites import LaunchSite, Unclear, in_sector, load_sites,
 from para_oracle.open_meteo_calls import CallLedger
 from para_oracle.settings import REPO_ROOT
 from para_oracle.sun import sun_times
-from para_oracle.tools.launch_sites import LaunchWind, direction_range, launch_sites_tools, windows
+from para_oracle.airspace import AirspaceUnavailable
+from para_oracle.tools.launch_sites import (
+    AIRSPACE_DETAIL,
+    LaunchWind,
+    direction_range,
+    launch_sites_tools,
+    windows,
+)
 
 
 def launch_sites_tool(store):
@@ -513,3 +520,41 @@ def test_find_tells_the_kinds_apart(tmp_path):
     assert [p["name"] for p in result["proposed"]] == ["Summit"]
     assert result["filters"] == {"kind": "hike_and_fly"}
     assert "kind must be one of" in asyncio.run(tool(date="2026-11-05", kind="paraglider"))["error"]
+
+
+class FakeAirspace:
+    """Every launch gets one danger, one caution and one info warning."""
+
+    def __init__(self, down: bool = False):
+        self.down = down
+
+    async def launch_warnings(self, launches, day):
+        if self.down:
+            raise AirspaceUnavailable("The SHV/FSVL airspace data is unavailable: down")
+        warnings = [{"level": level, "text": level} for level in ("danger", "caution", "info")]
+        return {i: {"ceiling_m": 3950, "ceiling_by": "AWY", "warnings": warnings} for i, *_ in launches}, {"dabs": {"version": 1}}
+
+
+def test_proposed_launches_carry_their_airspace_warnings(tmp_path):
+    sites = [site(f"L{i:02d}") for i in range(AIRSPACE_DETAIL + 2)]
+    store, _ = make_store(tmp_path, sites, {s.id: location(12, 180, 20) for s in sites})
+    store.airspace = FakeAirspace()
+    found = launch_sites_tools(store)[0]
+    result = asyncio.run(found(date="2026-11-05"))
+    proposed = result.return_value["proposed"]
+    assert result.return_value["airspace"] == {"dabs": {"version": 1}}
+    assert len(proposed[0]["airspace"]["warnings"]) == 3
+    # Past the best few, the agent gets the danger warnings and counts; the map gets everything.
+    last = proposed[-1]["airspace"]
+    assert (last["danger"], last["caution_count"], last["info_count"]) == (["danger"], 1, 1)
+    assert "warnings" not in last
+    assert all(len(s["airspace"]["warnings"]) == 3 for s in result.metadata.value["sites"] if s["status"] == "fits")
+
+
+def test_wind_result_survives_an_airspace_failure(tmp_path):
+    store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)})
+    store.airspace = FakeAirspace(down=True)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05"))
+    assert [p["name"] for p in result["proposed"]] == ["Good"]
+    assert "Airspace was not checked" in result["airspace"]["error"]
+    assert "airspace" not in result["proposed"][0]

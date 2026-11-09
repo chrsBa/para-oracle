@@ -12,8 +12,10 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import JSONResponse, Response
 
 from .agent import build_agent
+from .airspace import AirspaceStore, AirspaceUnavailable, check_day
 from .launch_sites import load_hikeandfly, load_sites
 from .settings import REPO_ROOT, load_settings
+from .tools.airspace import airspace_tools
 from .tools.launch_sites import LaunchWind, launch_sites_tools
 from .tools.model_compare import ModelComparison, comparison_tool
 from .tools.wind_aloft import ABOVE_SEA_M, REGION_ABOVE_GROUND_M, WindAloft, aloft_tools
@@ -29,12 +31,14 @@ wind_detail_store = DetailStore(wind_store)
 model_comparison = ModelComparison(wind_store.ledger)
 wind_aloft_store = WindAloft(wind_store.ledger)
 near_ground_store = WindNearGround(wind_store.ledger, wind_store)
+airspace_store = AirspaceStore()
 launch_wind = LaunchWind(
     [
         *load_sites(REPO_ROOT / "output" / "sites.json"),
         *load_hikeandfly(REPO_ROOT / "output" / "hikeandfly_routes_ch.json"),
     ],
     wind_store.ledger,
+    airspace=airspace_store,
 )
 agent = build_agent(
     settings,
@@ -43,6 +47,7 @@ agent = build_agent(
         comparison_tool(model_comparison),
         *aloft_tools(wind_aloft_store),
         near_ground_tool(near_ground_store),
+        *airspace_tools(airspace_store),
     ],
 )
 
@@ -166,3 +171,22 @@ def wind_aloft_layer(
         allowed = heights if above == "sea" else (*NEAR_GROUND_M, *REGION_ABOVE_GROUND_M)
         raise HTTPException(422, f"height_m above {above} must be one of {', '.join(map(str, allowed))}.")
     return wind_aloft_store.layer(day, height_m, above)
+
+
+@app.get("/api/layers/airspace")
+async def airspace_layer(
+    date_: Annotated[str, Query(alias="date", pattern=DATE_PATTERN, description="Swiss local date")],
+) -> dict[str, Any]:
+    """Every airspace and SHV wildlife zone valid on the day, as GeoJSON with each floor in metres
+    and its status from the day's DABS (`dabs.error` says why there is none). The map loads it
+    only when the pilot switches the airspace layer on."""
+    day = parse_date(date_)
+    try:
+        check_day(day)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from None
+    try:
+        return await airspace_store.layer(day)
+    except AirspaceUnavailable as error:
+        raise HTTPException(503, str(error)) from None
+

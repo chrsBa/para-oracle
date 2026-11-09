@@ -34,6 +34,7 @@ import httpx2
 from ag_ui.core import CustomEvent, EventType
 from pydantic_ai import ToolReturn
 
+from ..airspace import AirspaceStore, AirspaceUnavailable
 from ..geocode import GeocodeUnavailable, Place, distance_km, find_place
 from ..launch_sites import KINDS, LaunchSite, in_sector
 from ..regions import resolve_region
@@ -56,6 +57,9 @@ MAX_RADIUS_KM = 200.0
 MAP_EVENT = "launch_sites"
 """The AG-UI CUSTOM event name the frontend's map listens for (app/frontend, launch-sites.ts)."""
 KEEP_RESULTS = 20
+AIRSPACE_DETAIL = 10
+"""The agent gets every airspace warning for the best proposed launches; for the others the danger
+warnings and counts (the map has all). Keeps a Switzerland-wide result from doubling in size."""
 """Finder results kept for `show_launch_sites_on_map`, newest last."""
 SOURCE = (
     "Open-Meteo.com (CC BY 4.0), MeteoSwiss ICON-CH1/CH2 10 m wind; launch sites: SHV/FSVL Infotafeln; "
@@ -133,8 +137,10 @@ class LaunchWind:
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
         clock: Callable[[], float] = time.time,
         budget: int = AGENT_DAILY_CALLS,
+        airspace: AirspaceStore | None = None,
     ) -> None:
         self.sites = sites
+        self.airspace = airspace
         self.ledger = ledger
         self._send = send
         self._geocode = geocode
@@ -299,6 +305,7 @@ class LaunchWind:
             if entry["site_id"] in distances:
                 entry["distance_km"] = round(distances[entry["site_id"]], 1)
         proposed.sort(key=lambda p: (-sum(_window_length(w) for w in p["hours_that_fit"]), p["name"]))
+        airspace = await self._airspace(proposed, day, entries)
 
         result_id = uuid.uuid4().hex[:8]
         result: dict[str, Any] = {
@@ -320,6 +327,8 @@ class LaunchWind:
             "kinds": KINDS,
             "proposed_by_kind": {k: sum(p["kind"] == k for p in proposed) for k in KINDS},
             "proposed": proposed,
+            # Each proposed launch has its own `airspace` (ceiling and warnings); this is what applies to all.
+            "airspace": airspace,
             "not_proposed_count": len(rejected),
             "not_checked": [{**describe(s, sectors=False), "why": s.problem} for s in wanted if s.problem],
             "notes": [
@@ -327,7 +336,8 @@ class LaunchWind:
                 "~2 km): valley wind, thermals, lee and föhn on site can differ.",
                 "Sunrise and sunset assume a flat horizon: below a ridge or in a valley the sun comes later and "
                 "goes earlier.",
-                "Only wind is checked: not rain, thunderstorms, clouds, föhn, airspace or the landing.",
+                "Wind and airspace are checked: not rain, thunderstorms, clouds, föhn or the landing. "
+                "NOTAMs outside the DABS are not seen.",
                 "Wind sectors are read from the poster text by code; each named direction covers ±22.5°.",
                 "Hike & fly launches were placed by matching the route's summit name and height to swisstopo's "
                 "map (hike.located_as); the route itself has no coordinates. Their wind is the model wind at that "
@@ -340,7 +350,28 @@ class LaunchWind:
         if filters:
             # Few enough to list, so the agent can explain why a launch it was asked about is missing.
             result["not_proposed"] = rejected
+        result["proposed"] = [p if i < AIRSPACE_DETAIL else brief_airspace(p) for i, p in enumerate(proposed)]
         return result
+
+    async def _airspace(
+        self, proposed: list[dict[str, Any]], day: date, entries: dict[str, Entry]
+    ) -> dict[str, Any] | None:
+        """Adds `airspace` (ceiling and warnings, airspace.site_airspace) to each proposed launch;
+        returns what applies to all. A failure leaves the wind result intact and says why."""
+        if self.airspace is None or not proposed:
+            return None
+        # Without an altitude on the poster, the terrain at the launch from Open-Meteo's 90 m elevation model.
+        launches = [
+            (p["site_id"], p["latitude"], p["longitude"], p["altitude_m"] or entries[p["site_id"]].location.get("elevation"))
+            for p in proposed
+        ]
+        try:
+            per_launch, common = await self.airspace.launch_warnings(launches, day)
+        except AirspaceUnavailable as error:
+            return {"error": f"{error}. Airspace was not checked: tell the pilot to check it and the DABS."}
+        for p in proposed:
+            p["airspace"] = per_launch[p["site_id"]]
+        return common
 
     def map_payload(self, result_id: str, site_ids: list[str] | None) -> dict[str, Any]:
         """The launches of a stored result for the map: proposed ones as "fits", the others as
@@ -400,6 +431,23 @@ def hour_failures(
 def _window_length(window: str) -> int:
     first, _, last = window.partition("-")
     return 1 + (int(last[:2]) - int(first[:2]) if last else 0)
+
+
+def brief_airspace(launch: dict[str, Any]) -> dict[str, Any]:
+    """The launch with its airspace warnings cut to the danger ones and counts of the others."""
+    airspace = launch.get("airspace")
+    if not airspace:
+        return launch
+    warnings = airspace["warnings"]
+    short = {k: v for k, v in airspace.items() if k != "warnings"}
+    short["danger"] = [w["text"] for w in warnings if w["level"] == "danger"]
+    for level in ("caution", "info"):
+        count = sum(w["level"] == level for w in warnings)
+        if count:
+            short[f"{level}_count"] = count
+    if len(short["danger"]) < len(warnings):
+        short["more"] = "get_airspace_briefing at the launch's coordinates gives the other warnings"
+    return {**launch, "airspace": short}
 
 
 def describe(site: LaunchSite, sectors: bool = True) -> dict[str, Any]:
@@ -472,7 +520,10 @@ def launch_sites_tools(store: LaunchWind) -> list[Callable[..., Awaitable[Any]]]
         wind and gusts in those hours), how many were not proposed, and the launches that could
         not be checked and why. Each launch has its canton and municipality, and with `near`
         its distance. With a filter, also each launch not proposed and how many hours
-        failed on direction, wind, gusts or darkness. The checked launches are drawn on the map
+        failed on direction, wind, gusts or darkness. Each proposed launch also has `airspace`:
+        the ceiling over it and `warnings` (level danger, caution or info) about airspace and DABS
+        activations over the launch and within 5 km; `airspace` at the top level gives the DABS
+        used and the nationwide DABS items. The checked launches are drawn on the map
         beside the chat by themselves: those that fit in green, the others in grey.
 
         Costs 1 of the agent's Open-Meteo calls per launch not cached (all of Switzerland: ~185).

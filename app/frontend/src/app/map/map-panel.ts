@@ -39,6 +39,7 @@ import {
 } from './wind/wind-layer';
 import { WindLegend } from './wind/wind-legend';
 import {
+  ceilingText,
   directionRange,
   failingText,
   launchSiteBounds,
@@ -59,9 +60,30 @@ import {
 import { LaunchSitesLegend } from './launch-sites/launch-sites-legend';
 import { LAUNCH_ICON_OPTIONS } from './launch-sites/launch-site-icon';
 import { TimeBar } from './wind/time-bar';
+import { AirspaceLayer, airspaceFrame, airspaceRows } from './airspace/airspace';
+import {
+  AIRSPACE_ATTRIBUTION,
+  AIRSPACE_CLICK_LAYERS,
+  AIRSPACE_DASHED_FILTER,
+  AIRSPACE_DASHED_PAINT,
+  AIRSPACE_FILL_PAINT,
+  AIRSPACE_LABEL_FILTER,
+  AIRSPACE_LABEL_LAYOUT,
+  AIRSPACE_LABEL_PAINT,
+  AIRSPACE_LINE_PAINT,
+  AIRSPACE_SOLID_FILTER,
+} from './airspace/airspace-layer';
+import { AirspaceLegend } from './airspace/airspace-legend';
 
 /** The launch sites' layers: a wind arrow clicked through a launch is left alone. */
 const LAUNCH_LAYERS = ['launch-sites', 'launch-site-wind'];
+
+/**
+ * The wind arrows cover much of the map, so with the airspace on, only a click this close to an
+ * arrow's centre (in pixels) opens the arrow's popup; anywhere else opens the airspace popup.
+ */
+const ARROW_CLICK_PX = 10;
+const ARROW_LAYERS = ['wind-arrows', 'wind-arrows-detail'];
 
 /** swisstopo's keyless vector light base map. */
 const BASEMAP_STYLE =
@@ -160,6 +182,7 @@ export function followDetail(
     PopupComponent,
     WindLegend,
     LaunchSitesLegend,
+    AirspaceLegend,
     TimeBar,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -193,6 +216,38 @@ export class MapPanel {
   private readonly detail = inject(WindDetail);
   private readonly time = inject(ForecastTime);
   private readonly launchSites = inject(LaunchSites);
+  protected readonly airspace = inject(AirspaceLayer);
+
+  protected readonly airspaceAttribution = AIRSPACE_ATTRIBUTION;
+  protected readonly airspaceFillPaint = AIRSPACE_FILL_PAINT;
+  protected readonly airspaceLinePaint = AIRSPACE_LINE_PAINT;
+  protected readonly airspaceDashedPaint = AIRSPACE_DASHED_PAINT;
+  protected readonly airspaceSolidFilter = AIRSPACE_SOLID_FILTER;
+  protected readonly airspaceDashedFilter = AIRSPACE_DASHED_FILTER;
+  protected readonly airspaceLabelLayout = AIRSPACE_LABEL_LAYOUT;
+  protected readonly airspaceLabelPaint = AIRSPACE_LABEL_PAINT;
+  protected readonly airspaceLabelFilter = AIRSPACE_LABEL_FILTER;
+
+  /** DABS areas follow the time bar's hour: solid red while active, dashed at other hours. */
+  protected readonly airspaceData = computed(() =>
+    airspaceFrame(this.airspace.day(), this.wind.hour()?.time),
+  );
+  /** The clicked spot and the airspaces there (ids into the day); another day closes it. */
+  protected readonly airspaceSelection = linkedSignal<
+    unknown,
+    { lngLat: [number, number]; ids: number[] } | null
+  >({
+    source: this.airspace.day,
+    computation: () => null,
+  });
+  protected readonly airspacePopup = computed(() => {
+    const selection = this.airspaceSelection();
+    if (!selection) {
+      return null;
+    }
+    const rows = airspaceRows(this.airspace.day(), selection.ids, this.wind.hour()?.time);
+    return rows.length ? { lngLat: selection.lngLat, rows } : null;
+  });
 
   /** Coloured by the time bar's hour, like the arrows: green only when that hour fits. */
   protected readonly launchSiteData = computed(() => {
@@ -254,6 +309,9 @@ export class MapPanel {
       direction: directionRange(site.wind_from_deg),
       failing: failingText(site.hours_failing),
       poster: site.wind_on_poster,
+      airspace: site.airspace
+        ? { ceiling: ceilingText(site.airspace), warnings: site.airspace.warnings }
+        : null,
       daylight: site.daylight,
       // The time bar's hour, if the result has it.
       now:
@@ -275,6 +333,9 @@ export class MapPanel {
   protected readonly detailFrame = computed(() =>
     hourFrame(this.detail.day(), this.time.hourIndex()),
   );
+
+  /** Set by onMapClick when the airspace popup takes the click, so the arrow below it doesn't. */
+  private airspaceTookClick = false;
 
   protected readonly mapLoaded = signal(false);
   /** The base map's first label layer: arrows go under the labels so place names stay readable. */
@@ -319,6 +380,22 @@ export class MapPanel {
   });
 
   constructor() {
+    // The agent's show_airspace_on_map: zoom to its point, and show its day if the map has it.
+    effect(() => {
+      const focus = this.airspace.focus();
+      if (!focus || !this.mapLoaded()) {
+        return;
+      }
+      this.map?.flyTo({ center: [focus.longitude, focus.latitude], zoom: 10 });
+      this.airspace.focus.set(null);
+    });
+    effect(() => {
+      const date = this.airspace.requestedDate();
+      if (date && this.wind.days().includes(date)) {
+        this.time.date.set(date);
+        this.airspace.requestedDate.set(null);
+      }
+    });
     // A new result: frame its launches, and show the wind of its day if the map has that day.
     effect(() => {
       const result = this.launchSites.result();
@@ -363,12 +440,55 @@ export class MapPanel {
     }
   }
 
+  /**
+   * The map's own click handler, which runs before the layers' handlers: it clears the selections,
+   * then opens the airspace popup when the click hit no arrow or launch.
+   */
+  protected onMapClick(event: MapMouseEvent): void {
+    this.selected.set(null);
+    this.selectedSite.set(null);
+    this.airspaceSelection.set(null);
+    this.airspaceTookClick = false;
+    const map = this.map;
+    if (!map || !this.airspace.visible() || !map.getLayer(AIRSPACE_CLICK_LAYERS[0])) {
+      return;
+    }
+    const hits = (layers: string[]) => {
+      const present = layers.filter((id) => map.getLayer(id));
+      return present.length ? map.queryRenderedFeatures(event.point, { layers: present }) : [];
+    };
+    if (hits(LAUNCH_LAYERS).length) {
+      return;
+    }
+    const nearArrow = hits(ARROW_LAYERS).some((arrow) => {
+      if (arrow.geometry.type !== 'Point') {
+        return false;
+      }
+      const centre = map.project(arrow.geometry.coordinates as [number, number]);
+      return Math.hypot(centre.x - event.point.x, centre.y - event.point.y) <= ARROW_CLICK_PX;
+    });
+    if (nearArrow) {
+      return;
+    }
+    const ids = map
+      .queryRenderedFeatures(event.point, { layers: AIRSPACE_CLICK_LAYERS })
+      .map((feature) => feature.id)
+      .filter((id): id is number => typeof id === 'number');
+    if (ids.length) {
+      this.airspaceSelection.set({ lngLat: [event.lngLat.lng, event.lngLat.lat], ids });
+      this.airspaceTookClick = true;
+    }
+  }
+
   /** Runs after the map's own click handler, which clears the selection first. */
   protected select(
     source: WindSelection['source'],
     features: MapGeoJSONFeature[] | undefined,
     point?: MapMouseEvent['point'],
   ): void {
+    if (this.airspaceTookClick) {
+      return;
+    }
     // A launch drawn over the arrow takes the click.
     const layers = LAUNCH_LAYERS.filter((id) => this.map?.getLayer(id));
     if (point && layers.length && this.map?.queryRenderedFeatures(point, { layers }).length) {
