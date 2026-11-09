@@ -21,6 +21,8 @@ class Settings:
     """System prompt version, read from para_oracle/prompts/agent/<prompt>.md."""
     ollama_base_url: str
     """Ollama's OpenAI-compatible endpoint, used only for "ollama:" models."""
+    ors_api_key: str | None
+    """openrouteservice key for car, bike and hike routes; public transport needs none."""
     cors_origins: tuple[str, ...]
 
 
@@ -37,7 +39,8 @@ def load_settings() -> Settings:
     return Settings(
         model=os.environ.get("PARA_MODEL") or "claude-haiku-5-5",
         effort=effort,
-        prompt=os.environ.get("PARA_PROMPT") or "v3",
+        prompt=os.environ.get("PARA_PROMPT") or "v4",
         ollama_base_url=os.environ.get("OLLAMA_BASE_URL") or "http://localhost:11434/v1",
+        ors_api_key=os.environ.get("OPENROUTESERVICE_API_KEY") or None,
         cors_origins=("http://localhost:4200", "http://127.0.0.1:4200"),
     )

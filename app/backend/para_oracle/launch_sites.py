@@ -275,6 +275,8 @@ class LaunchSite:
     """KINDS: an SHV/FSVL launch site, or a hike & fly route's launch reached on foot."""
     hike: dict | None = None
     """For "hike_and_fly": start (trailhead), landing, hike_gain_m, flight_gain_m, url, located_as."""
+    access: str | None = None
+    """How to reach the launch, from the poster, in the poster's language ("20-30 min ab Bergstation …")."""
 
 
 def _slug(text: str) -> str:
@@ -341,6 +343,7 @@ def load_sites(path: Path, regions_path: Path | None = REGIONS_FILE) -> list[Lau
                 wind_text=launch.get("wind"),
                 sectors=sectors,
                 problem=problem,
+                access=launch.get("access") or None,
                 **{k: regions.get(site_id, {}).get(k) for k in ("canton", "district", "municipality")},
             )
     return list(sites.values())

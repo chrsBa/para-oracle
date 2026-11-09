@@ -14,9 +14,11 @@ from starlette.responses import JSONResponse, Response
 from .agent import build_agent
 from .airspace import AirspaceStore, AirspaceUnavailable, check_day
 from .launch_sites import load_hikeandfly, load_sites
+from .routes import RoutePlanner
 from .settings import REPO_ROOT, load_settings
 from .tools.airspace import airspace_tools
 from .tools.launch_sites import LaunchWind, launch_sites_tools
+from .tools.routes import route_tools
 from .tools.model_compare import ModelComparison, comparison_tool
 from .tools.wind_aloft import ABOVE_SEA_M, REGION_ABOVE_GROUND_M, WindAloft, aloft_tools
 from .tools.wind_near_ground import HEIGHTS_M as NEAR_GROUND_M
@@ -40,6 +42,7 @@ launch_wind = LaunchWind(
     wind_store.ledger,
     airspace=airspace_store,
 )
+route_planner = RoutePlanner(settings.ors_api_key)
 agent = build_agent(
     settings,
     tools=[
@@ -48,6 +51,7 @@ agent = build_agent(
         *aloft_tools(wind_aloft_store),
         near_ground_tool(near_ground_store),
         *airspace_tools(airspace_store),
+        *route_tools(route_planner),
     ],
 )
 
@@ -189,4 +193,3 @@ async def airspace_layer(
         return await airspace_store.layer(day)
     except AirspaceUnavailable as error:
         raise HTTPException(503, str(error)) from None
-

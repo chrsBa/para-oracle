@@ -6,8 +6,11 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CopilotChat, CopilotKit } from '@copilotkit/angular';
+import { CopilotChat, CopilotKit, registerHumanInTheLoop } from '@copilotkit/angular';
+import { z } from 'zod';
 import { describeError } from './describe-error';
+import { LOCATION_TOOL, LOCATION_TOOL_DESCRIPTION } from './location/device-location';
+import { LocationPrompt } from './location/location-prompt';
 
 const AGENT_ID = 'default';
 
@@ -32,6 +35,19 @@ export class ChatPanel {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   constructor() {
+    // A browser-side tool: the agent asks, the pilot answers in the chat, the browser locates.
+    registerHumanInTheLoop({
+      name: LOCATION_TOOL,
+      description: LOCATION_TOOL_DESCRIPTION,
+      parameters: z.object({
+        reason: z
+          .string()
+          .optional()
+          .describe("One short sentence in the pilot's language: why the location helps."),
+      }),
+      component: LocationPrompt,
+      agentId: AGENT_ID,
+    });
     const subscription = this.copilotKit.core.subscribe({
       // A new run clears the banner; its own errors still arrive after this.
       onAgentRunStarted: () => this.error.set(null),

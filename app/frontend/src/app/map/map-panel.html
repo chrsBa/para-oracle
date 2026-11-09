@@ -15,6 +15,7 @@
     <app-wind-legend />
     <app-airspace-legend />
     <app-launch-sites-legend />
+    <app-route-legend />
   </mgl-control>
 
   @for (image of arrowImages; track image.id) {
@@ -120,6 +121,92 @@
       [paint]="launchLabelPaint"
       [filter]="launchLabelFilter"
     />
+  }
+  <!--
+    The agent's route, only while one is shown, so its credit shows only then. Added after the
+    layers above: the trails go under the wind arrows, the legs over them (under the base map's
+    labels), the start and the launch under the launch sites.
+  -->
+  @if (mapLoaded()) {
+    <!-- Only the trails the backend selected: along the hike, or around a point the pilot asked about. -->
+    @if (trailData().features.length) {
+      <mgl-geojson-source
+        id="hiking-trails"
+        [data]="trailData()"
+        attribution="Hiking trails © swisstopo"
+      />
+      <mgl-layer
+        id="hiking-trails"
+        type="line"
+        source="hiking-trails"
+        before="wind-arrows"
+        [layout]="routeLineLayout"
+        [paint]="trailPaint"
+      />
+    }
+    @for (route of shownRoute(); track route.id) {
+      <mgl-geojson-source id="route" [data]="route.legs" [attribution]="route.source" />
+      <mgl-geojson-source id="route-ends" [data]="route.ends" />
+      <mgl-layer
+        id="route-hike-glow"
+        type="line"
+        source="route"
+        [before]="firstSymbolLayerId()"
+        [layout]="routeLineLayout"
+        [paint]="hikeGlowPaint"
+        [filter]="hikeFilter"
+      />
+      <mgl-layer
+        id="route-casing"
+        type="line"
+        source="route"
+        [before]="firstSymbolLayerId()"
+        [layout]="routeLineLayout"
+        [paint]="routeCasingPaint"
+      />
+      <mgl-layer
+        id="route-line"
+        type="line"
+        source="route"
+        [before]="firstSymbolLayerId()"
+        [layout]="routeLineLayout"
+        [paint]="routeLinePaint"
+        [filter]="routeSolidFilter"
+      />
+      <mgl-layer
+        id="route-line-dashed"
+        type="line"
+        source="route"
+        [before]="firstSymbolLayerId()"
+        [layout]="routeDashedLayout"
+        [paint]="routeDashedPaint"
+        [filter]="routeDashedFilter"
+      />
+      <mgl-layer
+        id="route-hike-label"
+        type="symbol"
+        source="route"
+        before="launch-sites"
+        [layout]="hikeLabelLayout"
+        [paint]="hikeLabelPaint"
+        [filter]="hikeFilter"
+      />
+      <mgl-layer
+        id="route-ends"
+        type="circle"
+        source="route-ends"
+        before="launch-sites"
+        [paint]="routeEndPaint"
+      />
+      <mgl-layer
+        id="route-end-labels"
+        type="symbol"
+        source="route-ends"
+        before="launch-sites"
+        [layout]="routeEndLabelLayout"
+        [paint]="routeEndLabelPaint"
+      />
+    }
   }
 
   @if (popup(); as info) {

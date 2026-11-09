@@ -13,6 +13,7 @@ import { WindData, type WindDay, type WindPointProperties } from './wind/wind-ap
 import { WindDetail, type WindDetailDay } from './wind/wind-detail';
 import { LaunchSites, type LaunchSitesResult } from './launch-sites/launch-sites';
 import { AirspaceLayer } from './airspace/airspace';
+import { RouteLayer } from './route/route';
 
 /** The airspace layer, switched off. */
 const AIRSPACE_OFF = {
@@ -22,6 +23,17 @@ const AIRSPACE_OFF = {
     day: signal(undefined),
     focus: signal(null),
     requestedDate: signal(null),
+  },
+};
+
+/** No route on the map. */
+const NO_ROUTE = {
+  provide: RouteLayer,
+  useValue: {
+    route: signal(null),
+    visible: signal(true),
+    shown: signal(null),
+    shownTrails: signal({ type: 'FeatureCollection', features: [] }),
   },
 };
 
@@ -154,6 +166,7 @@ describe('MapPanel popup', () => {
         { provide: WindDetail, useValue: { day: detail, setView: vi.fn() } },
         { provide: LaunchSites, useValue: { result: launchResult } },
         AIRSPACE_OFF,
+        NO_ROUTE,
       ],
     });
     TestBed.inject(ForecastTime).hourIndex.set(1);
@@ -258,6 +271,7 @@ describe('MapPanel launch site popup', () => {
         { provide: WindDetail, useValue: { day: signal(undefined), setView: vi.fn() } },
         { provide: LaunchSites, useValue: { result: launchResult } },
         AIRSPACE_OFF,
+        NO_ROUTE,
       ],
     });
     launchResult.set(result);

@@ -1,0 +1,77 @@
+/* Matches the other legends' cards. */
+.card {
+  max-width: 15rem;
+  margin-top: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.5rem;
+  font: 0.75rem/1.35 var(--po-font);
+  color: var(--po-text);
+  background: color-mix(in srgb, var(--po-surface) 94%, transparent);
+  box-shadow:
+    0 0 0 1px var(--po-border),
+    0 1px 4px rgb(0 0 0 / 0.08);
+}
+
+ul {
+  margin: 0.375rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+svg {
+  flex: none;
+}
+
+p {
+  margin: 0.25rem 0 0;
+}
+
+.fine {
+  color: var(--po-text-muted);
+}
+
+.note {
+  color: var(--po-text-muted);
+  font-style: italic;
+}
+
+.hide {
+  margin-top: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--po-border);
+  border-radius: 0.375rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--po-text);
+  background: var(--po-surface);
+  cursor: pointer;
+}
+
+.hide:hover {
+  color: var(--po-accent);
+}
+
+.hidden {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hidden .hide {
+  margin-top: 0;
+}
+
+/* The proposed hike's row stands out like its line on the map. */
+li.hike {
+  align-items: flex-start;
+  margin: 0.125rem 0;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, #ffab40 18%, transparent);
+}

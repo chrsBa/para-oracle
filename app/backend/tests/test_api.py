@@ -65,7 +65,7 @@ def test_cors_rejects_other_origins():
 
 
 def test_health_reports_model_and_prompt():
-    assert client.get("/api/health").json() == {"status": "ok", "model": "test", "prompt": "v3"}
+    assert client.get("/api/health").json() == {"status": "ok", "model": "test", "prompt": "v4"}
 
 
 def test_other_host_names_are_rejected():
@@ -83,7 +83,7 @@ def test_empty_settings_fall_back_to_defaults(monkeypatch):
     for name in ("PARA_MODEL", "PARA_EFFORT", "PARA_PROMPT"):
         monkeypatch.setenv(name, "")
     settings = load_settings()
-    assert (settings.model, settings.effort, settings.prompt) == ("claude-haiku-5-5", "low", "v3")
+    assert (settings.model, settings.effort, settings.prompt) == ("claude-haiku-5-5", "low", "v4")
 
 
 def test_ollama_model_builds_without_an_anthropic_key(monkeypatch):

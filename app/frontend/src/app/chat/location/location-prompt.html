@@ -1,0 +1,50 @@
+<div class="prompt" role="group" aria-label="Share your location">
+  @if (answer(); as result) {
+    @if (result.shared) {
+      <p class="done">
+        📍 {{ automatic() ? 'Your location was used automatically' : 'Location shared' }} as the
+        start (rounded to about 100 m).
+      </p>
+    } @else {
+      <p class="done">Location not shared. {{ result.note }}</p>
+    }
+    @if (turnedOff()) {
+      <p class="done">"Always use my location" is now off.</p>
+    }
+    @if (preference.auto()) {
+      <p class="setting">
+        Always using your location for routes.
+        <button type="button" class="link" (click)="preference.set(false)">Turn off</button>
+      </p>
+    }
+  } @else if (locating() && automatic()) {
+    <p class="done">📍 Finding your location for the start (you chose "Always use my location")…</p>
+  } @else {
+    <p class="question">Use this device's location as the starting point?</p>
+    @if (reason(); as why) {
+      <p class="why">{{ why }}</p>
+    }
+    <p class="privacy">
+      Your browser will ask for permission. The position, rounded to about 100&nbsp;m, goes to the
+      assistant and the route planners (openrouteservice, transport.opendata.ch) for this route
+      only.
+    </p>
+    <label class="always">
+      <input
+        type="checkbox"
+        [checked]="always()"
+        (change)="always.set($any($event.target).checked)"
+        [disabled]="!waiting() || locating()"
+      />
+      Always use my location for routes (on this browser; you can turn it off in any route)
+    </label>
+    <div class="actions">
+      <button type="button" class="primary" (click)="share()" [disabled]="!waiting() || locating()">
+        {{ locating() ? 'Locating…' : 'Use my location' }}
+      </button>
+      <button type="button" (click)="decline()" [disabled]="!waiting() || locating()">
+        No, I'll type a place
+      </button>
+    </div>
+  }
+</div>

@@ -466,6 +466,8 @@ def describe(site: LaunchSite, sectors: bool = True) -> dict[str, Any]:
     }
     if site.hike:
         out["hike"] = site.hike
+    if site.access:
+        out["access"] = site.access
     if sectors and site.sectors is not None:
         out["sectors_from_deg"] = [[round(a, 1), round(b, 1)] for a, b in site.sectors]
     return out

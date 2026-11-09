@@ -15,6 +15,7 @@ import {
   MapComponent,
   NavigationControlDirective,
   PopupComponent,
+  RasterSourceComponent,
   ScaleControlDirective,
 } from '@maplibre/ngx-maplibre-gl';
 import type {
@@ -74,6 +75,25 @@ import {
   AIRSPACE_SOLID_FILTER,
 } from './airspace/airspace-layer';
 import { AirspaceLegend } from './airspace/airspace-legend';
+import { RouteLayer, routeBounds, routeEndFeatures, routeLegFeatures } from './route/route';
+import {
+  ROUTE_CASING_PAINT,
+  ROUTE_DASHED_FILTER,
+  ROUTE_DASHED_LAYOUT,
+  ROUTE_DASHED_PAINT,
+  ROUTE_END_LABEL_LAYOUT,
+  ROUTE_END_LABEL_PAINT,
+  ROUTE_END_PAINT,
+  ROUTE_LINE_LAYOUT,
+  ROUTE_LINE_PAINT,
+  ROUTE_SOLID_FILTER,
+  TRAIL_PAINT,
+  HIKE_FILTER,
+  HIKE_GLOW_PAINT,
+  HIKE_LABEL_LAYOUT,
+  HIKE_LABEL_PAINT,
+} from './route/route-layer';
+import { RouteLegend } from './route/route-legend';
 
 /** The launch sites' layers: a wind arrow clicked through a launch is left alone. */
 const LAUNCH_LAYERS = ['launch-sites', 'launch-site-wind'];
@@ -180,9 +200,11 @@ export function followDetail(
     GeoJSONSourceComponent,
     LayerComponent,
     PopupComponent,
+    RasterSourceComponent,
     WindLegend,
     LaunchSitesLegend,
     AirspaceLegend,
+    RouteLegend,
     TimeBar,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -227,6 +249,43 @@ export class MapPanel {
   protected readonly airspaceLabelLayout = AIRSPACE_LABEL_LAYOUT;
   protected readonly airspaceLabelPaint = AIRSPACE_LABEL_PAINT;
   protected readonly airspaceLabelFilter = AIRSPACE_LABEL_FILTER;
+
+  private readonly routes = inject(RouteLayer);
+  protected readonly trailPaint = TRAIL_PAINT;
+  protected readonly hikeFilter = HIKE_FILTER;
+  protected readonly hikeGlowPaint = HIKE_GLOW_PAINT;
+  protected readonly hikeLabelLayout = HIKE_LABEL_LAYOUT;
+  protected readonly hikeLabelPaint = HIKE_LABEL_PAINT;
+  /** The official trails along the hike and around an asked-for point, never all of them. */
+  protected readonly trailData = computed(() => this.routes.shownTrails());
+  protected readonly routeLineLayout = ROUTE_LINE_LAYOUT;
+  protected readonly routeCasingPaint = ROUTE_CASING_PAINT;
+  protected readonly routeLinePaint = ROUTE_LINE_PAINT;
+  protected readonly routeDashedLayout = ROUTE_DASHED_LAYOUT;
+  protected readonly routeDashedPaint = ROUTE_DASHED_PAINT;
+  protected readonly routeSolidFilter = ROUTE_SOLID_FILTER;
+  protected readonly routeDashedFilter = ROUTE_DASHED_FILTER;
+  protected readonly routeEndPaint = ROUTE_END_PAINT;
+  protected readonly routeEndLabelLayout = ROUTE_END_LABEL_LAYOUT;
+  protected readonly routeEndLabelPaint = ROUTE_END_LABEL_PAINT;
+
+  /**
+   * The agent's route as a list of none or one, tracked by its id: a new route re-creates its
+   * sources and layers, as ngx drops a source's layers when its attribution changes.
+   */
+  protected readonly shownRoute = computed(() => {
+    const route = this.routes.shown();
+    return route
+      ? [
+          {
+            id: route.route_id,
+            legs: routeLegFeatures(route),
+            ends: routeEndFeatures(route),
+            source: route.source,
+          },
+        ]
+      : [];
+  });
 
   /** DABS areas follow the time bar's hour: solid red while active, dashed at other hours. */
   protected readonly airspaceData = computed(() =>
@@ -407,6 +466,14 @@ export class MapPanel {
       if (this.wind.days().includes(result.date)) {
         this.time.date.set(result.date);
       }
+    });
+    // A new route, or one shown again: frame it, start and launch included.
+    effect(() => {
+      const bounds = routeBounds(this.routes.shown());
+      if (!bounds || !this.mapLoaded()) {
+        return;
+      }
+      this.map?.fitBounds(bounds, { padding: 64, maxZoom: 13 });
     });
   }
 
