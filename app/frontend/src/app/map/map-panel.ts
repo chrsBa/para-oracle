@@ -16,7 +16,6 @@ import {
   MapComponent,
   NavigationControlDirective,
   PopupComponent,
-  RasterSourceComponent,
   ScaleControlDirective,
 } from '@maplibre/ngx-maplibre-gl';
 import type {
@@ -202,7 +201,6 @@ export function followDetail(
     GeoJSONSourceComponent,
     LayerComponent,
     PopupComponent,
-    RasterSourceComponent,
     WindLegend,
     LaunchSitesLegend,
     AirspaceLegend,
