@@ -1,7 +1,9 @@
 <header class="head">
   <h2>Trip</h2>
   <div class="head-actions">
-    @if (summary()) {
+    @if (site()) {
+      <button type="button" class="clear" (click)="unselect()">← All launches</button>
+    } @else if (summary()) {
       <button
         type="button"
         class="clear"
@@ -16,96 +18,111 @@
   </div>
 </header>
 
+<!-- The latest step first: a route to a place that isn't in the list, else the picked launch. -->
+@if (!site() && routes.elsewhere(); as route) {
+  <section class="card" aria-label="Route">
+    <h3>Route · {{ route.to.name }}</h3>
+    @if (route.summary) {
+      <p class="summary">{{ route.summary }}</p>
+    }
+    @if (route.trip; as steps) {
+      <app-trip-steps [trip]="steps" />
+    }
+  </section>
+}
+
 @if (summary(); as trip) {
-  <div class="tiles">
-    <div class="tile">
-      <span class="label">Day</span>
-      <span class="value">{{ trip.day }}</span>
-      <span class="sub">{{ trip.searchedHours }} searched</span>
-    </div>
-    <div class="tile">
-      <span class="label">{{ trip.at ? 'Fits at ' + trip.at : 'Fits' }}</span>
-      <span class="value" [class.good]="(trip.fitsNow ?? trip.fitsAny) > 0">
-        {{ trip.fitsNow ?? trip.fitsAny }} <small>of {{ trip.total }}</small>
-      </span>
-      <span class="sub">{{ trip.fitsAny }} fit at some hour</span>
-    </div>
-    <div class="tile">
-      <span class="label">Limits</span>
-      <span class="value">{{ trip.limits.wind }} <small>km/h</small></span>
-      <span class="sub">gusts {{ trip.limits.gusts }} km/h · heuristic</span>
-    </div>
-    <div class="tile">
-      <span class="label">Best window</span>
-      @if (trip.best; as best) {
-        <span class="value">{{ best.hours }}</span>
-        <span class="sub">{{ best.site }}</span>
-      } @else {
-        <span class="value muted">None</span>
-        <span class="sub">No launch fits</span>
+  @if (site(); as launch) {
+    <section class="card" aria-label="Flying site">
+      <h3>Flying site</h3>
+      <div class="row">
+        <strong class="name">{{ launch.name }}</strong>
+        @if (launch.now; as now) {
+          <span class="pill" [class.good]="now.fits" [class.bad]="!now.fits">
+            {{ now.fits ? 'Fits ' + launch.at : 'Not at ' + launch.at }}
+          </span>
+        } @else {
+          <span class="pill" [class.good]="launch.fits" [class.bad]="!launch.fits">
+            {{ launch.fits ? 'Fits ' + trip.day : 'No fit ' + trip.day }}
+          </span>
+        }
+      </div>
+      <span class="meta">{{ launch.kind }} · {{ launch.place }}</span>
+      @if (launch.now; as now) {
+        <span class="meta" [class.warn]="!now.fits">At {{ launch.at }}: {{ now.text }}</span>
       }
-    </div>
-  </div>
+      <dl class="facts">
+        @for (fact of launch.facts; track fact.label) {
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        }
+      </dl>
+      @if (launch.warnings.length) {
+        <ul class="warnings">
+          @for (warning of launch.warnings; track $index) {
+            <li [class]="'airspace ' + warning.level">{{ warning.text }}</li>
+          }
+        </ul>
+      }
+      @if (launch.url) {
+        <a class="link" [href]="launch.url" target="_blank" rel="noopener"
+          >Route on hikeandfly.com</a
+        >
+      }
+    </section>
 
-  <!-- The selected launch: how to get there. -->
-  <app-getting-there />
-
-  @if (trip.otherDay) {
-    <p class="note">The time bar shows another day. Pick {{ trip.day }} to see these hours.</p>
+    <!-- How to get there: the latest route to this launch, or the form to plan one. -->
+    <app-getting-there />
+  } @else {
+    <ng-container [ngTemplateOutlet]="overview" [ngTemplateOutletContext]="{ $implicit: trip }" />
   }
 
-  <section aria-label="Launches that fit">
-    <h3>
-      Fitting launches <span class="count">{{ trip.fitting.length }}</span>
-    </h3>
-    @if (!trip.fitting.length) {
-      <p class="muted">None fits in the searched hours. Ask the chat for another day or region.</p>
-    }
-    <ol class="sites">
-      @for (site of trip.fitting; track site.index) {
-        <li>
-          <button
-            type="button"
-            class="site"
-            [class.selected]="launchSites.selected() === site.index"
-            [attr.aria-pressed]="launchSites.selected() === site.index"
-            (click)="select(site.index)"
-          >
-            <span class="row">
-              <strong>{{ site.name }}</strong>
-              @if (site.now; as now) {
-                <span class="pill" [class.good]="now.fits" [class.bad]="!now.fits">
-                  {{ now.fits ? 'Fits ' + trip.at : 'Not at ' + trip.at }}
-                </span>
-              }
-            </span>
-            <span class="meta">{{ site.kind }} · {{ site.place }}</span>
-            @if (site.detail) {
-              <span class="hours">{{ site.detail }}</span>
-            }
-            @if (site.wind) {
-              <span class="meta">{{ site.wind }}</span>
-            }
-            @if (site.now && !site.now.fits) {
-              <span class="meta warn">{{ site.now.text }}</span>
-            }
-            @if (site.airspace; as airspace) {
-              <span [class]="'airspace ' + airspace.level">
-                Airspace: {{ airspace.count }} {{ airspace.level }}
-                {{ airspace.count === 1 ? 'note' : 'notes' }}
-              </span>
-            }
-          </button>
-        </li>
-      }
-    </ol>
-  </section>
+  <ng-template #overview let-trip>
+    <div class="tiles">
+      <div class="tile">
+        <span class="label">Day</span>
+        <span class="value">{{ trip.day }}</span>
+        <span class="sub">{{ trip.searchedHours }} searched</span>
+      </div>
+      <div class="tile">
+        <span class="label">{{ trip.at ? 'Fits at ' + trip.at : 'Fits' }}</span>
+        <span class="value" [class.good]="(trip.fitsNow ?? trip.fitsAny) > 0">
+          {{ trip.fitsNow ?? trip.fitsAny }} <small>of {{ trip.total }}</small>
+        </span>
+        <span class="sub">{{ trip.fitsAny }} fit at some hour</span>
+      </div>
+      <div class="tile">
+        <span class="label">Limits</span>
+        <span class="value">{{ trip.limits.wind }} <small>km/h</small></span>
+        <span class="sub">gusts {{ trip.limits.gusts }} km/h · heuristic</span>
+      </div>
+      <div class="tile">
+        <span class="label">Best window</span>
+        @if (trip.best; as best) {
+          <span class="value">{{ best.hours }}</span>
+          <span class="sub">{{ best.site }}</span>
+        } @else {
+          <span class="value muted">None</span>
+          <span class="sub">No launch fits</span>
+        }
+      </div>
+    </div>
 
-  @if (trip.notFitting.length) {
-    <details>
-      <summary>Don't fit at any searched hour ({{ trip.notFitting.length }})</summary>
-      <ul class="sites">
-        @for (site of trip.notFitting; track site.index) {
+    @if (trip.otherDay) {
+      <p class="note">The time bar shows another day. Pick {{ trip.day }} to see these hours.</p>
+    }
+
+    <section aria-label="Launches that fit">
+      <h3>
+        Fitting launches <span class="count">{{ trip.fitting.length }}</span>
+      </h3>
+      @if (!trip.fitting.length) {
+        <p class="muted">
+          None fits in the searched hours. Ask the chat for another day or region.
+        </p>
+      }
+      <ol class="sites">
+        @for (site of trip.fitting; track site.index) {
           <li>
             <button
               type="button"
@@ -114,28 +131,67 @@
               [attr.aria-pressed]="launchSites.selected() === site.index"
               (click)="select(site.index)"
             >
-              <strong>{{ site.name }}</strong>
-              <span class="meta">{{ site.place }}</span>
+              <span class="row">
+                <strong>{{ site.name }}</strong>
+                @if (site.now; as now) {
+                  <span class="pill" [class.good]="now.fits" [class.bad]="!now.fits">
+                    {{ now.fits ? 'Fits ' + trip.at : 'Not at ' + trip.at }}
+                  </span>
+                }
+              </span>
+              <span class="meta">{{ site.kind }} · {{ site.place }}</span>
               @if (site.detail) {
-                <span class="meta warn">Hours failing: {{ site.detail }}</span>
+                <span class="hours">{{ site.detail }}</span>
+              }
+              @if (site.wind) {
+                <span class="meta">{{ site.wind }}</span>
+              }
+              @if (site.now && !site.now.fits) {
+                <span class="meta warn">{{ site.now.text }}</span>
+              }
+              @if (site.airspace; as airspace) {
+                <span [class]="'airspace ' + airspace.level">
+                  Airspace: {{ airspace.count }} {{ airspace.level }}
+                  {{ airspace.count === 1 ? 'note' : 'notes' }}
+                </span>
               }
             </button>
           </li>
         }
-      </ul>
-    </details>
-  }
+      </ol>
+    </section>
+
+    @if (trip.notFitting.length) {
+      <details>
+        <summary>Don't fit at any searched hour ({{ trip.notFitting.length }})</summary>
+        <ul class="sites">
+          @for (site of trip.notFitting; track site.index) {
+            <li>
+              <button
+                type="button"
+                class="site"
+                [class.selected]="launchSites.selected() === site.index"
+                [attr.aria-pressed]="launchSites.selected() === site.index"
+                (click)="select(site.index)"
+              >
+                <strong>{{ site.name }}</strong>
+                <span class="meta">{{ site.place }}</span>
+                @if (site.detail) {
+                  <span class="meta warn">Hours failing: {{ site.detail }}</span>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      </details>
+    }
+  </ng-template>
 
   <footer>
-    <p>Only wind and airspace are checked. Sorted by the longest fitting window.</p>
-    <p>
-      Source: {{ trip.source }}{{ trip.fetched ? ', fetched ' + trip.fetched : '' }}. Sites:
-      SHV/FSVL.
-    </p>
-    <p class="disclaimer">
-      This briefing may be incomplete or even incorrect. The user is responsible to verify all
-      presented information. All liability is disclaimed.
-    </p>
+    @if (!site()) {
+      <p>Only wind and airspace are checked. Sorted by the longest fitting window.</p>
+    }
+    <ng-container [ngTemplateOutlet]="sources" [ngTemplateOutletContext]="{ $implicit: trip }" />
   </footer>
 } @else {
   <div class="tiles">
@@ -148,17 +204,31 @@
       <span class="value">{{ mapTime().at ?? '…' }}</span>
     </div>
   </div>
-  <div class="empty">
-    <p><strong>No trip yet.</strong></p>
-    <p>
-      Ask the chat where you can fly, for example "Where is it okay to fly tomorrow near
-      Interlaken?" The day, your limits and the launches that fit will show here.
-    </p>
-  </div>
-  <footer>
-    <p class="disclaimer">
-      This briefing may be incomplete or even incorrect. The user is responsible to verify all
-      presented information. All liability is disclaimed.
-    </p>
-  </footer>
+  @if (!routes.elsewhere()) {
+    <div class="empty">
+      <p><strong>No trip yet.</strong></p>
+      <p>
+        Ask the chat where you can fly, for example "Where is it okay to fly tomorrow near
+        Interlaken?" The day, your limits and the launches that fit will show here.
+      </p>
+    </div>
+  } @else {
+    <footer>
+      <ng-container [ngTemplateOutlet]="sources" [ngTemplateOutletContext]="{ $implicit: null }" />
+    </footer>
+  }
 }
+
+<!-- One line of credits; the full list folds out. -->
+<ng-template #sources let-trip>
+  @let route = routes.route();
+  <details class="sources">
+    <summary>Sources{{ trip?.fetched ? ' · wind fetched ' + trip.fetched : '' }}</summary>
+    @if (trip) {
+      <p>{{ trip.source }}</p>
+    }
+    @if (route?.source) {
+      <p>Route: {{ route!.source }}</p>
+    }
+  </details>
+</ng-template>

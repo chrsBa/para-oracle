@@ -204,6 +204,68 @@ footer {
   font-weight: 600;
 }
 
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--po-accent);
+  border-radius: 0.5rem;
+  background: var(--po-surface);
+}
+
+.card h3 {
+  margin-bottom: 0.125rem;
+}
+
+.name {
+  font-size: 0.9375rem;
+}
+
+.summary {
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.125rem 0.625rem;
+  margin: 0.25rem 0 0;
+}
+
+.facts dt {
+  color: var(--po-text-muted);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.airspace.info {
+  border-left-color: var(--po-border);
+  color: var(--po-text-muted);
+}
+
+.link {
+  font-size: 0.75rem;
+  color: var(--po-accent);
+}
+
+.fine {
+  font-size: 0.75rem;
+  color: var(--po-text-muted);
+}
+
 details summary {
   margin-bottom: 0.375rem;
   font-weight: 600;
@@ -231,7 +293,11 @@ footer {
   font-size: 0.6875rem;
 }
 
-.disclaimer {
-  font-weight: 600;
-  color: var(--po-text);
+.sources summary {
+  margin: 0;
+  font-weight: 500;
+}
+
+.sources p {
+  margin-top: 0.25rem;
 }

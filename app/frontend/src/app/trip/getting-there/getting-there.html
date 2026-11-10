@@ -61,38 +61,7 @@
     }
 
     @if (plan(); as trip) {
-      <p class="via">
-        @if (trip.result.from_found) {
-          From {{ trip.result.from_found }} ·
-        }
-        Bottom: {{ trip.result.bottom.name }}
-        <span class="muted">({{ trip.result.bottom.kind }})</span>
-      </p>
-      <ol class="steps">
-        @for (row of trip.rows; track $index) {
-          <li [class.failed]="row.error">
-            <span class="icon" aria-hidden="true">{{ row.icon }}</span>
-            <div>
-              <strong>{{ row.title }}</strong>
-              @if (row.error) {
-                <span class="detail">{{ row.error }}</span>
-              }
-              @if (row.details.length) {
-                <details>
-                  <summary>Details</summary>
-                  @for (detail of row.details; track $index) {
-                    <span class="detail">{{ detail }}</span>
-                  }
-                </details>
-              }
-            </div>
-          </li>
-        }
-      </ol>
-      @for (note of trip.result.notes; track $index) {
-        <p class="note">{{ note }}</p>
-      }
-      <p class="fine">Drawn on the map. {{ trip.result.source }}</p>
+      <app-trip-steps [trip]="trip" />
     }
   </section>
 }

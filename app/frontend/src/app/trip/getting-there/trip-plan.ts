@@ -1,5 +1,6 @@
 import { swissDate, swissHour } from '../../forecast/swiss-time';
 import type { LaunchSite } from '../../map/launch-sites/launch-sites';
+import { LEG_COLOURS, type LegMode } from '../../map/route/route';
 
 /** How the pilot gets to the bottom of the mountain (backend `plan_trip`'s `travel`). */
 export type Travel = 'public_transport' | 'car' | 'bike' | 'e_bike' | 'none';
@@ -37,12 +38,14 @@ export interface TripStep {
   by: string;
   from?: string;
   to?: string;
+  via?: string;
   error?: string;
   departure?: string | null;
   arrival?: string | null;
   sections?: TripSection[];
   distance_km?: number;
   duration?: string;
+  duration_minutes?: number;
   leave_at?: string;
   leave_by?: string;
   at_the_bottom?: string;
@@ -50,6 +53,7 @@ export interface TripStep {
   ascent_m?: number;
   descent_m?: number;
   walking_time?: string;
+  walking_time_minutes?: number;
   trail_grades?: { grade: string; km: number }[];
 }
 
@@ -60,14 +64,6 @@ export interface TripResult {
   steps: TripStep[];
   notes: string[];
   source: string;
-}
-
-/** One line of the panel per step: an icon, a title and the details under it. */
-export interface StepRow {
-  icon: string;
-  title: string;
-  details: string[];
-  error: string | null;
 }
 
 /** Leave this much time to get there before aiming at the launch's first fitting hour. */
@@ -93,14 +89,52 @@ export function tripTime(
   return { date: today, time: null, arriveBy: false };
 }
 
-function sectionText(section: TripSection): string {
-  if (section.walk_minutes !== undefined) {
-    return `Walk ${section.walk_minutes} min to ${section.to ?? '?'}`;
-  }
-  const platform = section.platform ? ` (platform ${section.platform})` : '';
-  return `${section.line ?? ''} ${section.departure ?? ''} ${section.from ?? ''} → ${section.arrival ?? ''} ${section.to ?? ''}${platform}`
-    .replace(/\s+/g, ' ')
-    .trim();
+/** A place on the trip: the start, the bottom of the mountain or the launch. */
+export interface JourneyStop {
+  name: string;
+  /** "Start", "Bottom · lift valley station", "Launch". */
+  role: string;
+  /** "08:05"; null when the plan doesn't say. */
+  time: string | null;
+  /** The time is an estimate (after a hike). */
+  approx: boolean;
+}
+
+/** One ride or walk between two stops, drawn as a coloured stretch of the timeline. */
+export interface JourneyRide {
+  icon: string;
+  /** The map's colour for this mode. */
+  colour: string;
+  /** Walks and failed steps are dotted. */
+  dotted: boolean;
+  /** "IR 35", "PB"; null for walks, roads and hikes. */
+  line: string | null;
+  /** "Linthal", "Walk 5 min", "34 km by car", "Hike 4.8 km". */
+  text: string;
+  /** "08:05–09:20", "42 min", "+756 m / −3 m · about 3 h 07 min". */
+  meta: string | null;
+  /** Platform, trail grades, the walking-time rule. */
+  details: string[];
+  error: string | null;
+}
+
+/** A step of the trip (to the bottom, up): what it is, and its rides. */
+export interface JourneyStage {
+  title: string;
+  /** "1 h 35 min · 1 change". */
+  summary: string | null;
+  rides: JourneyRide[];
+}
+
+export interface Journey {
+  /** One more than `stages`: the stop before each stage, then the launch. */
+  stops: JourneyStop[];
+  stages: JourneyStage[];
+  /** When to leave, when at the launch, and the time in between; null where unknown. */
+  leave: string | null;
+  arrive: string | null;
+  arriveApprox: boolean;
+  total: string | null;
 }
 
 const ICONS: Record<string, string> = {
@@ -112,59 +146,211 @@ const ICONS: Record<string, string> = {
   e_bike: '🚲',
   lift: '🚡',
   hike: '🥾',
+  walk: '🚶',
 };
 
-/** The steps as the panel shows them. */
-export function stepRows(result: TripResult): StepRow[] {
-  return result.steps.map((step) => {
-    const icon = ICONS[step.by] ?? '➜';
-    const where =
-      step.step === 'to_the_bottom' ? `to ${result.bottom.name}` : `up to ${result.launch.name}`;
-    if (step.error) {
-      return {
-        icon: '⚠️',
-        title: `${step.by.replace('_', ' ')} ${where}`,
-        details: [],
-        error: step.error,
-      };
-    }
-    if (step.sections) {
-      const lifts = step.sections.filter((s) => s.lift).length;
-      const rides = step.sections.filter((s) => s.line).length;
-      const title =
-        step.by === 'lift'
-          ? `Lift ${step.departure ?? ''}–${step.arrival ?? ''} ${where}`
-          : `${step.departure ?? ''} → ${step.arrival ?? ''} ${where}` +
-            (rides > 1 ? `, ${rides - 1} ${rides === 2 ? 'change' : 'changes'}` : '') +
-            (lifts ? `, ${lifts} ${lifts === 1 ? 'lift' : 'lifts'}` : '');
-      return {
-        icon,
-        title: title.replace(/\s+/g, ' ').trim(),
-        details: step.sections.map(sectionText),
-        error: null,
-      };
-    }
-    if (step.by === 'hike') {
-      return {
-        icon,
-        title: `Hike ${step.distance_km} km, +${step.ascent_m} m / -${step.descent_m} m, about ${step.walking_time}`,
-        details: [
-          ...(step.trail_grades ?? []).map((g) => `${g.km} km ${g.grade}`),
-          'Walking time: DIN 33466 estimate without breaks.',
-        ],
-        error: null,
-      };
-    }
-    const times = step.leave_by
-      ? `leave by ${step.leave_by}, at the bottom by ${step.at_the_bottom_by}`
-      : step.leave_at
-        ? `leave ${step.leave_at}, at the bottom ${step.at_the_bottom}`
-        : null;
+const BY_LABELS: Record<string, string> = {
+  public_transport: 'Public transport',
+  car: 'Car',
+  bike: 'Bike',
+  road_bike: 'Road bike',
+  mountain_bike: 'Mountain bike',
+  e_bike: 'E-bike',
+  lift: 'Lift',
+  hike: 'Hike',
+};
+
+function minutesOf(time: string | null | undefined): number | null {
+  const match = time ? /^(\d{1,2}):(\d{2})/.exec(time) : null;
+  return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+}
+
+function clock(minutes: number): string {
+  const day = ((minutes % 1440) + 1440) % 1440;
+  return `${String(Math.floor(day / 60)).padStart(2, '0')}:${String(day % 60).padStart(2, '0')}`;
+}
+
+/** "2 h 05 min", "42 min". */
+export function durationText(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return hours ? `${hours} h ${String(rest).padStart(2, '0')} min` : `${rest} min`;
+}
+
+/** Minutes from `from` to `to` ("HH:MM"), past midnight if `to` is earlier. */
+function span(from: string | null, to: string | null): number | null {
+  const a = minutesOf(from);
+  const b = minutesOf(to);
+  return a === null || b === null ? null : (b - a + 1440) % 1440;
+}
+
+function legMode(by: string): LegMode {
+  if (by === 'car') return 'car';
+  if (by === 'hike') return 'foot';
+  if (by === 'lift') return 'cableway';
+  if (by === 'public_transport') return 'transit';
+  return 'bike';
+}
+
+function sectionRide(section: TripSection): JourneyRide {
+  if (section.walk_minutes !== undefined) {
     return {
-      icon,
-      title: `${step.distance_km} km, ${step.duration} ${where}`,
-      details: times ? [times] : [],
+      icon: ICONS['walk'],
+      colour: LEG_COLOURS.walk,
+      dotted: true,
+      line: null,
+      text: `Walk ${section.walk_minutes} min`,
+      meta: section.to ? `to ${section.to}` : null,
+      details: [],
       error: null,
     };
+  }
+  const mode: LegMode = section.lift ? 'cableway' : 'transit';
+  return {
+    icon: section.lift ? ICONS['lift'] : ICONS['public_transport'],
+    colour: LEG_COLOURS[mode],
+    dotted: false,
+    line: section.line?.trim() || null,
+    text: section.to ?? '?',
+    meta:
+      section.departure || section.arrival
+        ? `${section.departure ?? '?'}–${section.arrival ?? '?'}`
+        : null,
+    details: section.platform ? [`Platform ${section.platform}`] : [],
+    error: null,
+  };
+}
+
+function stage(step: TripStep): JourneyStage {
+  const label = BY_LABELS[step.by] ?? step.by.replace(/_/g, ' ');
+  const where = step.step === 'to_the_bottom' ? 'to the bottom' : 'up';
+  const title = `${label} ${where}`;
+  if (step.error) {
+    return {
+      title,
+      summary: null,
+      rides: [
+        {
+          icon: '⚠️',
+          colour: LEG_COLOURS.gap,
+          dotted: true,
+          line: null,
+          text: "Couldn't be planned",
+          meta: null,
+          details: [],
+          error: step.error,
+        },
+      ],
+    };
+  }
+  if (step.sections) {
+    const rides = step.sections.filter((s) => s.line && !s.lift).length;
+    const minutes = span(step.departure ?? null, step.arrival ?? null);
+    const summary = [
+      minutes === null ? null : durationText(minutes),
+      rides > 1 ? `${rides - 1} ${rides === 2 ? 'change' : 'changes'}` : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    return { title, summary: summary || null, rides: step.sections.map(sectionRide) };
+  }
+  const mode = legMode(step.by);
+  if (step.by === 'hike') {
+    return {
+      title,
+      summary: step.walking_time ? `about ${step.walking_time}` : null,
+      rides: [
+        {
+          icon: ICONS['hike'],
+          colour: LEG_COLOURS[mode],
+          dotted: false,
+          line: null,
+          text: `Hike ${step.distance_km} km`,
+          meta: `+${step.ascent_m} m / −${step.descent_m} m`,
+          details: [
+            ...(step.trail_grades ?? []).map((g) => `${g.km} km ${g.grade}`),
+            'Walking time: DIN 33466 estimate without breaks.',
+          ],
+          error: null,
+        },
+      ],
+    };
+  }
+  return {
+    title,
+    summary: step.duration ?? null,
+    rides: [
+      {
+        icon: ICONS[step.by] ?? '➜',
+        colour: LEG_COLOURS[mode],
+        dotted: false,
+        line: null,
+        text: `${step.distance_km} km${step.via ? ` via ${step.via}` : ''}`,
+        meta: step.duration ?? null,
+        details: [],
+        error: null,
+      },
+    ],
+  };
+}
+
+/** When a step starts and ends, as far as the plan says. */
+function stepTimes(step: TripStep): { start: string | null; end: string | null } {
+  return {
+    start: step.departure ?? step.leave_by ?? step.leave_at ?? null,
+    end: step.arrival ?? step.at_the_bottom_by ?? step.at_the_bottom ?? null,
+  };
+}
+
+/**
+ * The trip as a timeline for the panel: the start, the bottom and the launch with their times,
+ * and the rides between them. A hike's end time is the start time plus the DIN walking time.
+ */
+export function journey(result: TripResult): Journey {
+  const steps = result.steps;
+  const first = steps[0];
+  const stops: JourneyStop[] = [];
+  const startName =
+    first?.step === 'up'
+      ? result.bottom.name
+      : (result.from_found ?? first?.from ?? first?.sections?.[0]?.from ?? 'Start');
+  const firstTimes = first ? stepTimes(first) : { start: null, end: null };
+  stops.push({
+    name: startName,
+    role: first?.step === 'up' ? 'Start · at the bottom' : 'Start',
+    time: firstTimes.start,
+    approx: false,
   });
+  let previous: string | null = firstTimes.start;
+  let approx = false;
+  for (const step of steps) {
+    const times = stepTimes(step);
+    let end = step.error ? null : times.end;
+    if (!end && !step.error && step.by === 'hike' && step.walking_time_minutes !== undefined) {
+      const from = minutesOf(times.start ?? previous);
+      if (from !== null) {
+        end = clock(from + step.walking_time_minutes);
+        approx = true;
+      }
+    }
+    const atBottom = step.step === 'to_the_bottom';
+    stops.push({
+      name: atBottom ? result.bottom.name : result.launch.name,
+      role: atBottom ? `Bottom · ${result.bottom.kind}` : 'Launch',
+      time: end,
+      approx: approx && end !== null,
+    });
+    previous = end;
+  }
+  const leave = stops[0].time;
+  const launch = stops.at(-1)!;
+  const total = span(leave, launch.time);
+  return {
+    stops,
+    stages: steps.map(stage),
+    leave,
+    arrive: launch.time,
+    arriveApprox: launch.approx,
+    total: total === null ? null : durationText(total),
+  };
 }

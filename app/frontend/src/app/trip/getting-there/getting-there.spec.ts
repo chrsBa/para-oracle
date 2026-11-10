@@ -5,9 +5,9 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { vi } from 'vitest';
 import { LocationPreference } from '../../chat/location/location-preference';
 import { LaunchSites, type LaunchSitesResult } from '../../map/launch-sites/launch-sites';
-import { RouteLayer } from '../../map/route/route';
+import { parseRoute, RouteLayer, type Route } from '../../map/route/route';
 import { GettingThere } from './getting-there';
-import { stepRows, tripTime, type TripResult } from './trip-plan';
+import { journey, tripTime, type TripResult } from './trip-plan';
 
 // 2026-11-10 07:00 in Switzerland (CET, UTC+1).
 const MORNING = new Date('2026-11-10T06:00:00Z');
@@ -91,22 +91,67 @@ const RESULT: TripResult = {
   source: 'Timetable data: opentransportdata.swiss',
 };
 
-describe('stepRows', () => {
-  it('shows each step in one line with its details', () => {
-    const [ride, hike] = stepRows(RESULT);
-    expect(ride.title).toBe('08:05 → 09:40 to Braunwald, 1 change, 1 lift');
-    expect(ride.details[0]).toBe('IR 35 08:05 Zürich HB → 09:20 Linthal (platform 7)');
-    expect(ride.details[1]).toBe('Walk 5 min to Linthal Braunwaldbahn');
-    expect(hike.icon).toBe('🥾');
-    expect(hike.title).toBe('Hike 4.8 km, +756 m / -3 m, about 3 h 07 min');
+describe('journey', () => {
+  it('lays the trip out as stops with the rides between them', () => {
+    const plan = journey({
+      ...RESULT,
+      steps: [RESULT.steps[0], { ...RESULT.steps[1], walking_time_minutes: 187 }],
+    });
+    expect(plan.stops.map((stop) => [stop.name, stop.time])).toEqual([
+      ['Zürich HB', '08:05'],
+      ['Braunwald', '09:40'],
+      ['1 Gumengrat', '12:47'],
+    ]);
+    expect(plan.stops[1].role).toBe('Bottom · lift valley station');
+    expect(plan.stops[2].approx).toBe(true);
+    expect(plan).toMatchObject({ leave: '08:05', arrive: '12:47', total: '4 h 42 min' });
+    const [ride, hike] = plan.stages;
+    expect(ride).toMatchObject({ title: 'Public transport to the bottom', summary: '1 h 35 min' });
+    expect(ride.rides.map((r) => [r.line, r.text, r.meta])).toEqual([
+      ['IR 35', 'Linthal', '08:05–09:20'],
+      [null, 'Walk 5 min', 'to Linthal Braunwaldbahn'],
+      ['FUN', 'Braunwald', '09:30–09:40'],
+    ]);
+    expect(ride.rides[0].details).toEqual(['Platform 7']);
+    expect(ride.rides[1].dotted).toBe(true);
+    expect(hike).toMatchObject({ title: 'Hike up', summary: 'about 3 h 07 min' });
+    expect(hike.rides[0]).toMatchObject({ text: 'Hike 4.8 km', meta: '+756 m / −3 m' });
   });
 
-  it('shows a step that failed', () => {
-    const rows = stepRows({
+  it('counts changes and starts at the bottom when the pilot is already there', () => {
+    const plan = journey({
+      ...RESULT,
+      steps: [
+        {
+          step: 'up',
+          by: 'lift',
+          departure: '10:00',
+          arrival: '10:20',
+          sections: [
+            {
+              from: 'Braunwald',
+              departure: '10:00',
+              to: 'Gumen',
+              arrival: '10:20',
+              line: 'GB',
+              lift: true,
+            },
+          ],
+        },
+      ],
+    });
+    expect(plan.stops.map((stop) => stop.name)).toEqual(['Braunwald', '1 Gumengrat']);
+    expect(plan.stops[0].role).toBe('Start · at the bottom');
+    expect(plan.total).toBe('20 min');
+  });
+
+  it('shows a step that failed, without times after it', () => {
+    const plan = journey({
       ...RESULT,
       steps: [{ step: 'to_the_bottom', by: 'car', error: 'No key.' }],
     });
-    expect(rows[0]).toMatchObject({ icon: '⚠️', error: 'No key.' });
+    expect(plan.stages[0].rides[0]).toMatchObject({ icon: '⚠️', error: 'No key.' });
+    expect(plan.arrive).toBeNull();
   });
 });
 
@@ -132,20 +177,33 @@ describe('GettingThere', () => {
       localStorage.setItem('para-oracle.trip.start', start);
     }
     const selected = signal<number | null>(null);
-    const showRoute = vi.fn();
+    const route = signal<Route | null>(null);
+    const showRoute = vi.fn((value: unknown) => route.set(parseRoute(value)));
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: LaunchSites, useValue: { result: signal(SITES), selected } },
-        { provide: RouteLayer, useValue: { showRoute } },
+        { provide: RouteLayer, useValue: { route, showRoute } },
         { provide: LocationPreference, useValue: { auto: signal(false) } },
       ],
     });
     const fixture = TestBed.createComponent(GettingThere);
     fixture.detectChanges();
-    return { fixture, selected, showRoute, http: TestBed.inject(HttpTestingController) };
+    return { fixture, selected, route, showRoute, http: TestBed.inject(HttpTestingController) };
   }
+
+  /** A route to the launch, as the backend sends it, with the steps for the panel. */
+  const ROUTE = {
+    route_id: 'r1',
+    mode: 'public_transport',
+    from: { name: 'Zürich HB', latitude: 47.378, longitude: 8.54 },
+    to: { name: '1 Gumengrat', latitude: 46.96, longitude: 8.9867 },
+    legs: [],
+    summary: '',
+    source: '',
+    trip: RESULT,
+  };
 
   afterEach(() => localStorage.clear());
 
@@ -167,11 +225,11 @@ describe('GettingThere', () => {
     expect(request.request.params.get('date')).toBe('2026-11-12');
     expect(request.request.params.get('time')).toBe('11:00');
     expect(request.request.params.get('arrive_by')).toBe('true');
-    request.flush({ result: RESULT, route: { route_id: 'r1' } });
+    request.flush({ result: RESULT, route: ROUTE });
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(showRoute).toHaveBeenCalledWith({ route_id: 'r1' });
-    expect(fixture.nativeElement.textContent).toContain('08:05 → 09:40 to Braunwald');
+    expect(showRoute).toHaveBeenCalledWith(ROUTE);
+    expect(fixture.nativeElement.textContent).toContain('Bottom · lift valley station');
     expect(fixture.nativeElement.textContent).toContain('Check the lift with the operator.');
   });
 
@@ -193,5 +251,23 @@ describe('GettingThere', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('knows Nowhere');
     expect(localStorage.getItem('para-oracle.trip.start')).toBe('Nowhere');
+  });
+
+  it("shows the agent's route to the selected launch instead of planning again", () => {
+    const { fixture, selected, route, http } = setup('Zürich HB');
+    route.set(parseRoute(ROUTE));
+    selected.set(0);
+    fixture.detectChanges();
+    http.expectNone('/api/route-to-launch');
+    expect(fixture.nativeElement.textContent).toContain('Bottom · lift valley station');
+    expect(fixture.nativeElement.textContent).toContain('Plan again');
+  });
+
+  it("doesn't show a route to another launch", () => {
+    const { fixture, selected, route } = setup(null);
+    route.set(parseRoute({ ...ROUTE, to: { name: 'Elsewhere', latitude: 46.5, longitude: 7.5 } }));
+    selected.set(0);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).not.toContain('Bottom · lift valley station');
   });
 });

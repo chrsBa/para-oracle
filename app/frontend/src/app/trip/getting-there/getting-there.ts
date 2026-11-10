@@ -14,16 +14,9 @@ import { locateDevice } from '../../chat/location/device-location';
 import { LocationPreference } from '../../chat/location/location-preference';
 import { dayLabel, swissDate } from '../../forecast/swiss-time';
 import { LaunchSites } from '../../map/launch-sites/launch-sites';
-import { RouteLayer } from '../../map/route/route';
-import {
-  stepRows,
-  TRAVEL_LABELS,
-  tripTime,
-  UP_LABELS,
-  type Travel,
-  type TripResult,
-  type Up,
-} from './trip-plan';
+import { RouteLayer, routeSiteIndex } from '../../map/route/route';
+import { TripSteps } from './trip-steps';
+import { TRAVEL_LABELS, tripTime, UP_LABELS, type Travel, type Up } from './trip-plan';
 
 const START_KEY = 'para-oracle.trip.start';
 const TRAVEL_KEY = 'para-oracle.trip.travel';
@@ -48,10 +41,12 @@ function write(key: string, value: string): void {
  * The selected launch's "Getting there": the poster's access text, and the trip from the pilot's
  * start (to the bottom, up, the walk) from `GET /api/route-to-launch`, drawn on the map. Plans by
  * itself once a launch is selected and the start is known (the last start typed here, or the
- * device's location when the pilot chose "Always use my location").
+ * device's location when the pilot chose "Always use my location"), unless the latest route,
+ * planned here or by the agent, already goes there: then it shows that one.
  */
 @Component({
   selector: 'app-getting-there',
+  imports: [TripSteps],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './getting-there.html',
   styleUrl: './getting-there.css',
@@ -78,15 +73,16 @@ export class GettingThere {
   protected readonly up = signal<Up>('auto');
   protected readonly loading = signal(false);
   protected readonly error = signal<string | null>(null);
-  private readonly trip = signal<{ siteId: string; result: TripResult } | null>(null);
   private request = 0;
 
-  /** The plan for the selected launch only; another launch's plan isn't shown. */
+  /** The latest route's steps if it goes to the selected launch; another launch's plan isn't shown. */
   protected readonly plan = computed(() => {
-    const trip = this.trip();
-    const site = this.site();
-    return trip && site && trip.siteId === site.site_id
-      ? { result: trip.result, rows: stepRows(trip.result) }
+    const route = this.routes.route();
+    const index = this.launchSites.selected();
+    return route?.trip &&
+      index !== null &&
+      routeSiteIndex(this.launchSites.result(), route) === index
+      ? route.trip
       : null;
   });
 
@@ -107,12 +103,12 @@ export class GettingThere {
   });
 
   constructor() {
-    // A newly selected launch: plan at once if the start is known.
+    // A newly selected launch: plan at once if the start is known and no route goes there yet.
     effect(() => {
       const site = this.site();
       untracked(() => {
         this.error.set(null);
-        if (site && (this.useLocation() || this.start().trim())) {
+        if (site && !this.plan() && (this.useLocation() || this.start().trim())) {
           void this.planTrip();
         }
       });
@@ -184,15 +180,12 @@ export class GettingThere {
     this.loading.set(true);
     try {
       const answer = await firstValueFrom(
-        this.http.get<{ result: TripResult; route: unknown }>(
-          `${BACKEND_URL}/api/route-to-launch`,
-          {
-            params,
-          },
-        ),
+        this.http.get<{ route: unknown }>(`${BACKEND_URL}/api/route-to-launch`, {
+          params,
+        }),
       );
       if (request === this.request) {
-        this.trip.set({ siteId: site.site_id, result: answer.result });
+        // The route carries the steps (`trip`), so the plan follows it.
         this.routes.showRoute(answer.route);
       }
     } catch (error) {

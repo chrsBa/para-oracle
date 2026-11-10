@@ -10,10 +10,13 @@ import {
   routeEndFeatures,
   routeLegFeatures,
   RouteLayer,
+  routeSiteIndex,
   type Route,
 } from './route';
+import { LaunchSites, type LaunchSitesResult } from '../launch-sites/launch-sites';
 
 const ROUTE: Route = {
+  trip: null,
   route_id: 'r1',
   mode: 'public_transport',
   from: { name: 'Luzern', latitude: 47.05, longitude: 8.31 },
@@ -299,5 +302,59 @@ describe('proposed hike styling', () => {
       label: 'Hike 3 km',
       dashed: false,
     });
+  });
+});
+
+describe('routeSiteIndex', () => {
+  const sites = {
+    sites: [
+      { name: 'Other', latitude: 46.7, longitude: 7.8 },
+      { name: 'Pilatus', latitude: 46.979304, longitude: 8.255199 },
+    ],
+  } as LaunchSitesResult;
+
+  it("finds the launch at the route's end, despite the backend's rounding", () => {
+    const route = { ...ROUTE, to: { name: 'Pilatus', latitude: 46.9793, longitude: 8.2552 } };
+    expect(routeSiteIndex(sites, route)).toBe(1);
+    expect(routeSiteIndex(sites, ROUTE)).toBe(-1);
+    expect(routeSiteIndex(null, route)).toBe(-1);
+  });
+});
+
+describe('RouteLayer and the launches', () => {
+  it('selects the launch a route goes to, else keeps it as a route elsewhere', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: CopilotKit,
+          useValue: { core: { subscribe: () => ({ unsubscribe: () => undefined }) } },
+        },
+      ],
+    });
+    const routes = TestBed.inject(RouteLayer);
+    const launchSites = TestBed.inject(LaunchSites);
+    const trip = {
+      launch: { name: 'Pilatus Kulm' },
+      bottom: { name: 'Alpnachstad', kind: 'lift valley station' },
+      steps: [],
+    };
+
+    routes.showRoute({ ...ROUTE, trip });
+    expect(routes.elsewhere()?.trip?.notes).toEqual([]); // no launches shown yet
+
+    launchSites.result.set({
+      date: '2026-11-10',
+      sites: [{ name: 'Pilatus Kulm', latitude: 46.98, longitude: 8.26 }],
+    } as LaunchSitesResult);
+    expect(routes.elsewhere()).toBeNull(); // a new result clears it
+    launchSites.visible.set(false);
+    routes.showRoute(ROUTE);
+    expect(launchSites.selected()).toBe(0);
+    expect(launchSites.visible()).toBe(true);
+    expect(routes.elsewhere()).toBeNull();
+
+    routes.showRoute({ ...ROUTE, to: { name: 'Rigi', latitude: 47.05, longitude: 8.48 } });
+    expect(routes.elsewhere()?.to.name).toBe('Rigi');
+    expect(launchSites.selected()).toBeNull();
   });
 });

@@ -12,6 +12,9 @@ import { drawLaunchIcon, launchIconId, type LaunchKind, type Sector } from './la
  */
 export const LAUNCH_SITES_EVENT = 'launch_sites';
 
+/** The agent's `select_launch_site`: the launch the pilot has decided on (SELECT_EVENT). */
+export const SELECT_EVENT = 'launch_site_selected';
+
 /** One launch of a `find_launch_sites` result, as the backend sends it. */
 export interface LaunchSite {
   site_id: string;
@@ -307,7 +310,8 @@ export function failingText(failing: LaunchSite['hours_failing']): string | null
 
 /**
  * The launch sites the agent last put on the map. Every agent run is watched (CopilotKit may run
- * a per-thread clone of the agent), and a `launch_sites` CUSTOM event replaces what is shown.
+ * a per-thread clone of the agent), and a `launch_sites` CUSTOM event replaces what is shown; a
+ * `launch_site_selected` event selects the launch the pilot has decided on.
  */
 @Injectable({ providedIn: 'root' })
 export class LaunchSites {
@@ -344,12 +348,23 @@ export class LaunchSites {
               if (result) {
                 this.result.set(result);
               }
+            } else if (event.name === SELECT_EVENT) {
+              this.selectSite((event.value as { site_id?: unknown } | null)?.site_id);
             }
           },
         });
       },
     });
     inject(DestroyRef).onDestroy(() => subscription.unsubscribe());
+  }
+
+  /** Selects a launch of the current result by its id and shows the launches; else nothing. */
+  selectSite(siteId: unknown): void {
+    const index = this.result()?.sites.findIndex((site) => site.site_id === siteId) ?? -1;
+    if (index >= 0) {
+      this.visible.set(true);
+      this.selected.set(index);
+    }
   }
 
   toggleVisible(): void {

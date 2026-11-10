@@ -1,8 +1,10 @@
-import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, inject, linkedSignal, signal } from '@angular/core';
 import type { AbstractAgent } from '@ag-ui/client';
 import { CopilotKit } from '@copilotkit/angular';
 import type { FeatureCollection, LineString, Point, Position } from 'geojson';
 import type { LngLatBoundsLike } from 'maplibre-gl';
+import type { TripResult } from '../../trip/getting-there/trip-plan';
+import { LaunchSites, type LaunchSitesResult } from '../launch-sites/launch-sites';
 
 /**
  * The AG-UI CUSTOM event the agent's `plan_route_to_launch` tool sends
@@ -68,6 +70,8 @@ export interface Route {
   trails: Trails | null;
   /** Attribution text for the map. */
   source: string;
+  /** The trip in steps, for the trip panel; null when the backend didn't send it. */
+  trip: TripResult | null;
 }
 
 /** Each leg mode's colour, for the map and the legend. */
@@ -147,7 +151,34 @@ export function parseRoute(value: unknown): Route | null {
     summary: typeof route.summary === 'string' ? route.summary : '',
     trails: parseTrails(route.trails),
     source: typeof route.source === 'string' ? route.source : '',
+    trip: parseTrip(route.trip),
   };
+}
+
+/** The trip in steps, or null if it isn't one. */
+export function parseTrip(value: unknown): TripResult | null {
+  const trip = value as Partial<TripResult> | null;
+  return trip &&
+    Array.isArray(trip.steps) &&
+    typeof trip.launch?.name === 'string' &&
+    typeof trip.bottom?.name === 'string'
+    ? { ...(trip as TripResult), notes: Array.isArray(trip.notes) ? trip.notes : [] }
+    : null;
+}
+
+/**
+ * The index in `result.sites` of the launch the route goes to (at its coordinates, which the
+ * backend rounds to 5 decimals), or -1 when it goes elsewhere.
+ */
+export function routeSiteIndex(result: LaunchSitesResult | null, route: Route | null): number {
+  if (!result || !route) {
+    return -1;
+  }
+  return result.sites.findIndex(
+    (site) =>
+      Math.abs(site.latitude - route.to.latitude) < 1e-4 &&
+      Math.abs(site.longitude - route.to.longitude) < 1e-4,
+  );
 }
 
 /** Only well-formed lines; null when there are none. */
@@ -256,13 +287,23 @@ export function routeBounds(route: Route | null): LngLatBoundsLike | null {
 
 /**
  * The route the agent last put on the map. Every agent run is watched (CopilotKit may run a
- * per-thread clone of the agent), and a `route` CUSTOM event replaces what is shown.
+ * per-thread clone of the agent), and a `route` CUSTOM event replaces what is shown. A route to
+ * one of the shown launches selects it, so the trip panel shows that launch and how to get there.
  */
 @Injectable({ providedIn: 'root' })
 export class RouteLayer {
+  private readonly launchSites = inject(LaunchSites);
   /** The latest route, kept while hidden so "Show route" can bring it back. */
   readonly route = signal<Route | null>(null);
-  /** Off after "Hide route"; a new route from the agent is shown again. */
+  /**
+   * The latest route when it goes to none of the shown launches, for the trip panel; a new
+   * launch-site result clears it.
+   */
+  readonly elsewhere = linkedSignal<LaunchSitesResult | null, Route | null>({
+    source: this.launchSites.result,
+    computation: () => null,
+  });
+  /** Off after the route legend's "Hide"; a new route from the agent is shown again. */
   readonly visible = signal(true);
   /** The route on the map: the latest one, unless hidden. */
   readonly shown = computed(() => (this.visible() ? this.route() : null));
@@ -286,11 +327,7 @@ export class RouteLayer {
         agent.subscribe({
           onCustomEvent: ({ event }) => {
             if (event.name === ROUTE_EVENT) {
-              const route = parseRoute(event.value);
-              if (route) {
-                this.route.set(route);
-                this.visible.set(true);
-              }
+              this.showRoute(event.value);
             } else if (event.name === TRAILS_EVENT) {
               const area = parseTrailsArea(event.value);
               if (area) {
@@ -305,13 +342,21 @@ export class RouteLayer {
     inject(DestroyRef).onDestroy(() => subscription.unsubscribe());
   }
 
-  /** Draws a route from elsewhere than the agent (the trip panel's "Getting there"). */
+  /** Draws a route, from the agent or the trip panel's "Getting there", and selects its launch. */
   showRoute(value: unknown): void {
     const route = parseRoute(value);
-    if (route) {
-      this.route.set(route);
-      this.visible.set(true);
+    if (!route) {
+      return;
     }
+    this.route.set(route);
+    this.visible.set(true);
+    // The latest wins in the trip panel: the launch it goes to, else the route on its own.
+    const index = routeSiteIndex(this.launchSites.result(), route);
+    if (index >= 0) {
+      this.launchSites.visible.set(true);
+    }
+    this.launchSites.selected.set(index >= 0 ? index : null);
+    this.elsewhere.set(index >= 0 ? null : route);
   }
 
   hide(): void {

@@ -1,5 +1,6 @@
 import { clockTime, dayLabel, shortTime } from '../forecast/swiss-time';
 import {
+  ceilingText,
   directionRange,
   failingText,
   launchHour,
@@ -139,4 +140,52 @@ function longestWindow(windows: string[]): string {
     return to - from;
   };
   return windows.reduce((best, window) => (minutes(window) > minutes(best) ? window : best));
+}
+
+/** The selected launch in full: its row of the list, plus what the map popup and the poster say. */
+export interface TripSiteDetail extends TripSite {
+  /** The time bar's hour as "14:00", when the result has it. */
+  at: string | null;
+  facts: { label: string; value: string }[];
+  /** Every airspace warning, worst first; empty when there is none or it wasn't checked. */
+  warnings: { level: 'danger' | 'caution' | 'info'; text: string }[];
+  /** The hike & fly route on hikeandfly.com. */
+  url: string | null;
+}
+
+/** The selected launch of `result` for the trip panel, or null when none is selected. */
+export function siteDetail(
+  result: LaunchSitesResult | null,
+  index: number | null,
+  time: string | undefined,
+): TripSiteDetail | null {
+  const site = index === null ? undefined : result?.sites[index];
+  if (!result || !site || index === null) {
+    return null;
+  }
+  const hourIndex = launchHourIndex(result, time);
+  const row = tripSite(site, index, hourIndex);
+  const order = { danger: 0, caution: 1, info: 2 };
+  const facts: [string, string | null | undefined][] = [
+    ['Altitude', site.altitude_m === null ? null : `${site.altitude_m} m`],
+    ['Difficulty', site.difficulty],
+    ['Wind on poster', site.wind_on_poster],
+    [row.fits ? 'Fits' : 'Fails', row.detail],
+    ['Forecast', row.wind],
+    ['Airspace', site.airspace ? ceilingText(site.airspace) : null],
+    [
+      'Hike',
+      site.hike?.hike_gain_m == null
+        ? null
+        : `+${site.hike.hike_gain_m} m from ${site.hike.start ?? 'the trailhead'}`,
+    ],
+    ['Landing', site.hike?.landing],
+  ];
+  return {
+    ...row,
+    at: hourIndex >= 0 && time ? clockTime(time) : null,
+    facts: facts.flatMap(([label, value]) => (value ? [{ label, value }] : [])),
+    warnings: [...(site.airspace?.warnings ?? [])].sort((a, b) => order[a.level] - order[b.level]),
+    url: site.hike?.url ?? null,
+  };
 }

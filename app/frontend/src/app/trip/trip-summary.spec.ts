@@ -1,5 +1,5 @@
 import type { LaunchSite, LaunchSitesResult } from '../map/launch-sites/launch-sites';
-import { tripSummary } from './trip-summary';
+import { siteDetail, tripSummary } from './trip-summary';
 
 const HOURS = ['2026-11-06T10:00:00+01:00', '2026-11-06T11:00:00+01:00'];
 
@@ -90,5 +90,29 @@ describe('tripSummary', () => {
     expect(other.at).toBeNull();
     expect(other.fitsNow).toBeNull();
     expect(other.otherDay).toBe(true);
+  });
+});
+
+describe('siteDetail', () => {
+  it('is null while no launch is selected', () => {
+    expect(siteDetail(RESULT, null, HOURS[0])).toBeNull();
+    expect(siteDetail(null, 0, HOURS[0])).toBeNull();
+  });
+
+  it('shows the launch in full, worst airspace warning first', () => {
+    const detail = siteDetail(RESULT, 0, HOURS[0])!;
+    expect(detail.name).toBe('A');
+    expect(detail.at).toBe('10:00');
+    expect(detail.now?.fits).toBe(true);
+    expect(detail.facts).toContainEqual({ label: 'Altitude', value: '1500 m' });
+    expect(detail.facts).toContainEqual({ label: 'Fits', value: '10:00-11:00, 13:00-16:00' });
+    expect(detail.facts.map((f) => f.label)).not.toContain('Difficulty');
+    expect(detail.warnings.map((w) => w.level)).toEqual(['danger', 'caution']);
+  });
+
+  it('says why a launch does not fit', () => {
+    const detail = siteDetail(RESULT, 1, undefined)!;
+    expect(detail.at).toBeNull();
+    expect(detail.facts).toContainEqual({ label: 'Fails', value: 'wind direction 6 h' });
   });
 });

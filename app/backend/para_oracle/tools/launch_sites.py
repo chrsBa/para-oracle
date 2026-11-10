@@ -56,6 +56,8 @@ RADIUS_KM = 25.0
 MAX_RADIUS_KM = 200.0
 MAP_EVENT = "launch_sites"
 """The AG-UI CUSTOM event name the frontend's map listens for (app/frontend, launch-sites.ts)."""
+SELECT_EVENT = "launch_site_selected"
+"""Selects one launch in the trip panel and on the map: the one the pilot has decided on."""
 KEEP_RESULTS = 20
 AIRSPACE_DETAIL = 10
 """The agent gets every airspace warning for the best proposed launches; for the others the danger
@@ -590,4 +592,27 @@ def launch_sites_tools(store: LaunchWind) -> list[Callable[..., Awaitable[Any]]]
             metadata=event,
         )
 
-    return [find_launch_sites, show_launch_sites_on_map]
+    async def select_launch_site(result_id: str, site_id: str) -> ToolReturn | dict[str, Any]:
+        """Select the launch the pilot has decided on, or wants to know more about, in the trip
+        panel and on the map beside the chat. The panel then shows only that launch and the trip
+        to it, instead of the list of all launches, and the map opens its details. Call it as soon
+        as the pilot picks one launch ("let's go to Heimatt", "tell me about Niesen").
+
+        Args:
+            result_id: The `result_id` of the `find_launch_sites` result the launch is in.
+            site_id: The launch's `site_id` from that result.
+        """
+        try:
+            sites = store.map_payload(result_id, [site_id])["sites"]
+        except ValueError as error:
+            return {"error": f"Invalid request: {error}."}
+        return ToolReturn(
+            return_value={"selected": sites[0]["name"], "shown_in_trip_panel": True},
+            metadata=CustomEvent(
+                type=EventType.CUSTOM,
+                name=SELECT_EVENT,
+                value={"result_id": result_id.strip(), "site_id": site_id},
+            ),
+        )
+
+    return [find_launch_sites, show_launch_sites_on_map, select_launch_site]

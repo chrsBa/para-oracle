@@ -216,6 +216,13 @@ describe('LaunchSites', () => {
     onCustomEvent?.({ event: { name: 'launch_sites', value: { ...RESULT, result_id: 'def' } } });
     expect(launchSites.visible()).toBe(true);
     expect(launchSites.shown()?.result_id).toBe('def');
+
+    // The agent selects the launch the pilot picked; an unknown id changes nothing.
+    const id = RESULT.sites[1].site_id;
+    onCustomEvent?.({ event: { name: 'launch_site_selected', value: { site_id: id } } });
+    expect(launchSites.selected()).toBe(1);
+    onCustomEvent?.({ event: { name: 'launch_site_selected', value: { site_id: 'nope' } } });
+    expect(launchSites.selected()).toBe(1);
   });
 });
 

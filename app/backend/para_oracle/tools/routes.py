@@ -127,6 +127,8 @@ async def plan_trip(
     }
     if trails:
         result["trails_on_map"] = {k: trails[k] for k in ("sections", "km", "alpine_km", "buffer_m")}
+    # The steps for the trip panel, so a route the agent plans shows there like one planned in it.
+    value["trip"] = {k: v for k, v in result.items() if k not in ("drawn_on_map", "trails_on_map")}
     return result, value
 
 

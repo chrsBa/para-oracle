@@ -328,7 +328,7 @@ def test_show_on_map_sends_the_launches_as_an_ag_ui_event(tmp_path):
 
 def test_show_on_map_checks_its_arguments(tmp_path):
     store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)})
-    find, show = launch_sites_tools(store)
+    find, show, _ = launch_sites_tools(store)
     result_id = asyncio.run(find(date="2026-11-05")).return_value["result_id"]
     assert "no result 'nope'" in asyncio.run(show(result_id="nope"))["error"]
     assert "test/other" in asyncio.run(show(result_id=result_id, site_ids=["test/other"]))["error"]
@@ -336,6 +336,17 @@ def test_show_on_map_checks_its_arguments(tmp_path):
     assert [s["site_id"] for s in shown.metadata.value["sites"]] == ["test/good"]
     # The model sees a short summary, not the payload again.
     assert shown.return_value == {"shown_on_map": 1, "fit": 1, "do_not_fit": 0, "date": "2026-11-05"}
+
+
+def test_select_sends_the_picked_launch(tmp_path):
+    store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)})
+    find, _, select = launch_sites_tools(store)
+    result_id = asyncio.run(find(date="2026-11-05")).return_value["result_id"]
+    assert "test/other" in asyncio.run(select(result_id=result_id, site_id="test/other"))["error"]
+    picked = asyncio.run(select(result_id=result_id, site_id="test/good"))
+    assert picked.metadata.name == "launch_site_selected"
+    assert picked.metadata.value == {"result_id": result_id, "site_id": "test/good"}
+    assert picked.return_value == {"selected": "Good", "shown_in_trip_panel": True}
 
 
 # --- Regions and places -------------------------------------------------------------------------
