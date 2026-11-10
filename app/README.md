@@ -70,7 +70,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `PARA_EFFORT` | `low` | `low`, `medium` or `high`. Ollama models ignore it. |
 | `OLLAMA_BASE_URL` | `http://localhost:11434/v1` | Ollama's OpenAI-compatible endpoint, used only for `ollama:` models. |
 | `OPENROUTESERVICE_API_KEY` | (none) | [openrouteservice](https://openrouteservice.org/dev/#/signup) key for car, bike and hike routes (free: 2,000 routes a day, 40 a minute). Without it those modes answer with an error; public transport works without a key. |
-| `PARA_PROMPT` | `v4` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
+| `PARA_PROMPT` | `v5` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
 
 ## Layout
 
