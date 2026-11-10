@@ -53,6 +53,16 @@ export function toggleCollapsed(collapsed: readonly PaneId[], id: PaneId): PaneI
 }
 
 /**
+ * The panes to show collapsed: the stored ones, plus the trip pane while it would be empty
+ * (`tripEmpty`), as long as another pane stays open.
+ */
+export function shownCollapsed(collapsed: readonly PaneId[], tripEmpty: boolean): PaneId[] {
+  return tripEmpty && canCollapse(collapsed, 'trip')
+    ? PANES.filter((id) => id === 'trip' || collapsed.includes(id))
+    : [...collapsed];
+}
+
+/**
  * The new width of `id` after a drag: no narrower than its minimum, and no wider than leaves
  * the filler pane its minimum (`fillerWidth` is the filler's width when the drag started).
  */

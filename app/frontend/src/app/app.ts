@@ -4,6 +4,7 @@ import {
   ElementRef,
   computed,
   effect,
+  inject,
   signal,
   viewChild,
 } from '@angular/core';
@@ -18,10 +19,13 @@ import {
   dragWidth,
   fillerPane,
   parseLayout,
+  shownCollapsed,
   toggleCollapsed,
 } from './layout/pane-layout';
 import { PaneHide } from './layout/pane-hide';
+import { LaunchSites } from './map/launch-sites/launch-sites';
 import { MapPanel } from './map/map-panel';
+import { RouteLayer } from './map/route/route';
 import { TripPanel } from './trip/trip-panel';
 
 /** Per-browser convenience only; the layout falls back to its default without it. */
@@ -43,10 +47,24 @@ export class App {
   protected readonly minWidth = MIN_WIDTH;
 
   protected readonly layout = signal(parseLayout(readStored(), window.innerWidth));
-  protected readonly filler = computed(() => fillerPane(this.layout().collapsed));
+  /**
+   * Off once the pilot opens the trip pane themselves. Until then it stays closed while it would
+   * be empty: before the agent has proposed launches or planned a route.
+   */
+  private readonly hideEmptyTrip = signal(true);
+  private readonly tripEmpty = computed(
+    () => this.hideEmptyTrip() && !this.launchSites.result() && !this.routes.route(),
+  );
+  /** The panes shown collapsed: the stored ones, and the trip pane while it is empty. */
+  private readonly collapsed = computed(() =>
+    shownCollapsed(this.layout().collapsed, this.tripEmpty()),
+  );
+  protected readonly filler = computed(() => fillerPane(this.collapsed()));
   /** The splitter being dragged, if any. */
   protected readonly resizing = signal<PaneId | null>(null);
 
+  private readonly launchSites = inject(LaunchSites);
+  private readonly routes = inject(RouteLayer);
   private readonly workspace = viewChild.required<ElementRef<HTMLElement>>('workspace');
 
   constructor() {
@@ -61,14 +79,22 @@ export class App {
   }
 
   protected isCollapsed(id: PaneId): boolean {
-    return this.layout().collapsed.includes(id);
+    return this.collapsed().includes(id);
   }
 
   protected canCollapse(id: PaneId): boolean {
-    return canCollapse(this.layout().collapsed, id);
+    return canCollapse(this.collapsed(), id);
   }
 
   protected toggle(id: PaneId): void {
+    if (!this.isCollapsed(id) && !this.canCollapse(id)) {
+      return;
+    }
+    if (id === 'trip' && this.tripEmpty()) {
+      // Opened by hand while still empty: the pilot wants it, so it stays.
+      this.hideEmptyTrip.set(false);
+      return;
+    }
     this.layout.update((layout) => ({
       ...layout,
       collapsed: toggleCollapsed(layout.collapsed, id),

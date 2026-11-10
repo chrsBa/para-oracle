@@ -5,6 +5,7 @@ import {
   dragWidth,
   fillerPane,
   parseLayout,
+  shownCollapsed,
   toggleCollapsed,
 } from './pane-layout';
 
@@ -29,6 +30,12 @@ describe('pane layout', () => {
   it('collapses and reopens in pane order', () => {
     expect(toggleCollapsed(['map'], 'chat')).toEqual(['chat', 'map']);
     expect(toggleCollapsed(['chat', 'map'], 'chat')).toEqual(['map']);
+  });
+
+  it('hides the empty trip pane, unless it is the last one open', () => {
+    expect(shownCollapsed(['map'], true)).toEqual(['trip', 'map']);
+    expect(shownCollapsed(['map'], false)).toEqual(['map']);
+    expect(shownCollapsed(['chat', 'map'], true)).toEqual(['chat', 'map']);
   });
 
   it('clamps a drag between the pane minimum and the filler minimum', () => {
