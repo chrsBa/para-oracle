@@ -66,6 +66,14 @@
   color: var(--po-text-muted);
 }
 
+/* Centred on the label's first line, also when the label wraps. */
+.always input {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin: calc((1lh - 1em) / 2) 0 0;
+}
+
 .setting {
   margin: 0.375rem 0 0;
   font-size: 0.8125rem;
