@@ -19,6 +19,8 @@ from ..wind import SWISS
 
 MAP_EVENT = "route"
 """The AG-UI CUSTOM event name the frontend's map listens for (app/frontend, route.ts)."""
+LOCATION_TOOL = "ask_device_location"
+"""The frontend's tool that asks for the device's location (app/frontend, device-location.ts)."""
 TRAILS_EVENT = "hiking_trails"
 """The event that draws the official trails around a point (app/frontend, route.ts)."""
 SOUTH, NORTH, WEST, EAST = 45.6, 48.0, 5.7, 10.7
@@ -173,6 +175,8 @@ def route_tools(planner: RoutePlanner) -> list[Callable[..., Awaitable[Any]]]:
             up: How the pilot goes up, see above. Default "auto".
             from_place: Where the pilot starts, as a Swiss place, station or address in the pilot's
                 words ("Zürich HB", "Luzern"). Give this, or `from_latitude` and `from_longitude`.
+                If the pilot hasn't said where they start, leave all three out instead of asking:
+                the tool then tells you to call `ask_device_location`.
             from_latitude: WGS84 latitude of the start, only from the pilot or a tool result.
             from_longitude: WGS84 longitude of the start.
             bottom_place: Only when the pilot names it: the place to go up from.
@@ -183,6 +187,18 @@ def route_tools(planner: RoutePlanner) -> list[Callable[..., Awaitable[Any]]]:
                 ("via Bern", "über Luzern", "en passant par Thoune"): that place in the pilot's
                 words. Car, bike and public transport; not with travel "none".
         """
+        if not from_place and (from_latitude is None or from_longitude is None):
+            # Small models ask "where do you start?" in text despite the prompt; the tool result
+            # steers them to the location prompt, which offers the device's location first.
+            return {
+                "error": "No start given.",
+                "next_step": (
+                    f"Call `{LOCATION_TOOL}` now, before asking the pilot anything. If it returns "
+                    "`shared: true`, call this tool again with its `latitude` and `longitude` as "
+                    "`from_latitude` and `from_longitude` and `from_place` \"your location\". If "
+                    "`shared: false`, ask the pilot where they start, and pass it as `from_place`."
+                ),
+            }
         try:
             result, value = await plan_trip(
                 planner, travel, to_latitude, to_longitude, to_name, up, from_place,

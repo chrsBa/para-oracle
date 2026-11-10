@@ -181,7 +181,9 @@ def timetable(kwargs):
 
 def test_needs_a_start(fake_http):
     result = run(tool()(travel="car", **LAUNCH))
-    assert "from_place" in result["error"]
+    assert result["error"] == "No start given."
+    assert "ask_device_location" in result["next_step"]
+    assert not fake_http.calls
 
 
 def test_launch_outside_switzerland(fake_http):
