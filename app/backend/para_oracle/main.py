@@ -210,13 +210,14 @@ async def route_to_launch(
     date_: Annotated[str | None, Query(alias="date", pattern=DATE_PATTERN, description="Swiss local date")] = None,
     time: Annotated[str | None, Query(pattern=r"^\d{2}:\d{2}$", description="HH:MM Swiss time")] = None,
     arrive_by: bool = False,
+    via_place: str | None = None,
 ) -> dict[str, Any]:
     """The trip panel's "Getting there": the same trip as the agent's `plan_route_to_launch`
     (to the bottom, up, the walk to the launch), with `route` for the map. No LLM involved."""
     try:
         result, route = await plan_trip(
             route_planner, travel, latitude, longitude, name, up, from_place,
-            from_latitude, from_longitude, None, date_, time, arrive_by,
+            from_latitude, from_longitude, None, date_, time, arrive_by, via_place,
         )
     except (NoRoute, PlaceNotFound) as error:
         raise HTTPException(404, f"{str(error)[:1].upper()}{str(error)[1:]}.") from None

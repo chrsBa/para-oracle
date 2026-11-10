@@ -244,6 +244,31 @@ def test_car_arrive_by_says_when_to_leave(fake_http):
     assert all(call["params"]["isArrivalTime"] == 1 for call in calls_to(fake_http, "transport"))
 
 
+def test_car_via_a_place_routes_through_it(fake_http):
+    fake_http.answers = {
+        "transport.opendata.ch": timetable,
+        "driving-car": ors_feature([[8.31, 47.05], [8.2772, 46.9555]], 25300, 2160),
+    }
+    result = run(tool()(travel="car", from_place="Luzern", via_place="Stans", **LAUNCH))
+    drive = result.return_value["steps"][0]
+    assert drive["via"] == "Stans (OW)" and result.return_value["via_found"] == "Stans (OW)"
+    car_body = calls_to(fake_http, "driving-car")[0]["json"]
+    assert len(car_body["coordinates"]) == len(car_body["radiuses"]) == 3
+    # The timetable only finds the bottom for a car; the via is the road's.
+    assert all("via[]" not in call["params"] for call in calls_to(fake_http, "transport"))
+
+
+def test_public_transport_via_a_place_asks_the_timetable_for_it(fake_http):
+    fake_http.answers = {"transport.opendata.ch": timetable}
+    run(tool()(travel="public_transport", from_place="Luzern", via_place="Bern", **LAUNCH))
+    assert calls_to(fake_http, "transport")[0]["params"]["via[]"] == "Bern"
+
+
+def test_via_needs_a_way_to_the_bottom(fake_http):
+    result = run(tool()(travel="none", up="hike", from_place="Alpnachstad", via_place="Stans", **LAUNCH))
+    assert "via" in result["error"]
+
+
 def test_without_a_key_the_lift_is_still_planned(fake_http):
     fake_http.answers = {"transport.opendata.ch": timetable}
     result = run(tool(key=None)(travel="car", from_place="Luzern", **LAUNCH))

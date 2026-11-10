@@ -203,14 +203,16 @@ class RoutePlanner:
 
     # openrouteservice: car, bike, hike
 
-    async def ors_route(self, mode: str, start: Point, end: Point) -> dict[str, Any]:
-        """The route's GeoJSON feature. Each end may lie up to SNAP_M off the network."""
+    async def ors_route(self, mode: str, start: Point, end: Point, via: Point | None = None) -> dict[str, Any]:
+        """The route's GeoJSON feature, through `via` if given. Each point may lie up to SNAP_M off
+        the network."""
         if not self.ors_key:
             raise NoKey(
                 "Car, bike and hiking routes need an openrouteservice key (OPENROUTESERVICE_API_KEY in "
                 "app/backend/.env), and none is set."
             )
-        key = json.dumps([mode, start.lat, start.lon, end.lat, end.lon])
+        points = [start, via, end] if via else [start, end]
+        key = json.dumps([mode, *[(p.lat, p.lon) for p in points]])
         if cached := self.routes.get(key):
             return cached
         now = time.time()
@@ -218,8 +220,8 @@ class RoutePlanner:
         if len(self.ors_calls) >= ORS_DAILY_CALLS:
             raise RouteUnavailable("Today's openrouteservice budget is spent. Try again tomorrow.")
         body: dict[str, Any] = {
-            "coordinates": [[start.lon, start.lat], [end.lon, end.lat]],
-            "radiuses": [SNAP_M, SNAP_M],
+            "coordinates": [[p.lon, p.lat] for p in points],
+            "radiuses": [SNAP_M] * len(points),
             "instructions": False,
         }
         if mode == "hike":
@@ -246,9 +248,11 @@ class RoutePlanner:
         self.routes.put(key, feature)
         return feature
 
-    async def ride(self, mode: str, start: Point, end: Point) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-        """Car or bike from `start` to the bottom: the step and its map leg."""
-        feature = await self.ors_route(mode, start, end)
+    async def ride(
+        self, mode: str, start: Point, end: Point, via: Point | None = None
+    ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        """Car or bike from `start` to the bottom, through `via` if given: the step and its map leg."""
+        feature = await self.ors_route(mode, start, end, via)
         summary = feature["properties"].get("summary", {})
         km = round(summary.get("distance", 0) / 1000, 1)
         minutes = round(summary.get("duration", 0) / 60)
@@ -256,6 +260,7 @@ class RoutePlanner:
             "step": "to_the_bottom",
             "by": mode,
             "from": start.name,
+            **({"via": via.name} if via else {}),
             "to": end.name,
             "distance_km": km,
             "duration": duration_text(minutes),
@@ -347,7 +352,9 @@ class RoutePlanner:
 
     # transport.opendata.ch: public transport, lifts included
 
-    async def connections(self, origin: str, to: str, when: datetime, arrive_by: bool) -> list[dict[str, Any]]:
+    async def connections(
+        self, origin: str, to: str, when: datetime, arrive_by: bool, via: str | None = None
+    ) -> list[dict[str, Any]]:
         params: dict[str, Any] = {
             "from": origin,
             "to": to,
@@ -357,6 +364,8 @@ class RoutePlanner:
         }
         if arrive_by:
             params["isArrivalTime"] = 1
+        if via:
+            params["via[]"] = via
         key = json.dumps(params, sort_keys=True)
         data = self.timetables.get(key)
         if data is None:
@@ -370,7 +379,8 @@ class RoutePlanner:
             self.timetables.put(key, data)
         connections = data.get("connections") or []
         if not connections:
-            raise NoRoute(f"the Swiss timetable has no connection from {origin!r} to {to!r} around {params['time']}")
+            through = f" via {via!r}" if via else ""
+            raise NoRoute(f"the Swiss timetable has no connection from {origin!r}{through} to {to!r} around {params['time']}")
         if arrive_by:
             # The latest that arrives in time first, so the pilot doesn't wait at the launch for hours.
             connections = sorted(connections, key=lambda c: -((c.get("to") or {}).get("arrivalTimestamp") or 0))
@@ -398,7 +408,9 @@ class RoutePlanner:
             for row in data.get("stationboard") or []
         )
 
-    async def nearest_reachable(self, origin: str, launch: Point, when: datetime) -> tuple[Point, list[str]]:
+    async def nearest_reachable(
+        self, origin: str, launch: Point, when: datetime, via: str | None = None
+    ) -> tuple[Point, list[str]]:
         """The nearest stop to the launch with a connection from `origin` that day, and notes on
         the stations by the launch (lift top stations) that have no service that day."""
         data = await self._get(LOCATIONS_URL, {"x": f"{launch.lat:.5f}", "y": f"{launch.lon:.5f}", "type": "station"})
@@ -424,7 +436,7 @@ class RoutePlanner:
             coordinate = station["coordinate"]
             point = Point(station["name"], coordinate["x"], coordinate["y"], station["id"])
             try:
-                await self.connections(origin, station["id"], when, False)
+                await self.connections(origin, station["id"], when, False, via)
             except NoRoute:
                 continue
             return point, notes
@@ -446,11 +458,18 @@ class RoutePlanner:
         bottom: Point | None,
         when: datetime,
         arrive_by: bool,
+        via: Point | None = None,
+        via_text: str | None = None,
     ) -> dict[str, Any]:
         """`travel`: how to the bottom (an ORS mode or "public_transport"; None: the pilot starts at
         the bottom, `origin`). `up`: "lift", "hike" or "auto" (the lift if there is one, else on
         foot). `start` is `origin` as a point, needed for car and bike. `bottom`: named by the pilot,
-        or None to take it from the timetable."""
+        or None to take it from the timetable. `via`: a waypoint on the way to the bottom, as a
+        point for car and bike and as the pilot's words (`via_text`) for the timetable."""
+        if (via is not None or via_text) and travel is None:
+            raise ValueError("a via place needs a way to the bottom (car, bike or public transport)")
+        # By car or bike the timetable only finds the bottom; the via is for the road route.
+        transit_via = via_text if travel == "public_transport" else None
         steps: list[dict[str, Any]] = []
         legs: list[dict[str, Any]] = []
         notes: list[str] = []
@@ -467,11 +486,11 @@ class RoutePlanner:
         else:
             sources.add(TRANSPORT_SOURCE)
             try:
-                through = (await self.connections(origin, launch_to, when, arrive_by))[0]
+                through = (await self.connections(origin, launch_to, when, arrive_by, transit_via))[0]
             except NoRoute:
                 # Often a lift that doesn't run that day (revision, season): go as near as the
                 # timetable reaches, and up on foot.
-                bottom, closed = await self.nearest_reachable(origin, launch, when)
+                bottom, closed = await self.nearest_reachable(origin, launch, when, transit_via)
                 notes += closed
                 bottom_kind = "nearest stop the timetable reaches that day"
                 if up != "hike":
@@ -526,7 +545,7 @@ class RoutePlanner:
                 approach = split_at_lift(through["sections"])[0]
             else:
                 target = deadline or when
-                approach = (await self.connections(origin, _place(bottom), target, deadline is not None))[0]["sections"]
+                approach = (await self.connections(origin, _place(bottom), target, deadline is not None, transit_via))[0]["sections"]
                 sources.add(TRANSPORT_SOURCE)
             if approach:
                 steps.append({"step": "to_the_bottom", "by": "public_transport", **_sections_summary(approach)})
@@ -536,7 +555,7 @@ class RoutePlanner:
             if start is None:
                 raise ValueError("car and bike need the start as a place or coordinates")
             try:
-                step, ride_legs = await self.ride(travel, start, bottom)
+                step, ride_legs = await self.ride(travel, start, bottom, via)
                 sources.add(ORS_SOURCE)
                 ride = timedelta(minutes=step["duration_minutes"])
                 if deadline is not None:

@@ -63,6 +63,7 @@ async def plan_trip(
     date: str | None = None,
     time: str | None = None,
     arrive_by: bool = False,
+    via_place: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """The trip for the agent's tool and for the trip panel (`GET /api/route-to-launch`): the
     result, and the map's route (the CUSTOM event's value). Raises ValueError, NoRoute,
@@ -82,7 +83,16 @@ async def plan_trip(
     origin = f"{from_latitude:.5f},{from_longitude:.5f}" if from_latitude is not None else from_place
     start = await resolve(from_place, from_latitude, from_longitude, "The start", launch)
     bottom = await resolve(bottom_place, None, None, "The bottom", launch)
-    plan = await planner.trip(None if travel == "none" else travel, up, start, origin, launch, bottom, when, arrive_by)
+    via = None
+    if via_place and travel not in ("public_transport", "none"):
+        # Not the nearest to the launch: "via Bern" means the town, not a Bern street near the launch.
+        place = await find_place(via_place)
+        via = Point(place.label, place.lat, place.lon)
+    elif via_place and travel == "none":
+        raise ValueError("a via place needs a way to the bottom (car, bike or public transport)")
+    plan = await planner.trip(
+        None if travel == "none" else travel, up, start, origin, launch, bottom, when, arrive_by, via, via_place
+    )
 
     # Only the official trails along the hike, not the whole country's.
     trails = None
@@ -107,6 +117,7 @@ async def plan_trip(
     }
     result = {
         **({"from_found": start_point.name} if from_place else {}),
+        **({"via_found": via.name} if via else {"via": via_place} if via_place else {}),
         **plan["result"],
         "route_id": route_id,
         "drawn_on_map": True,
@@ -133,6 +144,7 @@ def route_tools(planner: RoutePlanner) -> list[Callable[..., Awaitable[Any]]]:
         date: str | None = None,
         time: str | None = None,
         arrive_by: bool = False,
+        via_place: str | None = None,
     ) -> ToolReturn | dict[str, Any]:
         """The way from the pilot's start to a launch in Switzerland, drawn on the map beside the
         chat, in steps: to the bottom of the mountain, up, and the walk to the launch.
@@ -167,11 +179,14 @@ def route_tools(planner: RoutePlanner) -> list[Callable[..., Awaitable[Any]]]:
             date: Swiss local date, YYYY-MM-DD; leave out for today.
             time: HH:MM Swiss time to leave the start; leave out for now.
             arrive_by: True when `time` is when the pilot wants to be at the launch.
+            via_place: Only when the pilot wants to pass through a place on the way to the bottom
+                ("via Bern", "über Luzern", "en passant par Thoune"): that place in the pilot's
+                words. Car, bike and public transport; not with travel "none".
         """
         try:
             result, value = await plan_trip(
                 planner, travel, to_latitude, to_longitude, to_name, up, from_place,
-                from_latitude, from_longitude, bottom_place, date, time, arrive_by,
+                from_latitude, from_longitude, bottom_place, date, time, arrive_by, via_place,
             )
         except (NoRoute, PlaceNotFound) as error:
             return {"error": f"{error}."}
