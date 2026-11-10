@@ -75,3 +75,31 @@ li.hike {
   border-radius: 0.25rem;
   background: color-mix(in srgb, #ffab40 18%, transparent);
 }
+
+/* The collapsible card: its summary is the title, "Hide" sits top-right. */
+.collapsible {
+  position: relative;
+}
+
+.collapsible > details > summary {
+  padding-right: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.visibility {
+  position: absolute;
+  top: 0.3125rem;
+  right: 0.5rem;
+  padding: 0 0.25rem;
+  border: 0;
+  font: inherit;
+  font-size: 0.6875rem;
+  color: var(--po-accent);
+  background: none;
+  cursor: pointer;
+}
+
+.visibility:hover {
+  text-decoration: underline;
+}
