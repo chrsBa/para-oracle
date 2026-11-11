@@ -110,3 +110,46 @@ def test_agent_knows_the_swiss_date():
         "Today is Friday 2026-11-06 in Switzerland. The next days: Saturday 2026-11-07, "
         "Sunday 2026-11-08, Monday 2026-11-09, Tuesday 2026-11-10."
     )
+
+
+def test_old_tool_results_keep_only_their_ids_for_local_models():
+    from pydantic_ai.messages import ModelRequest, ModelResponse, TextPart, ToolCallPart, ToolReturnPart, UserPromptPart
+
+    from para_oracle.agent import compact_old_tool_results
+
+    result = {
+        "result_id": "ab12cd34",
+        "date": "2026-11-14",
+        "notes": ["long text"],
+        "proposed": [
+            {
+                "site_id": "niesen",
+                "name": "Niesen",
+                "latitude": 46.6,
+                "longitude": 7.65,
+                "hours_that_fit": ["10:00-14:00"],
+                "landings": [{"name": "Wimmis", "latitude": 46.67, "longitude": 7.64}],
+            }
+        ],
+    }
+
+    def turn(question: str, call_id: str) -> list:
+        return [
+            ModelRequest(parts=[UserPromptPart(question)]),
+            ModelResponse(parts=[ToolCallPart("find_launch_sites", {}, tool_call_id=call_id)]),
+            ModelRequest(parts=[ToolReturnPart("find_launch_sites", result, tool_call_id=call_id)]),
+        ]
+
+    messages = [*turn("Where can I fly?", "a"), ModelResponse(parts=[TextPart("Niesen.")]), *turn("And Sunday?", "b")]
+    compacted = compact_old_tool_results(messages)
+    old = compacted[2].parts[0]
+    assert old.tool_call_id == "a"
+    # select_launch_site and the route tools still find their inputs.
+    assert old.content["kept"] == {
+        "result_id": "ab12cd34",
+        "date": "2026-11-14",
+        "proposed": [{"site_id": "niesen", "name": "Niesen", "latitude": 46.6, "longitude": 7.65}],
+    }
+    # The current turn's result stays whole, and the input is not changed.
+    assert compacted[-1].parts[0].content is result
+    assert messages[2].parts[0].content is result
