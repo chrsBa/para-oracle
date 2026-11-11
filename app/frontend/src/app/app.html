@@ -5,6 +5,17 @@
     <span class="badge">Prototype</span>
   </div>
   <span class="tagline">Plan a paragliding day in the Swiss Alps</span>
+  <button
+    type="button"
+    class="new-trip"
+    title="Clear the chat, the launches and the route, and start over"
+    (click)="newTrip()"
+  >
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.75" />
+    </svg>
+    New trip
+  </button>
   <div class="pane-toggles" role="group" aria-label="Panels">
     @for (id of panes; track id) {
       <button

@@ -26,6 +26,7 @@ import { PaneHide } from './layout/pane-hide';
 import { LaunchSites } from './map/launch-sites/launch-sites';
 import { MapPanel } from './map/map-panel';
 import { RouteLayer } from './map/route/route';
+import { NewTrip } from './trip/new-trip';
 import { TripPanel } from './trip/trip-panel';
 
 /** Per-browser convenience only; the layout falls back to its default without it. */
@@ -65,6 +66,7 @@ export class App {
 
   private readonly launchSites = inject(LaunchSites);
   private readonly routes = inject(RouteLayer);
+  private readonly trip = inject(NewTrip);
   private readonly workspace = viewChild.required<ElementRef<HTMLElement>>('workspace');
 
   constructor() {
@@ -99,6 +101,19 @@ export class App {
       ...layout,
       collapsed: toggleCollapsed(layout.collapsed, id),
     }));
+  }
+
+  /** Starts over, after asking when there is a chat or a trip to lose. */
+  protected newTrip(): void {
+    if (
+      this.trip.hasTrip() &&
+      !window.confirm('Start a new trip? This clears the chat, the launches and the route.')
+    ) {
+      return;
+    }
+    this.trip.start();
+    // Back to the closed trip pane of a first visit, until the agent proposes launches again.
+    this.hideEmptyTrip.set(true);
   }
 
   /** A splitter follows each open pane that has a set width (every open one but the filler). */

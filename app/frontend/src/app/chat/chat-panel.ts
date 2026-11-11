@@ -12,7 +12,7 @@ import { describeError } from './describe-error';
 import { LOCATION_TOOL, LOCATION_TOOL_DESCRIPTION } from './location/device-location';
 import { LocationPrompt } from './location/location-prompt';
 
-const AGENT_ID = 'default';
+export const AGENT_ID = 'default';
 
 /**
  * The chat column: CopilotKit's prebuilt chat, talking to the agent over AG-UI.
