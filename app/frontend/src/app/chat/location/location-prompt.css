@@ -1,0 +1,91 @@
+.prompt {
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--po-border);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  background: var(--po-surface);
+}
+
+.prompt p {
+  margin: 0 0 0.5rem;
+}
+
+.question {
+  font-weight: 600;
+}
+
+.why,
+.privacy {
+  color: var(--po-text-muted);
+}
+
+.privacy {
+  font-size: 0.8125rem;
+}
+
+.done {
+  margin: 0;
+  color: var(--po-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions button {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--po-border);
+  border-radius: 0.375rem;
+  font: inherit;
+  color: var(--po-text);
+  background: var(--po-surface);
+  cursor: pointer;
+}
+
+.actions .primary {
+  border-color: var(--po-accent);
+  color: #fff;
+  background: var(--po-accent);
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.always {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--po-text-muted);
+}
+
+/* Centred on the label's first line, also when the label wraps. */
+.always input {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin: calc((1lh - 1em) / 2) 0 0;
+}
+
+.setting {
+  margin: 0.375rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--po-text-muted);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: var(--po-accent);
+  text-decoration: underline;
+  background: none;
+  cursor: pointer;
+}

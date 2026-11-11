@@ -1,0 +1,956 @@
+{
+ "source": "swissBOUNDARIES3D 2025 via api3.geo.admin.ch, © swisstopo",
+ "created": "2026-11-05",
+ "sites": {
+  "210928-eggberge/1-ruogig-1870m": {
+   "canton": "UR",
+   "district": null,
+   "municipality": "Bürglen (UR)"
+  },
+  "210928-eggberge/2-eggberge-1634m": {
+   "canton": "UR",
+   "district": null,
+   "municipality": "Altdorf (UR)"
+  },
+  "210928-eggberge/3-haldi-1100m": {
+   "canton": "UR",
+   "district": null,
+   "municipality": "Schattdorf"
+  },
+  "26-gstaad-web/1-wispile-ost-1930-m": {
+   "canton": "BE",
+   "district": "Obersimmental-Saanen",
+   "municipality": "Lauenen"
+  },
+  "26-gstaad-web/2-wispile-west-1900-m": {
+   "canton": "BE",
+   "district": "Obersimmental-Saanen",
+   "municipality": "Saanen"
+  },
+  "26-gstaad-web/3-wispile-nord-1810-m": {
+   "canton": "BE",
+   "district": "Obersimmental-Saanen",
+   "municipality": "Saanen"
+  },
+  "26-gstaad-web/4-horneggli-1790-m": {
+   "canton": "BE",
+   "district": "Obersimmental-Saanen",
+   "municipality": "Saanen"
+  },
+  "26-gstaad-web/5-wasserngrat-1870-m": {
+   "canton": "BE",
+   "district": "Obersimmental-Saanen",
+   "municipality": "Saanen"
+  },
+  "26-gstaad-web/6-rodomont-devant-1780-m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Rougemont"
+  },
+  "26-schaenis/1-husliberg-1012-m": {
+   "canton": "SG",
+   "district": "See-Gaster",
+   "municipality": "Schänis"
+  },
+  "26-schaenis/2-bogmen-1432-m": {
+   "canton": "SG",
+   "district": "See-Gaster",
+   "municipality": "Schänis"
+  },
+  "26-schaenis/3-hirzli-1622-m": {
+   "canton": "GL",
+   "district": null,
+   "municipality": "Glarus Nord"
+  },
+  "26-schaenis/4-altwis-1055-m": {
+   "canton": "SG",
+   "district": "See-Gaster",
+   "municipality": "Kaltbrunn"
+  },
+  "adelboden-a4/1-startplatz-schwandfeldspitz": {
+   "canton": "BE",
+   "district": "Frutigen-Niedersimmental",
+   "municipality": "Adelboden"
+  },
+  "amden-a4/durschlegi": {
+   "canton": "SG",
+   "district": "See-Gaster",
+   "municipality": "Amden"
+  },
+  "andermatt-2021/1-gemsstock-ost-2900m": {
+   "canton": "UR",
+   "district": null,
+   "municipality": "Andermatt"
+  },
+  "andermatt-2021/2-gemsstock-west-2875m": {
+   "canton": "UR",
+   "district": null,
+   "municipality": "Andermatt"
+  },
+  "andermatt-2021/3-gurschenalp-2280m": {
+   "canton": "UR",
+   "district": null,
+   "municipality": "Andermatt"
+  },
+  "andermatt-2021/4-natschen-2080m": {
+   "canton": "UR",
+   "district": null,
+   "municipality": "Andermatt"
+  },
+  "balsthal/1-chutz": {
+   "canton": "SO",
+   "district": "Thal",
+   "municipality": "Laupersdorf"
+  },
+  "balsthal/2-schwangimatt-oben": {
+   "canton": "SO",
+   "district": "Thal",
+   "municipality": "Laupersdorf"
+  },
+  "balsthal/3-schwangimatt-unten": {
+   "canton": "SO",
+   "district": "Thal",
+   "municipality": "Balsthal"
+  },
+  "balsthal/4-tannmatt": {
+   "canton": "SO",
+   "district": "Thal",
+   "municipality": "Herbetswil"
+  },
+  "balsthal/5-sonnenberg": {
+   "canton": "SO",
+   "district": "Thal",
+   "municipality": "Aedermannsdorf"
+  },
+  "balsthal/6-oberi-wangi": {
+   "canton": "SO",
+   "district": "Thal",
+   "municipality": "Matzendorf"
+  },
+  "balsthal/7-laupersdorfer-stierenberg": {
+   "canton": "SO",
+   "district": "Thal",
+   "municipality": "Laupersdorf"
+  },
+  "balsthal/8-walenmatt-nicht-auf-der-karte": {
+   "canton": "BE",
+   "district": "Jura bernois",
+   "municipality": "Corcelles (BE)"
+  },
+  "boezingenberg-2020/1-west": {
+   "canton": "BE",
+   "district": "Biel/Bienne",
+   "municipality": "Biel/Bienne"
+  },
+  "boezingenberg-2020/2-ost": {
+   "canton": "BE",
+   "district": "Jura bernois",
+   "municipality": "Sauge"
+  },
+  "braunwald/1-gumengrat-2064-m": {
+   "canton": "GL",
+   "district": null,
+   "municipality": "Glarus Süd"
+  },
+  "braunwald/2-kiosk-1242-m": {
+   "canton": "GL",
+   "district": null,
+   "municipality": "Glarus Süd"
+  },
+  "braunwald/3-gumen-winter-1875-m": {
+   "canton": "GL",
+   "district": null,
+   "municipality": "Glarus Süd"
+  },
+  "brig/1-riederalp-mitte-1907-m": {
+   "canton": "VS",
+   "district": "Raron",
+   "municipality": "Riederalp"
+  },
+  "brig/2-belalp-2088-m": {
+   "canton": "VS",
+   "district": "Brig",
+   "municipality": "Naters"
+  },
+  "brig/3-hohbiel-2658-m": {
+   "canton": "VS",
+   "district": "Brig",
+   "municipality": "Naters"
+  },
+  "brig/4-hohstock-3080-m": {
+   "canton": "VS",
+   "district": "Brig",
+   "municipality": "Naters"
+  },
+  "brig/5-rosswald-s-1792-m": {
+   "canton": "VS",
+   "district": "Brig",
+   "municipality": "Ried-Brig"
+  },
+  "brig/6-rosswald-nw-1750-m": {
+   "canton": "VS",
+   "district": "Brig",
+   "municipality": "Ried-Brig"
+  },
+  "chaeserrugg/1-west-2300-m": {
+   "canton": "SG",
+   "district": "Toggenburg",
+   "municipality": "Wildhaus-Alt St. Johann"
+  },
+  "chaeserrugg/2-nordwest-2295-m": {
+   "canton": "SG",
+   "district": "Toggenburg",
+   "municipality": "Wildhaus-Alt St. Johann"
+  },
+  "chaeserrugg/3-sud-2296-m": {
+   "canton": "SG",
+   "district": "Toggenburg",
+   "municipality": "Wildhaus-Alt St. Johann"
+  },
+  "chaeserrugg/4-5-ost-2250-m-winter-2235-m-sommer": {
+   "canton": "SG",
+   "district": "Toggenburg",
+   "municipality": "Wildhaus-Alt St. Johann"
+  },
+  "chaumontnord/1-chaumont-1140-m": {
+   "canton": "NE",
+   "district": null,
+   "municipality": "Val-de-Ruz"
+  },
+  "cimetta/1-cimetta": {
+   "canton": "TI",
+   "district": "Vallemaggia",
+   "municipality": "Avegno Gordevio"
+  },
+  "cimetta/2-cimino": {
+   "canton": "TI",
+   "district": "Locarno",
+   "municipality": "Minusio"
+  },
+  "disentis/1-1-gendusas-unten-sommer": {
+   "canton": "GR",
+   "district": "Surselva",
+   "municipality": "Disentis/Mustér"
+  },
+  "disentis/1-2-gendusas-oben-sommer": {
+   "canton": "GR",
+   "district": "Surselva",
+   "municipality": "Disentis/Mustér"
+  },
+  "disentis/2-lai-alv-winter-sommer": {
+   "canton": "GR",
+   "district": "Surselva",
+   "municipality": "Disentis/Mustér"
+  },
+  "disentis/3-pez-ault-winter": {
+   "canton": "GR",
+   "district": "Surselva",
+   "municipality": "Disentis/Mustér"
+  },
+  "disentis/4-plaun-tir-sommer": {
+   "canton": "GR",
+   "district": "Surselva",
+   "municipality": "Disentis/Mustér"
+  },
+  "engelberg/1-tumpfeli": {
+   "canton": "OW",
+   "district": null,
+   "municipality": "Engelberg"
+  },
+  "engelberg/2-harzlisee": {
+   "canton": "OW",
+   "district": null,
+   "municipality": "Engelberg"
+  },
+  "engelberg/3-furenalp": {
+   "canton": "OW",
+   "district": null,
+   "municipality": "Engelberg"
+  },
+  "euthal/1-waldrand-oberhalb-kreuz-990-m": {
+   "canton": "SZ",
+   "district": "Einsiedeln",
+   "municipality": "Einsiedeln"
+  },
+  "euthal/2-chli-aubrig-1620-m": {
+   "canton": "SZ",
+   "district": "March",
+   "municipality": "Vorderthal"
+  },
+  "evolene/1-cotter-2132-m": {
+   "canton": "VS",
+   "district": "Hérens",
+   "municipality": "Evolène"
+  },
+  "evolene/2-beplan-2393-m": {
+   "canton": "VS",
+   "district": "Hérens",
+   "municipality": "Evolène"
+  },
+  "evolene/3-la-vieille-2372-m": {
+   "canton": "VS",
+   "district": "Hérens",
+   "municipality": "Evolène"
+  },
+  "evolene/4-etoile-2271-m": {
+   "canton": "VS",
+   "district": "Hérens",
+   "municipality": "Evolène"
+  },
+  "evolene/5-chemeuille-2232-m": {
+   "canton": "VS",
+   "district": "Hérens",
+   "municipality": "Evolène"
+  },
+  "evolene/6-servacresse-2505m": {
+   "canton": "VS",
+   "district": "Hérens",
+   "municipality": "Saint-Martin (VS)"
+  },
+  "flumserberg/1-maschgenkamm": {
+   "canton": "SG",
+   "district": "Sarganserland",
+   "municipality": "Quarten"
+  },
+  "flumserberg/2-prodkamm": {
+   "canton": "SG",
+   "district": "Sarganserland",
+   "municipality": "Flums"
+  },
+  "flumserberg/3-schonhalde": {
+   "canton": "SG",
+   "district": "Sarganserland",
+   "municipality": "Flums"
+  },
+  "fronalpstock/1-gipfel-fronalpstock-1900-m": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Morschach"
+  },
+  "fronalpstock/2-bietstockli-1850-m": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Morschach"
+  },
+  "fronalpstock/3-sudstartplatz-1860-m": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Morschach"
+  },
+  "fronalpstock/4-charenstockli-1807-m": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Morschach"
+  },
+  "frutigen-v2019/1-maggisseren": {
+   "canton": "BE",
+   "district": "Frutigen-Niedersimmental",
+   "municipality": "Frutigen"
+  },
+  "frutigen-v2019/2-grimer": {
+   "canton": "BE",
+   "district": "Frutigen-Niedersimmental",
+   "municipality": "Kandergrund"
+  },
+  "frutigen-v2019/3-niesen": {
+   "canton": "BE",
+   "district": "Frutigen-Niedersimmental",
+   "municipality": "Reichenbach im Kandertal"
+  },
+  "goms/1-heimatt-oben-2241-m": {
+   "canton": "VS",
+   "district": "Goms",
+   "municipality": "Fiesch"
+  },
+  "goms/2-heimatt-unten-2150-m": {
+   "canton": "VS",
+   "district": "Goms",
+   "municipality": "Fiesch"
+  },
+  "goms/3-deltastartrampe-2204-m": {
+   "canton": "VS",
+   "district": "Goms",
+   "municipality": "Fiesch"
+  },
+  "goms/4-tandemstartplatz-2192-m": {
+   "canton": "VS",
+   "district": "Goms",
+   "municipality": "Fiesch"
+  },
+  "goms/5-galvera-2173-m": {
+   "canton": "VS",
+   "district": "Goms",
+   "municipality": "Lax"
+  },
+  "goms/6-steibenkreuz-2442-m": {
+   "canton": "VS",
+   "district": "Goms",
+   "municipality": "Bellwald"
+  },
+  "grindelwald/1-first-2120-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Grindelwald"
+  },
+  "herlisberg/herlisberg-707-m": {
+   "canton": "LU",
+   "district": "Hochdorf",
+   "municipality": "Römerswil"
+  },
+  "hoch-ybrig/1-grosser-sternen": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Oberiberg"
+  },
+  "hoch-ybrig/2-tritt": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Oberiberg"
+  },
+  "hoch-ybrig/3-tisch": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Oberiberg"
+  },
+  "hoch-ybrig/4-forstberg": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Oberiberg"
+  },
+  "hoch-ybrig/5-steinhuttli": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Oberiberg"
+  },
+  "hohwacht/1-hohwacht-1055-m": {
+   "canton": "BL",
+   "district": "Waldenburg",
+   "municipality": "Lauwil"
+  },
+  "hohwacht/2-wasserfallen-schatti-1026-m": {
+   "canton": "BL",
+   "district": "Waldenburg",
+   "municipality": "Waldenburg"
+  },
+  "hummel/1-rotmoos-unterhalb-des-waldrandes-1045-m": {
+   "canton": "SZ",
+   "district": "Einsiedeln",
+   "municipality": "Einsiedeln"
+  },
+  "hummel/2-hummel-1317-m": {
+   "canton": "SZ",
+   "district": "Einsiedeln",
+   "municipality": "Einsiedeln"
+  },
+  "interlaken/1-chalet-1310-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Beatenberg"
+  },
+  "interlaken/2-bergbo-1290-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Beatenberg"
+  },
+  "interlaken/3-amisbuhl-oben-1325-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Beatenberg"
+  },
+  "interlaken/4-amisbuhl-unten-1310-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Beatenberg"
+  },
+  "interlaken/5-hohwald-1585-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Beatenberg"
+  },
+  "interlaken/6-luegibruggli-1060-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Beatenberg"
+  },
+  "interlaken/7-niederhorn-1953-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Beatenberg"
+  },
+  "interlaken/8-breitlauenen-kamel-1580-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Gsteigwiler"
+  },
+  "jaman-a4/1-jaman-1758m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Montreux"
+  },
+  "jaman-a4/2-rochers-de-naye-2042m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Veytaux"
+  },
+  "jaman-a4/3-sonchaux-1420m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Veytaux"
+  },
+  "jaman-a4/4-les-pleiades-1300m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Blonay - Saint-Légier"
+  },
+  "klewenalp/1-klewenalp-1599-m": {
+   "canton": "NW",
+   "district": null,
+   "municipality": "Beckenried"
+  },
+  "lenk-low/1-betelberg-mulkerblatten-1980-m": {
+   "canton": "BE",
+   "district": "Obersimmental-Saanen",
+   "municipality": "Lenk"
+  },
+  "lenk-low/2-metschstand-2100-m": {
+   "canton": "NW",
+   "district": null,
+   "municipality": "Emmetten"
+  },
+  "lenk-low/3-seewlen-2100-m": {
+   "canton": "NW",
+   "district": null,
+   "municipality": "Emmetten"
+  },
+  "lenzerheide/1-2-3-rothorn-2860-m": {
+   "canton": "GR",
+   "district": "Albula",
+   "municipality": "Lantsch/Lenz"
+  },
+  "lenzerheide/8-9-parpaner-weisshorn-2580-m": {
+   "canton": "GR",
+   "district": "Albula",
+   "municipality": "Vaz/Obervaz"
+  },
+  "lenzerheide/4-5-6-7-piz-scalottas-2300-m": {
+   "canton": "GR",
+   "district": "Albula",
+   "municipality": "Vaz/Obervaz"
+  },
+  "lesdiablerets/1-glacier-des-diablerets": {
+   "canton": "VD",
+   "district": "Aigle",
+   "municipality": "Ormont-Dessus"
+  },
+  "lesdiablerets/2-marnex": {
+   "canton": "VD",
+   "district": "Aigle",
+   "municipality": "Ormont-Dessus"
+  },
+  "lesdiablerets/3-meilleret": {
+   "canton": "VD",
+   "district": "Aigle",
+   "municipality": "Ormont-Dessous"
+  },
+  "leukerbad/1-rinderhutte-2332-m": {
+   "canton": "VS",
+   "district": "Leuk",
+   "municipality": "Albinen"
+  },
+  "leukerbad/2-jeizinen-west-1494-m": {
+   "canton": "VS",
+   "district": "Leuk",
+   "municipality": "Gampel-Bratsch"
+  },
+  "leukerbad/3-jeizinen-mitte-1476-m": {
+   "canton": "VS",
+   "district": "Leuk",
+   "municipality": "Gampel-Bratsch"
+  },
+  "leukerbad/4-jeizinen-ost-1566-m": {
+   "canton": "VS",
+   "district": "Leuk",
+   "municipality": "Gampel-Bratsch"
+  },
+  "marbach/1-nord-1474-m-u-m": {
+   "canton": "LU",
+   "district": "Entlebuch",
+   "municipality": "Escholzmatt-Marbach"
+  },
+  "marbach/2-sud-1450-m-u-m": {
+   "canton": "LU",
+   "district": "Entlebuch",
+   "municipality": "Escholzmatt-Marbach"
+  },
+  "marbach/3-delta-1474-m-u-m": {
+   "canton": "LU",
+   "district": "Entlebuch",
+   "municipality": "Escholzmatt-Marbach"
+  },
+  "mauborget-low/mauborget": {
+   "canton": "VD",
+   "district": "Jura-Nord vaudois",
+   "municipality": "Mauborget"
+  },
+  "mollis/1-froni-1350-m": {
+   "canton": "GL",
+   "district": null,
+   "municipality": "Glarus Nord"
+  },
+  "mollis/2-froni-winter-1362-m": {
+   "canton": "GL",
+   "district": null,
+   "municipality": "Glarus Nord"
+  },
+  "mollis/3-kerenzer-675-m": {
+   "canton": "GL",
+   "district": null,
+   "municipality": "Glarus Nord"
+  },
+  "montetamaro-a4/1-alpe-foppa": {
+   "canton": "TI",
+   "district": "Lugano",
+   "municipality": "Monteceneri"
+  },
+  "montetamaro-a4/2-vetta-tamaro": {
+   "canton": "TI",
+   "district": "Lugano",
+   "municipality": "Mezzovico-Vira"
+  },
+  "montetamaro-a4/3-cima-di-medeglia": {
+   "canton": "TI",
+   "district": "Lugano",
+   "municipality": "Monteceneri"
+  },
+  "montetamaro-a4/4-decollo-basso": {
+   "canton": "TI",
+   "district": "Lugano",
+   "municipality": "Monteceneri"
+  },
+  "mornera-a4/1-mornera": {
+   "canton": "TI",
+   "district": "Bellinzona",
+   "municipality": "Bellinzona"
+  },
+  "mtelema-a4/1-monte-lema": {
+   "canton": "TI",
+   "district": "Lugano",
+   "municipality": "Lema"
+  },
+  "niesen/sud": {
+   "canton": "BE",
+   "district": "Frutigen-Niedersimmental",
+   "municipality": "Reichenbach im Kandertal"
+  },
+  "niesen/west": {
+   "canton": "BE",
+   "district": "Frutigen-Niedersimmental",
+   "municipality": "Wimmis"
+  },
+  "noville-low/1-jaman-1758m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Montreux"
+  },
+  "noville-low/2-rochers-de-naye-2042m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Veytaux"
+  },
+  "noville-low/3-sonchaux-1420m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Veytaux"
+  },
+  "oblucken-a4/ob-lucken": {
+   "canton": "SH",
+   "district": "Schleitheim",
+   "municipality": "Beggingen"
+  },
+  "oberhasli-brienz/1-sandhubei-reuti-1172-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Hasliberg"
+  },
+  "oberhasli-brienz/2-planplatten-2229-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Hasliberg"
+  },
+  "oberhasli-brienz/3-hofstetter-gummen-1590-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Hofstetten bei Brienz"
+  },
+  "oberhasli-brienz/4-axalp-schyberg-1580-m": {
+   "canton": "BE",
+   "district": "Interlaken-Oberhasli",
+   "municipality": "Brienz (BE)"
+  },
+  "oberrieden/1-oberrieden": {
+   "canton": "ZH",
+   "district": "Horgen",
+   "municipality": "Oberrieden"
+  },
+  "parusciana/1-decollo-startplatz-parusciana-1218m": {
+   "canton": null,
+   "district": null,
+   "municipality": null
+  },
+  "pilatus/1-pilatus-kulm-2059-m": {
+   "canton": "OW",
+   "district": null,
+   "municipality": "Alpnach"
+  },
+  "pilatus/2-klimsen-west-1868-m": {
+   "canton": "NW",
+   "district": null,
+   "municipality": "Hergiswil (NW)"
+  },
+  "pilatus/3-klimsen-ost-1866-m": {
+   "canton": "NW",
+   "district": null,
+   "municipality": "Hergiswil (NW)"
+  },
+  "pizol/1-furt-1470m": {
+   "canton": "SG",
+   "district": "Sarganserland",
+   "municipality": "Vilters-Wangs"
+  },
+  "pizol/2-gaffia-1750m": {
+   "canton": "SG",
+   "district": "Sarganserland",
+   "municipality": "Vilters-Wangs"
+  },
+  "pizol/3-pizolhutte-2200m": {
+   "canton": "SG",
+   "district": "Sarganserland",
+   "municipality": "Vilters-Wangs"
+  },
+  "pizol/4-laufboden-2220m": {
+   "canton": "SG",
+   "district": "Sarganserland",
+   "municipality": "Bad Ragaz"
+  },
+  "plaffeien-2014/1-gurli-gs-delta": {
+   "canton": "FR",
+   "district": "Sense",
+   "municipality": "Plaffeien"
+  },
+  "plaffeien-2014/2-pfyffe-hallstett-gs-delta": {
+   "canton": "BE",
+   "district": "Bern-Mittelland",
+   "municipality": "Guggisberg"
+  },
+  "plaffeien-2014/3-riggisalp-gs": {
+   "canton": "FR",
+   "district": "La Gruyère",
+   "municipality": "Jaun"
+  },
+  "plaffeien-2014/4-hohmattli-h-f": {
+   "canton": "FR",
+   "district": "Sense",
+   "municipality": "Plaffeien"
+  },
+  "plaffeien-2014/5-schwyberg-h-f": {
+   "canton": "FR",
+   "district": "Sense",
+   "municipality": "Plaffeien"
+  },
+  "rigi/1-rigi-kulm": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Arth"
+  },
+  "rigi/2-rigi-staffelhohe": {
+   "canton": "LU",
+   "district": "Luzern-Land",
+   "municipality": "Weggis"
+  },
+  "rigi/3-seebodenalp": {
+   "canton": "SZ",
+   "district": "Küssnacht (SZ)",
+   "municipality": "Küssnacht (SZ)"
+  },
+  "rigi/4-scheidegg": {
+   "canton": "SZ",
+   "district": "Gersau",
+   "municipality": "Gersau"
+  },
+  "rocher-de-naye/1-jaman-1758m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Montreux"
+  },
+  "rocher-de-naye/2-rochers-de-naye-1980m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Veytaux"
+  },
+  "rocher-de-naye/3-sonchaux-1420m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Veytaux"
+  },
+  "rocher-de-naye/4-les-pleiades-1300m": {
+   "canton": "VD",
+   "district": "Riviera-Pays-d'Enhaut",
+   "municipality": "Blonay - Saint-Légier"
+  },
+  "rorschach/1-eggersriet-grub-buchel-950-m": {
+   "canton": "SG",
+   "district": "St. Gallen",
+   "municipality": "Eggersriet"
+  },
+  "rotenflue/1-bergstation": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Schwyz"
+  },
+  "rotenflue/2-sudwest": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Schwyz"
+  },
+  "rotenflue/3-deltarampe": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Schwyz"
+  },
+  "samedan-pontresina/1-muottas-muragl-sommer": {
+   "canton": "GR",
+   "district": "Maloja",
+   "municipality": "Samedan"
+  },
+  "samedan-pontresina/2-muottas-muragl-winter": {
+   "canton": "GR",
+   "district": "Maloja",
+   "municipality": "Samedan"
+  },
+  "samedan-pontresina/3-corvatsch-mittelstation-nur-sommer": {
+   "canton": "GR",
+   "district": "Maloja",
+   "municipality": "Silvaplana"
+  },
+  "samedan-pontresina/4-corvatsch-bergstation": {
+   "canton": "GR",
+   "district": "Maloja",
+   "municipality": "Samedan"
+  },
+  "santa-maria/1-decollo-startplatz-bald-monti-di-santa-maria-1218m": {
+   "canton": "GR",
+   "district": "Moesa",
+   "municipality": "Santa Maria in Calanca"
+  },
+  "scuol/sp1-ost-sommer": {
+   "canton": "GR",
+   "district": "Engiadina Bassa/Val Müstair",
+   "municipality": "Scuol"
+  },
+  "scuol/sp2-sud-sommer-und-winter": {
+   "canton": "GR",
+   "district": "Engiadina Bassa/Val Müstair",
+   "municipality": "Scuol"
+  },
+  "stich-a4/stich": {
+   "canton": "SH",
+   "district": "Reiat",
+   "municipality": "Thayngen"
+  },
+  "studnerberg-margelchopf/startplatz": {
+   "canton": "SG",
+   "district": "Werdenberg",
+   "municipality": "Grabs"
+  },
+  "uetliberg/1-balderen-730-m": {
+   "canton": "ZH",
+   "district": "Affoltern",
+   "municipality": "Stallikon"
+  },
+  "urmiberg/1-timpel-urmiberg-1140-m": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Ingenbohl"
+  },
+  "urmiberg/2-alp-schwand-urmiberg-1233-m": {
+   "canton": "SZ",
+   "district": "Schwyz",
+   "municipality": "Lauerz"
+  },
+  "v2-49-infotafel-loveresse/loveresse": {
+   "canton": "BE",
+   "district": "Jura bernois",
+   "municipality": "Loveresse"
+  },
+  "v4b-49-infotafel-raimeux/1-raimeux-nord": {
+   "canton": "BE",
+   "district": "Jura bernois",
+   "municipality": "Grandval"
+  },
+  "v4b-49-infotafel-raimeux/2-raimeux-sud-combe-des-geais": {
+   "canton": "BE",
+   "district": "Jura bernois",
+   "municipality": "Grandval"
+  },
+  "valdebagnes/1-la-croix-de-cur-2164-m": {
+   "canton": "VS",
+   "district": "Entremont",
+   "municipality": "Val de Bagnes"
+  },
+  "valdebagnes/2-baby-deco-2137-m": {
+   "canton": "VS",
+   "district": "Entremont",
+   "municipality": "Val de Bagnes"
+  },
+  "valdebagnes/3-col-de-la-marlene-la-tournelle-2359-m": {
+   "canton": "VS",
+   "district": "Entremont",
+   "municipality": "Val de Bagnes"
+  },
+  "valdebagnes/4-les-ruinettes-2164-m": {
+   "canton": "VS",
+   "district": "Entremont",
+   "municipality": "Val de Bagnes"
+  },
+  "valdebagnes/5-les-attelas-2673-m": {
+   "canton": "VS",
+   "district": "Entremont",
+   "municipality": "Val de Bagnes"
+  },
+  "valdebagnes/6-les-mayens-de-sarreyer-1598-m": {
+   "canton": "VS",
+   "district": "Entremont",
+   "municipality": "Val de Bagnes"
+  },
+  "valdebagnes/7-la-breya-1-2192-m": {
+   "canton": "VS",
+   "district": "Entremont",
+   "municipality": "Orsières"
+  },
+  "valdebagnes/8-la-breya-2-2189-m": {
+   "canton": "VS",
+   "district": "Entremont",
+   "municipality": "Orsières"
+  },
+  "zugerberg-2016-low/1-zugerberg": {
+   "canton": "ZG",
+   "district": null,
+   "municipality": "Zug"
+  },
+  "zugerberg-2016-low/2-ramenegg": {
+   "canton": "ZG",
+   "district": null,
+   "municipality": "Oberägeri"
+  },
+  "zweisimmen-low/1-rinderberg": {
+   "canton": "BE",
+   "district": "Obersimmental-Saanen",
+   "municipality": "Zweisimmen"
+  },
+  "zweisimmen-low/2-danielsweid": {
+   "canton": "BE",
+   "district": "Obersimmental-Saanen",
+   "municipality": "Zweisimmen"
+  }
+ }
+}

@@ -45,17 +45,23 @@ describe('detailRunLine', () => {
       'Finer arrows: ICON-CH2 run 07:00 (Swiss time)',
     );
     expect(
-      detailRunLine({ 'ICON-CH1': '2026-11-02T03:00:00Z', 'ICON-CH2': '2026-11-01T18:00:00Z' }, base, now),
+      detailRunLine(
+        { 'ICON-CH1': '2026-11-02T03:00:00Z', 'ICON-CH2': '2026-11-01T18:00:00Z' },
+        base,
+        now,
+      ),
     ).toBe('Finer arrows: ICON-CH1 run 04:00, ICON-CH2 run Sun 19:00 (Swiss time)');
   });
 
   it('says nothing when the runs agree, known or not', () => {
-    expect(detailRunLine({ ...base, 'ICON-CH1': '2026-11-02T06:00:00.000Z' }, base, now)).toBeNull();
+    expect(
+      detailRunLine({ ...base, 'ICON-CH1': '2026-11-02T06:00:00.000Z' }, base, now),
+    ).toBeNull();
     const unknown = { 'ICON-CH1': null, 'ICON-CH2': null };
     expect(detailRunLine(unknown, unknown, now)).toBeNull();
   });
 
-  it('says so when the base names a run and the finer arrows can\'t', () => {
+  it("says so when the base names a run and the finer arrows can't", () => {
     // The base label must not cover finer arrows that may come from a newer run.
     expect(detailRunLine({ ...base, 'ICON-CH2': null }, base, now)).toBe(
       'Finer arrows: ICON-CH2 run unknown',
@@ -71,7 +77,11 @@ describe('WindLegend', () => {
   const detail = signal<Partial<WindDetailDay> | undefined>(undefined);
 
   function render(stale: boolean): HTMLDetailsElement {
-    day.set({ stale, fetched_at: '2026-11-02T05:41:12Z', runs: { 'ICON-CH1': null, 'ICON-CH2': null } });
+    day.set({
+      stale,
+      fetched_at: '2026-11-02T05:41:12Z',
+      runs: { 'ICON-CH1': null, 'ICON-CH2': null },
+    });
     TestBed.configureTestingModule({
       providers: [
         { provide: WindData, useValue: { day, hour: signal(undefined) } },
@@ -83,21 +93,12 @@ describe('WindLegend', () => {
     return fixture.nativeElement.querySelector('details');
   }
 
-  beforeEach(() => {
-    // A phone: the legend starts closed.
-    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false })));
-  });
-
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
   it('says that zooming in shows denser arrows', () => {
     detail.set(undefined);
     expect(render(false).textContent).toContain('Zoom in for denser arrows, down to ~2.5 km.');
   });
 
-  it('names the finer arrows\' run while they are shown and differ from the base runs', () => {
+  it("names the finer arrows' run while they are shown and differ from the base runs", () => {
     const point = {
       type: 'Feature' as const,
       geometry: { type: 'Point' as const, coordinates: [7.95, 46.65] },
@@ -115,13 +116,13 @@ describe('WindLegend', () => {
     expect(details.textContent).not.toContain('Finer arrows:');
   });
 
-  it('starts closed on phones when the data is fresh', () => {
+  it('starts closed when the data is fresh', () => {
     const details = render(false);
     expect(details.open).toBe(false);
     expect(details.querySelector('summary')?.textContent).not.toContain('old data');
   });
 
-  it('opens on phones and marks the summary when the data is stale', () => {
+  it('opens and marks the summary when the data is stale', () => {
     const details = render(true);
     expect(details.open).toBe(true);
     expect(details.querySelector('summary')?.textContent).toContain('old data');

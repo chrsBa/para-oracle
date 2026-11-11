@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { describeWindError, startHourIndex, type WindHour } from './wind-api';
+import { describeWindError, hourIndexOf, startHourIndex, type WindHour } from './wind-api';
 
 function hours(date: string, offset: string): WindHour[] {
   return Array.from({ length: 15 }, (_, i) => ({
@@ -36,6 +36,21 @@ describe('startHourIndex', () => {
   });
 });
 
+describe('hourIndexOf', () => {
+  const day = { hours: hours('2026-11-02', '+01:00') };
+
+  it('finds the hour at the same instant, whatever the offset', () => {
+    expect(hourIndexOf(day, '2026-11-02T10:00:00+01:00')).toBe(4);
+    expect(hourIndexOf(day, '2026-11-02T09:00:00Z')).toBe(4);
+  });
+
+  it('is -1 for another day, no time or no day', () => {
+    expect(hourIndexOf(day, '2026-11-03T10:00:00+01:00')).toBe(-1);
+    expect(hourIndexOf(day, null)).toBe(-1);
+    expect(hourIndexOf(undefined, '2026-11-02T10:00:00+01:00')).toBe(-1);
+  });
+});
+
 describe('describeWindError', () => {
   it('points to the backend when nothing answered', () => {
     expect(describeWindError(new HttpErrorResponse({ status: 0 }))).toBe(
@@ -56,7 +71,9 @@ describe('describeWindError', () => {
   it("doesn't repeat the prefix when the detail already has it", () => {
     const error = new HttpErrorResponse({
       status: 503,
-      error: { detail: "Wind data is unavailable: Open-Meteo didn't answer and nothing is cached." },
+      error: {
+        detail: "Wind data is unavailable: Open-Meteo didn't answer and nothing is cached.",
+      },
     });
     expect(describeWindError(error)).toBe(
       "Wind data is unavailable: Open-Meteo didn't answer and nothing is cached.",

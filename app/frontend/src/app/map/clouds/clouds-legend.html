@@ -1,0 +1,102 @@
+@if (!clouds.visible()) {
+  <button type="button" class="card toggle" (click)="clouds.toggle()" aria-pressed="false">
+    Show clouds
+  </button>
+} @else {
+  @let info = summary();
+  <!-- Collapses to its title; "Hide" switches the layer off. -->
+  <section class="card" aria-label="Clouds">
+    <button type="button" class="visibility" (click)="clouds.toggle()" aria-pressed="true">
+      Hide
+    </button>
+    <details [open]="open()" (toggle)="open.set($any($event.target).open)">
+      <summary>
+        Clouds{{ info.day ? ' · ' + info.day : '' }}{{ info.at ? ' ' + info.at : '' }}
+      </summary>
+      <div class="modes" role="group" aria-label="Cloud view">
+        @for (mode of modes; track mode.id) {
+          <button
+            type="button"
+            [attr.aria-pressed]="clouds.mode() === mode.id"
+            (click)="clouds.mode.set(mode.id)"
+          >
+            {{ mode.label }}
+          </button>
+        }
+      </div>
+      @if (clouds.error(); as error) {
+        <p class="note">{{ error }}</p>
+      } @else if (info.loading && !clouds.day()) {
+        <p>Loading clouds…</p>
+      }
+      @if (clouds.mode() === 'cover') {
+        <p>Share of the sky covered, per layer; the darker, the more cloud.</p>
+        <ul>
+          @for (layer of cover; track layer.key) {
+            <li>
+              <svg width="18" height="12" aria-hidden="true">
+                <rect
+                  x="1"
+                  y="1"
+                  width="16"
+                  height="10"
+                  [attr.fill]="layer.colour"
+                  [attr.fill-opacity]="layer.opacity"
+                />
+              </svg>
+              {{ layer.label }}
+            </li>
+          }
+        </ul>
+        <p class="fine">
+          Low cloud near the valley floor is often fog or stratus (Hochnebel): sunny above it.
+        </p>
+      } @else {
+        <p>
+          Base of the lowest layer covering more than half the sky, above sea level. A launch above
+          it is in cloud. Clear where no layer covers half the sky.
+        </p>
+        <ul>
+          <li>
+            <svg width="18" height="12" aria-hidden="true">
+              <rect
+                x="1"
+                y="1"
+                width="16"
+                height="10"
+                [attr.fill]="ground.colour"
+                fill-opacity="0.5"
+              />
+            </svg>
+            Terrain in cloud (base &lt; {{ ground.metres }} m above it)
+          </li>
+          @for (band of bands; track band.label) {
+            <li>
+              <svg width="18" height="12" aria-hidden="true">
+                <rect
+                  x="1"
+                  y="1"
+                  width="16"
+                  height="10"
+                  [attr.fill]="band.colour"
+                  fill-opacity="0.32"
+                  [attr.stroke]="band.colour"
+                />
+              </svg>
+              {{ band.label }}
+            </li>
+          }
+        </ul>
+        <p>Zoom in for the base in metres.</p>
+      }
+      @if (info.stale; as fetched) {
+        <p class="note">Old data, fetched {{ fetched }}: Open-Meteo didn't answer.</p>
+      }
+      <p>Click a wind arrow for the clouds at its point.</p>
+      <p class="fine">
+        Model values on ~10 km cells (ICON-CH1/CH2), not observations; local fog and convective
+        clouds can differ. Data: Open-Meteo.com, MeteoSwiss.
+      </p>
+    </details>
+  </section>
+}

@@ -67,7 +67,10 @@ describe('TimeBar', () => {
     reducedMotion = false;
     vi.stubGlobal(
       'matchMedia',
-      vi.fn((query: string) => ({ matches: reducedMotion && query.includes('reduce'), media: query })),
+      vi.fn((query: string) => ({
+        matches: reducedMotion && query.includes('reduce'),
+        media: query,
+      })),
     );
     TestBed.configureTestingModule({
       providers: [
@@ -140,7 +143,9 @@ describe('TimeBar', () => {
   it('pauses when another day is picked', () => {
     render();
     clickPlay();
-    const tomorrow = fixture.nativeElement.querySelectorAll('input[type=radio]')[1] as HTMLInputElement;
+    const tomorrow = fixture.nativeElement.querySelectorAll(
+      'input[type=radio]',
+    )[1] as HTMLInputElement;
     tomorrow.click();
     fixture.detectChanges();
 
@@ -172,7 +177,9 @@ describe('TimeBar', () => {
   it('keeps the focused Retry button while retrying', () => {
     render();
     wind.day.set(undefined);
-    wind.error.set(new HttpErrorResponse({ status: 503, error: { detail: 'Open-Meteo is down.' } }));
+    wind.error.set(
+      new HttpErrorResponse({ status: 503, error: { detail: 'Open-Meteo is down.' } }),
+    );
     wind.status.set('error');
     fixture.detectChanges();
     const status = el('[role=status]');
@@ -209,7 +216,10 @@ describe('TimeBar', () => {
     fixture.detectChanges();
     expect(status.textContent?.trim()).toBe('Loading finer arrows…');
 
-    detailStatus.set({ state: 'paused', message: 'Finer arrows paused until 14:05 (free data limit).' });
+    detailStatus.set({
+      state: 'paused',
+      message: 'Finer arrows paused until 14:05 (free data limit).',
+    });
     fixture.detectChanges();
     expect(el('[role=status]')).toBe(status);
     expect(status.textContent?.trim()).toBe('Finer arrows paused until 14:05 (free data limit).');
@@ -245,10 +255,14 @@ describe('TimeBar', () => {
     expect(el('[role=status]').textContent?.trim()).toBe('Loading wind…');
 
     wind.day.set(undefined);
-    wind.error.set(new HttpErrorResponse({ status: 503, error: { detail: 'Open-Meteo is down.' } }));
+    wind.error.set(
+      new HttpErrorResponse({ status: 503, error: { detail: 'Open-Meteo is down.' } }),
+    );
     wind.status.set('error');
     fixture.detectChanges();
-    expect(el('[role=status]').textContent?.trim()).toBe('Wind data unavailable: Open-Meteo is down.');
+    expect(el('[role=status]').textContent?.trim()).toBe(
+      'Wind data unavailable: Open-Meteo is down.',
+    );
   });
 
   it('shows no Retry button when a day switch is merely loading', () => {

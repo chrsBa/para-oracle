@@ -31,13 +31,22 @@ the minute limit (up to 1,000 locations per request are allowed)."""
 MINUTE_MARGIN = 2.0
 """Seconds added to a minute wait, for clock differences and the time a request takes."""
 KEEP_SECONDS = 24 * 3600
+DAY_LIMIT = 10_000
+"""Open-Meteo's free calls per day and IP."""
+AGENT_DAILY_CALLS = 3_000
+"""Team setting: Open-Meteo calls per rolling 24 h for the chat agent's tools (kind "agent"), all
+of them together. The base grid refreshes only when the map asks, so its ~6,060 a day is a worst
+case that nights without users never reach; `agent_free_at` keeps the agent from taking what the
+map then needs."""
+MAP_RESERVE = 2 * 757
+"""Calls the agent always leaves free for two base grid fetches (757 points each, wind.py)."""
 LEDGER_FILE = "open-meteo-calls.json"
 
 
 class CallLedger:
     """(unix_time, calls, kind) per forecast request, pruned to the last 24 h.
 
-    `kind` is "base" or "detail". A request is entered when it completes, as Open-Meteo charges
+    `kind` is "base", "detail" or "agent". A request is entered when it completes, as Open-Meteo charges
     it; a failed one costs a call too. `lock` lets one forecast request go out at a time, so the
     minute check never misses a request still in flight.
     """
@@ -96,15 +105,15 @@ class CallLedger:
         # Entries are never later than now (see `entries`), so this bound only guards against bugs.
         return min(free_at - now, 60 + MINUTE_MARGIN)
 
-    def budget_free_at(self, kind: str, calls: int, budget: int, window: float = KEEP_SECONDS) -> float | None:
-        """None if `calls` more of `kind` fit into `budget` per `window` seconds (24 h unless
+    def budget_free_at(self, kind: str | None, calls: int, budget: int, window: float = KEEP_SECONDS) -> float | None:
+        """None if `calls` more of `kind` (None: of all kinds) fit into `budget` per `window` seconds (24 h unless
         given) right now; otherwise when enough of the calls made so far have left the window
         (more than the whole budget: a window from now). None rather than "now", so a caller
         that read its own clock earlier can't mistake a free budget for a pause."""
         now = self._clock()
         if calls > budget:
             return now + window
-        entries = [(t, n) for t, n, k in self.entries() if k == kind and t > now - window]
+        entries = [(t, n) for t, n, k in self.entries() if kind in (None, k) and t > now - window]
         used = sum(n for _, n in entries)
         if used + calls <= budget:
             return None
@@ -115,6 +124,14 @@ class CallLedger:
             used -= n
             free_at = t + window
         return free_at
+
+
+def agent_free_at(ledger: CallLedger, calls: int, budget: int = AGENT_DAILY_CALLS) -> float | None:
+    """None if the agent may spend `calls` now: within its own budget, and leaving MAP_RESERVE of
+    the IP's DAY_LIMIT after everything spent in the last 24 h. Otherwise when it may."""
+    limits = (ledger.budget_free_at("agent", calls, budget), ledger.budget_free_at(None, calls, DAY_LIMIT - MAP_RESERVE))
+    free = [at for at in limits if at is not None]
+    return max(free) if free else None
 
 
 async def wait_for_minute(ledger: CallLedger, sleep: Callable[[float], Awaitable[None]]) -> None:

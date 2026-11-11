@@ -17,11 +17,32 @@ This is the group project of Andy, Christoph, Lukas, Maria and Suruchi for the U
 | [`docs/`](docs/README.md) | Knowledge base: course overview and deadlines, interview guide, A2UI and architecture research, data sources, the paper guide |
 | [`course-material/`](course-material/) | Searchable `.txt` versions of the course slides, learning material and example CHI papers. The PDFs are not in git; put your own copies next to the `.txt` files with the same name |
 | [`presentations/`](presentations/) | Our slide decks (PDF plus searchable `.txt`) and pitch talking points |
+| [`app/`](app/README.md) | The chat-and-map prototype: Angular frontend, FastAPI backend with the Pydantic AI agent |
 | `*.py`, [`output/`](output/) | Data scripts and their outputs (see [docs/project/data-pipeline.md](docs/project/data-pipeline.md)) |
 | [`Links.txt`](Links.txt) | Links to the team's Google Drive documents |
 | [`CLAUDE.md`](CLAUDE.md) | Instructions that Claude Code reads automatically in every session |
 
 The team Google Doc (meeting notes, interview guide) is linked in [docs/project/meetings.md](docs/project/meetings.md).
+
+## Running the app
+
+Setup and details are in [`app/README.md`](app/README.md). In short, once:
+
+```bash
+(cd app/backend && uv sync && cp .env.example .env)
+(cd app/frontend && npm ci)
+```
+
+Choose the model in `app/backend/.env` with `PARA_MODEL`:
+- **Claude:** `claude-haiku-5-5` (building) or `claude-opus-5-5` (demo), with your key in `ANTHROPIC_API_KEY`.
+- **A local model via [Ollama](https://ollama.com), no key and no cost:** run `ollama pull gemma4:31b`, then set `PARA_MODEL=ollama:gemma4:31b`. It is much slower than Claude.
+- **No model:** `test` answers with a fixed text, for UI work.
+
+Then start the backend and the frontend together (Ctrl-C stops both) and open http://localhost:4200:
+
+```bash
+app/dev.sh
+```
 
 ## Working on this with Claude Code
 

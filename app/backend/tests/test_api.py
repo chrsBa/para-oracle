@@ -3,7 +3,9 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from para_oracle.agent import TEST_REPLY
+from pydantic_ai.models.openai import OpenAIChatModel
+
+from para_oracle.agent import TEST_REPLY, build_agent
 from para_oracle.main import app
 from para_oracle.settings import load_settings
 
@@ -63,7 +65,7 @@ def test_cors_rejects_other_origins():
 
 
 def test_health_reports_model_and_prompt():
-    assert client.get("/api/health").json() == {"status": "ok", "model": "test", "prompt": "v0"}
+    assert client.get("/api/health").json() == {"status": "ok", "model": "test", "prompt": "v9"}
 
 
 def test_other_host_names_are_rejected():
@@ -81,4 +83,73 @@ def test_empty_settings_fall_back_to_defaults(monkeypatch):
     for name in ("PARA_MODEL", "PARA_EFFORT", "PARA_PROMPT"):
         monkeypatch.setenv(name, "")
     settings = load_settings()
-    assert (settings.model, settings.effort, settings.prompt) == ("claude-haiku-5-5", "low", "v0")
+    assert (settings.model, settings.effort, settings.prompt) == ("claude-haiku-5-5", "low", "v9")
+
+
+def test_ollama_model_builds_without_an_anthropic_key(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setenv("PARA_MODEL", "ollama:gemma4:31b")
+    monkeypatch.setenv("OLLAMA_BASE_URL", "")
+    settings = load_settings()
+    assert settings.ollama_base_url == "http://localhost:11434/v1"
+    agent = build_agent(settings)
+    assert agent.model_settings == {"temperature": 0.5}
+    model = agent.model
+    assert isinstance(model, OpenAIChatModel)
+    assert model.model_name == "gemma4:31b"
+    assert model.base_url.rstrip("/") == "http://localhost:11434/v1"
+
+
+def test_agent_knows_the_swiss_date():
+    from datetime import UTC, datetime
+
+    from para_oracle.agent import date_instruction
+
+    # 23:30 UTC is already the next day in Zurich.
+    assert date_instruction(datetime(2026, 11, 5, 23, 30, tzinfo=UTC)) == (
+        "Today is Friday 2026-11-06 in Switzerland. The next days: Saturday 2026-11-07, "
+        "Sunday 2026-11-08, Monday 2026-11-09, Tuesday 2026-11-10."
+    )
+
+
+def test_old_tool_results_keep_only_their_ids_for_local_models():
+    from pydantic_ai.messages import ModelRequest, ModelResponse, TextPart, ToolCallPart, ToolReturnPart, UserPromptPart
+
+    from para_oracle.agent import compact_old_tool_results
+
+    result = {
+        "result_id": "ab12cd34",
+        "date": "2026-11-14",
+        "notes": ["long text"],
+        "proposed": [
+            {
+                "site_id": "niesen",
+                "name": "Niesen",
+                "latitude": 46.6,
+                "longitude": 7.65,
+                "hours_that_fit": ["10:00-14:00"],
+                "landings": [{"name": "Wimmis", "latitude": 46.67, "longitude": 7.64}],
+            }
+        ],
+    }
+
+    def turn(question: str, call_id: str) -> list:
+        return [
+            ModelRequest(parts=[UserPromptPart(question)]),
+            ModelResponse(parts=[ToolCallPart("find_launch_sites", {}, tool_call_id=call_id)]),
+            ModelRequest(parts=[ToolReturnPart("find_launch_sites", result, tool_call_id=call_id)]),
+        ]
+
+    messages = [*turn("Where can I fly?", "a"), ModelResponse(parts=[TextPart("Niesen.")]), *turn("And Sunday?", "b")]
+    compacted = compact_old_tool_results(messages)
+    old = compacted[2].parts[0]
+    assert old.tool_call_id == "a"
+    # select_launch_site and the route tools still find their inputs.
+    assert old.content["kept"] == {
+        "result_id": "ab12cd34",
+        "date": "2026-11-14",
+        "proposed": [{"site_id": "niesen", "name": "Niesen", "latitude": 46.6, "longitude": 7.65}],
+    }
+    # The current turn's result stays whole, and the input is not changed.
+    assert compacted[-1].parts[0].content is result
+    assert messages[2].parts[0].content is result

@@ -1,0 +1,10 @@
+@if (error(); as message) {
+  <div class="error" role="alert">
+    <span>{{ message }}</span>
+    @if (canRetry()) {
+      <button type="button" class="retry" (click)="retry()">Retry</button>
+    }
+    <button type="button" (click)="dismiss()" aria-label="Dismiss error">✕</button>
+  </div>
+}
+<copilot-chat [agentId]="agentId" />

@@ -1,0 +1,82 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+mgl-map {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.popup {
+  font: 0.8125rem/1.4 var(--po-font);
+  color: var(--po-text);
+}
+
+.popup p {
+  margin: 0;
+}
+
+.when,
+.cell {
+  color: var(--po-text-muted);
+}
+
+.stale {
+  color: var(--po-danger-text);
+}
+
+.fits {
+  color: #14532d;
+  font-weight: 600;
+}
+
+.kind {
+  font-weight: 600;
+  color: var(--po-text-muted);
+}
+
+.popup a {
+  color: var(--po-accent);
+}
+
+.airspace,
+.site {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+/* The landings on the launch's poster: violet like their markers (LANDING_COLOUR). */
+.landing {
+  margin-top: 0.25rem;
+  padding-left: 0.375rem;
+  border-left: 3px solid #5b21b6;
+}
+
+.row {
+  margin: 0.375rem 0;
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--po-border);
+}
+
+.warning {
+  padding-left: 0.375rem;
+  border-left: 3px solid var(--po-border);
+}
+
+.warning.danger {
+  border-left-color: #b71c1c;
+  color: var(--po-danger-text);
+  font-weight: 600;
+}
+
+.warning.caution {
+  border-left-color: #ef6c00;
+}
+
+.warning.info {
+  color: var(--po-text-muted);
+}

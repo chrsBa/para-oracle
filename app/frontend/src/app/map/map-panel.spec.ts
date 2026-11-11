@@ -1,10 +1,41 @@
-import { signal } from '@angular/core';
+import { linkedSignal, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { MapGeoJSONFeature } from 'maplibre-gl';
 import { ForecastTime } from '../forecast/forecast-time';
-import { followDetail, keepNorthUp, MapPanel, selectedPoint, type WindSelection } from './map-panel';
+import {
+  followDetail,
+  keepNorthUp,
+  MapPanel,
+  selectedPoint,
+  type WindSelection,
+} from './map-panel';
 import { WindData, type WindDay, type WindPointProperties } from './wind/wind-api';
 import { WindDetail, type WindDetailDay } from './wind/wind-detail';
+import { LaunchSites, type LaunchSitesResult } from './launch-sites/launch-sites';
+import { AirspaceLayer } from './airspace/airspace';
+import { RouteLayer } from './route/route';
+
+/** The airspace layer, switched off. */
+const AIRSPACE_OFF = {
+  provide: AirspaceLayer,
+  useValue: {
+    visible: signal(false),
+    day: signal(undefined),
+    focus: signal(null),
+    requestedDate: signal(null),
+  },
+};
+
+/** No route on the map. */
+const NO_ROUTE = {
+  provide: RouteLayer,
+  useValue: {
+    route: signal(null),
+    visible: signal(true),
+    shown: signal(null),
+    shownTrails: signal({ type: 'FeatureCollection', features: [] }),
+  },
+};
 
 const HOURS = ['2026-11-02T06:00:00+01:00', '2026-11-02T07:00:00+01:00'];
 
@@ -117,6 +148,7 @@ describe('MapPanel popup', () => {
 
   /** The protected members the template binds to. */
   const popup = () => panel['popup']();
+  const launchResult = signal<LaunchSitesResult | null>(null);
   const select = (source: WindSelection['source'], id: number) =>
     panel['select'](source, [{ id } as MapGeoJSONFeature]);
 
@@ -125,12 +157,23 @@ describe('MapPanel popup', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     day.set(baseDay());
     detail.set(detailDay(A, B));
+    launchResult.set(null);
     // No map in jsdom: only the component's state is tested, not the template.
     TestBed.overrideComponent(MapPanel, { set: { template: '', imports: [] } });
     TestBed.configureTestingModule({
       providers: [
         { provide: WindData, useValue: { day } },
         { provide: WindDetail, useValue: { day: detail, setView: vi.fn() } },
+        {
+          provide: LaunchSites,
+          useValue: {
+            result: launchResult,
+            shown: launchResult,
+            selected: linkedSignal({ source: launchResult, computation: () => null }),
+          },
+        },
+        AIRSPACE_OFF,
+        NO_ROUTE,
       ],
     });
     TestBed.inject(ForecastTime).hourIndex.set(1);
@@ -173,5 +216,120 @@ describe('MapPanel popup', () => {
     detail.set(detailDay(A));
     select('detail', 0);
     expect(popup()?.fetched).toBeNull();
+  });
+});
+
+describe('MapPanel launch site popup', () => {
+  const launchResult = signal<LaunchSitesResult | null>(null);
+  const windHour = signal<{ time: string } | undefined>(undefined);
+  let panel: MapPanel;
+
+  const result: LaunchSitesResult = {
+    result_id: 'abc',
+    date: '2026-11-06',
+    hours_local: '09:00-18:00 Europe/Zurich',
+    limits: { wind_kmh_below: 30, gusts_kmh_below: 35 },
+    fetched_at: '2026-11-05T16:00:00Z',
+    source: 'test',
+    hours: ['2026-11-06T14:00:00+01:00'],
+    sites: [
+      {
+        site_id: 'a/1',
+        name: '1 Chalet, 1310 m',
+        area: 'Interlaken',
+        latitude: 46.7,
+        longitude: 7.82,
+        altitude_m: 1310,
+        difficulty: 'Leicht',
+        wind_on_poster: 'alle',
+        daylight: '07:14-17:08',
+        status: 'fits',
+        hours_that_fit: ['09:00-12:00', '15:00'],
+        wind_kmh_max: 12.5,
+        gust_kmh_max: 20,
+        wind_from_deg: [200, 250],
+        hourly: [[18.4, 225, 27.6, true]],
+      },
+      {
+        site_id: 'a/2',
+        name: '2 Bergbo',
+        area: 'Interlaken',
+        latitude: 46.71,
+        longitude: 7.83,
+        altitude_m: null,
+        difficulty: null,
+        wind_on_poster: 'S',
+        daylight: '07:14-17:08',
+        status: 'no_fit',
+        hours_failing: { wind_direction: 6, gusts: 2 },
+      },
+    ],
+  };
+
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    TestBed.overrideComponent(MapPanel, { set: { template: '', imports: [] } });
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: WindData,
+          useValue: { day: signal(undefined), days: signal([]), hour: windHour },
+        },
+        { provide: WindDetail, useValue: { day: signal(undefined), setView: vi.fn() } },
+        {
+          provide: LaunchSites,
+          useValue: {
+            result: launchResult,
+            shown: launchResult,
+            selected: linkedSignal({ source: launchResult, computation: () => null }),
+          },
+        },
+        AIRSPACE_OFF,
+        NO_ROUTE,
+      ],
+    });
+    launchResult.set(result);
+    windHour.set(undefined);
+    panel = TestBed.createComponent(MapPanel).componentInstance;
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('describes a launch that fits and one that does not', () => {
+    panel['selectSite']([{ id: 0 } as MapGeoJSONFeature]);
+    expect(panel['sitePopup']()).toMatchObject({
+      lngLat: [7.82, 46.7],
+      details: '1310 m · Leicht',
+      fits: true,
+      hours: '09:00-12:00, 15:00',
+      wind: 'Wind up to 12.5 km/h, gusts up to 20 km/h',
+      direction: 'from 200° to 250°',
+    });
+    panel['selectSite']([{ id: 1 } as MapGeoJSONFeature]);
+    expect(panel['sitePopup']()).toMatchObject({
+      details: '',
+      fits: false,
+      failing: 'wind direction 6 h, gusts 2 h',
+    });
+  });
+
+  it("adds the time bar's hour when the result has it", () => {
+    panel['selectSite']([{ id: 0 } as MapGeoJSONFeature]);
+    expect(panel['sitePopup']()?.now).toBeNull();
+    windHour.set({ time: '2026-11-06T14:00:00+01:00' });
+    expect(panel['sitePopup']()?.now).toEqual({
+      time: '14:00',
+      wind: '18 km/h from SW (225°), gusts 28 km/h',
+      fits: true,
+      why: '',
+    });
+  });
+
+  it('closes the popup when a new result arrives', () => {
+    panel['selectSite']([{ id: 0 } as MapGeoJSONFeature]);
+    launchResult.set({ ...result, result_id: 'def' });
+    expect(panel['sitePopup']()).toBeNull();
   });
 });

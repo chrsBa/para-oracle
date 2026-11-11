@@ -1,0 +1,150 @@
+@if (!airspace.visible()) {
+  <button type="button" class="card toggle" (click)="airspace.toggle()" aria-pressed="false">
+    Show airspace
+  </button>
+} @else {
+  @let info = summary();
+  <!-- Collapses to its title; "Hide" switches the layer off. -->
+  <section class="card" aria-label="Airspace">
+    <button type="button" class="visibility" (click)="airspace.toggle()" aria-pressed="true">
+      Hide
+    </button>
+    <details [open]="open()" (toggle)="open.set($any($event.target).open)">
+      <summary>Airspace{{ info.day ? ' · ' + info.day : '' }}</summary>
+      @if (airspace.error(); as error) {
+        <p class="note">{{ error }}</p>
+      } @else if (info.loading && !airspace.day()) {
+        <p>Loading airspace…</p>
+      }
+      <p>Floor of each airspace above sea level: fly below it, or get a clearance.</p>
+      <ul>
+        @for (band of bands; track band.label) {
+          <li>
+            <svg width="18" height="12" aria-hidden="true">
+              <rect
+                x="1"
+                y="1"
+                width="16"
+                height="10"
+                [attr.fill]="band.colour"
+                fill-opacity="0.25"
+                [attr.stroke]="band.colour"
+                stroke-width="1.5"
+              />
+            </svg>
+            {{ band.label }}
+          </li>
+        }
+      </ul>
+      <details>
+        <summary>Line styles</summary>
+        <ul>
+          <li>
+            <svg width="18" height="12" aria-hidden="true">
+              <line
+                x1="1"
+                y1="6"
+                x2="17"
+                y2="6"
+                [attr.stroke]="colours.conditional"
+                stroke-width="2"
+              />
+            </svg>
+            Always active
+          </li>
+          <li>
+            <svg width="18" height="12" aria-hidden="true">
+              <line
+                x1="1"
+                y1="6"
+                x2="17"
+                y2="6"
+                [attr.stroke]="colours.conditional"
+                stroke-width="2"
+                stroke-dasharray="4 2"
+              />
+            </svg>
+            Only at times (HX, MIL ON)
+          </li>
+          <li>
+            <svg width="18" height="12" aria-hidden="true">
+              <line x1="1" y1="6" x2="17" y2="6" [attr.stroke]="colours.dabs" stroke-width="3" />
+            </svg>
+            Active per DABS{{ info.at ? ' at ' + info.at : '' }}
+          </li>
+          <li>
+            <svg width="18" height="12" aria-hidden="true">
+              <line
+                x1="1"
+                y1="6"
+                x2="17"
+                y2="6"
+                [attr.stroke]="colours.dabs"
+                stroke-width="2"
+                stroke-dasharray="4 2"
+              />
+            </svg>
+            Active per DABS at other hours
+          </li>
+          <li>
+            <svg width="18" height="12" aria-hidden="true">
+              <line
+                x1="1"
+                y1="6"
+                x2="17"
+                y2="6"
+                [attr.stroke]="colours.muted"
+                stroke-width="1.5"
+                stroke-dasharray="4 2"
+              />
+            </svg>
+            DABS area, not active
+          </li>
+          <li>
+            <svg width="18" height="12" aria-hidden="true">
+              <line
+                x1="1"
+                y1="6"
+                x2="17"
+                y2="6"
+                [attr.stroke]="colours.radio"
+                stroke-width="2"
+                stroke-dasharray="4 2"
+              />
+            </svg>
+            Radio contact required
+          </li>
+          <li>
+            <svg width="18" height="12" aria-hidden="true">
+              <line
+                x1="1"
+                y1="6"
+                x2="17"
+                y2="6"
+                [attr.stroke]="colours.wildlife"
+                stroke-width="2"
+                stroke-dasharray="4 2"
+              />
+            </svg>
+            Wildlife protection (SHV)
+          </li>
+          <li>
+            <svg width="18" height="12" aria-hidden="true">
+              <line x1="1" y1="6" x2="17" y2="6" [attr.stroke]="colours.muted" stroke-width="1" />
+            </svg>
+            Airfield, glider sector, info
+          </li>
+        </ul>
+      </details>
+      @if (info.dabs; as dabs) {
+        <p [class.note]="info.dabsError">{{ dabs }}</p>
+      }
+      <p>Click the map for the airspaces at a spot.</p>
+      <p class="fine">
+        Flight levels converted with the standard atmosphere. Floors "or … m AGL" may lie higher.
+        Airspace: © SHV-FSVL{{ info.fetched ? ', fetched ' + info.fetched : '' }}. DABS:
+        skybriefing.com.
+      </p>
+    </details>
+  </section>
+}

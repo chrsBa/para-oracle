@@ -1,0 +1,55 @@
+<div class="bar" role="group" aria-label="Forecast time">
+  @if (days().length) {
+    <fieldset class="days">
+      <legend class="sr-only">Day</legend>
+      @for (day of days(); track day.date) {
+        <label class="day">
+          <input
+            type="radio"
+            name="forecast-day"
+            [value]="day.date"
+            [checked]="day.date === time.date()"
+            (change)="pickDay(day.date)"
+          />
+          <span>{{ day.label }}</span>
+        </label>
+      }
+    </fieldset>
+  }
+  @if (hours().length) {
+    <button
+      type="button"
+      class="play"
+      aria-label="Play hours"
+      [attr.aria-pressed]="playing()"
+      (click)="togglePlay()"
+    >
+      <span aria-hidden="true">{{ playing() ? '❚❚' : '▶' }}</span>
+    </button>
+    <input
+      #slider
+      type="range"
+      min="0"
+      [max]="hours().length - 1"
+      step="1"
+      aria-label="Hour"
+      [value]="time.hourIndex()"
+      [attr.aria-valuetext]="valueText()"
+      (input)="slide($event)"
+    />
+    <time [attr.datetime]="hour()?.time">{{ clock() }}</time>
+  }
+  <!-- Always rendered and only its text changes, so screen readers announce each state. -->
+  <p class="status" [class.error]="failed()" role="status" aria-live="polite">{{ statusText() }}</p>
+  @if (showRetry()) {
+    <!-- Stays in place while the retry runs, so keyboard focus isn't dropped to the page. -->
+    <button
+      type="button"
+      class="retry"
+      [attr.aria-disabled]="wind.resource.isLoading()"
+      (click)="retry()"
+    >
+      Retry
+    </button>
+  }
+</div>

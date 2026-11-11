@@ -1,0 +1,80 @@
+@let plan = journey();
+<div class="overview">
+  <div>
+    <span class="label">Leave</span>
+    <span class="value">{{ plan.leave ?? '–' }}</span>
+  </div>
+  <div>
+    <span class="label">At the launch</span>
+    <span class="value">{{
+      plan.arrive ? (plan.arriveApprox ? '≈ ' : '') + plan.arrive : '–'
+    }}</span>
+  </div>
+  <div>
+    <span class="label">Total</span>
+    <span class="value">{{ plan.total ?? '–' }}</span>
+  </div>
+</div>
+
+<ol class="timeline">
+  @for (stop of plan.stops; track $index; let last = $last) {
+    <li class="stop" [class.launch]="last">
+      <span class="time">{{ stop.time ? (stop.approx ? '≈ ' : '') + stop.time : '' }}</span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="place">
+        <strong>{{ stop.name }}</strong>
+        <span class="role">{{ stop.role }}</span>
+      </div>
+    </li>
+    @if (plan.stages[$index]; as stage) {
+      <li class="stage">
+        <span class="time"></span>
+        <span class="rail" aria-hidden="true"></span>
+        <div class="stage-body">
+          <span class="stage-title">
+            {{ stage.title }}
+            @if (stage.summary) {
+              <span class="muted">· {{ stage.summary }}</span>
+            }
+          </span>
+          <ul class="rides">
+            @for (ride of stage.rides; track $index) {
+              <li
+                [class.dotted]="ride.dotted"
+                [class.failed]="ride.error"
+                [style.--ride-colour]="ride.colour"
+              >
+                <span class="icon" aria-hidden="true">{{ ride.icon }}</span>
+                <div>
+                  <span class="ride-head">
+                    @if (ride.line) {
+                      <span class="line">{{ ride.line }}</span>
+                    }
+                    <span>{{ ride.line ? '→ ' : '' }}{{ ride.text }}</span>
+                    @if (ride.meta) {
+                      <span class="muted">{{ ride.meta }}</span>
+                    }
+                  </span>
+                  @if (ride.error) {
+                    <span class="detail">{{ ride.error }}</span>
+                  }
+                  @for (detail of ride.details; track $index) {
+                    <span class="detail">{{ detail }}</span>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      </li>
+    }
+  }
+</ol>
+
+@if (trip().notes.length) {
+  <ul class="notes">
+    @for (note of trip().notes; track $index) {
+      <li>{{ note }}</li>
+    }
+  </ul>
+}

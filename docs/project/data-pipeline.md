@@ -250,6 +250,8 @@ Each line is `{id, text, metadata}`.
 16. **Lossy ids.** `slug()` replaces each run of characters other than `a-z0-9` (umlauts and accents included) with `-` ("Bürglen" → `b-rglen`, "Rütti" → `r-tti`) and truncates at 80 characters. The ids are still unique today, but a collision would silently overwrite a briefing file.
 17. **Hike&fly limitations.**
     - There are no coordinates, and the routes are not linked to `sites.json`. `start` is a trailhead or lift, not a launch.
+    - **Since 2026-11-05** `app/backend/scripts/build_hikeandfly_sites.py` places each route's launch by matching its `name` and `height_m` to swisstopo's search and height service near the geocoded trailhead (within 20 km, ±150 m), or to the only exact-name place anywhere within ±50 m. Output: `app/backend/para_oracle/data/hikeandfly_sites.json`, with the matched place and canton. Unmatched routes stay without coordinates and the agent never proposes them. The matches are a best effort (team assumption); review them before relying on them.
+    - `launch_direction` writes O for Ost among English letters (`"N, NE, O, SE, S"`), so the agent reads O as E for this source only (`parse_wind(..., o_means="E")`).
     - Some fields are prose (Diechterhorn: `launch_direction` `"E oben am Triftgletscher oder Diechterlimi SW, W"`).
     - `flight_gain_m` keeps only the first of several numbers.
 18. **Personal data in free text.** Some `remarks` contain private names and phone numbers, such as a landowner's payment contact on the Herlisberg poster. Filter these before showing remarks in the app or to the LLM, and clarify redistribution rights (section 8).

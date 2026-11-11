@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 196">
+  <mask id="cells">
+    <rect width="276" height="196" fill="#fff"/>
+    <path d="M65 5 83 60M100.5 5 110 60M138 5V60M174 5 166 60M215 5 197 60" stroke="#000" stroke-width="3"/>
+  </mask>
+  <path d="M12 105C20 55 70 15 140 15S258 55 264 105C240 65 195 43 140 43S35 65 12 105Z" fill="#1e6bff" mask="url(#cells)"/>
+  <path d="M34 178 90 127 117 152 159 104 240 178" fill="none" stroke="#0b1f3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

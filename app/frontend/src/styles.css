@@ -9,6 +9,8 @@
   --po-accent: #1d5fd1;
   --po-danger-bg: #fdecec;
   --po-danger-text: #8a1c1c;
+  --po-good-bg: #e7f5ec;
+  --po-good-text: #14532d;
   --po-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     sans-serif;
 }

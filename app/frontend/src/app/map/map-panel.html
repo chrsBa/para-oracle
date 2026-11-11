@@ -1,0 +1,456 @@
+<mgl-map
+  [mapStyle]="style"
+  [bounds]="switzerland"
+  [fitBoundsOptions]="{ padding: 24 }"
+  [maxBounds]="maxBounds"
+  [attributionControl]="attribution"
+  (mapLoad)="onMapLoad($event)"
+  (moveEnd)="reportView()"
+  (mapClick)="onMapClick($event)"
+>
+  <!-- No compass: the map can't be rotated (keepNorthUp). -->
+  <mgl-control mglNavigation position="top-right" [showCompass]="false" />
+  <!-- The app's button that collapses the map pane, under the zoom buttons. -->
+  <mgl-control position="top-right">
+    <ng-content select="[paneControl]" />
+  </mgl-control>
+  <mgl-control mglScale position="bottom-left" unit="metric" />
+  <mgl-control position="top-left">
+    <app-wind-legend />
+    <app-airspace-legend />
+    <app-clouds-legend />
+    <app-launch-sites-legend />
+    <app-route-legend />
+  </mgl-control>
+
+  @for (image of arrowImages; track image.id) {
+    <mgl-image [id]="image.id" [data]="image.data" [options]="imageOptions" />
+  }
+  <mgl-geojson-source id="wind" [data]="frame()" [attribution]="windAttribution" />
+  <mgl-geojson-source id="wind-detail" [data]="detailFrame()" [attribution]="windAttribution" />
+  @for (icon of launchSiteIcons(); track icon.id) {
+    <mgl-image [id]="icon.id" [data]="icon.data" [options]="launchIconOptions" />
+  }
+  <mgl-geojson-source id="launch-sites" [data]="launchSiteData()" />
+  <mgl-geojson-source id="launch-site-wind" [data]="launchWindData()" />
+  <mgl-geojson-source id="landings" [data]="landingData()" />
+  <mgl-geojson-source id="landing-links" [data]="landingLinkData()" />
+  <!-- Only while the clouds are on. Under the airspace and the arrows: added when switched on, before those. -->
+  @if (clouds.visible()) {
+    <mgl-geojson-source id="clouds" [data]="cloudData()" [attribution]="cloudAttribution" />
+    <mgl-geojson-source id="cloud-labels" [data]="cloudLabelData()" />
+  }
+  @if (mapLoaded() && clouds.visible()) {
+    @if (clouds.mode() === 'cover') {
+      @for (layer of coverPaints; track layer.id) {
+        <mgl-layer
+          [id]="layer.id"
+          type="fill"
+          source="clouds"
+          [before]="cloudsBefore()"
+          [paint]="layer.paint"
+        />
+      }
+    } @else {
+      <mgl-layer
+        id="clouds-base"
+        type="fill"
+        source="clouds"
+        [before]="cloudsBefore()"
+        [paint]="basePaint"
+      />
+      <mgl-layer
+        id="clouds-base-labels"
+        type="symbol"
+        source="cloud-labels"
+        [before]="cloudsBefore()"
+        [minzoom]="9"
+        [layout]="baseLabelLayout"
+        [paint]="baseLabelPaint"
+      />
+    }
+  }
+  <!-- Only while the airspace is on, so its credit shows only then. -->
+  @if (airspace.visible()) {
+    <mgl-geojson-source id="airspace" [data]="airspaceData()" [attribution]="airspaceAttribution" />
+  }
+  @if (mapLoaded() && airspace.visible()) {
+    <!-- Under the wind arrows, which are added before the airspace when it is switched on later. -->
+    <mgl-layer
+      id="airspace-fill"
+      type="fill"
+      source="airspace"
+      before="wind-arrows"
+      [paint]="airspaceFillPaint"
+    />
+    <mgl-layer
+      id="airspace-line"
+      type="line"
+      source="airspace"
+      before="wind-arrows"
+      [paint]="airspaceLinePaint"
+      [filter]="airspaceSolidFilter"
+    />
+    <mgl-layer
+      id="airspace-line-dashed"
+      type="line"
+      source="airspace"
+      before="wind-arrows"
+      [paint]="airspaceDashedPaint"
+      [filter]="airspaceDashedFilter"
+    />
+    <mgl-layer
+      id="airspace-labels"
+      type="symbol"
+      source="airspace"
+      before="wind-arrows"
+      [minzoom]="9"
+      [layout]="airspaceLabelLayout"
+      [paint]="airspaceLabelPaint"
+      [filter]="airspaceLabelFilter"
+    />
+  }
+  @if (mapLoaded()) {
+    <mgl-layer
+      id="wind-arrows"
+      type="symbol"
+      source="wind"
+      [before]="firstSymbolLayerId()"
+      [layout]="layout"
+      [filter]="filter"
+      (layerClick)="select('base', $event.features, $event.point)"
+      (layerMouseEnter)="setCursor('pointer')"
+      (layerMouseLeave)="setCursor('')"
+    />
+    <!-- The finer arrows of the zoomed-in box; added second, so drawn above the base. -->
+    <mgl-layer
+      id="wind-arrows-detail"
+      type="symbol"
+      source="wind-detail"
+      [before]="firstSymbolLayerId()"
+      [layout]="layout"
+      [filter]="filter"
+      (layerClick)="select('detail', $event.features, $event.point)"
+      (layerMouseEnter)="setCursor('pointer')"
+      (layerMouseLeave)="setCursor('')"
+    />
+    <!-- The agent's launch sites, above the arrows and the base map's labels. -->
+    <mgl-layer
+      id="launch-sites"
+      type="symbol"
+      source="launch-sites"
+      [layout]="launchSiteLayout"
+      (layerClick)="selectSite($event.features)"
+      (layerMouseEnter)="setCursor('pointer')"
+      (layerMouseLeave)="setCursor('')"
+    />
+    <!-- Each launch's forecast arrow, starting at the launch, with the wind layer's arrows and colours. -->
+    <mgl-layer
+      id="launch-site-wind"
+      type="symbol"
+      source="launch-site-wind"
+      [layout]="launchWindLayout"
+      (layerClick)="selectSite($event.features)"
+      (layerMouseEnter)="setCursor('pointer')"
+      (layerMouseLeave)="setCursor('')"
+    />
+    <mgl-layer
+      id="launch-site-labels"
+      type="symbol"
+      source="launch-sites"
+      [minzoom]="9"
+      [layout]="launchLabelLayout"
+      [paint]="launchLabelPaint"
+      [filter]="launchLabelFilter"
+    />
+    <!--
+      The selected launch's landings (SHV/FSVL poster), above the launches so none hides under one;
+      the dashed lines to them under the launches, so the launch stays on top of its lines.
+    -->
+    <mgl-layer
+      id="landing-links-casing"
+      type="line"
+      source="landing-links"
+      before="launch-sites"
+      [layout]="landingLinkLayout"
+      [paint]="landingLinkCasingPaint"
+    />
+    <mgl-layer
+      id="landing-links"
+      type="line"
+      source="landing-links"
+      before="launch-sites"
+      [layout]="landingLinkLayout"
+      [paint]="landingLinkPaint"
+    />
+    <mgl-layer id="landing-halo" type="circle" source="landings" [paint]="landingHaloPaint" />
+    <mgl-layer id="landings" type="circle" source="landings" [paint]="landingPaint" />
+    <mgl-layer
+      id="landing-labels"
+      type="symbol"
+      source="landings"
+      [layout]="landingLabelLayout"
+      [paint]="landingLabelPaint"
+    />
+    <mgl-layer
+      id="landing-names"
+      type="symbol"
+      source="landings"
+      [layout]="landingNameLayout"
+      [paint]="landingNamePaint"
+    />
+  }
+  <!--
+    The agent's route, only while one is shown, so its credit shows only then. Added after the
+    layers above: the trails go under the wind arrows, the legs over them (under the base map's
+    labels), the start and the launch under the launch sites.
+  -->
+  @if (mapLoaded()) {
+    <!-- Only the trails the backend selected: along the hike, or around a point the pilot asked about. -->
+    @if (trailData().features.length) {
+      <mgl-geojson-source
+        id="hiking-trails"
+        [data]="trailData()"
+        attribution="Hiking trails © swisstopo"
+      />
+      <mgl-layer
+        id="hiking-trails"
+        type="line"
+        source="hiking-trails"
+        before="wind-arrows"
+        [layout]="routeLineLayout"
+        [paint]="trailPaint"
+      />
+    }
+    @for (route of shownRoute(); track route.id) {
+      <mgl-geojson-source id="route" [data]="route.legs" [attribution]="route.source" />
+      <mgl-geojson-source id="route-ends" [data]="route.ends" />
+      <mgl-layer
+        id="route-hike-glow"
+        type="line"
+        source="route"
+        [before]="firstSymbolLayerId()"
+        [layout]="routeLineLayout"
+        [paint]="hikeGlowPaint"
+        [filter]="hikeFilter"
+      />
+      <mgl-layer
+        id="route-casing"
+        type="line"
+        source="route"
+        [before]="firstSymbolLayerId()"
+        [layout]="routeLineLayout"
+        [paint]="routeCasingPaint"
+      />
+      <mgl-layer
+        id="route-line"
+        type="line"
+        source="route"
+        [before]="firstSymbolLayerId()"
+        [layout]="routeLineLayout"
+        [paint]="routeLinePaint"
+        [filter]="routeSolidFilter"
+      />
+      <mgl-layer
+        id="route-line-dashed"
+        type="line"
+        source="route"
+        [before]="firstSymbolLayerId()"
+        [layout]="routeDashedLayout"
+        [paint]="routeDashedPaint"
+        [filter]="routeDashedFilter"
+      />
+      <mgl-layer
+        id="route-hike-label"
+        type="symbol"
+        source="route"
+        before="launch-sites"
+        [layout]="hikeLabelLayout"
+        [paint]="hikeLabelPaint"
+        [filter]="hikeFilter"
+      />
+      <mgl-layer
+        id="route-ends"
+        type="circle"
+        source="route-ends"
+        before="launch-sites"
+        [paint]="routeEndPaint"
+      />
+      <mgl-layer
+        id="route-end-labels"
+        type="symbol"
+        source="route-ends"
+        before="launch-sites"
+        [layout]="routeEndLabelLayout"
+        [paint]="routeEndLabelPaint"
+      />
+    }
+  }
+
+  @if (popup(); as info) {
+    <!-- focusAfterOpen false: opening the popup must never move keyboard focus off the time bar. -->
+    <mgl-popup
+      [lngLat]="info.lngLat"
+      [closeOnClick]="false"
+      [focusAfterOpen]="false"
+      [offset]="16"
+      maxWidth="16rem"
+      (popupClose)="selected.set(null)"
+    >
+      <div class="popup">
+        <p class="when">{{ info.time }} · {{ info.model }}</p>
+        @if (info.speed !== null && info.direction !== null) {
+          <p>
+            <strong>{{ info.speed }} km/h</strong>, gusts
+            {{ info.gusts !== null ? info.gusts + ' km/h' : 'unknown' }}
+          </p>
+          <p>{{ info.direction }}</p>
+        } @else {
+          <p>No data for this hour.</p>
+        }
+        @if (info.elevation !== null) {
+          <p class="cell">Model cell at {{ info.elevation }} m</p>
+        }
+        @if (info.clouds; as clouds) {
+          <p class="kind">Clouds</p>
+          <p>{{ clouds.cover }}</p>
+          <p>Base: {{ clouds.base }}</p>
+        }
+        @if (info.earlierRun) {
+          <p class="cell">From an earlier model run</p>
+        }
+        @if (info.fetched) {
+          <p class="stale">Old data, fetched {{ info.fetched }}: Open-Meteo didn't answer</p>
+        }
+      </div>
+    </mgl-popup>
+  }
+
+  @if (airspacePopup(); as spot) {
+    <mgl-popup
+      [lngLat]="spot.lngLat"
+      [closeOnClick]="false"
+      [focusAfterOpen]="false"
+      [offset]="8"
+      maxWidth="19rem"
+      (popupClose)="airspaceSelection.set(null)"
+    >
+      <div class="popup airspace">
+        <p class="kind">Airspace here, lowest floor first</p>
+        @for (row of spot.rows; track $index) {
+          <div class="row" [style.border-left-color]="row.colour">
+            <p>
+              <strong>{{ row.name }}</strong>
+            </p>
+            <p class="when">{{ row.type }} · {{ row.limits }}</p>
+            @if (row.dabs; as dabs) {
+              <p [class.stale]="dabs.now">
+                DABS: {{ dabs.times }}{{ dabs.now ? ' (active at this hour)' : '' }}
+              </p>
+            } @else if (row.status) {
+              <p>{{ row.status }}</p>
+            }
+            @if (row.contact) {
+              <p class="cell">{{ row.contact }}</p>
+            }
+            @if (row.info) {
+              <p class="cell">{{ row.info }}</p>
+            }
+          </div>
+        }
+      </div>
+    </mgl-popup>
+  }
+
+  @if (sitePopup(); as site) {
+    <mgl-popup
+      [lngLat]="site.lngLat"
+      [closeOnClick]="false"
+      [focusAfterOpen]="false"
+      [offset]="12"
+      maxWidth="17rem"
+      (popupClose)="sitePopupClosed.set(true)"
+    >
+      <div class="popup site">
+        <p>
+          <strong>{{ site.name }}</strong>
+        </p>
+        <p class="kind">{{ site.kind }}</p>
+        <p class="when">
+          {{ site.area }}
+          @if (site.details) {
+            · {{ site.details }}
+          }
+        </p>
+        @if (site.now; as now) {
+          <p>
+            <strong>{{ now.time }}:</strong> {{ now.wind }}
+          </p>
+          @if (now.fits) {
+            <p class="fits">Fits at this hour</p>
+          } @else {
+            <p class="stale">Doesn't fit at this hour: {{ now.why }}</p>
+          }
+        }
+        @if (site.fits) {
+          <p>Fits in the search: {{ site.hours }}</p>
+          @if (site.wind) {
+            <p>{{ site.wind }}</p>
+          }
+          @if (site.direction) {
+            <p>Wind {{ site.direction }}</p>
+          }
+        } @else {
+          <p>Fits at no searched hour</p>
+          @if (site.failing) {
+            <p class="cell">Hours failing: {{ site.failing }}</p>
+          }
+        }
+        @if (site.hike; as hike) {
+          <p>{{ hike.route }}</p>
+          @if (hike.url) {
+            <p><a [href]="hike.url" target="_blank" rel="noopener">Route on hikeandfly.com</a></p>
+          }
+          @if (hike.locatedAs) {
+            <p class="cell">Launch placed at: {{ hike.locatedAs }} (matched by name and height)</p>
+          }
+        }
+        @if (site.airspace; as airspace) {
+          <p class="kind">Airspace</p>
+          @for (warning of airspace.warnings; track $index) {
+            <p [class]="'warning ' + warning.level">{{ warning.text }}</p>
+          }
+          @if (!airspace.warnings.length) {
+            <p class="cell">No airspace limit found over the launch or within 5 km.</p>
+          }
+          <p class="cell">{{ airspace.ceiling }}. Check DABS and NOTAM.</p>
+        }
+        @if (site.poster) {
+          <p class="cell">Launch directions given: {{ site.poster }}</p>
+        }
+        @if (site.landings.length) {
+          <p class="kind">Landings on the poster</p>
+          @for (landing of site.landings; track $index) {
+            <p class="landing">
+              <strong>{{ landing.name }}</strong>
+              @if (landing.facts) {
+                · {{ landing.facts }}
+              }
+            </p>
+            @if (landing.remarks) {
+              <p class="cell">{{ landing.remarks }}</p>
+            }
+            @if (landing.problem) {
+              <p class="stale">{{ landing.problem }}</p>
+            }
+          }
+          <p class="cell">
+            The poster doesn't say which launch lands where. Wind at the landing is not checked.
+          </p>
+        }
+        <p class="cell">Daylight {{ site.daylight }}</p>
+      </div>
+    </mgl-popup>
+  }
+</mgl-map>
+<app-time-bar />

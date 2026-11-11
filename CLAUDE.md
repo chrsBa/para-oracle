@@ -221,7 +221,7 @@ These apply to any prompt or code that gives flying advice.
   - Sector tests must handle the wrap from 360° to 0°.
   - The SHV wind text mixes German, French and Italian. **O/NO/SO means E/NE/SE in German but W/NW/SW in French and Italian.** A wrong mapping recommends a tailwind launch.
   - Normalise wind text in code, language-aware. Flag ambiguous cases; never guess.
-- **Always show a disclaimer:** "Not an official briefing. Check DABS and NOTAM; the pilot decides."
+- **Always show a disclaimer:** "This briefing may be incomplete or even incorrect. The user is responsible to verify all presented information. All liability is disclaimed."
 - Go/no-go thresholds are **team heuristics**. Keep them in config, label them as heuristics, and get them reviewed by an experienced pilot.
 - **No Blitzortung for thunderstorm warnings** (its terms forbid it). Use forecast fields: `lightning_potential`, CAPE, precipitation probability.
 - **Prefer truthful and harmless over helpful.** If data is missing or conditions are marginal, say so and lean towards "don't fly / check again".

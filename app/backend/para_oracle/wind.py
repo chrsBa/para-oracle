@@ -1,4 +1,6 @@
 """Wind layer: MeteoSwiss ICON-CH1/ICON-CH2 10 m wind on a regular grid over Switzerland, via Open-Meteo.
+The same request also brings the clouds (CLOUD_VARIABLES, for clouds.py): up to 10 variables
+weigh 1 call per location, so they cost nothing more.
 
 The base grid (757 points) costs 757 of Open-Meteo's weighted calls per fetch, one per location
 (free tier: 600/min, 5,000/h, 10,000/day per IP). So the answer is cached in memory and on disk,
@@ -98,6 +100,11 @@ META_URLS = {
     "ICON-CH2": "https://api.open-meteo.com/data/meteoswiss_icon_ch2/static/meta.json",
 }
 VARIABLES = ("wind_speed_10m", "wind_direction_10m", "wind_gusts_10m")
+CLOUD_VARIABLES = ("cloud_cover_low", "cloud_cover_mid", "cloud_cover_high", "cloud_base")
+"""Optional in a snapshot: one fetched before the clouds were added still serves the wind, and
+the next fetch brings them. Low is 800 hPa to the ground, mid 400-800 hPa, high above 400 hPa;
+`cloud_base` is ICON-CH's CEILING (Open-Meteo source, MeteoSwissVariable.swift), in m above sea
+level (see clouds.py)."""
 USER_AGENT = "para-oracle/0.1 (UZH seminar prototype)"
 TIMEOUT = httpx2.Timeout(60.0, connect=10.0)
 ATTEMPTS = 3
@@ -118,7 +125,7 @@ def forecast_form(points: list[GridPoint], first_day: date) -> dict[str, str]:
     return {
         "latitude": ",".join(f"{p.lat:.3f}" for p in points),
         "longitude": ",".join(f"{p.lon:.3f}" for p in points),
-        "hourly": ",".join(VARIABLES),
+        "hourly": ",".join((*VARIABLES, *CLOUD_VARIABLES)),
         "models": "meteoswiss_icon_seamless",
         "wind_speed_unit": "kmh",
         "timeformat": "unixtime",
@@ -190,8 +197,10 @@ def check_forecast(raw: Any, n_points: int) -> list[dict]:
         hourly = location["hourly"]
         if hourly.get("time") != times:
             raise ValueError(f"location {i} has different hourly times")
-        for name in VARIABLES:
+        for name in (*VARIABLES, *CLOUD_VARIABLES):
             values = hourly.get(name)
+            if values is None and name in CLOUD_VARIABLES:
+                continue
             if not isinstance(values, list) or len(values) != len(times):
                 raise ValueError(f"location {i} lacks hourly {name}")
             if not all(value is None or _is_number(value) for value in values):
@@ -311,8 +320,10 @@ CH2_ALONE_MAX_AGE = 3.5 * 3600
 """A newer ICON-CH2 run alone refetches only if ICON-CH1 has stalled (meta missing, or the
 snapshot older than one ICON-CH1 interval and a half); otherwise the next ICON-CH1 refetch,
 at most 3 h later, brings it in. That halves the base grid's daily cost."""
-CACHE_FILE = "meteoswiss-icon-ch-v2.json"
-"""v2: the 757-point grid. The 275-point cache of v1 is simply ignored."""
+CACHE_FILE = "meteoswiss-icon-ch-v3.json"
+"""v3: with the clouds (CLOUD_VARIABLES), so an older cache without them is fetched again once
+instead of serving the wind alone until the next run. v2 (757 points, no clouds) and v1 (275
+points) are simply ignored."""
 BASE_FETCHES_PER_HOUR = 2
 BASE_FETCHES_PER_DAY = 9
 """Team setting: a ceiling on the base grid's spending, in whole grid fetches per rolling hour and

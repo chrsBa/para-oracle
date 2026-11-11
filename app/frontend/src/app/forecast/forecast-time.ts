@@ -10,4 +10,9 @@ export class ForecastTime {
   readonly date = signal<string | null>(null);
   /** Index into the selected day's list of forecast hours. */
   readonly hourIndex = signal(0);
+  /**
+   * An ISO time to jump to once its day is loaded (e.g. the start of a result's flyable window);
+   * `WindApi` selects its hour and clears it.
+   */
+  readonly requestedTime = signal<string | null>(null);
 }

@@ -6,10 +6,13 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CopilotChat, CopilotKit } from '@copilotkit/angular';
+import { CopilotChat, CopilotKit, registerHumanInTheLoop } from '@copilotkit/angular';
+import { z } from 'zod';
 import { describeError } from './describe-error';
+import { LOCATION_TOOL, LOCATION_TOOL_DESCRIPTION } from './location/device-location';
+import { LocationPrompt } from './location/location-prompt';
 
-const AGENT_ID = 'default';
+export const AGENT_ID = 'default';
 
 /**
  * The chat column: CopilotKit's prebuilt chat, talking to the agent over AG-UI.
@@ -19,63 +22,8 @@ const AGENT_ID = 'default';
   selector: 'app-chat-panel',
   imports: [CopilotChat],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    @if (error(); as message) {
-      <div class="error" role="alert">
-        <span>{{ message }}</span>
-        @if (canRetry()) {
-          <button type="button" class="retry" (click)="retry()">Retry</button>
-        }
-        <button type="button" (click)="dismiss()" aria-label="Dismiss error">✕</button>
-      </div>
-    }
-    <copilot-chat [agentId]="agentId" />
-  `,
-  styles: `
-    :host {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      min-height: 0;
-    }
-
-    copilot-chat {
-      display: block;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .error {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      margin: 0.75rem 0.75rem 0;
-      padding: 0.625rem 0.75rem;
-      border-radius: 0.5rem;
-      font-size: 0.875rem;
-      line-height: 1.4;
-      color: var(--po-danger-text);
-      background: var(--po-danger-bg);
-    }
-
-    .error span {
-      flex: 1;
-    }
-
-    .error button {
-      padding: 0 0.25rem;
-      border: 0;
-      font: inherit;
-      color: inherit;
-      background: none;
-      cursor: pointer;
-    }
-
-    .error .retry {
-      font-weight: 600;
-      text-decoration: underline;
-    }
-  `,
+  templateUrl: './chat-panel.html',
+  styleUrl: './chat-panel.css',
 })
 export class ChatPanel {
   protected readonly agentId = AGENT_ID;
@@ -87,6 +35,19 @@ export class ChatPanel {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   constructor() {
+    // A browser-side tool: the agent asks, the pilot answers in the chat, the browser locates.
+    registerHumanInTheLoop({
+      name: LOCATION_TOOL,
+      description: LOCATION_TOOL_DESCRIPTION,
+      parameters: z.object({
+        reason: z
+          .string()
+          .optional()
+          .describe("One short sentence in the pilot's language: why the location helps."),
+      }),
+      component: LocationPrompt,
+      agentId: AGENT_ID,
+    });
     const subscription = this.copilotKit.core.subscribe({
       // A new run clears the banner; its own errors still arrive after this.
       onAgentRunStarted: () => this.error.set(null),
