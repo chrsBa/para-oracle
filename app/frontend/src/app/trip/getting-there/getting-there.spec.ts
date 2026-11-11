@@ -145,6 +145,29 @@ describe('journey', () => {
     expect(plan.total).toBe('20 min');
   });
 
+  it('stops at the top station when a lift ends short of the launch and a hike follows', () => {
+    const plan = journey({
+      ...RESULT,
+      steps: [
+        {
+          step: 'up',
+          by: 'lift',
+          departure: '10:00',
+          arrival: '10:08',
+          sections: [
+            { from: 'St. Jakob', departure: '10:00', to: 'Gitschenen', arrival: '10:08', lift: true },
+          ],
+        },
+        { ...RESULT.steps[1], from: 'Gitschenen', walking_time_minutes: 180 },
+      ],
+    });
+    expect(plan.stops.map((stop) => [stop.name, stop.role, stop.time])).toEqual([
+      ['Braunwald', 'Start · at the bottom', '10:00'],
+      ['Gitschenen', 'Top station', '10:08'],
+      ['1 Gumengrat', 'Launch', '13:08'],
+    ]);
+  });
+
   it('shows a step that failed, without times after it', () => {
     const plan = journey({
       ...RESULT,

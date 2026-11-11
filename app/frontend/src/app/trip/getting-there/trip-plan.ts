@@ -46,6 +46,7 @@ export interface TripStep {
   distance_km?: number;
   duration?: string;
   duration_minutes?: number;
+  ends_before_bottom_m?: number;
   leave_at?: string;
   leave_by?: string;
   at_the_bottom?: string;
@@ -287,7 +288,9 @@ function stage(step: TripStep): JourneyStage {
         line: null,
         text: `${step.distance_km} km${step.via ? ` via ${step.via}` : ''}`,
         meta: step.duration ?? null,
-        details: [],
+        details: step.ends_before_bottom_m
+          ? [`The road ends ${(step.ends_before_bottom_m / 1000).toFixed(1)} km before ${step.to}.`]
+          : [],
         error: null,
       },
     ],
@@ -323,7 +326,7 @@ export function journey(result: TripResult): Journey {
   });
   let previous: string | null = firstTimes.start;
   let approx = false;
-  for (const step of steps) {
+  for (const [i, step] of steps.entries()) {
     const times = stepTimes(step);
     let end = step.error ? null : times.end;
     if (!end && !step.error && step.by === 'hike' && step.walking_time_minutes !== undefined) {
@@ -334,9 +337,15 @@ export function journey(result: TripResult): Journey {
       }
     }
     const atBottom = step.step === 'to_the_bottom';
+    // A lift that doesn't reach the launch ends at its top station; a hike follows.
+    const atTop = !atBottom && i < steps.length - 1;
     stops.push({
-      name: atBottom ? result.bottom.name : result.launch.name,
-      role: atBottom ? `Bottom · ${result.bottom.kind}` : 'Launch',
+      name: atBottom
+        ? result.bottom.name
+        : atTop
+          ? (step.to ?? step.sections?.at(-1)?.to ?? 'Top station')
+          : result.launch.name,
+      role: atBottom ? `Bottom · ${result.bottom.kind}` : atTop ? 'Top station' : 'Launch',
       time: end,
       approx: approx && end !== null,
     });

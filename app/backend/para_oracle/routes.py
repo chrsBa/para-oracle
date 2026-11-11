@@ -45,6 +45,10 @@ TOP_STATION_M = 1500
 """A station this close to the launch counts as the lift's top station (team assumption, 2026-11-07)."""
 FALLBACK_TRIES = 3
 """Stops near the launch tried, nearest first, when no connection reaches the launch itself."""
+SNAP_M = 1000
+"""How far a start or a bottom may lie off the openrouteservice network, in metres."""
+FAR_SNAP_M = 5000
+"""How far the ride may end before a bottom that lies off the car or bike network, in metres."""
 PROFILE_URL = "https://api3.geo.admin.ch/rest/services/profile.json"
 
 ORS_PROFILES = {
@@ -203,16 +207,18 @@ class RoutePlanner:
 
     # openrouteservice: car, bike, hike
 
-    async def ors_route(self, mode: str, start: Point, end: Point, via: Point | None = None) -> dict[str, Any]:
+    async def ors_route(
+        self, mode: str, start: Point, end: Point, via: Point | None = None, end_snap: int = SNAP_M
+    ) -> dict[str, Any]:
         """The route's GeoJSON feature, through `via` if given. Each point may lie up to SNAP_M off
-        the network."""
+        the network, the end up to `end_snap`."""
         if not self.ors_key:
             raise NoKey(
                 "Car, bike and hiking routes need an openrouteservice key (OPENROUTESERVICE_API_KEY in "
                 "app/backend/.env), and none is set."
             )
         points = [start, via, end] if via else [start, end]
-        key = json.dumps([mode, *[(p.lat, p.lon) for p in points]])
+        key = json.dumps([mode, *[(p.lat, p.lon) for p in points], end_snap])
         if cached := self.routes.get(key):
             return cached
         now = time.time()
@@ -221,7 +227,7 @@ class RoutePlanner:
             raise RouteUnavailable("Today's openrouteservice budget is spent. Try again tomorrow.")
         body: dict[str, Any] = {
             "coordinates": [[p.lon, p.lat] for p in points],
-            "radiuses": [SNAP_M] * len(points),
+            "radiuses": [SNAP_M] * (len(points) - 1) + [end_snap],
             "instructions": False,
         }
         if mode == "hike":
@@ -251,8 +257,12 @@ class RoutePlanner:
     async def ride(
         self, mode: str, start: Point, end: Point, via: Point | None = None
     ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-        """Car or bike from `start` to the bottom, through `via` if given: the step and its map leg."""
-        feature = await self.ors_route(mode, start, end, via)
+        """Car or bike from `start` to the bottom, through `via` if given: the step and its map legs."""
+        try:
+            feature = await self.ors_route(mode, start, end, via)
+        except NoRoute:
+            # The bottom may lie on a road closed to cars (St. Jakob in Isenthal): go as near as the network allows.
+            feature = await self.ors_route(mode, start, end, via, end_snap=FAR_SNAP_M)
         summary = feature["properties"].get("summary", {})
         km = round(summary.get("distance", 0) / 1000, 1)
         minutes = round(summary.get("duration", 0) / 60)
@@ -267,7 +277,14 @@ class RoutePlanner:
             "duration_minutes": minutes,
         }
         kind = "car" if mode == "car" else "bike"
-        return step, [_leg(kind, f"{km} km by {kind}, {duration_text(minutes)}", feature["geometry"]["coordinates"])]
+        line = feature["geometry"]["coordinates"]
+        legs = [_leg(kind, f"{km} km by {kind}, {duration_text(minutes)}", line)]
+        lon, lat = line[-1][:2]
+        gap_m = round(distance_km(lat, lon, end.lat, end.lon) * 1000)
+        if gap_m > SNAP_M:
+            step["ends_before_bottom_m"] = gap_m
+            legs.append(_leg("gap", f"{gap_m} m on to {end.name}", [[lon, lat], [end.lon, end.lat]], True))
+        return step, legs
 
     async def hike(self, start: Point, end: Point) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         """On foot from the bottom to the launch, on swisstopo's official hiking trails; where they
@@ -410,9 +427,10 @@ class RoutePlanner:
 
     async def nearest_reachable(
         self, origin: str, launch: Point, when: datetime, via: str | None = None
-    ) -> tuple[Point, list[str]]:
-        """The nearest stop to the launch with a connection from `origin` that day, and notes on
-        the stations by the launch (lift top stations) that have no service that day."""
+    ) -> tuple[Point, dict[str, Any], list[str]]:
+        """The nearest stop to the launch with a connection from `origin` that day, that
+        connection, and notes on the stations by the launch (lift top stations) that have no
+        service that day."""
         data = await self._get(LOCATIONS_URL, {"x": f"{launch.lat:.5f}", "y": f"{launch.lon:.5f}", "type": "station"})
         stations = sorted(
             (s for s in data.get("stations") or [] if s.get("id") and (s.get("coordinate") or {}).get("x") is not None),
@@ -436,10 +454,10 @@ class RoutePlanner:
             coordinate = station["coordinate"]
             point = Point(station["name"], coordinate["x"], coordinate["y"], station["id"])
             try:
-                await self.connections(origin, station["id"], when, False, via)
+                connection = (await self.connections(origin, station["id"], when, False, via))[0]
             except NoRoute:
                 continue
-            return point, notes
+            return point, connection, notes
         closed = " ".join(notes)
         raise NoRoute(
             f"the Swiss timetable has no connection from {origin!r} to the launch or the stops near it "
@@ -478,6 +496,7 @@ class RoutePlanner:
 
         # Where the bottom is, and the best public transport connection all the way up.
         through = None
+        top = None  # where the lift ends when no connection reaches the launch; the rest is on foot
         if travel is None:
             bottom = start
             bottom_kind = "where the pilot starts"
@@ -489,22 +508,35 @@ class RoutePlanner:
                 through = (await self.connections(origin, launch_to, when, arrive_by, transit_via))[0]
             except NoRoute:
                 # Often a lift that doesn't run that day (revision, season): go as near as the
-                # timetable reaches, and up on foot.
-                bottom, closed = await self.nearest_reachable(origin, launch, when, transit_via)
+                # timetable reaches, and the rest on foot.
+                reached, partial, closed = await self.nearest_reachable(origin, launch, when, transit_via)
                 notes += closed
-                bottom_kind = "nearest stop the timetable reaches that day"
-                if up != "hike":
-                    notes.append(
-                        "No connection reaches the launch that day, so the way up is planned on foot. "
-                        "If the pilot wants the lift, check when it runs again."
-                    )
-                    up = "hike"
+                if split_at_lift(partial["sections"])[2]:
+                    # The stop is another lift's top station (Gitschenen for Schwalmis). The bottom
+                    # is that lift's valley station, which a car can reach; the top station is not.
+                    through, top = partial, reached
+                    if up != "hike":
+                        notes.append(
+                            f"No connection reaches the launch that day; the lift goes as far as "
+                            f"{reached.name}, and the rest is on foot."
+                        )
+                else:
+                    bottom = reached
+                    bottom_kind = "nearest stop the timetable reaches that day"
+                    if up != "hike":
+                        notes.append(
+                            "No connection reaches the launch that day, so the way up is planned on foot. "
+                            "If the pilot wants the lift, check when it runs again."
+                        )
+                        up = "hike"
             if through is not None:
                 approach, rest, has_lift = split_at_lift(through["sections"])
                 bottom = _bottom(approach, rest, has_lift) or start
                 if bottom is None:
                     raise NoRoute("the timetable's connection to the launch starts on foot; name the start of the hike")
                 bottom_kind = "lift valley station" if has_lift else "last public transport stop before the launch"
+                if top is not None:
+                    bottom_kind += f" (the lift goes to {top.name}, not to the launch)"
         if up == "auto":
             up = "lift" if through is None or split_at_lift(through["sections"])[2] else "hike"
 
@@ -513,6 +545,20 @@ class RoutePlanner:
         up_legs: list[dict[str, Any]] = []
         rest: list[dict[str, Any]] = []
         has_lift = False
+        # Where the lift goes, and when it must arrive there with `arrive_by`.
+        lift_to, lift_by = launch_to, when
+        top_step: dict[str, Any] | None = None
+        top_legs: list[dict[str, Any]] = []
+        if top is not None and up == "lift":
+            lift_to = _place(top)
+            try:
+                top_step, top_legs = await self.hike(top, launch)
+                sources.add(SWISSTOPO_SOURCE)
+                sources.add("Hiking trails: swissTLM3D © swisstopo" if top_step["routed_on"].startswith("swisstopo") else ORS_SOURCE)
+                lift_by = when - timedelta(minutes=top_step["walking_time_minutes"])
+            except (NoKey, NoRoute) as error:
+                top_step = {"step": "up", "by": "hike", "from": top.name, "to": launch.name, "error": str(error)}
+                notes.append(f"No hiking route from {top.name}: {error}")
         if up == "hike":
             try:
                 up_step, up_legs = await self.hike(bottom, launch)
@@ -527,7 +573,7 @@ class RoutePlanner:
         elif through is not None and travel == "public_transport":
             _, rest, has_lift = split_at_lift(through["sections"])
         elif arrive_by:
-            rest = (await self.connections(_place(bottom), launch_to, when, True))[0]["sections"]
+            rest = (await self.connections(_place(bottom), lift_to, lift_by, True))[0]["sections"]
             sources.add(TRANSPORT_SOURCE)
             has_lift = any(_is_lift(s) for s in rest)
 
@@ -567,14 +613,21 @@ class RoutePlanner:
                     step["at_the_bottom"] = at_bottom.strftime("%H:%M")
                 steps.append(step)
                 legs += ride_legs
-            except NoKey as error:
+                if gap := step.get("ends_before_bottom_m"):
+                    notes.append(
+                        f"The {travel.replace('_', ' ')} route ends {gap / 1000:.1f} km before {bottom.name}: "
+                        "on OpenStreetMap the road on is closed to it or missing, and the times don't include "
+                        "that last bit. Check the access and parking."
+                    )
+            except (NoKey, NoRoute) as error:
+                # Without the ride the way up is still worth showing.
                 steps.append({"step": "to_the_bottom", "by": travel, "from": start.name, "to": bottom.name, "error": str(error)})
                 notes.append(f"No {travel} route: {error} The lift times below assume you are at the bottom at the asked time.")
 
         # 2. Up, and 3. the walk to the launch.
         if up == "lift":
             if not rest:
-                rest = (await self.connections(_place(bottom), launch_to, at_bottom, False))[0]["sections"]
+                rest = (await self.connections(_place(bottom), lift_to, at_bottom, False))[0]["sections"]
                 sources.add(TRANSPORT_SOURCE)
                 has_lift = any(_is_lift(s) for s in rest)
             if not has_lift:
@@ -586,6 +639,9 @@ class RoutePlanner:
                     "The timetable doesn't say whether the lift runs that day (revision closures in spring "
                     "and autumn, wind stops, last ride down). Check with the operator."
                 )
+            if top_step is not None:
+                steps.append(top_step)
+                legs += top_legs
         elif up_step is not None:
             steps.append(up_step)
             legs += up_legs
@@ -616,8 +672,6 @@ class NoKey(RouteUnavailable):
 
 
 COORDINATES = re.compile(r"^-?\d+(\.\d+)?, ?-?\d+(\.\d+)?$")
-SNAP_M = 1000
-"""How far a start or a bottom may lie off the openrouteservice network, in metres."""
 
 
 def _is_lift(section: dict[str, Any]) -> bool:

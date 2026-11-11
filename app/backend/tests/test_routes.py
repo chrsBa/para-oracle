@@ -294,13 +294,14 @@ def test_bike_types_pick_the_profile(fake_http):
     assert result.metadata.value["mode"] == "bike"
 
 
-def test_no_road_route_is_an_error_not_a_crash(fake_http):
+def test_no_road_route_is_a_failed_step_and_the_way_up_still_shows(fake_http):
     fake_http.answers = {
         "transport.opendata.ch": timetable,
         "driving-car": FakeResponse({"error": {"code": 2009, "message": "Route could not be found"}}, 404),
     }
-    result = run(tool()(travel="car", from_place="Luzern", **LAUNCH))
-    assert "found no car route" in result["error"]
+    result = run(tool()(travel="car", from_place="Luzern", date="2026-11-08", time="08:00", **LAUNCH))
+    drive, up = result.return_value["steps"]
+    assert "found no car route" in drive["error"] and up["by"] == "lift"
 
 
 HIKE_LINE = [[8.2772, 46.9555, 440], [8.27, 46.97, 1200], [8.2553, 46.9793, 2090]]
@@ -408,6 +409,44 @@ def test_closed_lift_goes_to_the_nearest_reachable_stop_and_says_why(fake_http):
     # Only the station by the launch is checked for service, on that day.
     boards = calls_to(fake_http, "/stationboard")
     assert [b["params"]["id"] for b in boards] == [TOP["id"]] and boards[0]["params"]["datetime"].startswith("2026-11-07")
+
+
+OTHER_VALLEY = ("Kriens Talstation", 46.9555, 8.2772, "V1")
+OTHER_TOP = ("Fräkmüntegg", 46.968, 8.268, "T1")
+NO_SNAP = FakeResponse({"error": {"code": 2010, "message": "Could not find routable point within a radius of 1000.0 meters"}}, 404)
+
+
+def other_lift_timetable(kwargs):
+    # The launch's own lift is closed; another lift reaches a top station 2 km from the launch.
+    params = kwargs["params"]
+    if params["to"] != OTHER_TOP[3]:
+        return {"connections": []}
+    up = ride("PB", "11", OTHER_VALLEY, OTHER_TOP, "09:30", "09:40")
+    if params["from"] == OTHER_VALLEY[3]:
+        return {"connections": [connection([up], "09:40")]}
+    return {"connections": [connection([ride("B", "1", LUZERN, OTHER_VALLEY, "08:10", "08:30"), up], "09:40")]}
+
+
+def test_closed_lift_by_car_drives_to_another_lifts_valley_station_and_hikes_from_its_top(fake_http):
+    fake_http.answers = {
+        "/connections": other_lift_timetable,
+        "/locations": {"stations": [{"id": OTHER_TOP[3], "name": OTHER_TOP[0], "distance": 2100, "coordinate": {"x": OTHER_TOP[1], "y": OTHER_TOP[2]}}]},
+        # The valley station lies on a road closed to cars: only the wider snap finds a route, ending 1.8 km short.
+        "driving-car": lambda kwargs: NO_SNAP if kwargs["json"]["radiuses"][-1] == 1000 else ors_feature([[8.31, 47.05], [8.30, 46.96]], 14000, 1200),
+        **HIKE,
+    }
+    result = run(tool()(travel="car", from_place="Luzern", date="2026-11-08", time="08:00", **LAUNCH))
+    value = result.return_value
+    # The car goes to the lift's valley station, never to its top station.
+    assert value["bottom"]["name"] == "Kriens Talstation" and "Fräkmüntegg" in value["bottom"]["kind"]
+    drive, lift, hike = value["steps"]
+    assert (drive["by"], drive["to"], drive["ends_before_bottom_m"]) == ("car", "Kriens Talstation", 1801)
+    assert [body["json"]["radiuses"] for body in calls_to(fake_http, "driving-car")] == [[1000, 1000], [1000, 5000]]
+    assert (lift["by"], lift["departure"], lift["sections"][-1]["to"]) == ("lift", "09:30", "Fräkmüntegg")
+    assert (hike["by"], hike["from"], hike["to"]) == ("hike", "Fräkmüntegg", "Pilatus Kulm")
+    assert any("ends 1.8 km before Kriens Talstation" in note for note in value["notes"])
+    assert any("as far as Fräkmüntegg" in note for note in value["notes"])
+    assert [leg["mode"] for leg in result.metadata.value["legs"]][:3] == ["car", "gap", "cableway"]
 
 
 def test_nothing_reachable_is_an_error_naming_the_closed_lift(fake_http):
