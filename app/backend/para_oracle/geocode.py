@@ -27,6 +27,10 @@ class PlaceNotFound(ValueError):
     pass
 
 
+class AmbiguousPlace(PlaceNotFound):
+    """Several municipalities carry the name ("Rapperswil": Rapperswil BE and Rapperswil-Jona SG)."""
+
+
 class GeocodeUnavailable(Exception):
     pass
 
@@ -62,7 +66,8 @@ def carries(name: str, text: str) -> bool:
 
 async def find_place(name: str, near: tuple[float, float] | None = None) -> Place:
     """The Swiss place called `name`. With `near` (lat, lon), the nearest of the places of that
-    name (there are three Hüttenbergs); without, the first by ORIGINS, an exact name first."""
+    name (there are three Hüttenbergs); without, the first by ORIGINS, an exact name first.
+    Raises AmbiguousPlace without `near` when several municipalities carry the name."""
     key = (name.strip().lower(), None if near is None else (round(near[0], 2), round(near[1], 2)))
     if key in _cache:
         return _cache[key]
@@ -74,7 +79,16 @@ async def find_place(name: str, near: tuple[float, float] | None = None) -> Plac
             else:
                 labelled = await _search(client, name, origin)
             if labelled and near is None:
-                # Prefer an exact name ("Glarus" over "Glarus Nord").
+                # Never pick one of several municipalities: an exact name is no guide, as
+                # "Rapperswil" is the village near Bern, not Rapperswil-Jona.
+                # "Muri bei Bern" is no rival to Bern: only names that start with the name count.
+                towns = sorted({label for label, _ in labelled if fold(label).startswith(fold(name))})
+                if origin == "gg25" and len(towns) > 1:
+                    raise AmbiguousPlace(
+                        f"several municipalities carry the name {name!r}: {'; '.join(towns)}. Ask the pilot "
+                        "which one they mean, then pass that name as written here"
+                    )
+                # Prefer an exact name.
                 found = [next((la for la in labelled if fold(_bare(la[0])) == fold(name)), labelled[0])]
                 break
             found += labelled

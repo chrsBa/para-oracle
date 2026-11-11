@@ -522,6 +522,32 @@ def test_of_several_places_the_one_nearest_the_launch(monkeypatch):
     assert "TG" in first.label
 
 
+def test_several_municipalities_of_a_name_are_ambiguous(monkeypatch):
+    from para_oracle import geocode
+
+    def result(label, lat, lon):
+        return {"attrs": {"label": f"<b>{label}</b>", "lat": lat, "lon": lon}}
+
+    answers = {
+        "Rapperswil": [result("Rapperswil (BE)", 47.07, 7.41), result("Rapperswil-Jona (SG)", 47.23, 8.86)],
+        "Rapperswil-Jona": [result("Rapperswil-Jona (SG)", 47.23, 8.86)],
+        "Bern": [result("Bern (BE)", 46.95, 7.45), result("Muri bei Bern (BE)", 46.93, 7.49)],
+    }
+
+    class Client(FakeClient):
+        async def get(self, url, **kwargs):
+            if kwargs["params"].get("origins") != "gg25":
+                return FakeResponse({"results": [], "stations": []})
+            return FakeResponse({"results": answers.get(kwargs["params"]["searchText"], [])})
+
+    monkeypatch.setattr(geocode.httpx2, "AsyncClient", Client)
+    geocode._cache.clear()
+    with pytest.raises(geocode.AmbiguousPlace, match="Rapperswil-Jona"):
+        run(geocode.find_place("Rapperswil"))
+    assert run(geocode.find_place("Rapperswil-Jona")).label == "Rapperswil-Jona (SG)"
+    assert run(geocode.find_place("Bern")).label == "Bern (BE)"
+
+
 def test_route_endpoint_plans_like_the_tool(fake_http):
     from fastapi.testclient import TestClient
 
