@@ -4,6 +4,9 @@ import {
   ceilingText,
   failingText,
   firstFitTime,
+  landingFeatures,
+  landingLinks,
+  landingLines,
   statusAt,
   launchHour,
   launchWindFrame,
@@ -110,6 +113,68 @@ describe('launch site helpers', () => {
   it('names the failing hours', () => {
     expect(failingText({ wind_speed: 3, dark: 1 })).toBe('wind 3 h, dark 1 h');
     expect(failingText(undefined)).toBeNull();
+  });
+});
+
+describe('landings', () => {
+  const withLandings: LaunchSite = {
+    ...site('A', 7.8, 46.7, 'fits'),
+    landings: [
+      {
+        name: 'B Altdorf 437m',
+        latitude: 46.8878,
+        longitude: 8.631,
+        altitude_m: 437,
+        distance_km: 2.4,
+        height_below_launch_m: 1197,
+        difficulty: 'einfach',
+        remarks: 'Im Sommer starker Talwind!',
+      },
+      {
+        name: 'A Lenk-Dorf, 1065 m',
+        latitude: null,
+        longitude: null,
+        altitude_m: 1065,
+        problem: 'coordinates known to be wrong',
+      },
+    ],
+  };
+
+  it('draws only the landings with coordinates, labelled with their distance', () => {
+    const features = landingFeatures(withLandings).features;
+    expect(features.length).toBe(1);
+    expect(features[0].geometry.coordinates).toEqual([8.631, 46.8878]);
+    expect(features[0].properties.label).toBe('B Altdorf 437m · 2.4 km');
+    expect(landingFeatures(undefined).features).toEqual([]);
+    expect(landingFeatures(site('B', 8.4, 46.9, 'fits')).features).toEqual([]);
+  });
+
+  it('links the launch to each landing it can draw', () => {
+    const links = landingLinks(withLandings).features;
+    expect(links.map((link) => link.geometry.coordinates)).toEqual([
+      [
+        [7.8, 46.7],
+        [8.631, 46.8878],
+      ],
+    ]);
+    expect(landingLinks(undefined).features).toEqual([]);
+  });
+
+  it('lists every landing for the popup, saying why one is not on the map', () => {
+    expect(landingLines(withLandings)).toEqual([
+      {
+        name: 'B Altdorf 437m',
+        facts: '2.4 km · 1197 m below the launch · einfach',
+        remarks: 'Im Sommer starker Talwind!',
+        problem: null,
+      },
+      {
+        name: 'A Lenk-Dorf, 1065 m',
+        facts: '',
+        remarks: null,
+        problem: 'Not on the map: coordinates known to be wrong',
+      },
+    ]);
   });
 });
 

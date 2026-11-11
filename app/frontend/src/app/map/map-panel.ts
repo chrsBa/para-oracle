@@ -24,6 +24,7 @@ import type {
   Map,
   MapGeoJSONFeature,
   MapMouseEvent,
+  PaddingOptions,
 } from 'maplibre-gl';
 import { ForecastTime } from '../forecast/forecast-time';
 import { clockTime, shortTime } from '../forecast/swiss-time';
@@ -47,6 +48,10 @@ import {
   firstFitTime,
   launchHour,
   launchHourIndex,
+  landingFeatures,
+  landingLinks,
+  landingLines,
+  launchWithLandings,
   launchIcons,
   launchSiteFeatures,
   LaunchSites,
@@ -58,6 +63,15 @@ import {
   LAUNCH_LABEL_PAINT,
   LAUNCH_SITE_LAYOUT,
   LAUNCH_WIND_LAYOUT,
+  LANDING_HALO_PAINT,
+  LANDING_LABEL_LAYOUT,
+  LANDING_LABEL_PAINT,
+  LANDING_NAME_LAYOUT,
+  LANDING_LINK_CASING_PAINT,
+  LANDING_LINK_LAYOUT,
+  LANDING_LINK_PAINT,
+  LANDING_NAME_PAINT,
+  LANDING_PAINT,
 } from './launch-sites/launch-site-layer';
 import { LaunchSitesLegend } from './launch-sites/launch-sites-legend';
 import { LAUNCH_ICON_OPTIONS } from './launch-sites/launch-site-icon';
@@ -113,6 +127,10 @@ import { RouteLegend } from './route/route-legend';
 
 /** The launch sites' layers: a wind arrow clicked through a launch is left alone. */
 const LAUNCH_LAYERS = ['launch-sites', 'launch-site-wind'];
+/** Below this zoom a selected launch's landings sit too close to it: the map zooms in. */
+const LANDING_ZOOM = 10;
+/** The selected launch's landings: a click on one keeps the launch selected. */
+const LANDING_LAYERS = ['landings', 'landing-labels'];
 
 /**
  * The wind arrows cover much of the map, so with the airspace on, only a click this close to an
@@ -249,6 +267,15 @@ export class MapPanel {
   protected readonly launchLabelLayout = LAUNCH_LABEL_LAYOUT;
   protected readonly launchLabelPaint = LAUNCH_LABEL_PAINT;
   protected readonly launchLabelFilter = LAUNCH_LABEL_FILTER;
+  protected readonly landingPaint = LANDING_PAINT;
+  protected readonly landingHaloPaint = LANDING_HALO_PAINT;
+  protected readonly landingLinkLayout = LANDING_LINK_LAYOUT;
+  protected readonly landingLinkPaint = LANDING_LINK_PAINT;
+  protected readonly landingLinkCasingPaint = LANDING_LINK_CASING_PAINT;
+  protected readonly landingLabelLayout = LANDING_LABEL_LAYOUT;
+  protected readonly landingLabelPaint = LANDING_LABEL_PAINT;
+  protected readonly landingNameLayout = LANDING_NAME_LAYOUT;
+  protected readonly landingNamePaint = LANDING_NAME_PAINT;
 
   private readonly wind = inject(WindData);
   private readonly detail = inject(WindDetail);
@@ -353,8 +380,26 @@ export class MapPanel {
   );
   /** The selected launch (clicked on the map or in the trip panel); a new result closes its popup. */
   protected readonly selectedSite = this.launchSites.selected;
+  /** The landings on the selected launch's poster, drawn only while it is selected. */
+  private readonly landingSite = computed(() => {
+    const index = this.selectedSite();
+    return index === null ? undefined : this.launchSites.shown()?.sites[index];
+  });
+  protected readonly landingData = computed(() => landingFeatures(this.landingSite()));
+  protected readonly landingLinkData = computed(() => landingLinks(this.landingSite()));
+  /**
+   * Set by the popup's close button: it hides the popup only, so the launch stays selected (trip
+   * panel) and its landings stay on the map. Selecting a launch opens the popup again.
+   */
+  protected readonly sitePopupClosed = linkedSignal({
+    source: this.selectedSite,
+    computation: () => false,
+  });
   protected readonly sitePopup = computed(() => {
     const index = this.selectedSite();
+    if (this.sitePopupClosed()) {
+      return null;
+    }
     const site = index === null ? undefined : this.launchSites.shown()?.sites[index];
     if (!site) {
       return null;
@@ -402,6 +447,7 @@ export class MapPanel {
         ? { ceiling: ceilingText(site.airspace), warnings: site.airspace.warnings }
         : null,
       daylight: site.daylight,
+      landings: landingLines(site),
       // The time bar's hour, if the result has it.
       now:
         hour && time
@@ -490,16 +536,32 @@ export class MapPanel {
         this.airspace.requestedDate.set(null);
       }
     });
-    // A launch picked in the trip panel: bring it into view if it is off screen.
+    // A selected launch: bring it and its landings into view if one is off screen, or zoom in
+    // enough that the landings no longer sit on the launch.
     effect(() => {
       const index = this.launchSites.selected();
       const site = index === null ? undefined : untracked(this.launchSites.result)?.sites[index];
       if (!site || !this.mapLoaded() || !this.map) {
         return;
       }
-      const lngLat: [number, number] = [site.longitude, site.latitude];
-      if (!this.map.getBounds().contains(lngLat)) {
-        this.map.easeTo({ center: lngLat });
+      const points = launchWithLandings(site);
+      const view = this.map.getBounds();
+      if (points.length === 1) {
+        if (!view.contains(points[0])) {
+          this.map.easeTo({ center: points[0] });
+        }
+        return;
+      }
+      if (points.some((point) => !view.contains(point)) || this.map.getZoom() < LANDING_ZOOM) {
+        const lngs = points.map(([lng]) => lng);
+        const lats = points.map(([, lat]) => lat);
+        this.map.fitBounds(
+          [
+            [Math.min(...lngs), Math.min(...lats)],
+            [Math.max(...lngs), Math.max(...lats)],
+          ],
+          { padding: this.paddingBesideLegend(96), maxZoom: 13 },
+        );
       }
     });
     // A new result: frame its launches, and show the wind of its day if the map has that day, at
@@ -534,6 +596,23 @@ export class MapPanel {
     this.reportView();
   }
 
+  /**
+   * `padding` on every side, and on the left also the legend cards' width, so nothing framed
+   * lands under them; at most half the map's width, or MapLibre refuses the fit.
+   */
+  private paddingBesideLegend(padding: number): PaddingOptions {
+    const map = this.map;
+    const legend = map?.getContainer().querySelector('.maplibregl-ctrl-top-left');
+    const width = map?.getContainer().clientWidth ?? 0;
+    const left = (legend?.getBoundingClientRect().width ?? 0) + padding / 2;
+    return {
+      top: padding,
+      bottom: padding,
+      right: padding,
+      left: Math.min(Math.max(left, padding), width / 2),
+    };
+  }
+
   /** Hands the visible box and zoom to `WindDetail`, which loads finer arrows from zoom 9. */
   protected reportView(): void {
     if (!this.map) {
@@ -557,10 +636,17 @@ export class MapPanel {
   }
 
   /**
-   * The map's own click handler, which runs before the layers' handlers: it clears the selections,
-   * then opens the airspace popup when the click hit no arrow or launch.
+   * The map's own click handler, which runs before the layers' handlers: unless the click hit a
+   * landing, it clears the selections, then opens the airspace popup when it hit no arrow or launch.
    */
   protected onMapClick(event: MapMouseEvent): void {
+    const landings = LANDING_LAYERS.filter((id) => this.map?.getLayer(id));
+    if (
+      landings.length &&
+      this.map?.queryRenderedFeatures(event.point, { layers: landings }).length
+    ) {
+      return; // a landing belongs to the selected launch: keep its popup open
+    }
     this.selected.set(null);
     this.selectedSite.set(null);
     this.airspaceSelection.set(null);
@@ -605,8 +691,8 @@ export class MapPanel {
     if (this.airspaceTookClick) {
       return;
     }
-    // A launch drawn over the arrow takes the click.
-    const layers = LAUNCH_LAYERS.filter((id) => this.map?.getLayer(id));
+    // A launch or landing drawn over the arrow takes the click.
+    const layers = [...LAUNCH_LAYERS, ...LANDING_LAYERS].filter((id) => this.map?.getLayer(id));
     if (point && layers.length && this.map?.queryRenderedFeatures(point, { layers }).length) {
       return;
     }

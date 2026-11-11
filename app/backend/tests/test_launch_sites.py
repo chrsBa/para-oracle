@@ -2,15 +2,17 @@
 
 import asyncio
 import json
-from datetime import date, datetime
+from array import array
+from datetime import UTC, date, datetime
 
 import pytest
 
-from para_oracle.launch_sites import LaunchSite, Unclear, in_sector, load_sites, parse_wind
+from para_oracle.launch_sites import Landing, LaunchSite, Unclear, in_sector, load_sites, parse_wind
 from para_oracle.open_meteo_calls import CallLedger
 from para_oracle.settings import REPO_ROOT
 from para_oracle.sun import sun_times
 from para_oracle.airspace import AirspaceUnavailable
+from para_oracle.rain import RainForecast, RainPoint, RainUnavailable, Series
 from para_oracle.tools.launch_sites import (
     AIRSPACE_DETAIL,
     LaunchWind,
@@ -253,6 +255,46 @@ def test_find_counts_only_daylight_hours(tmp_path):
     assert result["not_proposed"][0]["hours_failing"] == {"dark": 4}
 
 
+def with_clouds(loc: dict, base_by_hour: dict[int, float], default_base: float, low: float) -> dict:
+    """`loc` with a cloud base (m above sea level) per Swiss hour, `default_base` elsewhere."""
+    hours = [datetime.fromtimestamp(t, SWISS).hour for t in TIMES]
+    loc["hourly"]["cloud_base"] = [base_by_hour.get(h, default_base) for h in hours]
+    loc["hourly"]["cloud_cover_low"] = [low] * len(TIMES)
+    return loc
+
+
+def test_find_fails_hours_with_a_low_cloud_base(tmp_path):
+    sites = [site("Cloudy"), site("Clear"), site("Lowbase", area="Nebel")]
+    answers = {
+        # The launch is at 1,500 m: 1,650 m is too close, 1,800 m is clear by 300 m.
+        "test/cloudy": with_clouds(location(12, 180, 20), {9: 1650, 10: 1650}, 1800, 40),
+        # Open-Meteo sends 20,900 m where no layer covers half the sky.
+        "test/clear": with_clouds(location(12, 180, 20), {}, 20900, 0),
+        "test/lowbase": with_clouds(location(12, 180, 20), {}, 1400, 100),
+    }
+    store, _ = make_store(tmp_path, sites, answers)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05"))
+
+    clear, cloudy = sorted(result["proposed"], key=lambda p: p["name"])
+    assert cloudy["hours_that_fit"] == ["11:00-17:00"]
+    assert cloudy["clouds"] == {"cloud_base_m_min": 1800, "low_cloud_pct_max": 40, "cloud_base_above_launch_m_min": 300}
+    assert clear["hours_that_fit"] == ["09:00-17:00"]
+    assert clear["clouds"]["cloud_base_m_min"] is None
+    assert "no cloud layer" in clear["clouds"]["cloud_base"]
+    assert result["not_proposed_count"] == 1
+
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05", area="nebel"))
+    assert result["not_proposed"][0]["hours_failing"] == {"cloud_base": 9, "dark": 1}
+
+
+def test_find_without_cloud_data_checks_the_wind_only(tmp_path):
+    store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)})
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05"))
+    good = result["proposed"][0]
+    assert good["hours_that_fit"] == ["09:00-17:00"]
+    assert good["clouds"] == {"cloud_base_m_min": None, "low_cloud_pct_max": None, "hours_without_cloud_data": 9}
+
+
 @pytest.mark.parametrize(
     ("day", "sunrise", "sunset"),
     [
@@ -346,7 +388,67 @@ def test_select_sends_the_picked_launch(tmp_path):
     picked = asyncio.run(select(result_id=result_id, site_id="test/good"))
     assert picked.metadata.name == "launch_site_selected"
     assert picked.metadata.value == {"result_id": result_id, "site_id": "test/good"}
-    assert picked.return_value == {"selected": "Good", "shown_in_trip_panel": True}
+    assert picked.return_value == {"selected": "Good", "shown_in_trip_panel": True, "landings": []}
+
+
+# --- Landings -----------------------------------------------------------------------------------
+
+
+def test_committed_landings():
+    sites = {s.id: s for s in load_sites(REPO_ROOT / "output" / "sites.json")}
+    assert sum(len(s.landings) > 0 for s in sites.values()) == 189
+    ruogig = sites["210928-eggberge/1-ruogig-1870m"]
+    assert [l.name for l in ruogig.landings] == ["A Schattdorf 480m", "B Altdorf 437m", "C Bürglen 686m"]
+    assert (ruogig.landings[0].altitude_m, ruogig.landings[0].difficulty) == (480, "mittel")
+    # Lenk's landings lie near Lake Lucerne (data-pipeline.md §5); Klewenalp's B has no coordinates.
+    lenk = sites["lenk-low/1-betelberg-mulkerblatten-1980-m"]
+    assert {l.problem for l in lenk.landings} == {"coordinates known to be wrong"}
+    klewenalp = next(s for s in sites.values() if s.source == "Klewenalp.pdf")
+    assert [l.problem for l in klewenalp.landings] == [None, "no coordinates on the poster"]
+
+
+def landing(name, lat=46.69, lon=8.0, altitude_m=600, problem=None):
+    return Landing(name, lat, lon, altitude_m, "einfach", "Im Sommer starker Talwind!", None, problem)
+
+
+def test_find_lists_landings_nearest_first(tmp_path):
+    landings = (
+        landing("A Far", lat=46.6),
+        landing("B Near"),
+        landing("C Unknown", None, None, None, "no coordinates on the poster"),
+    )
+    good = LaunchSite(**{**site("Good").__dict__, "landings": landings})
+    store, _ = make_store(tmp_path, [good], {"test/good": location(12, 180, 20)})
+    find, show, select = launch_sites_tools(store)
+    result = asyncio.run(find(date="2026-11-05")).return_value
+    listed = result["proposed"][0]["landings"]
+    assert [l["name"] for l in listed] == ["B Near", "A Far", "C Unknown"]
+    assert listed[0] == {
+        "name": "B Near",
+        "latitude": 46.69,
+        "longitude": 8.0,
+        "altitude_m": 600,
+        "distance_km": 1.1,
+        "height_below_launch_m": 900,
+        "difficulty": "einfach",
+        "remarks": "Im Sommer starker Talwind!",
+    }
+    assert listed[2]["latitude"] is None and "distance_km" not in listed[2]
+    # The map gets them too, and selecting the launch gives them to the agent.
+    assert asyncio.run(show(result_id=result["result_id"])).metadata.value["sites"][0]["landings"] == listed
+    picked = asyncio.run(select(result_id=result["result_id"], site_id="test/good"))
+    assert picked.return_value["landings"] == listed
+
+
+def test_find_counts_the_landings_of_the_other_launches(tmp_path):
+    sites = [
+        LaunchSite(**{**site(f"L{i:02d}").__dict__, "landings": (landing("A"),)}) for i in range(AIRSPACE_DETAIL + 1)
+    ]
+    store, _ = make_store(tmp_path, sites, {s.id: location(12, 180, 20) for s in sites})
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05"))
+    assert "landings" in result["proposed"][0]
+    last = result["proposed"][AIRSPACE_DETAIL]
+    assert "landings" not in last and last["landings_count"] == 1
 
 
 # --- Regions and places -------------------------------------------------------------------------
@@ -569,3 +671,93 @@ def test_wind_result_survives_an_airspace_failure(tmp_path):
     assert [p["name"] for p in result["proposed"]] == ["Good"]
     assert "Airspace was not checked" in result["airspace"]["error"]
     assert "airspace" not in result["proposed"][0]
+
+
+# --- Rain ---------------------------------------------------------------------------------------
+
+
+class FakeRain:
+    """A rain store over one forecast point next to the test launches (46.7 N, 8.0 E): from the
+    Swiss hour `wet_from` on 0.8 mm and 90 % per hour, before that dry with 20 %; a thunderstorm
+    symbol (24) for the 3 hours up to the Swiss hour `storm_at`, else symbol 2."""
+
+    def __init__(self, wet_from=None, storm_at=None, fail=False, far=False):
+        self.wet_from, self.storm_at, self.fail, self.far = wet_from, storm_at, fail, far
+
+    async def current(self):
+        if self.fail:
+            raise RainUnavailable("MeteoSwiss's rain forecast is unavailable right now.")
+        point = RainPoint(7, "Testdorf", "postcode", 900.0, 46.5 if self.far else 46.71, 8.0)
+        stamps = TIMES + [TIMES[-1] + 3600]
+        mm, pct, symbol = array("d"), array("d"), array("d")
+        for unix in stamps:
+            # A file's value at T covers the hour (or 3 hours) up to T.
+            local = datetime.fromtimestamp(unix, SWISS)
+            wet = self.wet_from is not None and datetime.fromtimestamp(unix - 3600, SWISS).hour >= self.wet_from
+            mm.append(0.8 if wet else 0.0)
+            pct.append(90 if wet else 20)
+            symbol.append(24 if local.date() == DAY and local.hour == self.storm_at else 2)
+        return RainForecast(
+            datetime(2026, 11, 4, 18, tzinfo=UTC),
+            NOW,
+            [point],
+            Series(stamps[0], {7: mm}),
+            Series(stamps[0], {7: pct}),
+            Series(stamps[0], {7: symbol}),
+        )
+
+
+def test_find_leaves_out_rainy_hours(tmp_path):
+    store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)})
+    store.rain = FakeRain(wet_from=13)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05", area="good"))
+    # 12:00 counts the hours 11-12 and 12-13; 13:00 already has rain from 13:00 on.
+    (good,) = result["proposed"]
+    assert good["hours_that_fit"] == ["09:00-12:00"]
+    assert good["local_forecast"] == {
+        "forecast_point": "Testdorf (postcode, 900 m)",
+        "distance_km": 1.1,
+        "rain_mm_max": 0.0,
+        "rain_probability_max_pct": 20,
+        "thunderstorm_risk_hours": [],
+    }
+    assert result["local_forecast"]["forecast_run"] == "2026-11-04T18:00:00Z"
+    assert "team heuristics" in result["local_forecast"]["rules"]
+
+    store.rain = FakeRain(wet_from=0)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05", area="good"))
+    assert result["proposed"] == []
+    assert result["not_proposed"][0]["hours_failing"] == {"rain": 9, "dark": 1}
+    payload = store.map_payload(result["result_id"], None)
+    noon = payload["hours"].index("2026-11-05T12:00:00+01:00")
+    assert payload["sites"][0]["hourly"][noon][3:] == [False, ["rain"]]
+
+
+def test_find_leaves_out_hours_with_thunderstorm_risk(tmp_path):
+    store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)})
+    store.rain = FakeRain(storm_at=15)  # thunderstorms forecast for 12:00-15:00
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05", area="good"))
+    (good,) = result["proposed"]
+    assert good["hours_that_fit"] == ["09:00-11:00", "15:00-17:00"]
+    assert good["local_forecast"]["thunderstorm_risk_hours"] == ["12:00-14:00"]
+
+    store.rain = FakeRain(storm_at=15)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05", area="good", from_hour=12, to_hour=14))
+    assert result["not_proposed"][0]["hours_failing"] == {"thunderstorm": 3}
+
+
+def test_find_without_a_forecast_point_proposes_nothing(tmp_path):
+    store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)})
+    store.rain = FakeRain(far=True)  # 22 km away
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05", area="good"))
+    assert result["proposed"] == []
+    assert result["not_proposed"][0]["hours_failing"] == {"no_local_forecast": 9, "dark": 1}
+
+
+def test_find_without_local_forecast_still_checks_wind(tmp_path):
+    store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)})
+    store.rain = FakeRain(fail=True)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05"))
+    assert result["proposed"][0]["hours_that_fit"] == ["09:00-17:00"]
+    assert "local_forecast" not in result["proposed"][0]
+    assert "were not checked" in result["local_forecast"]["error"]

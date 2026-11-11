@@ -48,11 +48,19 @@
           </svg>
           Hike &amp; fly route (launch reached on foot)
         </li>
+        <li>
+          <svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true">
+            <circle r="6.5" [attr.fill]="landingColour" stroke="#fff" stroke-width="1.5" />
+            <text y="3" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">L</text>
+          </svg>
+          Landing on the selected launch's poster
+        </li>
       </ul>
       <p>Fit at some searched hour: {{ info.fits }} of {{ info.total }}.</p>
       <p>
         Wedges point to where the wind may come from for the launch (SHV/FSVL poster). Green only
-        when the wind at that hour comes from a wedge and stays below both limits.
+        when the wind at that hour comes from a wedge and stays below both limits, neither rain nor
+        a thunderstorm is forecast, and the cloud base is at least 200 m above the launch.
       </p>
       <p>
         The arrow is the forecast wind for the hour on the time bar. It starts at the launch and
@@ -62,8 +70,13 @@
         <p class="note">Pick {{ info.day }} on the time bar to see these arrows.</p>
       }
       <p>{{ info.limits }}, from the launch's side, {{ info.hours }} in daylight.</p>
-      <p>Click a launch for details.</p>
-      <p class="fine">Only wind is checked. Sites: SHV/FSVL. Limits are team heuristics.</p>
+      <p>Click a launch for details and the landings on its poster.</p>
+      <p class="fine">
+        Wind, rain, thunderstorm risk and the cloud base at the launch are checked, not fog at the
+        landing. Sites: SHV/FSVL. Rain and
+        thunderstorms: Source: MeteoSwiss. Limits are team heuristics. The wind at the landing is
+        not checked.
+      </p>
     </details>
   </section>
 }

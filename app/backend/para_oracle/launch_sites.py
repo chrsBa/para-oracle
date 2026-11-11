@@ -246,9 +246,29 @@ BAD_COORDINATES = {
     "Lenk_low.pdf": ("2 Metschstand", "3 Seewlen"),
     "Parusciana.pdf": ("",),
 }
+BAD_LANDING_COORDINATES = {
+    # data-pipeline.md §5: Lenk's landings lie near Lake Lucerne, ~100 km from Lenk. Never draw these.
+    "Lenk_low.pdf": ("A Lenk-Dorf", "B Lenk-Metschbahn"),
+}
 _DUPLICATE = re.compile(r" \(\d+\)(?=\.pdf$)")
 """Re-downloads such as "Rigi (1).pdf" (data-pipeline.md §5)."""
 _ALTITUDE = re.compile(r"(\d[\d']{2,4})\s?m\b")
+
+
+@dataclass(frozen=True)
+class Landing:
+    """A landing field from the same SHV/FSVL poster as a launch; texts in the poster's language."""
+
+    name: str
+    lat: float | None
+    lon: float | None
+    altitude_m: int | None
+    """From the name ("A Schattdorf 480m"); None if it gives none."""
+    difficulty: str | None
+    remarks: str | None
+    landing_pattern: str | None
+    problem: str | None
+    """Why it can't be drawn (bad or missing coordinates); None if it can."""
 
 
 @dataclass(frozen=True)
@@ -277,6 +297,8 @@ class LaunchSite:
     """For "hike_and_fly": start (trailhead), landing, hike_gain_m, flight_gain_m, url, located_as."""
     access: str | None = None
     """How to reach the launch, from the poster, in the poster's language ("20-30 min ab Bergstation …")."""
+    landings: tuple[Landing, ...] = ()
+    """The landings on the launch's poster. The posters don't say which launch lands where."""
 
 
 def _slug(text: str) -> str:
@@ -314,6 +336,7 @@ def load_sites(path: Path, regions_path: Path | None = REGIONS_FILE) -> list[Lau
             if k in ("access", "hazards", "remarks", "difficulty") and v
         ]
         lang = poster_language(texts)
+        landings = _landings(area.get("landeplaetze", []), source)
         for launch in area.get("startplaetze", []):
             name = launch.get("name") or "?"
             site_id = f"{_slug(_DUPLICATE.sub('', source).removesuffix('.pdf'))}/{_slug(name)}"
@@ -344,9 +367,36 @@ def load_sites(path: Path, regions_path: Path | None = REGIONS_FILE) -> list[Lau
                 sectors=sectors,
                 problem=problem,
                 access=launch.get("access") or None,
+                landings=landings,
                 **{k: regions.get(site_id, {}).get(k) for k in ("canton", "district", "municipality")},
             )
     return list(sites.values())
+
+
+def _landings(places: list[dict], source: str) -> tuple[Landing, ...]:
+    out = []
+    for place in places:
+        name = place.get("name") or "?"
+        lat, lon = place.get("lat"), place.get("lon")
+        altitude = _ALTITUDE.search(name)
+        problem = None
+        if name.startswith(BAD_LANDING_COORDINATES.get(source, ())):
+            problem = "coordinates known to be wrong"
+        elif lat is None or lon is None:
+            problem = "no coordinates on the poster"
+        out.append(
+            Landing(
+                name=name,
+                lat=lat,
+                lon=lon,
+                altitude_m=int(altitude[1].replace("'", "")) if altitude else None,
+                difficulty=place.get("difficulty") or None,
+                remarks=place.get("remarks") or None,
+                landing_pattern=place.get("landing_pattern") or None,
+                problem=problem,
+            )
+        )
+    return tuple(out)
 
 
 def load_hikeandfly(routes_path: Path, located_path: Path = HIKEANDFLY_FILE) -> list[LaunchSite]:

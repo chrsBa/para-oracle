@@ -1,5 +1,5 @@
 import type { LaunchSite, LaunchSitesResult } from '../map/launch-sites/launch-sites';
-import { siteDetail, tripSummary } from './trip-summary';
+import { foehnBanner, siteDetail, tripSummary } from './trip-summary';
 
 const HOURS = ['2026-11-06T10:00:00+01:00', '2026-11-06T11:00:00+01:00'];
 
@@ -114,5 +114,89 @@ describe('siteDetail', () => {
     const detail = siteDetail(RESULT, 1, undefined)!;
     expect(detail.at).toBeNull();
     expect(detail.facts).toContainEqual({ label: 'Fails', value: 'wind direction 6 h' });
+  });
+});
+
+describe('foehnBanner', () => {
+  const south = {
+    foehn: 'south föhn',
+    level: 'likely' as const,
+    affects: 'launches north of the main Alpine ridge and in the Engadin',
+    gradient_hpa_max: 5.4,
+    gradient: 'Lugano minus Zurich',
+    hours_likely: ['10:00-13:00'],
+    hours_possible: ['09:00'],
+    valleys_with_foehn_wind: ['Altdorf (Reuss valley)'],
+    stream_700hpa_max: '60 km/h from 200° over the Gotthard',
+  };
+  const north = {
+    foehn: 'north föhn',
+    level: null,
+    affects: 'launches south of the main Alpine ridge',
+    gradient_hpa_max: -5.4,
+    gradient: 'Zurich minus Lugano',
+  };
+
+  it('is null without a check or without föhn', () => {
+    expect(foehnBanner(RESULT)).toBeNull();
+    expect(foehnBanner({ ...RESULT, foehn: null })).toBeNull();
+    expect(
+      foehnBanner({
+        ...RESULT,
+        foehn: {
+          level: null,
+          hours_local: '09:00-18:00',
+          sides: [{ ...south, level: null }, north],
+          caveat: 'x',
+        },
+      }),
+    ).toBeNull();
+  });
+
+  it('says probably föhn, when, where and why', () => {
+    const banner = foehnBanner({
+      ...RESULT,
+      foehn: {
+        level: 'likely',
+        hours_local: '09:00-18:00',
+        sides: [south, north],
+        caveat: 'Rule of thumb.',
+      },
+    })!;
+    expect(banner.level).toBe('likely');
+    expect(banner.title).toContain('Probably föhn');
+    expect(banner.lines).toEqual([
+      {
+        text: 'South föhn likely 10:00-13:00, possible 09:00: launches north of the main Alpine ridge and in the Engadin.',
+        evidence:
+          'Lugano minus Zurich up to 5.4 hPa · föhn wind at Altdorf (Reuss valley) · 700 hPa 60 km/h from 200° over the Gotthard',
+      },
+    ]);
+    expect(banner.caveat).toBe('Rule of thumb.');
+  });
+
+  it('warns when föhn was not checked', () => {
+    const banner = foehnBanner({ ...RESULT, foehn: { error: 'Open-Meteo didn’t answer.' } })!;
+    expect(banner.level).toBe('unchecked');
+    expect(banner.lines[0].text).toBe('Open-Meteo didn’t answer.');
+  });
+
+  it('marks launches the föhn falls on, which still fit', () => {
+    const result: LaunchSitesResult = {
+      ...RESULT,
+      sites: [
+        {
+          ...RESULT.sites[0],
+          foehn_warning: { foehn: 'south föhn', level: 'likely', hours: ['10:00-13:00'] },
+        },
+        RESULT.sites[1],
+      ],
+    };
+    const trip = tripSummary(result, HOURS[0], null, NOW, '2026-11-06')!;
+    expect(trip.fitting[0].foehn).toEqual({
+      level: 'likely',
+      text: 'South föhn likely 10:00-13:00',
+    });
+    expect(trip.notFitting[0].foehn).toBeNull();
   });
 });

@@ -33,6 +33,8 @@
   }
   <mgl-geojson-source id="launch-sites" [data]="launchSiteData()" />
   <mgl-geojson-source id="launch-site-wind" [data]="launchWindData()" />
+  <mgl-geojson-source id="landings" [data]="landingData()" />
+  <mgl-geojson-source id="landing-links" [data]="landingLinkData()" />
   <!-- Only while the clouds are on. Under the airspace and the arrows: added when switched on, before those. -->
   @if (clouds.visible()) {
     <mgl-geojson-source id="clouds" [data]="cloudData()" [attribution]="cloudAttribution" />
@@ -160,6 +162,42 @@
       [layout]="launchLabelLayout"
       [paint]="launchLabelPaint"
       [filter]="launchLabelFilter"
+    />
+    <!--
+      The selected launch's landings (SHV/FSVL poster), above the launches so none hides under one;
+      the dashed lines to them under the launches, so the launch stays on top of its lines.
+    -->
+    <mgl-layer
+      id="landing-links-casing"
+      type="line"
+      source="landing-links"
+      before="launch-sites"
+      [layout]="landingLinkLayout"
+      [paint]="landingLinkCasingPaint"
+    />
+    <mgl-layer
+      id="landing-links"
+      type="line"
+      source="landing-links"
+      before="launch-sites"
+      [layout]="landingLinkLayout"
+      [paint]="landingLinkPaint"
+    />
+    <mgl-layer id="landing-halo" type="circle" source="landings" [paint]="landingHaloPaint" />
+    <mgl-layer id="landings" type="circle" source="landings" [paint]="landingPaint" />
+    <mgl-layer
+      id="landing-labels"
+      type="symbol"
+      source="landings"
+      [layout]="landingLabelLayout"
+      [paint]="landingLabelPaint"
+    />
+    <mgl-layer
+      id="landing-names"
+      type="symbol"
+      source="landings"
+      [layout]="landingNameLayout"
+      [paint]="landingNamePaint"
     />
   }
   <!--
@@ -331,9 +369,9 @@
       [focusAfterOpen]="false"
       [offset]="12"
       maxWidth="17rem"
-      (popupClose)="selectedSite.set(null)"
+      (popupClose)="sitePopupClosed.set(true)"
     >
-      <div class="popup">
+      <div class="popup site">
         <p>
           <strong>{{ site.name }}</strong>
         </p>
@@ -389,6 +427,26 @@
         }
         @if (site.poster) {
           <p class="cell">Launch directions given: {{ site.poster }}</p>
+        }
+        @if (site.landings.length) {
+          <p class="kind">Landings on the poster</p>
+          @for (landing of site.landings; track $index) {
+            <p class="landing">
+              <strong>{{ landing.name }}</strong>
+              @if (landing.facts) {
+                · {{ landing.facts }}
+              }
+            </p>
+            @if (landing.remarks) {
+              <p class="cell">{{ landing.remarks }}</p>
+            }
+            @if (landing.problem) {
+              <p class="stale">{{ landing.problem }}</p>
+            }
+          }
+          <p class="cell">
+            The poster doesn't say which launch lands where. Wind at the landing is not checked.
+          </p>
         }
         <p class="cell">Daylight {{ site.daylight }}</p>
       </div>

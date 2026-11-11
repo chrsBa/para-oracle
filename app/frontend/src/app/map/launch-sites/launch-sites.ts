@@ -1,7 +1,7 @@
 import { computed, DestroyRef, Injectable, inject, linkedSignal, signal } from '@angular/core';
 import type { AbstractAgent } from '@ag-ui/client';
 import { CopilotKit } from '@copilotkit/angular';
-import type { FeatureCollection, Point } from 'geojson';
+import type { FeatureCollection, LineString, Point } from 'geojson';
 import type { LngLatBoundsLike } from 'maplibre-gl';
 import { arrowRotation, windClass } from '../wind/wind-layer';
 import { drawLaunchIcon, launchIconId, type LaunchKind, type Sector } from './launch-site-icon';
@@ -46,6 +46,8 @@ export interface LaunchSite {
   wind_on_poster: string | null;
   /** Clockwise [from, to] the wind may blow from, read from the poster; [0, 360] is every direction. */
   sectors_from_deg?: Sector[];
+  /** The landings on the launch's SHV/FSVL poster, nearest first; missing for hike & fly. */
+  landings?: Landing[];
   /** Swiss local "07:14-17:08": only hours in it were checked. */
   daylight: string;
   status: 'fits' | 'no_fit';
@@ -65,11 +67,155 @@ export interface LaunchSite {
    * (backend airspace.site_airspace). Missing when the airspace couldn't be checked.
    */
   airspace?: LaunchAirspace;
+  /**
+   * Set when a likely or possible föhn falls on the launch's side of the Alps (backend
+   * foehn_warning). Never a reason the launch fails.
+   */
+  foehn_warning?: FoehnWarning;
   /** Only for "no_fit": hours that failed, by reason. */
   hours_failing?: Partial<
-    Record<'wind_direction' | 'wind_speed' | 'gusts' | 'no_data' | 'dark', number>
+    Record<
+      | 'wind_direction'
+      | 'wind_speed'
+      | 'gusts'
+      | 'rain'
+      | 'thunderstorm'
+      | 'cloud_base'
+      | 'no_local_forecast'
+      | 'no_data'
+      | 'dark',
+      number
+    >
   >;
 }
+
+/**
+ * A landing field on a launch's SHV/FSVL poster (backend describe_landing). The poster doesn't say
+ * which launch lands where; texts are in the poster's language.
+ */
+export interface Landing {
+  name: string;
+  /** Null when the poster has none or they are known to be wrong (`problem` says which). */
+  latitude: number | null;
+  longitude: number | null;
+  altitude_m: number | null;
+  /** Straight-line km from the launch. */
+  distance_km?: number;
+  height_below_launch_m?: number;
+  difficulty?: string;
+  remarks?: string;
+  landing_pattern?: string;
+  problem?: string;
+}
+
+export interface LandingProperties {
+  name: string;
+  /** "Altdorf 437m · 2.4 km": the name and the distance, for the map label. */
+  label: string;
+}
+
+/** The selected launch's landings that have coordinates, as map features. */
+export function landingFeatures(
+  site: LaunchSite | undefined,
+): FeatureCollection<Point, LandingProperties> {
+  return {
+    type: 'FeatureCollection',
+    features: (site?.landings ?? []).flatMap((landing) =>
+      Number.isFinite(landing.latitude) && Number.isFinite(landing.longitude)
+        ? [
+            {
+              type: 'Feature' as const,
+              geometry: {
+                type: 'Point' as const,
+                coordinates: [landing.longitude!, landing.latitude!],
+              },
+              properties: {
+                name: landing.name,
+                label:
+                  landing.distance_km === undefined
+                    ? landing.name
+                    : `${landing.name} · ${landing.distance_km} km`,
+              },
+            },
+          ]
+        : [],
+    ),
+  };
+}
+
+/** A straight line from the launch to each of its landings that has coordinates. */
+export function landingLinks(site: LaunchSite | undefined): FeatureCollection<LineString> {
+  const from = site ? [site.longitude, site.latitude] : [];
+  return {
+    type: 'FeatureCollection',
+    features: landingFeatures(site).features.map((landing) => ({
+      type: 'Feature' as const,
+      geometry: { type: 'LineString' as const, coordinates: [from, landing.geometry.coordinates] },
+      properties: {},
+    })),
+  };
+}
+
+/** The launch and its drawable landings: what to frame when it is selected. */
+export function launchWithLandings(site: LaunchSite): [number, number][] {
+  return [
+    [site.longitude, site.latitude],
+    ...landingFeatures(site).features.map(
+      (landing) => landing.geometry.coordinates as [number, number],
+    ),
+  ];
+}
+
+/** One line per landing for the launch's popup. */
+export function landingLines(
+  site: LaunchSite | undefined,
+): { name: string; facts: string; remarks: string | null; problem: string | null }[] {
+  return (site?.landings ?? []).map((landing) => ({
+    name: landing.name,
+    facts: [
+      landing.distance_km === undefined ? null : `${landing.distance_km} km`,
+      landing.height_below_launch_m === undefined
+        ? null
+        : `${landing.height_below_launch_m} m below the launch`,
+      landing.difficulty ?? null,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    remarks: [landing.remarks, landing.landing_pattern].filter(Boolean).join(' ') || null,
+    problem: landing.problem ? `Not on the map: ${landing.problem}` : null,
+  }));
+}
+
+export type FoehnLevel = 'likely' | 'possible';
+
+export interface FoehnWarning {
+  /** "south föhn" or "north föhn". */
+  foehn: string;
+  level: FoehnLevel;
+  /** Swiss local "10:00-14:00" windows. */
+  hours: string[];
+}
+
+/** One föhn direction of the day (backend foehn.summarise). */
+export interface FoehnSide {
+  foehn: string;
+  level: FoehnLevel | null;
+  /** Which launches it falls on, in words. */
+  affects: string;
+  gradient_hpa_max: number | null;
+  /** "Lugano minus Zurich" or the other way round. */
+  gradient: string;
+  hours_likely?: string[];
+  hours_possible?: string[];
+  valleys_with_foehn_wind?: string[];
+  /** "60 km/h from 200° over the Gotthard". */
+  stream_700hpa_max?: string;
+}
+
+/** The day's föhn risk (backend foehn.FoehnStore.day), or why it wasn't checked. */
+export type FoehnDay =
+  | { level: FoehnLevel | null; hours_local: string; sides: FoehnSide[]; caveat: string }
+  | { error: string };
 
 export interface LaunchAirspace {
   ceiling_m?: number;
@@ -99,6 +245,8 @@ export interface LaunchSitesResult {
   hours?: string[];
   fetched_at: string | null;
   source: string;
+  /** Missing in results from before the föhn check; null when it didn't run. */
+  foehn?: FoehnDay | null;
   sites: LaunchSite[];
 }
 
@@ -176,6 +324,10 @@ export const HOUR_REASONS: Record<string, string> = {
   wind_direction: "wind not from the launch's side",
   wind_speed: 'wind too strong',
   gusts: 'gusts too strong',
+  rain: 'rain forecast',
+  thunderstorm: 'thunderstorm risk',
+  cloud_base: 'cloud base too low',
+  no_local_forecast: 'no MeteoSwiss local forecast',
   dark: 'dark',
   no_data: 'no data',
   outside_hours: 'outside the searched hours',
@@ -299,6 +451,10 @@ export function failingText(failing: LaunchSite['hours_failing']): string | null
     wind_direction: 'wind direction',
     wind_speed: 'wind',
     gusts: 'gusts',
+    rain: 'rain',
+    thunderstorm: 'thunderstorm risk',
+    cloud_base: 'low cloud base',
+    no_local_forecast: 'no local forecast',
     no_data: 'no data',
     dark: 'dark',
   };

@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ForecastTime } from '../../forecast/forecast-time';
 import { dayLabel, swissDate } from '../../forecast/swiss-time';
 import { LAUNCH_COLOURS, ROSE_RADIUS, SUMMIT_TRIANGLE, wedgePoints } from './launch-site-icon';
+import { LANDING_COLOUR } from './launch-site-layer';
 import { WindData } from '../wind/wind-api';
 import { clockTime } from '../../forecast/swiss-time';
 import { launchHourIndex, LaunchSites, statusAt } from './launch-sites';
@@ -28,6 +29,7 @@ export class LaunchSitesLegend {
     viewBox: `${-(ROSE_RADIUS + 3)} ${-(ROSE_RADIUS + 3)} ${2 * (ROSE_RADIUS + 3)} ${2 * (ROSE_RADIUS + 3)}`,
   };
   protected readonly colours = LAUNCH_COLOURS;
+  protected readonly landingColour = LANDING_COLOUR;
   protected readonly summit = SUMMIT_TRIANGLE.map(([x, y]) => `${x},${y}`).join(' ');
 
   protected readonly summary = computed(() => {

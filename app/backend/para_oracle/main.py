@@ -15,6 +15,8 @@ from .agent import build_agent
 from .airspace import AirspaceStore, AirspaceUnavailable, check_day
 from .launch_sites import load_hikeandfly, load_sites
 from .clouds import CloudsUnavailable, cloud_day
+from .foehn import FoehnStore
+from .rain import RainStore
 from .routes import RoutePlanner
 from .settings import REPO_ROOT, load_settings
 from .tools.airspace import airspace_tools
@@ -37,6 +39,7 @@ model_comparison = ModelComparison(wind_store.ledger)
 wind_aloft_store = WindAloft(wind_store.ledger)
 near_ground_store = WindNearGround(wind_store.ledger, wind_store)
 airspace_store = AirspaceStore()
+rain_store = RainStore(REPO_ROOT / "cache" / "meteoswiss-rain")
 launch_wind = LaunchWind(
     [
         *load_sites(REPO_ROOT / "output" / "sites.json"),
@@ -44,6 +47,8 @@ launch_wind = LaunchWind(
     ],
     wind_store.ledger,
     airspace=airspace_store,
+    rain=rain_store,
+    foehn=FoehnStore(wind_store.ledger),
 )
 route_planner = RoutePlanner(settings.ors_api_key)
 agent = build_agent(
