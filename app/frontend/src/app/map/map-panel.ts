@@ -76,6 +76,21 @@ import {
   AIRSPACE_SOLID_FILTER,
 } from './airspace/airspace-layer';
 import { AirspaceLegend } from './airspace/airspace-legend';
+import {
+  CloudLayer,
+  cloudFrame,
+  cloudHourIndex,
+  cloudLabels,
+  cloudsAtPoint,
+} from './clouds/clouds';
+import {
+  BASE_LABEL_LAYOUT,
+  BASE_LABEL_PAINT,
+  BASE_PAINT,
+  CLOUD_ATTRIBUTION,
+  COVER_PAINTS,
+} from './clouds/clouds-layer';
+import { CloudsLegend } from './clouds/clouds-legend';
 import { RouteLayer, routeBounds, routeEndFeatures, routeLegFeatures } from './route/route';
 import {
   ROUTE_CASING_PAINT,
@@ -204,6 +219,7 @@ export function followDetail(
     WindLegend,
     LaunchSitesLegend,
     AirspaceLegend,
+    CloudsLegend,
     RouteLegend,
     TimeBar,
   ],
@@ -249,6 +265,23 @@ export class MapPanel {
   protected readonly airspaceLabelLayout = AIRSPACE_LABEL_LAYOUT;
   protected readonly airspaceLabelPaint = AIRSPACE_LABEL_PAINT;
   protected readonly airspaceLabelFilter = AIRSPACE_LABEL_FILTER;
+
+  protected readonly clouds = inject(CloudLayer);
+  protected readonly cloudAttribution = CLOUD_ATTRIBUTION;
+  protected readonly coverPaints = COVER_PAINTS;
+  protected readonly basePaint = BASE_PAINT;
+  protected readonly baseLabelLayout = BASE_LABEL_LAYOUT;
+  protected readonly baseLabelPaint = BASE_LABEL_PAINT;
+  /** The cloud day's hour that matches the time bar's (looked up by time, not by index). */
+  private readonly cloudHour = computed(() =>
+    cloudHourIndex(this.clouds.day(), this.wind.hour()?.time),
+  );
+  protected readonly cloudData = computed(() => cloudFrame(this.clouds.day(), this.cloudHour()));
+  protected readonly cloudLabelData = computed(() => cloudLabels(this.cloudData()));
+  /** Under the airspace when it is on, else under the arrows. */
+  protected readonly cloudsBefore = computed(() =>
+    this.airspace.visible() ? 'airspace-fill' : 'wind-arrows',
+  );
 
   private readonly routes = inject(RouteLayer);
   protected readonly trailPaint = TRAIL_PAINT;
@@ -432,6 +465,11 @@ export class MapPanel {
       // The stale note is about the base snapshot; detail points come from their own fetch.
       fetched:
         day.stale && selection.source === 'base' ? shortTime(day.fetched_at, new Date()) : null,
+      // Only base arrows share the cloud grid; only while the cloud layer is on.
+      clouds:
+        selection.source === 'base' && this.clouds.day()
+          ? cloudsAtPoint(this.clouds.day(), selection.index, this.cloudHour())
+          : null,
     };
   });
 

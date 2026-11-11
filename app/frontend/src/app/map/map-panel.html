@@ -18,6 +18,7 @@
   <mgl-control position="top-left">
     <app-wind-legend />
     <app-airspace-legend />
+    <app-clouds-legend />
     <app-launch-sites-legend />
     <app-route-legend />
   </mgl-control>
@@ -32,6 +33,41 @@
   }
   <mgl-geojson-source id="launch-sites" [data]="launchSiteData()" />
   <mgl-geojson-source id="launch-site-wind" [data]="launchWindData()" />
+  <!-- Only while the clouds are on. Under the airspace and the arrows: added when switched on, before those. -->
+  @if (clouds.visible()) {
+    <mgl-geojson-source id="clouds" [data]="cloudData()" [attribution]="cloudAttribution" />
+    <mgl-geojson-source id="cloud-labels" [data]="cloudLabelData()" />
+  }
+  @if (mapLoaded() && clouds.visible()) {
+    @if (clouds.mode() === 'cover') {
+      @for (layer of coverPaints; track layer.id) {
+        <mgl-layer
+          [id]="layer.id"
+          type="fill"
+          source="clouds"
+          [before]="cloudsBefore()"
+          [paint]="layer.paint"
+        />
+      }
+    } @else {
+      <mgl-layer
+        id="clouds-base"
+        type="fill"
+        source="clouds"
+        [before]="cloudsBefore()"
+        [paint]="basePaint"
+      />
+      <mgl-layer
+        id="clouds-base-labels"
+        type="symbol"
+        source="cloud-labels"
+        [before]="cloudsBefore()"
+        [minzoom]="9"
+        [layout]="baseLabelLayout"
+        [paint]="baseLabelPaint"
+      />
+    }
+  }
   <!-- Only while the airspace is on, so its credit shows only then. -->
   @if (airspace.visible()) {
     <mgl-geojson-source id="airspace" [data]="airspaceData()" [attribution]="airspaceAttribution" />
@@ -236,6 +272,11 @@
         }
         @if (info.elevation !== null) {
           <p class="cell">Model cell at {{ info.elevation }} m</p>
+        }
+        @if (info.clouds; as clouds) {
+          <p class="kind">Clouds</p>
+          <p>{{ clouds.cover }}</p>
+          <p>Base: {{ clouds.base }}</p>
         }
         @if (info.earlierRun) {
           <p class="cell">From an earlier model run</p>

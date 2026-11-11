@@ -14,6 +14,7 @@ from starlette.responses import JSONResponse, Response
 from .agent import build_agent
 from .airspace import AirspaceStore, AirspaceUnavailable, check_day
 from .launch_sites import load_hikeandfly, load_sites
+from .clouds import CloudsUnavailable, cloud_day
 from .routes import RoutePlanner
 from .settings import REPO_ROOT, load_settings
 from .tools.airspace import airspace_tools
@@ -119,6 +120,27 @@ async def wind_layer(
                 why = "Open-Meteo's wind forecast has no hours from today on."
             raise HTTPException(503, f"{why} Try again in a minute.") from None
         raise no_day(error, date_) from None
+
+
+@app.get("/api/layers/clouds")
+async def clouds_layer(
+    date_: Annotated[str, Query(alias="date", pattern=DATE_PATTERN, description="Swiss local date")],
+) -> dict[str, Any]:
+    """Low, mid and high cloud cover and the cloud base on 0.1° cells within 10 km of Switzerland,
+    on the wind layer's hours. They come with the wind grid's fetch, so this never calls Open-Meteo
+    by itself. The map loads it only while the cloud layer is on."""
+    day = parse_date(date_)
+    try:
+        snapshot, stale = await wind_store.current()
+    except WindUnavailable as error:
+        raise HTTPException(503, str(error)) from None
+    try:
+        return cloud_day(snapshot, stale, day, utc_now())
+    except CloudsUnavailable as error:
+        raise HTTPException(503, str(error)) from None
+    except DayUnavailable as error:
+        available = ", ".join(d.isoformat() for d in error.days) or "none"
+        raise HTTPException(404, f"No cloud forecast for {date_}. Available days: {available}.") from None
 
 
 @app.get("/api/layers/wind/detail", response_model=None)
