@@ -1,6 +1,6 @@
 # Paper-writing guide: CHI exemplars and the Para-Oracle paper
 
-_Last updated 2026-10-20. Sources: `course-material/slides/prompt-engineering-uzh-2026_slides-part-1.pdf` (slides p. 24–25, 29–34, 78, 87, 90–91); the 15 PDFs in `course-material/chi-lbw-examples/`; [course-overview.md](course-overview.md); [data-pipeline.md](../project/data-pipeline.md)._
+_Last updated 2026-11-13 (task area in §1.1 and §1.3); the rest reflects 2026-10-20. Sources: `course-material/slides/prompt-engineering-uzh-2026_slides-part-1.pdf` (slides p. 24–25, 29–34, 78, 87, 90–91); the 15 PDFs in `course-material/chi-lbw-examples/`; [course-overview.md](course-overview.md); [data-pipeline.md](../project/data-pipeline.md)._
 
 This guide covers what the course requires for the group paper, what the 15 exemplar PDFs (14 distinct papers) do, and an outline, hypotheses, study designs and logging plan for our own 8–12-page ACM paper (due **Wed 13.01.2027, EOD**).
 
@@ -22,6 +22,7 @@ This guide covers what the course requires for the group paper, what the 15 exem
 | Hypothesis form | "If [variable], then [result], because [rationale]." | slides p. 78 |
 | Prompt engineering visible | Prototype must "clearly demonstrate prompt engineering techniques" (the paper is where we document them) | slides p. 32 |
 | Method numbers (HCP) | ≥6–8 user interviews, corpus of ≥10 real user inputs, gold standard of 10 expert solutions, documented techniques × models × parameters, user-centric test with ≥6–8 users plus a metric-centric evaluation | slides p. 29 / p. 87 |
+| Task-area literature | Our Task Area 3 "Generative User Interfaces" lists Kyungho Lee (2025), *Towards a Working Definition of Designing Generative User Interfaces*, DIS '25 Companion, pp. 489–495 (https://doi.org/10.1145/3715668.3736365), plus two blog posts (Medium "Design Bootcamp" and UX Collective). The area focuses on educational contexts; how that applies to pilots is open ([course-overview.md](course-overview.md) §6) | slides p. 90 |
 
 ### 1.2 Grading rubric for the written group work (slides p. 33) mapped to our paper
 
@@ -44,7 +45,7 @@ Language and formalities on the same slide: logical structure; conceptual precis
 - **Whether references and appendices count** toward the 8–12 pages. The slides do not say (slides p. 30).
 - **Whether the exemplars are the official template.** The "Late-Breaking Work" label comes from file and folder names (the original file names of SpatiaLearn, SketchAI and the Memoire draft contain "LBW") and from Memoire's self-description. Slides part 1 never mentions CHI LBW or a specific template (only "ACM format", slides p. 30); part 2 is not in the repo yet. The 14 published PDFs are all CHI Extended Abstracts (the Memoire draft names no venue); only Memoire calls itself "this late-breaking work" (Memoire p. 1; Memoire draft p. 1).
 - **RQs, hypotheses or both.** The rubric asks for hypotheses; most exemplars state RQs only. We plan both (see §6.3).
-- **Other open points:** anonymised or named submission; whether a GenAI-use statement is required in the paper (it is required in the handbook chapter, slides p. 34); submission channel and whether code goes in with the paper; UZH ethics/consent requirements for user studies; whether a non-OpenAI model is acceptable (the HCP method says "GPT-powered app/prototype", slides p. 29); expected sample size and statistics; Task Area 4 "Open" (slides p. 91, asks for 2–3 key papers and says "at least 5–8 user interviews") vs Task Area 3 "Generative User Interfaces" (slides p. 90, key literature Kyungho Lee 2025). See [course-overview.md](course-overview.md).
+- **Other open points:** anonymised or named submission; whether a GenAI-use statement is required in the paper (it is required in the handbook chapter, slides p. 34); submission channel and whether code goes in with the paper; UZH ethics/consent requirements for user studies; whether a non-OpenAI model is acceptable (the HCP method says "GPT-powered app/prototype", slides p. 29); expected sample size and statistics; how the educational focus of our Task Area 3 applies to a planner for pilots (slides p. 90). The task area itself was settled on 2026-11-13: Task Area 3, not 4 "Open". See [course-overview.md](course-overview.md) §6 and §10.
 
 ---
 

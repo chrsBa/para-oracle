@@ -1,6 +1,6 @@
 # Para-Oracle knowledge base
 
-_Last updated 2026-10-20. Sources: the docs listed below and the files in [`../course-material/`](../course-material/)._
+_Last updated 2026-11-13 (task-area slide in course material). Sources: the docs listed below and the files in [`../course-material/`](../course-material/)._
 
 This folder holds the team's reference docs, distilled from the course material, the team Google Doc, the existing code, and web research done on 2026-10-20. The raw course material is in [`../course-material/`](../course-material/).
 
@@ -25,7 +25,7 @@ This folder holds the team's reference docs, distilled from the course material,
 
 ## Course material (`../course-material/`)
 
-**Only the `.txt` files are in git.** The PDFs are gitignored (`course-material/**/*.pdf`) to keep the repo small. Get them from the course platform or a teammate, and save them under the repo file names below, next to the matching `.txt`. Each `.txt` holds the extracted text of one PDF, with `===== PAGE N =====` markers so Claude and grep can search it and cite page numbers. N is the PDF page; the slide numbers printed on the slides differ.
+**Only the `.txt` files and one slide image are in git.** The image, `slides/task-area-3_generative-user-interfaces.png`, shows slides p. 90, the slide for our task area (added 2026-11-13). The PDFs are gitignored (`course-material/**/*.pdf`) to keep the repo small. Get them from the course platform or a teammate, and save them under the repo file names below, next to the matching `.txt`. Each `.txt` holds the extracted text of one PDF, with `===== PAGE N =====` markers so Claude and grep can search it and cite page numbers. N is the PDF page; the slide numbers printed on the slides differ.
 
 To add new material, such as lecture deck part 2, create the `.txt` the same way. You need `pdftotext` (`brew install poppler`):
 

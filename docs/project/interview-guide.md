@@ -1,6 +1,6 @@
 # Interview guide and step 1–2 workflow
 
-_Last updated 2026-10-30 (sections 2 and 5; the rest reflects 2026-10-20). Sources: team Google Doc "Seminar Project" ([link](https://docs.google.com/document/d/1hyTtFOLWdJ95Rq2lDU__fnl36da5Ul0WIUhgQYTdufQ/edit), tabs "Questionnaire", "Declaration", "questionnaire - french" and "Data Insights", snapshot 2026-10-30); the raw interview bundle from the team OneDrive (downloaded 2026-10-30, file list only); `course-material/learning-material/how-to-conduct-interviews_handout.pdf` (cited as "handout p. N"); `course-material/slides/prompt-engineering-uzh-2026_slides-part-1.pdf` (cited as "slides p. N", PDF page); `course-material/learning-material/chatterji-2025_how-people-use-chatgpt_nber-w34255.pdf` (cited as "Chatterji et al. 2025, PDF p. N")._
+_Last updated 2026-11-13 (task area in §1 and §9.1); sections 2 and 5 reflect 2026-10-30, the rest 2026-10-20. Sources: team Google Doc "Seminar Project" ([link](https://docs.google.com/document/d/1hyTtFOLWdJ95Rq2lDU__fnl36da5Ul0WIUhgQYTdufQ/edit), tabs "Questionnaire", "Declaration", "questionnaire - french" and "Data Insights", snapshot 2026-10-30); the raw interview bundle from the team OneDrive (downloaded 2026-10-30, file list only); `course-material/learning-material/how-to-conduct-interviews_handout.pdf` (cited as "handout p. N"); `course-material/slides/prompt-engineering-uzh-2026_slides-part-1.pdf` (cited as "slides p. N", PDF page); `course-material/learning-material/chatterji-2025_how-people-use-chatgpt_nber-w34255.pdf` (cited as "Chatterji et al. 2025, PDF p. N")._
 
 Working document for steps 1 (problem understanding) and 2 (solution understanding) of the Human-Centered Prompting (HCP) method: course requirements, the team's current interview guide, the course handout, a review of our guide against it, data protection, and how interviews turn into the input corpus and the gold standard. Course context: [course-overview.md](../course/course-overview.md). Team decisions and task owners: [meetings.md](meetings.md).
 
@@ -17,7 +17,7 @@ Working document for steps 1 (problem understanding) and 2 (solution understandi
 
 - **Key questions** for phase 1 (slides p. 73): who the users are, their main goal, their main challenge, and what they type in; who the experts are, how an ideal expert would help, and what the ideal outcome is.
 - **Step 1 details** (slides p. 74): interviews should establish the task users need to accomplish, where they struggle, and what they need. The slide also asks whether the use case suits a dialogue, checked with "Conversation Fit" features, which part 1 of the slides does not define. The slide links tips on user interviews (https://www.interaction-design.org/literature/article/how-to-conduct-user-interviews) and an example interview guide (https://www.nngroup.com/articles/interview-guide/) (links from the PDF annotations).
-- **Inconsistency, 6–8 vs 5–8:** the HCP table says at least 6–8 interviews (slides p. 29, p. 87); Task Area 4 "Open" says groups can conduct at least 5–8 (slides p. 91). Planning for 8 interviews satisfies both readings (team assumption).
+- **Interview count:** the HCP table says at least 6–8 interviews (slides p. 29, p. 87). The "at least 5–8" on slides p. 91 belongs to Task Area 4 "Open"; our Task Area 3 gives no number (slides p. 90). We did 8 (§2.1).
 - **Timeline:** the semester outline puts step 1 at LS2 (09.10.2026), step 2 in the following Learning Cycle 2, and step 3 at LS3, Fri 30.10.2026, the day of the 2-minute campus pitch (slides p. 94). Interviews, corpus and the start of step 2 should therefore be well under way by 30.10 (inference).
 
 ## 2. Current team guide (snapshot)
@@ -345,7 +345,7 @@ Optional extra fields: `guide_version`, and `elicited` (true for answers to E1/E
 
 **9.1 Expert interviews** (slides p. 75)
 - Purpose: learn how an ideal solution is structured. Base the questions on the step-1 findings, and give experts a task that produces solution examples (slides p. 75); that task is the gold-standard exercise in 9.3.
-- Candidate experts: paragliding instructors, tandem pilots, experienced XC pilots, meteorology-savvy pilots (team to confirm access; Task Area 4 asks for an expert group that is easy to reach, slides p. 91).
+- Candidate experts: paragliding instructors, tandem pilots, experienced XC pilots, meteorology-savvy pilots (team to confirm access). Our Task Area 3 names students or lecturers as the expert group (slides p. 90); whether instructors and experienced pilots count instead is an open TA question ([course-overview.md](../course/course-overview.md) §10, Q15).
 - Example questions: how they assess a day and choose a site for a given pilot; what they check and in which order; what they would tell a less experienced pilot; which red flags end the day.
 - The handout rules apply here too: consent form, open questions, neutral reactions, full conclusion.
 

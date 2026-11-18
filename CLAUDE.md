@@ -2,6 +2,12 @@
 
 Para-Oracle is the group project of Andy, Christoph, Lukas, Maria and Suruchi in the UZH seminar **"Prompt Engineering: Innovation through Generative AI"** (Prof. Dr. Thiemo Wambsganss, TA Yeyang Liu, autumn 2026).
 
+**Course task: Task Area 3 "Generative User Interfaces"** (slides p. 90; per Lukas, 2026-11-13). Earlier docs assumed Task Area 4 "Open".
+- The slide is saved as [course-material/slides/task-area-3_generative-user-interfaces.png](course-material/slides/task-area-3_generative-user-interfaces.png).
+- Projects should study the potential, benefits and challenges of generative UIs, with a focus on education. The slide names students as the target group and students or lecturers as the experts.
+- The paper must include Kyungho Lee (2025), "Towards a Working Definition of Designing Generative User Interfaces" (DIS '25 Companion), and the two blog posts on the slide.
+- How a planner for pilots fits the educational focus still needs an argument; see [docs/course/course-overview.md](docs/course/course-overview.md) §6.
+
 It will be a **chat assistant for planning paragliding trips in the Swiss Alps**:
 - It grounds its answers in current data: wind and its direction, rain and thunderstorm risk, launch and landing sites, airspace.
 - It renders **interactive visualisations in the chat**. For example, it shows a map and the user clicks a launch site instead of typing.
@@ -140,7 +146,7 @@ Read the doc that fits the task. Don't load all the docs.
 
 | Task | Read |
 |---|---|
-| Deadlines, grading, required artefacts, TA questions, handbook chapter | [docs/course/course-overview.md](docs/course/course-overview.md) |
+| Task area, deadlines, grading, required artefacts, TA questions, handbook chapter | [docs/course/course-overview.md](docs/course/course-overview.md) |
 | Preparing a pitch or presentation | course-overview §4.1 (criteria) and §9 (checklist); candidate RQs and hypotheses in [docs/course/paper-writing-guide.md](docs/course/paper-writing-guide.md) §6.3; the 30.10 deck in `presentations/` (summary in meetings.md) |
 | Interviews, consent, input corpus, gold standard | [docs/project/interview-guide.md](docs/project/interview-guide.md) (status of the 8 interviews: §2.1) |
 | LLM back end and tool loop | [docs/project/generative-ui-a2ui.md](docs/project/generative-ui-a2ui.md) §7 and §11; [docs/project/data-pipeline.md](docs/project/data-pipeline.md) §7 (canonical tool list, normalisation first) |

@@ -1,6 +1,6 @@
 # Generative UI for Para-Oracle: A2UI reference and recommended architecture
 
-_Last updated 2026-10-20. Sources: A2UI site and repo (a2ui.org; github.com/a2ui-project/a2ui: spec v0.9.1, v1.0 evolution guide, React renderer README, roadmap, samples), npm registry and PyPI (versions checked 2026-10-20), Claude platform docs, framework docs linked inline, course slides `course-material/slides/prompt-engineering-uzh-2026_slides-part-1.pdf` (cited as "slides p. N"), team meeting notes ([meetings.md](meetings.md)), repo code (`airspace_briefing.py`)._
+_Last updated 2026-10-20 (course-fit note: 2026-11-13). Sources: A2UI site and repo (a2ui.org; github.com/a2ui-project/a2ui: spec v0.9.1, v1.0 evolution guide, React renderer README, roadmap, samples), npm registry and PyPI (versions checked 2026-10-20), Claude platform docs, framework docs linked inline, course slides `course-material/slides/prompt-engineering-uzh-2026_slides-part-1.pdf` (cited as "slides p. N"), team meeting notes ([meetings.md](meetings.md)), repo code (`airspace_briefing.py`)._
 
 How to build Para-Oracle's interactive in-chat UI (clickable map of launch sites, forecast charts, choice widgets) with the A2UI protocol: what A2UI is, how its messages and custom components work, how to drive it from Claude, what the alternatives are, and a proposed architecture and plan on the course timeline.
 
@@ -9,7 +9,7 @@ Markers used below: **Sketch** = code written from the documented APIs, never ru
 > **Decision status (2026-10-20)**
 > - **A2UI is the team's stated choice.** Meeting #1 (15.10.2026) recorded "Interactive UI with a defined set of elements" and "Protocol: A2UI" ([meetings.md](meetings.md)).
 > - **Everything in section 11 is a proposal pending team agreement**: front-end stack, Python back end, model, decision-gate date and work split. Suggested venue: meeting #2 (Wed 21.10.2026). Nothing has been built yet.
-> - Course fit: an in-chat generative UI touches Task Area 3 "Generative User Interfaces" (slides p. 90; key reading: Kyungho Lee 2025, "Towards a Working Definition of Designing Generative User Interfaces", DIS '25 Companion). The project most likely sits in Task Area 4 "Open" (slides p. 91).
+> - Course fit (updated 2026-11-13): our task area is Task Area 3 "Generative User Interfaces" (slides p. 90, per Lukas; key reading: Kyungho Lee 2025, "Towards a Working Definition of Designing Generative User Interfaces", DIS '25 Companion). The in-chat generative UI is therefore the core of the project, not a side feature (inference). Earlier this note assumed Task Area 4 "Open".
 
 ---
 

@@ -1,6 +1,6 @@
 # Course overview: Prompt Engineering – Innovation through Generative AI
 
-_Last updated 2026-10-20. Sources: [`course-material/slides/prompt-engineering-uzh-2026_slides-part-1.pdf`](../../course-material/slides/prompt-engineering-uzh-2026_slides-part-1.txt) (the `.txt` extraction is in git; the PDF is not) (deck part 1 of 2, 163 pages; cited as "slides p. N", where N is the PDF page, not the printed slide number), [`docs/project/meetings.md`](../project/meetings.md), and the repo file listing. Deck part 2 has not been received yet._
+_Last updated 2026-11-13 (task area in §1, §5.1, §6 and §10, per Lukas); the rest reflects 2026-10-20. Sources: [`course-material/slides/prompt-engineering-uzh-2026_slides-part-1.pdf`](../../course-material/slides/prompt-engineering-uzh-2026_slides-part-1.txt) (the `.txt` extraction is in git; the PDF is not) (deck part 1 of 2, 163 pages; cited as "slides p. N", where N is the PDF page, not the printed slide number), [`docs/project/meetings.md`](../project/meetings.md), and the repo file listing. Deck part 2 has not been received yet._
 
 The organisational reference for the course: what is due when, how it is graded, and which artefacts the prescribed Human-Centered Prompting (HCP) method requires. Lecture content is in [lecture-notes.md](lecture-notes.md), the paper structure in [paper-writing-guide.md](paper-writing-guide.md), and interview practice in [../project/interview-guide.md](../project/interview-guide.md).
 
@@ -18,7 +18,7 @@ Repeated slides: the semester outline appears identically on slides pp. 25, 39, 
 | Course frame | "House of Innovation through Generative AI": roof Business Innovation; pillars Fundamentals of NLP and LLMs, Prompt Engineering, Practical Use Case and Application; foundation Legal, Ethics and Bias of GenAI (slides p. 23) |
 | Team | Andy, Christoph, Lukas, Maria, Suruchi ([meetings.md](../project/meetings.md)) |
 | Project | Para-Oracle: a chat-based paragliding trip planner for the Swiss Alps with interactive in-chat UI; the meeting notes name A2UI as the UI protocol ([meetings.md](../project/meetings.md), [generative-ui-a2ui.md](../project/generative-ui-a2ui.md)) |
-| Task area | Most likely Task Area 4 "Open" (slides p. 91), overlapping Task Area 3 "Generative User Interfaces" (slides p. 90). Formal registration not confirmed; see §6 |
+| Task area | **Task Area 3 "Generative User Interfaces"** (slides p. 90), per Lukas on 2026-11-13. Until then these docs assumed Task Area 4 "Open" (p. 91). Slide, fit and implications in §6 |
 
 **Where we stand on 2026-10-20**
 
@@ -169,7 +169,7 @@ The course's prescribed project method: six steps (slides p. 29, repeated p. 87)
 
 **Required quantities at a glance**
 
-- ≥ 6–8 initial user interviews (step 1; p. 29). Task Area 4 says "at least 5–8 user interviews" (p. 91). The numbers are inconsistent; 8 interviews satisfy both (suggestion).
+- ≥ 6–8 initial user interviews (step 1; p. 29). The "at least 5–8 user interviews" on p. 91 belongs to Task Area 4; our Task Area 3 gives no number (p. 90). We did 8 ([interview-guide.md](../project/interview-guide.md) §2.1).
 - ≥ 10 real-world human input examples in a corpus (step 1).
 - 10 ideal solutions from human experts as the gold standard (step 2), plus sketching sessions with users and expert interviews.
 - Documented techniques × models × parameters on the step-1 inputs, with hypothesis-based testing (step 3).
@@ -278,11 +278,16 @@ Tip: prioritise the feedback by the major deficiencies that must be fixed to fit
 
 Group formation (p. 93) was an in-class activity: form groups, pick a task area, discuss problem ideas, present the result in 2 minutes.
 
-**Why Para-Oracle is Task Area 4, overlapping 3**
+**Our task area: 3 "Generative User Interfaces"**
 
-- Our users are paraglider pilots, and our experts are instructors, experienced pilots or meteorology-savvy pilots, not students or lecturers in an educational context, so Task Area 3 does not fit as the primary area (p. 90; inference).
-- Task Area 4 obliges us to argue the HCP fit explicitly, incl. the "Conversation Fit" check of step 1 (p. 74), and to cite at least 2–3 key papers (p. 91).
-- The interactive in-chat UI (A2UI, clickable maps) is a generative UI, so Lee (2025) from Task Area 3 is a natural key paper. The design space by "Lee et al. (2023)" on p. 92 (task, user, interaction/UI/system, technology, ecosystem) can describe the UI; it appears to be the same work as the Task Area 1 DOI 10.1145/3613904.3642697 (inference), which resolves to Mina Lee et al., *A Design Space for Intelligent and Interactive Writing Assistants*, CHI 2024, so the slide's year 2023 is probably off.
+Per Lukas on 2026-11-13. Until then these docs assumed Task Area 4 "Open" and treated Task Area 3 as an overlap.
+
+![Slide for Task Area 3 "Generative User Interfaces" (slides p. 90)](../../course-material/slides/task-area-3_generative-user-interfaces.png)
+
+- **What fits:** the heart of Para-Oracle is a generative UI. The LLM chooses and fills interactive components in the chat, such as a clickable launch-site map, instead of answering in text only ([generative-ui-a2ui.md](../project/generative-ui-a2ui.md)).
+- **What needs an argument:** the slide asks for "a particular focus on their applications in an educational context", with students as the target group and students or lecturers as experts (p. 90). Our users are paraglider pilots; our experts are instructors and experienced pilots. A possible bridge (inference; check with the TA, §10): 6 of 8 interviewees are newly licensed pilots who are still learning to plan flights, and several asked for explanations, a checklist and a plan review "as a trainer" ([CLAUDE.md](../../CLAUDE.md), "Interview findings"). Flight instructors would then stand in for lecturers.
+- **Literature:** the paper must include Kyungho Lee (2025) and the two blog posts on the slide (p. 90). The design space by "Lee et al. (2023)" on p. 92 (task, user, interaction/UI/system, technology, ecosystem) can describe the UI; it appears to be the same work as the Task Area 1 DOI 10.1145/3613904.3642697 (inference), which resolves to Mina Lee et al., *A Design Space for Intelligent and Interactive Writing Assistants*, CHI 2024, so the slide's year 2023 is probably off.
+- **Interview count:** Task Area 3 gives none, so the HCP table's ≥ 6–8 applies (p. 29; inference). The "at least 5–8" interviews and the "2–3 key papers" on p. 91 are Task Area 4 rules.
 - The NLP difficulty ranking rates closed-domain conversation as medium and open-domain conversation as hard (p. 104), which supports the narrow scope (paragliding trip planning in the Swiss Alps).
 
 ## 7. Platform guidance (slides p. 86)
@@ -409,11 +414,11 @@ Every required artefact from §3–§5 with a **suggested** repo location. None 
 10. Are the Learning Cycle 2 paper reading and the Learning Cycle 3 DeepLearning.AI course mandatory or graded? Is proof of completion needed?
 
 **Method**
-11. Which interview count is binding: at least 6–8 (p. 29) or at least 5–8 (p. 91)?
+11. Settled 2026-11-13: the "at least 5–8" interviews (p. 91) is a Task Area 4 rule, so the HCP table's ≥ 6–8 (p. 29) applies to us (inference; §6).
 12. May the step-4 evaluation users be the same people as the step-1 interviewees? Is a formal study design (e.g. a within-subjects A/B test) expected?
 13. Who counts as a "human expert" for the 10 gold-standard solutions? May team members who fly serve as experts?
 14. What are the "Conversation Fit" features (p. 74)?
-15. Is Para-Oracle accepted as Task Area 4 (Open), and does Task Area 3 literature (Lee 2025) count towards the 2–3 key papers?
+15. Our task area is 3 "Generative User Interfaces" (per Lukas, 2026-11-13). How strictly does its focus on educational contexts apply to a planner for mostly newly licensed pilots? May instructors and experienced pilots be the expert group instead of students or lecturers (p. 90)?
 
 **Tools and policy**
 16. "GPT-powered app" (p. 29): is any LLM provider acceptable (e.g. Anthropic Claude, Google Gemini, open models such as Apertus)? Does the course provide API access or credits?
