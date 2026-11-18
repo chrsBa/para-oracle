@@ -24,7 +24,7 @@ import {
 export class CloudsLegend {
   protected readonly clouds = inject(CloudLayer);
   /** Survives switching the layer off and on, so a collapsed legend stays collapsed. */
-  protected readonly open = signal(true);
+  protected readonly open = signal(false);
   private readonly time = inject(ForecastTime);
   private readonly wind = inject(WindData);
 

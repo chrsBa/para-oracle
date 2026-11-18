@@ -1,0 +1,178 @@
+<article
+  class="po-card launch"
+  [class.on-map]="mode() === 'map'"
+  [class.in-plan]="mode() === 'plan'"
+  [attr.aria-label]="view().name"
+>
+  <header class="po-card-head">
+    <div class="title">
+      <h3 class="po-card-title">
+        {{ view().name }}
+        @if (inPlan() && mode() !== 'plan') {
+          <span class="chip">In your plan</span>
+        }
+      </h3>
+      <p class="po-muted po-small">{{ view().subtitle }}</p>
+    </div>
+    <div class="head-actions">
+      @if (mode() !== 'map') {
+        <button type="button" class="po-icon-btn" title="Show on the map" aria-label="Show on the map" (click)="showOnMap()">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M8 14s4.5-4.2 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 9.8 8 14 8 14z" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="8" cy="6.5" r="1.5" fill="currentColor" />
+          </svg>
+        </button>
+      }
+      @if (mode() === 'chat') {
+        <button
+          type="button"
+          class="po-icon-btn"
+          [attr.aria-expanded]="!isFolded()"
+          [attr.aria-label]="isFolded() ? 'Unfold' : 'Fold'"
+          [title]="isFolded() ? 'Unfold' : 'Fold'"
+          (click)="isFolded.set(!isFolded())"
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path [attr.d]="isFolded() ? 'M4 6l4 4 4-4' : 'M4 10l4-4 4 4'" fill="none" stroke="currentColor" stroke-width="1.75" />
+          </svg>
+        </button>
+      }
+      @if (mode() === 'map') {
+        <button type="button" class="po-icon-btn" title="Close" aria-label="Close" (click)="closed.emit()">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.75" />
+          </svg>
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (!isFolded() && site().photos?.length) {
+    <app-launch-photos class="photos" [photos]="site().photos" [name]="view().name" />
+  }
+
+  <p>
+    <span [class]="view().fits ? 'po-good' : 'po-bad'">{{ view().verdict }}</span>
+    @if (view().wind; as wind) {
+      <span class="po-muted"> · {{ wind }}</span>
+    }
+  </p>
+
+  @if (!isFolded()) {
+    @if (view().now; as now) {
+      <p class="po-small" [class.po-muted]="now.fits" [class.po-bad]="!now.fits">{{ now.text }}</p>
+    }
+    @for (alert of view().alerts; track $index) {
+      <p class="po-alert" [class]="alert.level">⚠ {{ alert.text }}</p>
+    }
+
+    @if (mode() !== 'plan') {
+      <div class="po-actions">
+        @if (inPlan()) {
+          <span class="po-done">✓ In your plan</span>
+          <button type="button" class="po-link" (click)="openPlan()">Open plan</button>
+        } @else if (!confirming()) {
+          <button type="button" class="po-btn primary" (click)="add()">
+            {{ replaces() ? 'Replace in plan' : 'Add to plan' }}
+          </button>
+        }
+        <button type="button" class="po-btn" [attr.aria-expanded]="travel()" (click)="travel.set(!travel())">
+          Getting there
+        </button>
+        <button type="button" class="po-btn" [attr.aria-expanded]="more()" (click)="more.set(!more())">
+          More
+        </button>
+      </div>
+      @if (confirming() && replaces(); as old) {
+        <div class="po-confirm" role="group" aria-label="Replace the plan's launch">
+          <p>
+            Replaces <strong>{{ old.name }}</strong>
+            @if (old.also) {
+              and {{ old.also }}
+            }
+            in your plan.
+          </p>
+          <div class="po-actions">
+            <button type="button" class="po-btn primary" (click)="add()">Replace</button>
+            <button type="button" class="po-btn" (click)="confirming.set(false)">Keep {{ old.name }}</button>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="po-actions">
+        <button type="button" class="po-btn" [attr.aria-expanded]="more()" (click)="more.set(!more())">
+          More
+        </button>
+      </div>
+    }
+
+    @if (travel()) {
+      <div class="po-section">
+        <app-getting-there [site]="site()" [date]="result().date" />
+        @if (route(); as planned) {
+          <div class="po-actions">
+            @if (routeInPlan()) {
+              <span class="po-done">✓ Way there in your plan</span>
+            } @else if (inPlan() || !replaces()) {
+              <button type="button" class="po-btn" (click)="addRoute(planned)">
+                {{ inPlan() ? 'Add way there to plan' : 'Add launch and way there to plan' }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (more()) {
+      <div class="po-section">
+        @if (view().facts.length) {
+          <dl class="po-facts">
+            @for (fact of view().facts; track fact.label) {
+              <dt>{{ fact.label }}</dt>
+              <dd>{{ fact.value }}</dd>
+            }
+          </dl>
+        }
+        @for (note of view().notes; track $index) {
+          <p class="po-alert" [class]="note.level">{{ note.text }}</p>
+        }
+        @if (view().url; as url) {
+          <p class="po-small"><a [href]="url" target="_blank" rel="noopener">Route on hikeandfly.com</a></p>
+        }
+        @if (view().landings.length) {
+          <h4 class="po-small po-muted">Landings on the poster</h4>
+          <ul class="landings">
+            @for (landing of view().landings; track landing.name) {
+              <li>
+                <div class="landing-head">
+                  <span><strong>{{ landing.name }}</strong>
+                    @if (landing.facts) {
+                      <span class="po-muted"> · {{ landing.facts }}</span>
+                    }
+                  </span>
+                  @if (inPlan() && canLand(landing.name)) {
+                    @if (landingInPlan() === landing.name) {
+                      <span class="po-done">✓ Your landing</span>
+                    } @else {
+                      <button type="button" class="po-btn" (click)="useLanding(landing.name)">Use</button>
+                    }
+                  }
+                </div>
+                @if (landing.remarks) {
+                  <p class="po-small po-muted">{{ landing.remarks }}</p>
+                }
+                @if (landing.problem) {
+                  <p class="po-small po-bad">{{ landing.problem }}</p>
+                }
+              </li>
+            }
+          </ul>
+          <p class="po-small po-muted">The poster doesn't say which launch lands where; the landing's wind isn't checked.</p>
+        }
+        <p class="po-small po-muted">
+          {{ result().source }}@if (result().fetched_at) {, fetched {{ result().fetched_at!.slice(11, 16) }}}
+        </p>
+      </div>
+    }
+  }
+</article>

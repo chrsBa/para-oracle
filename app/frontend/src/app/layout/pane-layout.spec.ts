@@ -1,64 +1,22 @@
-import {
-  MIN_WIDTH,
-  canCollapse,
-  defaultLayout,
-  dragWidth,
-  fillerPane,
-  parseLayout,
-  shownCollapsed,
-  toggleCollapsed,
-} from './pane-layout';
+import { MIN_CHAT, defaultChatWidth, dragChatWidth, parseChatWidth } from './pane-layout';
 
 describe('pane layout', () => {
-  it('starts with all three panes on a wide screen and hides the trip pane on a narrow one', () => {
-    expect(defaultLayout(1600).collapsed).toEqual([]);
-    expect(defaultLayout(1000).collapsed).toEqual(['trip']);
+  it('gives the chat about a third of the window, within bounds', () => {
+    expect(defaultChatWidth(1200)).toBe(408);
+    expect(defaultChatWidth(600)).toBe(340);
+    expect(defaultChatWidth(3000)).toBe(520);
   });
 
-  it('lets the rightmost open pane fill the rest', () => {
-    expect(fillerPane([])).toBe('map');
-    expect(fillerPane(['map'])).toBe('trip');
-    expect(fillerPane(['trip', 'map'])).toBe('chat');
+  it('keeps the chat and the map at their minimum when dragged', () => {
+    expect(dragChatWidth(400, -500, 1200)).toBe(MIN_CHAT);
+    expect(dragChatWidth(400, 2000, 1200)).toBe(880);
+    expect(dragChatWidth(400, 24, 1200)).toBe(424);
   });
 
-  it('keeps at least one pane open', () => {
-    expect(canCollapse(['trip'], 'map')).toBe(true);
-    expect(canCollapse(['trip', 'map'], 'chat')).toBe(false);
-    expect(toggleCollapsed(['trip', 'map'], 'chat')).toEqual(['trip', 'map']);
-  });
-
-  it('collapses and reopens in pane order', () => {
-    expect(toggleCollapsed(['map'], 'chat')).toEqual(['chat', 'map']);
-    expect(toggleCollapsed(['chat', 'map'], 'chat')).toEqual(['map']);
-  });
-
-  it('hides the empty trip pane, unless it is the last one open', () => {
-    expect(shownCollapsed(['map'], true)).toEqual(['trip', 'map']);
-    expect(shownCollapsed(['map'], false)).toEqual(['map']);
-    expect(shownCollapsed(['chat', 'map'], true)).toEqual(['chat', 'map']);
-  });
-
-  it('clamps a drag between the pane minimum and the filler minimum', () => {
-    expect(dragWidth('chat', 400, -500, 'map', 600)).toBe(MIN_WIDTH.chat);
-    expect(dragWidth('chat', 400, 1000, 'map', 600)).toBe(400 + 600 - MIN_WIDTH.map);
-    expect(dragWidth('chat', 400, 50, 'map', 600)).toBe(450);
-  });
-
-  it('falls back to the default on malformed storage', () => {
-    expect(parseLayout('{not json', 1600)).toEqual(defaultLayout(1600));
-    expect(parseLayout(null, 1600)).toEqual(defaultLayout(1600));
-  });
-
-  it('reads stored widths and drops unknown or all-collapsed panes', () => {
-    const layout = parseLayout(
-      JSON.stringify({ widths: { chat: 100, trip: 300 }, collapsed: ['x', 'chat'] }),
-      1600,
-    );
-    expect(layout.widths.chat).toBe(MIN_WIDTH.chat);
-    expect(layout.widths.trip).toBe(300);
-    expect(layout.collapsed).toEqual(['chat']);
-    expect(
-      parseLayout(JSON.stringify({ collapsed: ['chat', 'trip', 'map'] }), 1600).collapsed,
-    ).toEqual([]);
+  it('reads a stored width, else the default', () => {
+    expect(parseChatWidth('{"chat":450}', 1200)).toBe(450);
+    expect(parseChatWidth('{"chat":"x"}', 1200)).toBe(408);
+    expect(parseChatWidth('not json', 1200)).toBe(408);
+    expect(parseChatWidth(null, 1200)).toBe(408);
   });
 });

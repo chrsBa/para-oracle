@@ -15,6 +15,7 @@ from pydantic_ai.models.test import TestModel
 from pydantic_ai.providers.ollama import OllamaProvider
 from pydantic_ai.settings import ModelSettings
 
+from .plan import PlanDeps, plan_instruction
 from .settings import OLLAMA_PREFIX, Settings
 from .wind import SWISS
 
@@ -38,7 +39,7 @@ COMPACTED_NOTE = (
     "Use them as they are; call the tool again for anything else, e.g. the wind."
 )
 KEPT_KEYS = frozenset({"result_id", "route_id", "site_id", "name", "date", "latitude", "longitude", "altitude_m"})
-# Landings come back from select_launch_site; keeping them would keep most of the size.
+# Landings come back from show_launch_site; keeping them would keep most of the size.
 DROPPED_KEYS = frozenset({"landings"})
 
 
@@ -91,11 +92,16 @@ def compact_old_tool_results(messages: list[ModelMessage]) -> list[ModelMessage]
 
 
 def build_agent(settings: Settings, tools: Sequence[Callable[..., Any]] = ()) -> Agent:
-    # The prompt file stays static (and cacheable); the date comes after it, per run.
-    instructions = [load_prompt(settings.prompt), today_instruction]
+    # The prompt file stays static (and cacheable); the date and the pilot's plan come after it, per run.
+    instructions = [load_prompt(settings.prompt), today_instruction, plan_instruction]
     if settings.model == "test":
         # TestModel calls every tool by default, which would reach Open-Meteo from the tests.
-        return Agent(TestModel(custom_output_text=TEST_REPLY, call_tools=[]), instructions=instructions, tools=tools)
+        return Agent(
+            TestModel(custom_output_text=TEST_REPLY, call_tools=[]),
+            deps_type=PlanDeps,
+            instructions=instructions,
+            tools=tools,
+        )
     if settings.model.startswith(OLLAMA_PREFIX):
         # Ollama's OpenAI-compatible endpoint; no key, no prompt cache, and PARA_EFFORT does not apply.
         # It ignores a per-request context size (num_ctx); that is set on the Ollama server (app/README.md).
@@ -105,6 +111,7 @@ def build_agent(settings: Settings, tools: Sequence[Callable[..., Any]] = ()) ->
         )
         return Agent(
             model,
+            deps_type=PlanDeps,
             instructions=instructions,
             tools=tools,
             model_settings=ModelSettings(temperature=OLLAMA_TEMPERATURE),
@@ -113,6 +120,7 @@ def build_agent(settings: Settings, tools: Sequence[Callable[..., Any]] = ()) ->
     # AnthropicModel reads ANTHROPIC_API_KEY and fails at startup without it.
     return Agent(
         AnthropicModel(settings.model),
+        deps_type=PlanDeps,
         instructions=instructions,
         tools=tools,
         model_settings=AnthropicModelSettings(

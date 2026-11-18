@@ -10,10 +10,6 @@
 >
   <!-- No compass: the map can't be rotated (keepNorthUp). -->
   <mgl-control mglNavigation position="top-right" [showCompass]="false" />
-  <!-- The app's button that collapses the map pane, under the zoom buttons. -->
-  <mgl-control position="top-right">
-    <ng-content select="[paneControl]" />
-  </mgl-control>
   <mgl-control mglScale position="bottom-left" unit="metric" />
   <mgl-control position="top-left">
     <app-wind-legend />
@@ -35,6 +31,7 @@
   <mgl-geojson-source id="launch-site-wind" [data]="launchWindData()" />
   <mgl-geojson-source id="landings" [data]="landingData()" />
   <mgl-geojson-source id="landing-links" [data]="landingLinkData()" />
+  <mgl-geojson-source id="plan-launch" [data]="planLaunchData()" />
   <!-- Only while the clouds are on. Under the airspace and the arrows: added when switched on, before those. -->
   @if (clouds.visible()) {
     <mgl-geojson-source id="clouds" [data]="cloudData()" [attribution]="cloudAttribution" />
@@ -199,6 +196,23 @@
       [layout]="landingNameLayout"
       [paint]="landingNamePaint"
     />
+    <!-- The plan's launch, whatever search the map shows: a ring and "Your plan". -->
+    <mgl-layer
+      id="plan-launch"
+      type="circle"
+      source="plan-launch"
+      [paint]="planLaunchPaint"
+      (layerClick)="openPlanCard()"
+      (layerMouseEnter)="setCursor('pointer')"
+      (layerMouseLeave)="setCursor('')"
+    />
+    <mgl-layer
+      id="plan-launch-label"
+      type="symbol"
+      source="plan-launch"
+      [layout]="planLaunchLabelLayout"
+      [paint]="planLaunchLabelPaint"
+    />
   }
   <!--
     The agent's route, only while one is shown, so its credit shows only then. Added after the
@@ -362,95 +376,15 @@
     </mgl-popup>
   }
 
-  @if (sitePopup(); as site) {
-    <mgl-popup
-      [lngLat]="site.lngLat"
-      [closeOnClick]="false"
-      [focusAfterOpen]="false"
-      [offset]="12"
-      maxWidth="17rem"
-      (popupClose)="sitePopupClosed.set(true)"
-    >
-      <div class="popup site">
-        <p>
-          <strong>{{ site.name }}</strong>
-        </p>
-        <p class="kind">{{ site.kind }}</p>
-        <p class="when">
-          {{ site.area }}
-          @if (site.details) {
-            · {{ site.details }}
-          }
-        </p>
-        @if (site.now; as now) {
-          <p>
-            <strong>{{ now.time }}:</strong> {{ now.wind }}
-          </p>
-          @if (now.fits) {
-            <p class="fits">Fits at this hour</p>
-          } @else {
-            <p class="stale">Doesn't fit at this hour: {{ now.why }}</p>
-          }
-        }
-        @if (site.fits) {
-          <p>Fits in the search: {{ site.hours }}</p>
-          @if (site.wind) {
-            <p>{{ site.wind }}</p>
-          }
-          @if (site.direction) {
-            <p>Wind {{ site.direction }}</p>
-          }
-        } @else {
-          <p>Fits at no searched hour</p>
-          @if (site.failing) {
-            <p class="cell">Hours failing: {{ site.failing }}</p>
-          }
-        }
-        @if (site.hike; as hike) {
-          <p>{{ hike.route }}</p>
-          @if (hike.url) {
-            <p><a [href]="hike.url" target="_blank" rel="noopener">Route on hikeandfly.com</a></p>
-          }
-          @if (hike.locatedAs) {
-            <p class="cell">Launch placed at: {{ hike.locatedAs }} (matched by name and height)</p>
-          }
-        }
-        @if (site.airspace; as airspace) {
-          <p class="kind">Airspace</p>
-          @for (warning of airspace.warnings; track $index) {
-            <p [class]="'warning ' + warning.level">{{ warning.text }}</p>
-          }
-          @if (!airspace.warnings.length) {
-            <p class="cell">No airspace limit found over the launch or within 5 km.</p>
-          }
-          <p class="cell">{{ airspace.ceiling }}. Check DABS and NOTAM.</p>
-        }
-        @if (site.poster) {
-          <p class="cell">Launch directions given: {{ site.poster }}</p>
-        }
-        @if (site.landings.length) {
-          <p class="kind">Landings on the poster</p>
-          @for (landing of site.landings; track $index) {
-            <p class="landing">
-              <strong>{{ landing.name }}</strong>
-              @if (landing.facts) {
-                · {{ landing.facts }}
-              }
-            </p>
-            @if (landing.remarks) {
-              <p class="cell">{{ landing.remarks }}</p>
-            }
-            @if (landing.problem) {
-              <p class="stale">{{ landing.problem }}</p>
-            }
-          }
-          <p class="cell">
-            The poster doesn't say which launch lands where. Wind at the landing is not checked.
-          </p>
-        }
-        <p class="cell">Daylight {{ site.daylight }}</p>
-      </div>
-    </mgl-popup>
-  }
 </mgl-map>
+<!-- The clicked launch's card, docked over the map instead of a popup on it. -->
+@if (mapCard(); as card) {
+  <app-launch-card
+    class="map-card"
+    [result]="card.result"
+    [site]="card.site"
+    mode="map"
+    (closed)="closeCard()"
+  />
+}
 <app-time-bar />

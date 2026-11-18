@@ -67,7 +67,7 @@ async def plan_trip(
     arrive_by: bool = False,
     via_place: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """The trip for the agent's tool and for the trip panel (`GET /api/route-to-launch`): the
+    """The trip for the agent's tool and for the launch card (`GET /api/route-to-launch`): the
     result, and the map's route (the CUSTOM event's value). Raises ValueError, NoRoute,
     PlaceNotFound, RouteUnavailable or GeocodeUnavailable."""
     if travel not in TRAVELS:
@@ -127,7 +127,7 @@ async def plan_trip(
     }
     if trails:
         result["trails_on_map"] = {k: trails[k] for k in ("sections", "km", "alpine_km", "buffer_m")}
-    # The steps for the trip panel, so a route the agent plans shows there like one planned in it.
+    # The steps for the route card, so a route the agent plans shows like one planned in a launch card.
     value["trip"] = {k: v for k, v in result.items() if k not in ("drawn_on_map", "trails_on_map")}
     return result, value
 

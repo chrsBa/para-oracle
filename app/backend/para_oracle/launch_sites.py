@@ -299,6 +299,9 @@ class LaunchSite:
     """How to reach the launch, from the poster, in the poster's language ("20-30 min ab Bergstation …")."""
     landings: tuple[Landing, ...] = ()
     """The landings on the launch's poster. The posters don't say which launch lands where."""
+    photos: tuple[dict, ...] = ()
+    """Photos of the launch for the cards: url, credit, page (where it is from) and source. Only
+    the map payload carries them; the agent never sees them."""
 
 
 def _slug(text: str) -> str:
@@ -312,6 +315,9 @@ KINDS = {
 }
 REGIONS_FILE = Path(__file__).parent / "data" / "site_regions.json"
 HIKEANDFLY_FILE = Path(__file__).parent / "data" / "hikeandfly_sites.json"
+HIKEANDFLY_PHOTOS_FILE = Path(__file__).parent / "data" / "hikeandfly_photos.json"
+PHOTO_THUMB_WIDTH = 2000
+PHOTO_LARGE_WIDTH = 5000
 HIKEANDFLY_OVERRIDES = {
     # Prose read by hand (2026-11-05): two launch spots, E at the Triftgletscher or SW-W at the Diechterlimi.
     "E oben am Triftgletscher oder Diechterlimi SW, W": "E, SW, W",
@@ -399,10 +405,46 @@ def _landings(places: list[dict], source: str) -> tuple[Landing, ...]:
     return tuple(out)
 
 
-def load_hikeandfly(routes_path: Path, located_path: Path = HIKEANDFLY_FILE) -> list[LaunchSite]:
+def scaled_image_url(url: str, width: int) -> str:
+    """The URL of a copy `width` px wide where the CDN offers one (Shopify's `width=`), else `url`."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.netloc != "cdn.shopify.com":
+        return url
+    query = urllib.parse.parse_qsl(parts.query) + [("width", str(width))]
+    return urllib.parse.urlunsplit(parts._replace(query=urllib.parse.urlencode(query)))
+
+
+def _route_photos(route: dict, split: dict[str, dict]) -> tuple[dict, ...]:
+    """The route page's image, credited to its photographer. hikeandfly.com's image is a collage of
+    several photos; `split` (data/hikeandfly_photos.json) gives the panels to show one by one."""
+    url = route.get("image_url")
+    if not url or not url.startswith("https://"):
+        return ()
+    photo = {"url": url, "credit": route.get("photo_credit"), "page": route.get("url"), "source": "hikeandfly.com"}
+    if url in split:
+        photo |= {
+            "aspect": split[url]["aspect"],
+            "panels": split[url]["panels"],
+            # A 10,000 px collage is several MB: the cards load a copy, the viewer a larger one.
+            "thumb": scaled_image_url(url, PHOTO_THUMB_WIDTH),
+            "large": scaled_image_url(url, PHOTO_LARGE_WIDTH),
+        }
+    return (photo,)
+
+
+def load_hikeandfly(
+    routes_path: Path, located_path: Path = HIKEANDFLY_FILE, photos_path: Path | None = HIKEANDFLY_PHOTOS_FILE
+) -> list[LaunchSite]:
     """The hike & fly routes as launches: located by scripts/build_hikeandfly_sites.py, O read as
-    Ost (the site is German and writes "N, NE, O, SE, S"). Routes without a location can't be checked."""
+    Ost (the site is German and writes "N, NE, O, SE, S"). Routes without a location can't be checked.
+    Their photos are split into panels by scripts/build_hikeandfly_photos.py."""
     routes = json.loads(routes_path.read_text(encoding="utf-8"))
+    split: dict[str, dict] = {}
+    if photos_path is not None:
+        try:
+            split = json.loads(photos_path.read_text(encoding="utf-8"))["photos"]
+        except (OSError, ValueError, KeyError) as error:
+            log.warning("No hike & fly photo panels from %s: %s", photos_path, error)
     try:
         located = json.loads(located_path.read_text(encoding="utf-8"))["routes"]
     except (OSError, ValueError, KeyError) as error:
@@ -446,6 +488,7 @@ def load_hikeandfly(routes_path: Path, located_path: Path = HIKEANDFLY_FILE) -> 
                     # How the launch was placed; it's a best-effort match, not the route's own data.
                     "located_as": place.get("matched"),
                 },
+                photos=_route_photos(route, split),
             )
         )
     return sites

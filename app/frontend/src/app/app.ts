@@ -2,154 +2,110 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  computed,
   effect,
   inject,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { ChatPanel } from './chat/chat-panel';
-import {
-  MIN_WIDTH,
-  PANES,
-  PANE_LABELS,
-  type PaneId,
-  canCollapse,
-  defaultLayout,
-  dragWidth,
-  fillerPane,
-  parseLayout,
-  shownCollapsed,
-  toggleCollapsed,
-} from './layout/pane-layout';
-import { PaneHide } from './layout/pane-hide';
-import { LaunchSites } from './map/launch-sites/launch-sites';
+import { MIN_CHAT, defaultChatWidth, dragChatWidth, parseChatWidth } from './layout/pane-layout';
 import { MapPanel } from './map/map-panel';
-import { RouteLayer } from './map/route/route';
+import { PlanOverlay } from './plan/plan-overlay';
+import { PlanStore } from './plan/plan-store';
 import { NewTrip } from './trip/new-trip';
-import { TripPanel } from './trip/trip-panel';
+import { TestData } from './test-data';
 
 /** Per-browser convenience only; the layout falls back to its default without it. */
 const STORAGE_KEY = 'para-oracle.layout';
 
-/** Arrow keys on a splitter move it this far (px); with Shift, four times as far. */
+/** Arrow keys on the splitter move it this far (px); with Shift, four times as far. */
 const KEY_STEP = 16;
 
+/**
+ * The page: the chat and the map side by side, always both. The plan opens from the top bar as
+ * a window over the map.
+ */
 @Component({
   selector: 'app-root',
-  imports: [ChatPanel, TripPanel, MapPanel, PaneHide],
+  imports: [ChatPanel, MapPanel, PlanOverlay],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly panes = PANES;
-  protected readonly labels = PANE_LABELS;
-  protected readonly minWidth = MIN_WIDTH;
+  protected readonly minChat = MIN_CHAT;
+  protected readonly chatWidth = signal(parseChatWidth(readStored(), window.innerWidth));
+  protected readonly resizing = signal(false);
+  protected readonly plan = inject(PlanStore);
+  protected readonly testData = inject(TestData);
+  /** Briefly on after the plan changes, so the Plan button shows where the decision went. */
+  protected readonly flash = signal(false);
 
-  protected readonly layout = signal(parseLayout(readStored(), window.innerWidth));
-  /**
-   * Off once the pilot opens the trip pane themselves. Until then it stays closed while it would
-   * be empty: before the agent has proposed launches or planned a route.
-   */
-  private readonly hideEmptyTrip = signal(true);
-  private readonly tripEmpty = computed(
-    () => this.hideEmptyTrip() && !this.launchSites.result() && !this.routes.route(),
-  );
-  /** The panes shown collapsed: the stored ones, and the trip pane while it is empty. */
-  private readonly collapsed = computed(() =>
-    shownCollapsed(this.layout().collapsed, this.tripEmpty()),
-  );
-  protected readonly filler = computed(() => fillerPane(this.collapsed()));
-  /** The splitter being dragged, if any. */
-  protected readonly resizing = signal<PaneId | null>(null);
-
-  private readonly launchSites = inject(LaunchSites);
-  private readonly routes = inject(RouteLayer);
   private readonly trip = inject(NewTrip);
   private readonly workspace = viewChild.required<ElementRef<HTMLElement>>('workspace');
 
   constructor() {
     effect(() => {
-      const layout = JSON.stringify(this.layout());
+      const layout = JSON.stringify({ chat: this.chatWidth() });
       try {
         localStorage.setItem(STORAGE_KEY, layout);
       } catch {
         // Storage blocked (private window, site data off): the layout just isn't remembered.
       }
     });
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    effect(() => {
+      if (!this.plan.changes() || untracked(this.plan.open)) {
+        return;
+      }
+      clearTimeout(timer);
+      this.flash.set(false);
+      // Restart the animation on the next frame.
+      requestAnimationFrame(() => this.flash.set(true));
+      timer = setTimeout(() => this.flash.set(false), 1600);
+    });
   }
 
-  protected isCollapsed(id: PaneId): boolean {
-    return this.collapsed().includes(id);
+  protected togglePlan(): void {
+    this.plan.open.update((open) => !open);
   }
 
-  protected canCollapse(id: PaneId): boolean {
-    return canCollapse(this.collapsed(), id);
-  }
-
-  protected toggle(id: PaneId): void {
-    if (!this.isCollapsed(id) && !this.canCollapse(id)) {
-      return;
-    }
-    if (id === 'trip' && this.tripEmpty()) {
-      // Opened by hand while still empty: the pilot wants it, so it stays.
-      this.hideEmptyTrip.set(false);
-      return;
-    }
-    this.layout.update((layout) => ({
-      ...layout,
-      collapsed: toggleCollapsed(layout.collapsed, id),
-    }));
-  }
-
-  /** Starts over, after asking when there is a chat or a trip to lose. */
+  /** Starts over, after asking when there is a chat, a map or a plan to lose. */
   protected newTrip(): void {
     if (
       this.trip.hasTrip() &&
-      !window.confirm('Start a new trip? This clears the chat, the launches and the route.')
+      !window.confirm('Start a new trip? This clears the chat, the map’s launches and route, and your plan.')
     ) {
       return;
     }
     this.trip.start();
-    // Back to the closed trip pane of a first visit, until the agent proposes launches again.
-    this.hideEmptyTrip.set(true);
   }
 
-  /** A splitter follows each open pane that has a set width (every open one but the filler). */
-  protected hasSplitter(id: PaneId): boolean {
-    return !this.isCollapsed(id) && this.filler() !== id;
-  }
-
-  protected startResize(id: PaneId, event: PointerEvent): void {
+  protected startResize(event: PointerEvent): void {
     if (event.button !== 0) return;
-    const filler = this.filler();
-    if (!filler) return;
     event.preventDefault();
     const handle = event.currentTarget as HTMLElement;
     handle.setPointerCapture(event.pointerId);
     const startX = event.clientX;
-    const startWidth = this.renderedWidth(id);
-    const fillerWidth = this.renderedWidth(filler);
-    this.resizing.set(id);
+    const startWidth = this.chatWidth();
+    const total = this.workspace().nativeElement.clientWidth;
+    this.resizing.set(true);
 
     const move = (e: PointerEvent) =>
-      this.setWidth(id, dragWidth(id, startWidth, e.clientX - startX, filler, fillerWidth));
+      this.chatWidth.set(dragChatWidth(startWidth, e.clientX - startX, total));
     const end = () => {
       handle.removeEventListener('pointermove', move);
       handle.removeEventListener('pointerup', end);
       handle.removeEventListener('pointercancel', end);
-      this.resizing.set(null);
+      this.resizing.set(false);
     };
     handle.addEventListener('pointermove', move);
     handle.addEventListener('pointerup', end);
     handle.addEventListener('pointercancel', end);
   }
 
-  protected resizeByKey(id: PaneId, event: KeyboardEvent): void {
-    const filler = this.filler();
-    if (!filler) return;
-    const width = this.renderedWidth(id);
+  protected resizeByKey(event: KeyboardEvent): void {
     const step = event.shiftKey ? KEY_STEP * 4 : KEY_STEP;
     const delta =
       event.key === 'ArrowLeft'
@@ -163,21 +119,12 @@ export class App {
               : null;
     if (delta === null) return;
     event.preventDefault();
-    this.setWidth(id, dragWidth(id, width, delta, filler, this.renderedWidth(filler)));
+    const total = this.workspace().nativeElement.clientWidth;
+    this.chatWidth.set(dragChatWidth(this.chatWidth(), delta, total));
   }
 
-  protected resetWidth(id: PaneId): void {
-    this.setWidth(id, defaultLayout(window.innerWidth).widths[id]);
-  }
-
-  private setWidth(id: PaneId, width: number): void {
-    this.layout.update((layout) => ({ ...layout, widths: { ...layout.widths, [id]: width } }));
-  }
-
-  /** The width on screen, which can be less than the set one when the window is narrow. */
-  private renderedWidth(id: PaneId): number {
-    const pane = this.workspace().nativeElement.querySelector(`[data-pane="${id}"]`);
-    return pane?.getBoundingClientRect().width ?? this.layout().widths[id];
+  protected resetWidth(): void {
+    this.chatWidth.set(defaultChatWidth(window.innerWidth));
   }
 }
 

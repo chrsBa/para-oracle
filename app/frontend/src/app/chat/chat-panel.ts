@@ -6,11 +6,18 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CopilotChat, CopilotKit, registerHumanInTheLoop } from '@copilotkit/angular';
+import {
+  CopilotChat,
+  CopilotKit,
+  registerHumanInTheLoop,
+  registerRenderToolCall,
+} from '@copilotkit/angular';
 import { z } from 'zod';
 import { describeError } from './describe-error';
 import { LOCATION_TOOL, LOCATION_TOOL_DESCRIPTION } from './location/device-location';
 import { LocationPrompt } from './location/location-prompt';
+import { ChatBridge } from './chat-bridge';
+import { LaunchToolCard, ProposalCard, RouteCard, SearchCard } from '../widgets/chat-cards';
 
 export const AGENT_ID = 'default';
 
@@ -48,6 +55,19 @@ export class ChatPanel {
       component: LocationPrompt,
       agentId: AGENT_ID,
     });
+    // The agent's own tools drawn as cards in the chat: the details live there, not in the text.
+    const anyArgs = z.record(z.string(), z.unknown());
+    for (const [name, component] of [
+      ['find_launch_sites', SearchCard],
+      ['show_launch_site', LaunchToolCard],
+      ['plan_route_to_launch', RouteCard],
+      ['propose_plan_change', ProposalCard],
+      ['add_to_plan', ProposalCard],
+    ] as const) {
+      registerRenderToolCall({ name, args: anyArgs, component, agentId: AGENT_ID });
+    }
+    // Sends the plan with every run and counts the pilot's turns for the cards.
+    inject(ChatBridge);
     const subscription = this.copilotKit.core.subscribe({
       // A new run clears the banner; its own errors still arrive after this.
       onAgentRunStarted: () => this.error.set(null),

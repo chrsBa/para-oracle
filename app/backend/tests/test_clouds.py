@@ -92,3 +92,31 @@ def test_endpoint(monkeypatch):
     monkeypatch.setattr(main, "wind_store", Store(snapshot(clouds=False)))
     response = client.get("/api/layers/clouds", params={"date": "2026-11-03"})
     assert response.status_code == 503 and "next model run" in response.json()["detail"]
+
+
+class FakeWindStore:
+    def __init__(self, snap: WindSnapshot):
+        self.snap = snap
+
+    async def current(self):
+        return self.snap, False
+
+
+def test_show_clouds_on_map_checks_the_day_and_sends_the_map_event(monkeypatch):
+    import asyncio
+
+    from para_oracle.tools import clouds as clouds_tool
+
+    monkeypatch.setattr(clouds_tool, "utc_now", lambda: NOW)
+    show = clouds_tool.clouds_tools(FakeWindStore(snapshot()))[0]
+    result = asyncio.run(show("2026-11-03", view="base", latitude=46.7, longitude=7.8))
+    assert result.return_value == {"shown_on_map": True, "date": "2026-11-03", "view": "base"}
+    assert result.metadata.name == clouds_tool.MAP_EVENT == "clouds"
+    assert result.metadata.value == {"date": "2026-11-03", "view": "base", "focus": {"latitude": 46.7, "longitude": 7.8}}
+
+    # A day the forecast doesn't have, a point abroad, and a forecast without clouds.
+    assert "Days with one: 2026-11-02" in asyncio.run(show("2026-11-20"))["error"]
+    assert "outside Switzerland" in asyncio.run(show("2026-11-03", latitude=48.5, longitude=7.8))["error"]
+    assert "Invalid request" in asyncio.run(show("tomorrow"))["error"]
+    old = clouds_tool.clouds_tools(FakeWindStore(snapshot(clouds=False)))[0]
+    assert "cloud layer" in asyncio.run(old("2026-11-03"))["error"]

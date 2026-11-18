@@ -41,16 +41,11 @@ import {
 } from './wind/wind-layer';
 import { WindLegend } from './wind/wind-legend';
 import {
-  ceilingText,
-  directionRange,
-  failingText,
   launchSiteBounds,
   firstFitTime,
-  launchHour,
   launchHourIndex,
   landingFeatures,
   landingLinks,
-  landingLines,
   launchWithLandings,
   launchIcons,
   launchSiteFeatures,
@@ -124,9 +119,17 @@ import {
   HIKE_LABEL_PAINT,
 } from './route/route-layer';
 import { RouteLegend } from './route/route-legend';
+import {
+  PLAN_LAUNCH_LABEL_LAYOUT,
+  PLAN_LAUNCH_LABEL_PAINT,
+  PLAN_LAUNCH_PAINT,
+  planLaunchFeatures,
+} from '../plan/plan-map';
+import { PlanStore } from '../plan/plan-store';
+import { LaunchCard } from '../widgets/launch-card';
 
 /** The launch sites' layers: a wind arrow clicked through a launch is left alone. */
-const LAUNCH_LAYERS = ['launch-sites', 'launch-site-wind'];
+const LAUNCH_LAYERS = ['launch-sites', 'launch-site-wind', 'plan-launch'];
 /** Below this zoom a selected launch's landings sit too close to it: the map zooms in. */
 const LANDING_ZOOM = 10;
 /** The selected launch's landings: a click on one keeps the launch selected. */
@@ -240,6 +243,7 @@ export function followDetail(
     CloudsLegend,
     RouteLegend,
     TimeBar,
+    LaunchCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './map-panel.html',
@@ -281,6 +285,7 @@ export class MapPanel {
   private readonly detail = inject(WindDetail);
   private readonly time = inject(ForecastTime);
   private readonly launchSites = inject(LaunchSites);
+  private readonly planStore = inject(PlanStore);
   protected readonly airspace = inject(AirspaceLayer);
 
   protected readonly airspaceAttribution = AIRSPACE_ATTRIBUTION;
@@ -378,91 +383,36 @@ export class MapPanel {
   protected readonly launchWindData = computed(() =>
     launchWindFrame(this.launchSites.shown(), this.wind.hour()?.time),
   );
-  /** The selected launch (clicked on the map or in the trip panel); a new result closes its popup. */
+  /** The selected launch (clicked on the map or shown from the chat); a new result clears it. */
   protected readonly selectedSite = this.launchSites.selected;
   /** The landings on the selected launch's poster, drawn only while it is selected. */
   private readonly landingSite = computed(() => {
     const index = this.selectedSite();
-    return index === null ? undefined : this.launchSites.shown()?.sites[index];
+    if (index !== null) {
+      return this.launchSites.shown()?.sites[index];
+    }
+    return this.planCardOpen() ? this.planStore.plan().launch?.site : undefined;
   });
   protected readonly landingData = computed(() => landingFeatures(this.landingSite()));
   protected readonly landingLinkData = computed(() => landingLinks(this.landingSite()));
-  /**
-   * Set by the popup's close button: it hides the popup only, so the launch stays selected (trip
-   * panel) and its landings stay on the map. Selecting a launch opens the popup again.
-   */
-  protected readonly sitePopupClosed = linkedSignal({
-    source: this.selectedSite,
-    computation: () => false,
-  });
-  protected readonly sitePopup = computed(() => {
+  /** On after a click on the plan's pin: the card shows the plan's launch as it was added. */
+  protected readonly planCardOpen = signal(false);
+  /** The card docked over the map: the selected launch's, else the plan's launch after a click on its pin. */
+  protected readonly mapCard = computed(() => {
     const index = this.selectedSite();
-    if (this.sitePopupClosed()) {
-      return null;
+    const result = this.launchSites.shown();
+    const site = index === null ? undefined : result?.sites[index];
+    if (result && site) {
+      return { result, site };
     }
-    const site = index === null ? undefined : this.launchSites.shown()?.sites[index];
-    if (!site) {
-      return null;
-    }
-    const details = [site.altitude_m ? `${site.altitude_m} m` : null, site.difficulty].filter(
-      Boolean,
-    );
-    const time = this.wind.hour()?.time;
-    const hour = launchHour(site, launchHourIndex(this.launchSites.shown(), time));
-    return {
-      lngLat: [site.longitude, site.latitude] as [number, number],
-      name: site.name,
-      area: [
-        site.area,
-        site.municipality && site.canton ? `${site.municipality} (${site.canton})` : site.canton,
-        site.distance_km === undefined ? null : `${site.distance_km} km away`,
-      ]
-        .filter(Boolean)
-        .join(' · '),
-      details: details.join(' · '),
-      fits: site.status === 'fits',
-      kind: site.kind === 'hike_and_fly' ? 'Hike & fly route' : 'SHV/FSVL launch site',
-      hike: site.hike
-        ? {
-            route: [
-              site.hike.start ? `From ${site.hike.start}` : null,
-              site.hike.hike_gain_m ? `${site.hike.hike_gain_m} m up on foot` : null,
-              site.hike.landing ? `landing ${site.hike.landing}` : null,
-            ]
-              .filter(Boolean)
-              .join(', '),
-            url: site.hike.url,
-            locatedAs: site.hike.located_as,
-          }
-        : null,
-      hours: site.hours_that_fit?.join(', ') ?? null,
-      wind:
-        site.wind_kmh_max === undefined
-          ? null
-          : `Wind up to ${site.wind_kmh_max} km/h, gusts up to ${site.gust_kmh_max} km/h`,
-      direction: directionRange(site.wind_from_deg),
-      failing: failingText(site.hours_failing),
-      poster: site.wind_on_poster,
-      airspace: site.airspace
-        ? { ceiling: ceilingText(site.airspace), warnings: site.airspace.warnings }
-        : null,
-      daylight: site.daylight,
-      landings: landingLines(site),
-      // The time bar's hour, if the result has it.
-      now:
-        hour && time
-          ? {
-              time: clockTime(time),
-              wind: [
-                `${Math.round(hour.speed)} km/h ${directionText(hour.direction)}`,
-                hour.gusts === null ? 'gusts unknown' : `gusts ${Math.round(hour.gusts)} km/h`,
-              ].join(', '),
-              fits: hour.fits,
-              why: hour.why.join(', '),
-            }
-          : null,
-    };
+    const launch = this.planCardOpen() ? this.planStore.plan().launch : null;
+    return launch ? { result: launch.result, site: launch.site } : null;
   });
+  /** The plan's launch as a map point, labelled "Your plan". */
+  protected readonly planLaunchData = computed(() => planLaunchFeatures(this.planStore.plan()));
+  protected readonly planLaunchPaint = PLAN_LAUNCH_PAINT;
+  protected readonly planLaunchLabelLayout = PLAN_LAUNCH_LABEL_LAYOUT;
+  protected readonly planLaunchLabelPaint = PLAN_LAUNCH_LABEL_PAINT;
 
   protected readonly frame = computed(() => hourFrame(this.wind.day(), this.time.hourIndex()));
   protected readonly detailFrame = computed(() =>
@@ -520,22 +470,25 @@ export class MapPanel {
   });
 
   constructor() {
-    // The agent's show_airspace_on_map: zoom to its point, and show its day if the map has it.
-    effect(() => {
-      const focus = this.airspace.focus();
-      if (!focus || !this.mapLoaded()) {
-        return;
-      }
-      this.map?.flyTo({ center: [focus.longitude, focus.latitude], zoom: 10 });
-      this.airspace.focus.set(null);
-    });
-    effect(() => {
-      const date = this.airspace.requestedDate();
-      if (date && this.wind.days().includes(date)) {
-        this.time.date.set(date);
-        this.airspace.requestedDate.set(null);
-      }
-    });
+    // The agent's show_airspace_on_map: zoom to its point, and show its day if the map has it;
+    // and the same for show_clouds_on_map.
+    for (const layer of [this.airspace, this.clouds]) {
+      effect(() => {
+        const focus = layer.focus();
+        if (!focus || !this.mapLoaded()) {
+          return;
+        }
+        this.map?.flyTo({ center: [focus.longitude, focus.latitude], zoom: 10 });
+        layer.focus.set(null);
+      });
+      effect(() => {
+        const date = layer.requestedDate();
+        if (date && this.wind.days().includes(date)) {
+          this.time.date.set(date);
+          layer.requestedDate.set(null);
+        }
+      });
+    }
     // A selected launch: bring it and its landings into view if one is off screen, or zoom in
     // enough that the landings no longer sit on the launch.
     effect(() => {
@@ -649,6 +602,7 @@ export class MapPanel {
     }
     this.selected.set(null);
     this.selectedSite.set(null);
+    this.planCardOpen.set(false);
     this.airspaceSelection.set(null);
     this.airspaceTookClick = false;
     const map = this.map;
@@ -703,6 +657,21 @@ export class MapPanel {
   protected selectSite(features: MapGeoJSONFeature[] | undefined): void {
     const id = features?.[0]?.id;
     this.selectedSite.set(typeof id === 'number' ? id : null);
+    this.planCardOpen.set(false);
     this.selected.set(null);
+  }
+
+  /** A click on the plan's pin: its card, unless a launch of the search sits on it and took the click. */
+  protected openPlanCard(): void {
+    if (this.selectedSite() !== null) {
+      return;
+    }
+    this.planCardOpen.set(true);
+    this.selected.set(null);
+  }
+
+  protected closeCard(): void {
+    this.selectedSite.set(null);
+    this.planCardOpen.set(false);
   }
 }

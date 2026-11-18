@@ -1,5 +1,8 @@
+import { TestBed } from '@angular/core/testing';
+import { CopilotKit } from '@copilotkit/angular';
 import type { Polygon } from 'geojson';
 import {
+  CloudLayer,
   cloudFrame,
   cloudHourIndex,
   cloudLabels,
@@ -91,5 +94,45 @@ describe('clouds', () => {
     expect(cloudsAtPoint(DAY, 8, 1)?.base).toBe('2,420 m above sea level');
     expect(cloudsAtPoint(DAY, 99, 0)).toBeNull();
     expect(cloudsAtPoint(undefined, 7, 0)).toBeNull();
+  });
+});
+
+describe('CloudLayer', () => {
+  it('switches on for the agent event, in its view, with its day and point', () => {
+    let runStarted: ((event: { agent: unknown }) => void) | undefined;
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: CopilotKit,
+          useValue: {
+            core: {
+              subscribe: (subscriber: { onAgentRunStarted: typeof runStarted }) => {
+                runStarted = subscriber.onAgentRunStarted;
+                return { unsubscribe: () => undefined };
+              },
+            },
+          },
+        },
+      ],
+    });
+    const layer = TestBed.inject(CloudLayer);
+    let onCustomEvent: ((params: { event: { name: string; value: unknown } }) => void) | undefined;
+    runStarted?.({
+      agent: {
+        subscribe: (subscriber: { onCustomEvent: typeof onCustomEvent }) => {
+          onCustomEvent = subscriber.onCustomEvent;
+          return { unsubscribe: () => undefined };
+        },
+      },
+    });
+    onCustomEvent?.({ event: { name: 'airspace', value: { date: '2026-11-06' } } });
+    expect(layer.visible()).toBe(false);
+    onCustomEvent?.({
+      event: { name: 'clouds', value: { date: '2026-11-06', view: 'base', focus: { latitude: 46.7, longitude: 7.8 } } },
+    });
+    expect(layer.visible()).toBe(true);
+    expect(layer.mode()).toBe('base');
+    expect(layer.requestedDate()).toBe('2026-11-06');
+    expect(layer.focus()).toEqual({ latitude: 46.7, longitude: 7.8 });
   });
 });

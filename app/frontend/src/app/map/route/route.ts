@@ -1,10 +1,10 @@
-import { DestroyRef, Injectable, computed, inject, linkedSignal, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import type { AbstractAgent } from '@ag-ui/client';
 import { CopilotKit } from '@copilotkit/angular';
 import type { FeatureCollection, LineString, Point, Position } from 'geojson';
 import type { LngLatBoundsLike } from 'maplibre-gl';
 import type { TripResult } from '../../trip/getting-there/trip-plan';
-import { LaunchSites, type LaunchSitesResult } from '../launch-sites/launch-sites';
+import type { LaunchSitesResult } from '../launch-sites/launch-sites';
 
 /**
  * The AG-UI CUSTOM event the agent's `plan_route_to_launch` tool sends
@@ -286,23 +286,15 @@ export function routeBounds(route: Route | null): LngLatBoundsLike | null {
 }
 
 /**
- * The route the agent last put on the map. Every agent run is watched (CopilotKit may run a
- * per-thread clone of the agent), and a `route` CUSTOM event replaces what is shown. A route to
- * one of the shown launches selects it, so the trip panel shows that launch and how to get there.
+ * The route the agent last put on the map, and every route of this page by its id, so a card in
+ * the chat can find its route. Every agent run is watched (CopilotKit may run a per-thread clone
+ * of the agent), and a `route` CUSTOM event replaces what is shown. A route never changes which
+ * launch is selected or the pilot's plan.
  */
 @Injectable({ providedIn: 'root' })
 export class RouteLayer {
-  private readonly launchSites = inject(LaunchSites);
   /** The latest route, kept while hidden so "Show route" can bring it back. */
   readonly route = signal<Route | null>(null);
-  /**
-   * The latest route when it goes to none of the shown launches, for the trip panel; a new
-   * launch-site result clears it.
-   */
-  readonly elsewhere = linkedSignal<LaunchSitesResult | null, Route | null>({
-    source: this.launchSites.result,
-    computation: () => null,
-  });
   /** Off after the route legend's "Hide"; a new route from the agent is shown again. */
   readonly visible = signal(true);
   /** The route on the map: the latest one, unless hidden. */
@@ -314,6 +306,7 @@ export class RouteLayer {
   readonly shownTrails = computed(() =>
     trailFeatures(this.shown(), this.trailsVisible() ? this.trailsArea() : null),
   );
+  private readonly routes = signal<ReadonlyMap<string, Route>>(new Map());
 
   constructor() {
     const watched = new WeakSet<AbstractAgent>();
@@ -342,21 +335,21 @@ export class RouteLayer {
     inject(DestroyRef).onDestroy(() => subscription.unsubscribe());
   }
 
-  /** Draws a route, from the agent or the trip panel's "Getting there", and selects its launch. */
-  showRoute(value: unknown): void {
+  /** The route with this id, if this page has seen it. */
+  byId(routeId: string | null | undefined): Route | undefined {
+    return routeId ? this.routes().get(routeId) : undefined;
+  }
+
+  /** Draws a route, from the agent or a card's "Getting there"; returns it, or null if malformed. */
+  showRoute(value: unknown): Route | null {
     const route = parseRoute(value);
     if (!route) {
-      return;
+      return null;
     }
+    this.routes.update((known) => new Map(known).set(route.route_id, route));
     this.route.set(route);
     this.visible.set(true);
-    // The latest wins in the trip panel: the launch it goes to, else the route on its own.
-    const index = routeSiteIndex(this.launchSites.result(), route);
-    if (index >= 0) {
-      this.launchSites.visible.set(true);
-    }
-    this.launchSites.selected.set(index >= 0 ? index : null);
-    this.elsewhere.set(index >= 0 ? null : route);
+    return route;
   }
 
   hide(): void {
@@ -365,5 +358,12 @@ export class RouteLayer {
 
   show(): void {
     this.visible.set(true);
+  }
+
+  /** Clears the map's route and trails and every remembered route, for a new trip. */
+  clear(): void {
+    this.route.set(null);
+    this.trailsArea.set(null);
+    this.routes.set(new Map());
   }
 }

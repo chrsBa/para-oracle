@@ -12,6 +12,7 @@ import type { FeatureCollection, Point } from 'geojson';
 import { BACKEND_URL } from '../../backend-url';
 import { ForecastTime } from '../../forecast/forecast-time';
 import { swissDate, swissHour } from '../../forecast/swiss-time';
+import { TestData } from '../../test-data';
 
 /** One forecast hour of a day. `time` is Swiss local time with its offset. */
 export interface WindHour {
@@ -64,6 +65,7 @@ export interface WindDay {
 @Injectable({ providedIn: 'root' })
 export class WindData {
   private readonly time = inject(ForecastTime);
+  private readonly testData = inject(TestData);
 
   /**
    * The day the backend chose for the first, date-less request. Selecting it afterwards must not
@@ -77,7 +79,11 @@ export class WindData {
 
   readonly resource = httpResource<WindDay>((): HttpResourceRequest => {
     const date = this.requestDate();
-    return { url: `${BACKEND_URL}/api/layers/wind`, params: date ? { date } : {} };
+    return {
+      url: `${BACKEND_URL}/api/layers/wind`,
+      params: date ? { date } : {},
+      headers: this.testData.headers(),
+    };
   });
 
   private readonly loaded = computed(() => ({

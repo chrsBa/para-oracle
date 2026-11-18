@@ -5,6 +5,7 @@ import { CopilotKit } from '@copilotkit/angular';
 import type { FeatureCollection, MultiPolygon, Polygon } from 'geojson';
 import { BACKEND_URL } from '../../backend-url';
 import { ForecastTime } from '../../forecast/forecast-time';
+import { TestData } from '../../test-data';
 
 /**
  * The AG-UI CUSTOM event the agent's `show_airspace_on_map` tool sends
@@ -237,6 +238,7 @@ export function describeAirspaceError(error: unknown): string {
 @Injectable({ providedIn: 'root' })
 export class AirspaceLayer {
   private readonly time = inject(ForecastTime);
+  private readonly testData = inject(TestData);
 
   readonly visible = signal(false);
   /** A point the agent asked to zoom to; the map consumes it. */
@@ -248,7 +250,7 @@ export class AirspaceLayer {
     const date = this.time.date();
     // undefined: no request while the layer is off or before the first day is known.
     return this.visible() && date
-      ? { url: `${BACKEND_URL}/api/layers/airspace`, params: { date } }
+      ? { url: `${BACKEND_URL}/api/layers/airspace`, params: { date }, headers: this.testData.headers() }
       : undefined;
   });
 

@@ -22,7 +22,7 @@ import {
 export class RouteLegend {
   protected readonly routes = inject(RouteLayer);
   /** Kept here, not in the template, so a collapsed card stays collapsed for the next route. */
-  protected readonly open = signal(true);
+  protected readonly open = signal(false);
   protected readonly trailsOpen = signal(true);
   protected readonly trailColours = { trail: TRAIL_COLOUR, alpine: ALPINE_TRAIL_COLOUR };
   protected readonly glowColour = HIKE_GLOW_COLOUR;

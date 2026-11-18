@@ -282,12 +282,21 @@ describe('LaunchSites', () => {
     expect(launchSites.visible()).toBe(true);
     expect(launchSites.shown()?.result_id).toBe('def');
 
-    // The agent selects the launch the pilot picked; an unknown id changes nothing.
+    // The agent focuses a launch, also of an earlier result; an unknown id changes nothing.
     const id = RESULT.sites[1].site_id;
-    onCustomEvent?.({ event: { name: 'launch_site_selected', value: { site_id: id } } });
+    onCustomEvent?.({ event: { name: 'launch_site_focus', value: { result_id: 'abc', site_id: id } } });
+    expect(launchSites.result()?.result_id).toBe('abc');
     expect(launchSites.selected()).toBe(1);
-    onCustomEvent?.({ event: { name: 'launch_site_selected', value: { site_id: 'nope' } } });
+    onCustomEvent?.({ event: { name: 'launch_site_focus', value: { result_id: 'abc', site_id: 'nope' } } });
     expect(launchSites.selected()).toBe(1);
+    onCustomEvent?.({ event: { name: 'launch_site_focus', value: { result_id: 'zzz', site_id: id } } });
+    expect(launchSites.result()?.result_id).toBe('abc');
+
+    // Every result is remembered for the cards in the chat; a partial redraw keeps all launches.
+    onCustomEvent?.({ event: { name: 'launch_sites', value: { ...RESULT, sites: [RESULT.sites[0]] } } });
+    expect(launchSites.byId('abc')?.sites.length).toBe(3);
+    expect(launchSites.site('abc', id)?.name).toBe(RESULT.sites[1].name);
+    expect(launchSites.site('def', 'nope')).toBeUndefined();
   });
 });
 

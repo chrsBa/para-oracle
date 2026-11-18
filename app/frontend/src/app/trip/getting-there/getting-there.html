@@ -1,36 +1,29 @@
-@if (site(); as launch) {
-  <section class="card" aria-label="Getting there">
-    <h3>Getting there · {{ launch.name }}</h3>
+<section class="getting-there" aria-label="Getting there">
+  @if (site().access || site().hike?.start) {
+    <p class="access">
+      @if (site().access; as access) {
+        <span class="label">Poster:</span> {{ access }}
+      } @else {
+        <span class="label">Trailhead:</span> {{ site().hike?.start }}
+      }
+    </p>
+  }
 
-    @if (launch.access) {
-      <p class="access"><span class="label">On the poster:</span> {{ launch.access }}</p>
-    }
-    @if (launch.hike?.start; as trailhead) {
-      <p class="access"><span class="label">Hike & fly trailhead:</span> {{ trailhead }}</p>
-    }
-
+  @if (!plan() || editing()) {
     <form class="form" (submit)="$event.preventDefault(); planTrip()">
-      <label class="field">
-        <span>From</span>
-        <input
-          type="text"
-          [value]="start()"
-          (input)="setStart($any($event.target).value)"
-          [disabled]="useLocation()"
-          placeholder="Place or station, e.g. Zürich HB"
-        />
-      </label>
-      <label class="check">
-        <input
-          type="checkbox"
-          [checked]="useLocation()"
-          (change)="useLocation.set($any($event.target).checked)"
-        />
-        📍 Use my location (rounded to about 100 m)
-      </label>
       <div class="row">
         <label class="field">
-          <span>To the bottom</span>
+          <span>From</span>
+          <input
+            type="text"
+            [value]="start()"
+            (input)="setStart($any($event.target).value)"
+            [disabled]="useLocation()"
+            placeholder="e.g. Zürich HB"
+          />
+        </label>
+        <label class="field narrow">
+          <span>By</span>
           <select (change)="setTravel($any($event.target).value)">
             @for (option of travelOptions; track option[0]) {
               <option [value]="option[0]" [selected]="option[0] === travel()">
@@ -39,7 +32,17 @@
             }
           </select>
         </label>
-        <label class="field">
+      </div>
+      <div class="row">
+        <label class="check">
+          <input
+            type="checkbox"
+            [checked]="useLocation()"
+            (change)="useLocation.set($any($event.target).checked)"
+          />
+          📍 My location
+        </label>
+        <label class="field narrow inline">
           <span>Up</span>
           <select (change)="setUp($any($event.target).value)">
             @for (option of upOptions; track option[0]) {
@@ -55,13 +58,18 @@
         </button>
       </div>
     </form>
+  } @else if (loading()) {
+    <p class="when">Planning…</p>
+  }
 
-    @if (error(); as message) {
-      <p class="error" role="alert">{{ message }}</p>
-    }
+  @if (error(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
 
-    @if (plan(); as trip) {
-      <app-trip-steps [trip]="trip" />
+  @if (plan(); as trip) {
+    <app-trip-steps [trip]="trip" />
+    @if (!editing()) {
+      <button type="button" class="link" (click)="editing.set(true)">Change start or travel</button>
     }
-  </section>
-}
+  }
+</section>

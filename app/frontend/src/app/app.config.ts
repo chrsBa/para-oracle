@@ -1,6 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import { HttpAgent } from '@ag-ui/client';
 import {
   provideCopilotChatConfiguration,
   provideCopilotChatLabels,
@@ -8,6 +7,7 @@ import {
 } from '@copilotkit/angular';
 import { provideMaplibreWorker } from '@maplibre/ngx-maplibre-gl/config';
 import { BACKEND_URL } from './backend-url';
+import { ChatAgent } from './test-data';
 
 const AGENT_URL = `${BACKEND_URL}/agent`;
 
@@ -18,7 +18,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
     // Keep these in the root providers: on a lazy route provideCopilotKit never takes effect.
     provideCopilotKit({
-      selfManagedAgents: { default: new HttpAgent({ url: AGENT_URL }) },
+      // ChatAgent: an HttpAgent that adds the test data header while the top bar's toggle is on.
+      selfManagedAgents: { default: new ChatAgent({ url: AGENT_URL }) },
       enableInspector: false,
     }),
     // The chat's thread, at the root so "New trip" in the top bar can start a fresh one.

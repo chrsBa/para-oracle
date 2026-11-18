@@ -71,8 +71,8 @@ RADIUS_KM = 25.0
 MAX_RADIUS_KM = 200.0
 MAP_EVENT = "launch_sites"
 """The AG-UI CUSTOM event name the frontend's map listens for (app/frontend, launch-sites.ts)."""
-SELECT_EVENT = "launch_site_selected"
-"""Selects one launch in the trip panel and on the map: the one the pilot has decided on."""
+FOCUS_EVENT = "launch_site_focus"
+"""Opens one launch's card on the map: the one the pilot asks about. Never changes the plan."""
 KEEP_RESULTS = 20
 AIRSPACE_DETAIL = 10
 """The agent gets every airspace warning for the best proposed launches; for the others the danger
@@ -162,6 +162,7 @@ class LaunchWind:
         foehn: FoehnStore | None = None,
     ) -> None:
         self.sites = sites
+        self._photos = {site.id: list(site.photos) for site in sites if site.photos}
         self.airspace = airspace
         self.rain = rain
         self.foehn = foehn
@@ -425,7 +426,7 @@ class LaunchWind:
                 "`landings` are the landing fields on the launch's SHV/FSVL poster, nearest first, with the "
                 "straight-line distance and height below the launch; the poster doesn't say which launch lands "
                 "where, and the wind at the landing is not checked. Remarks are in the poster's language. "
-                "Launches past the best few give only `landings_count`: `select_launch_site` gives their landings.",
+                "Launches past the best few give only `landings_count`: `show_launch_site` gives their landings.",
                 "Föhn (`foehn`) is a warning for the day, never a reason an hour fails: launches on the side the "
                 "föhn falls on stay proposed but carry `foehn_warning`. No warning does not mean no föhn.",
                 "Rain and thunderstorms are MeteoSwiss's local forecast at the nearest forecast point "
@@ -517,6 +518,9 @@ class LaunchWind:
             sites = [s for s in sites if s["site_id"] in site_ids]
         for site in sites:
             site["hourly"] = stored["hourly"].get(site["site_id"], [])
+            # For the cards only: the agent's results never carry the photos.
+            if site["site_id"] in self._photos:
+                site["photos"] = self._photos[site["site_id"]]
         return {
             "result_id": result_id,
             "date": stored["date"],
@@ -526,7 +530,7 @@ class LaunchWind:
             "limits": {k: stored["limits"][k] for k in ("wind_kmh_below", "gusts_kmh_below")},
             "fetched_at": stored["fetched_at"],
             "source": stored["source"],
-            # For the trip panel's banner: the day's föhn risk, or an error, or None if not checked.
+            # For the search card's föhn banner: the day's föhn risk, or an error, or None if not checked.
             "foehn": stored.get("foehn"),
             "sites": sites,
         }
@@ -620,7 +624,7 @@ def brief_airspace(launch: dict[str, Any]) -> dict[str, Any]:
 
 
 def brief_landings(launch: dict[str, Any]) -> dict[str, Any]:
-    """The launch with its landings cut to a count (`select_launch_site` gives them)."""
+    """The launch with its landings cut to a count (`show_launch_site` gives them)."""
     if "landings" not in launch:
         return launch
     out = {k: v for k, v in launch.items() if k != "landings"}
@@ -848,13 +852,14 @@ def launch_sites_tools(store: LaunchWind) -> list[Callable[..., Awaitable[Any]]]
             metadata=event,
         )
 
-    async def select_launch_site(result_id: str, site_id: str) -> ToolReturn | dict[str, Any]:
-        """Select the launch the pilot has decided on, or wants to know more about, in the trip
-        panel and on the map beside the chat. The panel then shows only that launch and the trip
-        to it, instead of the list of all launches, and the map opens its details and draws the
-        landings on its poster. Call it as soon as the pilot picks one launch ("let's go to
-        Heimatt", "tell me about Niesen"). Returns the launch's landings (SHV/FSVL poster),
-        nearest first, with distance, height below the launch, difficulty and remarks.
+    async def show_launch_site(result_id: str, site_id: str) -> ToolReturn | dict[str, Any]:
+        """Show one launch of a `find_launch_sites` result to the pilot: its card in the chat
+        (forecast, airspace, landings, how to get there, an "Add to plan" button) and on the map
+        beside the chat, with the landings on its poster. It does not change the pilot's plan.
+        Call it when the pilot asks about one launch ("tell me about Niesen", "what about
+        Fiesch?") or decides on one (then also `propose_plan_change`). Returns the launch's
+        landings (SHV/FSVL poster), nearest first, with distance, height below the launch,
+        difficulty and remarks.
 
         Args:
             result_id: The `result_id` of the `find_launch_sites` result the launch is in.
@@ -866,15 +871,15 @@ def launch_sites_tools(store: LaunchWind) -> list[Callable[..., Awaitable[Any]]]
             return {"error": f"Invalid request: {error}."}
         return ToolReturn(
             return_value={
-                "selected": sites[0]["name"],
-                "shown_in_trip_panel": True,
+                "shown": sites[0]["name"],
+                "card_in_chat": True,
                 "landings": sites[0].get("landings", []),
             },
             metadata=CustomEvent(
                 type=EventType.CUSTOM,
-                name=SELECT_EVENT,
+                name=FOCUS_EVENT,
                 value={"result_id": result_id.strip(), "site_id": site_id},
             ),
         )
 
-    return [find_launch_sites, show_launch_sites_on_map, select_launch_site]
+    return [find_launch_sites, show_launch_sites_on_map, show_launch_site]

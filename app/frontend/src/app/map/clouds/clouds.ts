@@ -1,8 +1,14 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse, httpResource, type HttpResourceRequest } from '@angular/common/http';
+import type { AbstractAgent } from '@ag-ui/client';
+import { CopilotKit } from '@copilotkit/angular';
 import type { FeatureCollection, Point, Polygon } from 'geojson';
 import { BACKEND_URL } from '../../backend-url';
 import { ForecastTime } from '../../forecast/forecast-time';
+import { TestData } from '../../test-data';
+
+/** The AG-UI CUSTOM event of the agent's `show_clouds_on_map` (backend tools/clouds.py). */
+export const CLOUDS_EVENT = 'clouds';
 
 /** One 0.1° cell, as `GET /api/layers/clouds` sends it: hourly values on the day's `hours`. */
 export interface CloudCellProperties {
@@ -180,14 +186,19 @@ export function describeCloudError(error: unknown): string {
 @Injectable({ providedIn: 'root' })
 export class CloudLayer {
   private readonly time = inject(ForecastTime);
+  private readonly testData = inject(TestData);
 
   readonly visible = signal(false);
   readonly mode = signal<CloudMode>('cover');
+  /** A point the agent asked to zoom to; the map consumes it. */
+  readonly focus = signal<{ latitude: number; longitude: number } | null>(null);
+  /** A date the agent asked for; the map selects it on the time bar if the wind has that day. */
+  readonly requestedDate = signal<string | null>(null);
 
   readonly resource = httpResource<CloudDay>((): HttpResourceRequest | undefined => {
     const date = this.time.date();
     return this.visible() && date
-      ? { url: `${BACKEND_URL}/api/layers/clouds`, params: { date } }
+      ? { url: `${BACKEND_URL}/api/layers/clouds`, params: { date }, headers: this.testData.headers() }
       : undefined;
   });
 
@@ -197,6 +208,48 @@ export class CloudLayer {
   readonly error = computed(() =>
     this.visible() && this.resource.error() ? describeCloudError(this.resource.error()) : null,
   );
+
+  constructor() {
+    const watched = new WeakSet<AbstractAgent>();
+    // Like AirspaceLayer: every agent run is watched, as CopilotKit may run a per-thread clone.
+    const subscription = inject(CopilotKit).core.subscribe({
+      onAgentRunStarted: ({ agent }) => {
+        if (watched.has(agent)) {
+          return;
+        }
+        watched.add(agent);
+        agent.subscribe({
+          onCustomEvent: ({ event }) => {
+            if (event.name === CLOUDS_EVENT) {
+              this.show(event.value);
+            }
+          },
+        });
+      },
+    });
+    inject(DestroyRef).onDestroy(() => subscription.unsubscribe());
+  }
+
+  /** Applies a `show_clouds_on_map` event: switches the layer on, in its view, day and point. */
+  show(value: unknown): void {
+    const event = value as {
+      date?: unknown;
+      view?: unknown;
+      focus?: { latitude?: unknown; longitude?: unknown } | null;
+    } | null;
+    this.visible.set(true);
+    if (event?.view === 'cover' || event?.view === 'base') {
+      this.mode.set(event.view);
+    }
+    if (typeof event?.date === 'string') {
+      this.requestedDate.set(event.date);
+    }
+    const lat = event?.focus?.latitude;
+    const lng = event?.focus?.longitude;
+    if (typeof lat === 'number' && typeof lng === 'number' && isFinite(lat) && isFinite(lng)) {
+      this.focus.set({ latitude: lat, longitude: lng });
+    }
+  }
 
   toggle(): void {
     this.visible.update((visible) => !visible);

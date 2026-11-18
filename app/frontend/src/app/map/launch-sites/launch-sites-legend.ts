@@ -19,7 +19,7 @@ import { launchHourIndex, LaunchSites, statusAt } from './launch-sites';
 export class LaunchSitesLegend {
   protected readonly launchSites = inject(LaunchSites);
   /** Kept here, not in the template, so collapsing survives the card's re-renders. */
-  protected readonly open = signal(true);
+  protected readonly open = signal(false);
   private readonly time = inject(ForecastTime);
   private readonly wind = inject(WindData);
 

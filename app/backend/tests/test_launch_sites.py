@@ -380,15 +380,35 @@ def test_show_on_map_checks_its_arguments(tmp_path):
     assert shown.return_value == {"shown_on_map": 1, "fit": 1, "do_not_fit": 0, "date": "2026-11-05"}
 
 
-def test_select_sends_the_picked_launch(tmp_path):
+def test_show_launch_site_focuses_the_launch(tmp_path):
     store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)})
-    find, _, select = launch_sites_tools(store)
+    find, _, show_site = launch_sites_tools(store)
     result_id = asyncio.run(find(date="2026-11-05")).return_value["result_id"]
-    assert "test/other" in asyncio.run(select(result_id=result_id, site_id="test/other"))["error"]
-    picked = asyncio.run(select(result_id=result_id, site_id="test/good"))
-    assert picked.metadata.name == "launch_site_selected"
-    assert picked.metadata.value == {"result_id": result_id, "site_id": "test/good"}
-    assert picked.return_value == {"selected": "Good", "shown_in_trip_panel": True, "landings": []}
+    assert "test/other" in asyncio.run(show_site(result_id=result_id, site_id="test/other"))["error"]
+    shown = asyncio.run(show_site(result_id=result_id, site_id="test/good"))
+    assert shown.metadata.name == "launch_site_focus"
+    assert shown.metadata.value == {"result_id": result_id, "site_id": "test/good"}
+    assert shown.return_value == {"shown": "Good", "card_in_chat": True, "landings": []}
+
+
+def test_scaled_image_url():
+    from para_oracle.launch_sites import scaled_image_url
+
+    assert scaled_image_url("https://cdn.shopify.com/s/files/a.jpg?v=1", 2000) == "https://cdn.shopify.com/s/files/a.jpg?v=1&width=2000"
+    assert scaled_image_url("https://example.org/a.jpg", 2000) == "https://example.org/a.jpg"
+
+
+def test_photos_go_to_the_map_but_never_to_the_agent(tmp_path):
+    from dataclasses import replace
+
+    photo = {"url": "https://cdn.example/good.jpg", "credit": None, "page": "https://x.example", "source": "test"}
+    store, _ = make_store(tmp_path, [replace(site("Good"), photos=(photo,))], {"test/good": location(12, 180, 20)})
+    find, _, show_site = launch_sites_tools(store)
+    found = asyncio.run(find(date="2026-11-05"))
+    assert "cdn.example" not in json.dumps(found.return_value)
+    assert found.metadata.value["sites"][0]["photos"] == [photo]
+    shown = asyncio.run(show_site(result_id=found.return_value["result_id"], site_id="test/good"))
+    assert "cdn.example" not in json.dumps(shown.return_value)
 
 
 # --- Landings -----------------------------------------------------------------------------------
@@ -419,7 +439,7 @@ def test_find_lists_landings_nearest_first(tmp_path):
     )
     good = LaunchSite(**{**site("Good").__dict__, "landings": landings})
     store, _ = make_store(tmp_path, [good], {"test/good": location(12, 180, 20)})
-    find, show, select = launch_sites_tools(store)
+    find, show, show_site = launch_sites_tools(store)
     result = asyncio.run(find(date="2026-11-05")).return_value
     listed = result["proposed"][0]["landings"]
     assert [l["name"] for l in listed] == ["B Near", "A Far", "C Unknown"]
@@ -434,9 +454,9 @@ def test_find_lists_landings_nearest_first(tmp_path):
         "remarks": "Im Sommer starker Talwind!",
     }
     assert listed[2]["latitude"] is None and "distance_km" not in listed[2]
-    # The map gets them too, and selecting the launch gives them to the agent.
+    # The map gets them too, and showing the launch gives them to the agent.
     assert asyncio.run(show(result_id=result["result_id"])).metadata.value["sites"][0]["landings"] == listed
-    picked = asyncio.run(select(result_id=result["result_id"], site_id="test/good"))
+    picked = asyncio.run(show_site(result_id=result["result_id"], site_id="test/good"))
     assert picked.return_value["landings"] == listed
 
 
@@ -575,7 +595,7 @@ def test_load_hikeandfly(tmp_path):
             [
                 {"name": "Gipfel", "url": "https://hikeandfly.com/de-ch/pages/gipfel", "height_m": 2000,
                  "start": "Dorf", "landing": "Tal", "launch_direction": "SO, S", "hike_gain_m": 800,
-                 "flight_gain_m": 1200},
+                 "flight_gain_m": 1200, "image_url": "https://cdn.example/gipfel.jpg", "photo_credit": "@pilot"},
                 {"name": "Lost", "url": "https://hikeandfly.com/de-ch/pages/lost", "height_m": 1500,
                  "start": "X", "landing": "Y", "launch_direction": "W", "hike_gain_m": 500, "flight_gain_m": 900},
             ]
@@ -591,12 +611,19 @@ def test_load_hikeandfly(tmp_path):
             }}
         )
     )  # fmt: skip
-    gipfel, lost = load_hikeandfly(routes, located)
+    photos = tmp_path / "photos.json"
+    photos.write_text(json.dumps({"photos": {"https://cdn.example/gipfel.jpg": {"aspect": 5.0, "panels": [[0, 0.5], [0.51, 1]]}}}))
+    gipfel, lost = load_hikeandfly(routes, located, photos)
     assert (gipfel.kind, gipfel.id, gipfel.name, gipfel.canton) == ("hike_and_fly", "hikeandfly/gipfel", "Gipfel, 2000 m", "OW")
     assert gipfel.sectors == ((112.5, 157.5), (157.5, 202.5))  # SO = Südost
     assert gipfel.hike["hike_gain_m"] == 800 and gipfel.hike["located_as"] == "Gipfel Gipfel (OW)"
     assert gipfel.problem is None
+    assert gipfel.photos == ({"url": "https://cdn.example/gipfel.jpg", "credit": "@pilot",
+                              "page": "https://hikeandfly.com/de-ch/pages/gipfel", "source": "hikeandfly.com",
+                              "aspect": 5.0, "panels": [[0, 0.5], [0.51, 1]],
+                              "thumb": "https://cdn.example/gipfel.jpg", "large": "https://cdn.example/gipfel.jpg"},)
     assert lost.problem.startswith("launch not located")
+    assert lost.photos == ()
 
 
 def test_committed_hikeandfly():
@@ -609,6 +636,9 @@ def test_committed_hikeandfly():
     assert len(located) >= 50
     # Located launches lie in Switzerland, at the route's height (± 150 m, the script's rule).
     assert all(r.canton for r in located)
+    # Every route's collage is split into its photos, and the cards load a smaller copy.
+    assert all(len(r.photos) == 1 and 3 <= len(r.photos[0]["panels"]) <= 6 for r in routes)
+    assert all("width=2000" in r.photos[0]["thumb"] for r in routes)
 
 
 def test_find_tells_the_kinds_apart(tmp_path):

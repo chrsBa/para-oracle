@@ -14,6 +14,7 @@ import { BACKEND_URL } from '../../backend-url';
 import { ForecastTime } from '../../forecast/forecast-time';
 import { shortTime } from '../../forecast/swiss-time';
 import { WindData, type WindDay, type WindPointProperties } from './wind-api';
+import { TestData } from '../../test-data';
 
 /**
  * The answer of `GET /api/layers/wind/detail`: the finer points of one box, aligned to the base
@@ -195,6 +196,7 @@ export function describeDetailError(error: unknown, now: Date): DetailStatus {
 export class WindDetail {
   private readonly wind = inject(WindData);
   private readonly time = inject(ForecastTime);
+  private readonly testData = inject(TestData);
 
   /** The map's last settled view; null until the map reports one. */
   private readonly view = signal<MapView | null>(null);
@@ -239,6 +241,7 @@ export class WindDetail {
     return {
       url: `${BACKEND_URL}/api/layers/wind/detail`,
       params: { date: base.date, south, west, north, east, level },
+      headers: this.testData.headers(),
     };
   });
 

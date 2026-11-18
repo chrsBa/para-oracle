@@ -4,8 +4,9 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { vi } from 'vitest';
 import { LocationPreference } from '../../chat/location/location-preference';
-import { LaunchSites, type LaunchSitesResult } from '../../map/launch-sites/launch-sites';
+import type { LaunchSitesResult } from '../../map/launch-sites/launch-sites';
 import { parseRoute, RouteLayer, type Route } from '../../map/route/route';
+import { swissDate } from '../../forecast/swiss-time';
 import { GettingThere } from './getting-there';
 import { journey, tripTime, type TripResult } from './trip-plan';
 
@@ -179,8 +180,10 @@ describe('journey', () => {
 });
 
 describe('GettingThere', () => {
+  // A later day, so the trip aims at the first fitting hour whenever the test runs.
+  const LATER = swissDate(new Date(Date.now() + 2 * 86_400_000));
   const SITES = {
-    date: '2026-11-12',
+    date: LATER,
     sites: [
       {
         site_id: 'braunwald/1-gumengrat',
@@ -194,26 +197,29 @@ describe('GettingThere', () => {
     ],
   } as unknown as LaunchSitesResult;
 
-  function setup(start: string | null) {
+  function setup(start: string | null, existing: Route | null = null) {
     localStorage.clear();
     if (start) {
       localStorage.setItem('para-oracle.trip.start', start);
     }
-    const selected = signal<number | null>(null);
-    const route = signal<Route | null>(null);
-    const showRoute = vi.fn((value: unknown) => route.set(parseRoute(value)));
+    const route = signal<Route | null>(existing);
+    const showRoute = vi.fn((value: unknown) => {
+      route.set(parseRoute(value));
+      return route();
+    });
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: LaunchSites, useValue: { result: signal(SITES), selected } },
         { provide: RouteLayer, useValue: { route, showRoute } },
         { provide: LocationPreference, useValue: { auto: signal(false) } },
       ],
     });
     const fixture = TestBed.createComponent(GettingThere);
+    fixture.componentRef.setInput('site', SITES.sites[0]);
+    fixture.componentRef.setInput('date', SITES.date);
     fixture.detectChanges();
-    return { fixture, selected, route, showRoute, http: TestBed.inject(HttpTestingController) };
+    return { fixture, route, showRoute, http: TestBed.inject(HttpTestingController) };
   }
 
   /** A route to the launch, as the backend sends it, with the steps for the panel. */
@@ -230,22 +236,16 @@ describe('GettingThere', () => {
 
   afterEach(() => localStorage.clear());
 
-  it('shows nothing until a launch is selected, then the poster access text', () => {
-    const { fixture, selected } = setup(null);
-    expect(fixture.nativeElement.textContent.trim()).toBe('');
-    selected.set(0);
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Getting there · 1 Gumengrat');
+  it("shows the poster's access text", () => {
+    const { fixture } = setup(null);
     expect(fixture.nativeElement.textContent).toContain('Mit der Standseilbahn');
   });
 
   it('plans at once with a remembered start, aiming at the first fitting hour, and draws it', async () => {
-    const { fixture, selected, showRoute, http } = setup('Zürich HB');
-    selected.set(0);
-    fixture.detectChanges();
+    const { fixture, showRoute, http } = setup('Zürich HB');
     const request = http.expectOne((r) => r.url === '/api/route-to-launch');
     expect(request.request.params.get('from_place')).toBe('Zürich HB');
-    expect(request.request.params.get('date')).toBe('2026-11-12');
+    expect(request.request.params.get('date')).toBe(LATER);
     expect(request.request.params.get('time')).toBe('11:00');
     expect(request.request.params.get('arrive_by')).toBe('true');
     request.flush({ result: RESULT, route: ROUTE });
@@ -254,12 +254,13 @@ describe('GettingThere', () => {
     expect(showRoute).toHaveBeenCalledWith(ROUTE);
     expect(fixture.nativeElement.textContent).toContain('Bottom · lift valley station');
     expect(fixture.nativeElement.textContent).toContain('Check the lift with the operator.');
+    // The form folds away once the trip is shown.
+    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Change start or travel');
   });
 
   it('waits for a start when none is known, and shows the backend error', async () => {
-    const { fixture, selected, http } = setup(null);
-    selected.set(0);
-    fixture.detectChanges();
+    const { fixture, http } = setup(null);
     http.expectNone('/api/route-to-launch');
     const input = fixture.nativeElement.querySelector('input[type=text]') as HTMLInputElement;
     input.value = 'Nowhere';
@@ -276,21 +277,15 @@ describe('GettingThere', () => {
     expect(localStorage.getItem('para-oracle.trip.start')).toBe('Nowhere');
   });
 
-  it("shows the agent's route to the selected launch instead of planning again", () => {
-    const { fixture, selected, route, http } = setup('Zürich HB');
-    route.set(parseRoute(ROUTE));
-    selected.set(0);
-    fixture.detectChanges();
+  it("shows the agent's route to this launch instead of planning again", () => {
+    const { fixture, http } = setup('Zürich HB', parseRoute(ROUTE));
     http.expectNone('/api/route-to-launch');
     expect(fixture.nativeElement.textContent).toContain('Bottom · lift valley station');
-    expect(fixture.nativeElement.textContent).toContain('Plan again');
   });
 
   it("doesn't show a route to another launch", () => {
-    const { fixture, selected, route } = setup(null);
-    route.set(parseRoute({ ...ROUTE, to: { name: 'Elsewhere', latitude: 46.5, longitude: 7.5 } }));
-    selected.set(0);
-    fixture.detectChanges();
+    const other = parseRoute({ ...ROUTE, to: { name: 'Elsewhere', latitude: 46.5, longitude: 7.5 } });
+    const { fixture } = setup(null, other);
     expect(fixture.nativeElement.textContent).not.toContain('Bottom · lift valley station');
   });
 });

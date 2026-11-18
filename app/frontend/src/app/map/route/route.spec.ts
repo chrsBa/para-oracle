@@ -321,8 +321,8 @@ describe('routeSiteIndex', () => {
   });
 });
 
-describe('RouteLayer and the launches', () => {
-  it('selects the launch a route goes to, else keeps it as a route elsewhere', () => {
+describe('RouteLayer', () => {
+  it('remembers each route by its id and never selects a launch', () => {
     TestBed.configureTestingModule({
       providers: [
         {
@@ -333,28 +333,20 @@ describe('RouteLayer and the launches', () => {
     });
     const routes = TestBed.inject(RouteLayer);
     const launchSites = TestBed.inject(LaunchSites);
-    const trip = {
-      launch: { name: 'Pilatus Kulm' },
-      bottom: { name: 'Alpnachstad', kind: 'lift valley station' },
-      steps: [],
-    };
-
-    routes.showRoute({ ...ROUTE, trip });
-    expect(routes.elsewhere()?.trip?.notes).toEqual([]); // no launches shown yet
-
     launchSites.result.set({
       date: '2026-11-10',
       sites: [{ name: 'Pilatus Kulm', latitude: 46.98, longitude: 8.26 }],
     } as LaunchSitesResult);
-    expect(routes.elsewhere()).toBeNull(); // a new result clears it
-    launchSites.visible.set(false);
-    routes.showRoute(ROUTE);
-    expect(launchSites.selected()).toBe(0);
-    expect(launchSites.visible()).toBe(true);
-    expect(routes.elsewhere()).toBeNull();
 
-    routes.showRoute({ ...ROUTE, to: { name: 'Rigi', latitude: 47.05, longitude: 8.48 } });
-    expect(routes.elsewhere()?.to.name).toBe('Rigi');
+    expect(routes.showRoute({ nope: 1 })).toBeNull();
+    const shown = routes.showRoute(ROUTE);
+    expect(shown?.route_id).toBe(ROUTE.route_id);
+    expect(routes.byId(ROUTE.route_id)?.summary).toBe(ROUTE.summary);
+    expect(routes.shown()?.route_id).toBe(ROUTE.route_id);
     expect(launchSites.selected()).toBeNull();
+
+    routes.clear();
+    expect(routes.shown()).toBeNull();
+    expect(routes.byId(ROUTE.route_id)).toBeUndefined();
   });
 });

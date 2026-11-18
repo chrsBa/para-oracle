@@ -13,7 +13,9 @@ import { WindData, type WindDay, type WindPointProperties } from './wind/wind-ap
 import { WindDetail, type WindDetailDay } from './wind/wind-detail';
 import { LaunchSites, type LaunchSitesResult } from './launch-sites/launch-sites';
 import { AirspaceLayer } from './airspace/airspace';
+import { CloudLayer } from './clouds/clouds';
 import { RouteLayer } from './route/route';
+import { PlanStore } from '../plan/plan-store';
 
 /** The airspace layer, switched off. */
 const AIRSPACE_OFF = {
@@ -21,6 +23,21 @@ const AIRSPACE_OFF = {
   useValue: {
     visible: signal(false),
     day: signal(undefined),
+    focus: signal(null),
+    requestedDate: signal(null),
+  },
+};
+
+/** The cloud layer, switched off. */
+const CLOUDS_OFF = {
+  provide: CloudLayer,
+  useValue: {
+    visible: signal(false),
+    day: signal(undefined),
+    error: signal(null),
+    mode: signal('cover'),
+    resource: { isLoading: signal(false) },
+    toggle: vi.fn(),
     focus: signal(null),
     requestedDate: signal(null),
   },
@@ -173,6 +190,7 @@ describe('MapPanel popup', () => {
           },
         },
         AIRSPACE_OFF,
+        CLOUDS_OFF,
         NO_ROUTE,
       ],
     });
@@ -219,7 +237,7 @@ describe('MapPanel popup', () => {
   });
 });
 
-describe('MapPanel launch site popup', () => {
+describe('MapPanel launch card', () => {
   const launchResult = signal<LaunchSitesResult | null>(null);
   const windHour = signal<{ time: string } | undefined>(undefined);
   let panel: MapPanel;
@@ -267,6 +285,7 @@ describe('MapPanel launch site popup', () => {
   };
 
   beforeEach(() => {
+    localStorage.clear();
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     TestBed.overrideComponent(MapPanel, { set: { template: '', imports: [] } });
     TestBed.configureTestingModule({
@@ -285,6 +304,7 @@ describe('MapPanel launch site popup', () => {
           },
         },
         AIRSPACE_OFF,
+        CLOUDS_OFF,
         NO_ROUTE,
       ],
     });
@@ -297,39 +317,30 @@ describe('MapPanel launch site popup', () => {
     vi.restoreAllMocks();
   });
 
-  it('describes a launch that fits and one that does not', () => {
-    panel['selectSite']([{ id: 0 } as MapGeoJSONFeature]);
-    expect(panel['sitePopup']()).toMatchObject({
-      lngLat: [7.82, 46.7],
-      details: '1310 m · Leicht',
-      fits: true,
-      hours: '09:00-12:00, 15:00',
-      wind: 'Wind up to 12.5 km/h, gusts up to 20 km/h',
-      direction: 'from 200° to 250°',
-    });
+  it('docks the clicked launch’s card over the map', () => {
+    expect(panel['mapCard']()).toBeNull();
     panel['selectSite']([{ id: 1 } as MapGeoJSONFeature]);
-    expect(panel['sitePopup']()).toMatchObject({
-      details: '',
-      fits: false,
-      failing: 'wind direction 6 h, gusts 2 h',
-    });
+    expect(panel['mapCard']()?.site.name).toBe('2 Bergbo');
+    expect(panel['mapCard']()?.result.result_id).toBe('abc');
+    panel['closeCard']();
+    expect(panel['mapCard']()).toBeNull();
   });
 
-  it("adds the time bar's hour when the result has it", () => {
-    panel['selectSite']([{ id: 0 } as MapGeoJSONFeature]);
-    expect(panel['sitePopup']()?.now).toBeNull();
-    windHour.set({ time: '2026-11-06T14:00:00+01:00' });
-    expect(panel['sitePopup']()?.now).toEqual({
-      time: '14:00',
-      wind: '18 km/h from SW (225°), gusts 28 km/h',
-      fits: true,
-      why: '',
-    });
-  });
-
-  it('closes the popup when a new result arrives', () => {
+  it('closes the card when a new result arrives', () => {
     panel['selectSite']([{ id: 0 } as MapGeoJSONFeature]);
     launchResult.set({ ...result, result_id: 'def' });
-    expect(panel['sitePopup']()).toBeNull();
+    expect(panel['mapCard']()).toBeNull();
+  });
+
+  it('shows the plan’s launch on its pin, as it was added', () => {
+    const plan = TestBed.inject(PlanStore);
+    expect(panel['planLaunchData']().features).toEqual([]);
+    plan.setLaunch(result, result.sites[0]);
+    expect(panel['planLaunchData']().features[0].properties.label).toBe('Your plan: 1 Chalet, 1310 m');
+
+    launchResult.set({ ...result, result_id: 'def', sites: [] });
+    panel['openPlanCard']();
+    expect(panel['mapCard']()?.site.site_id).toBe('a/1');
+    expect(panel['mapCard']()?.result.result_id).toBe('abc');
   });
 });

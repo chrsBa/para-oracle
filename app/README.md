@@ -2,7 +2,13 @@
 
 The chat-and-map prototype. An Angular 22 frontend shows CopilotKit's chat next to a MapLibre map; a FastAPI backend runs a Pydantic AI agent on Claude or on a local model served by [Ollama](https://ollama.com). The browser talks to the backend over AG-UI (`POST /agent`).
 
-**Status:** chat, swisstopo base map and a wind layer (arrows plus a day and hour picker under the map). The agent has four wind tools (prompt `v1`): a model comparison at a point (`compare_wind_models`), a wind profile at a point (`get_wind_profile`), and region summaries near the ground on a fine grid (`get_wind_near_ground`) and aloft on a coarse one (`get_wind_aloft_region`). No trip plan yet.
+**Status:** chat beside the swisstopo base map (both always shown), a plan window over the map, cards in the chat, the map with wind arrows (finer ones when zoomed in, a day and hour picker under the map), a cloud layer, an airspace layer, launch sites with their landings, and routes to a launch. The agent (prompt `v10`) has 16 backend tools and one in the browser:
+- launch sites: `find_launch_sites` (wind, rain, thunderstorms, cloud base, föhn and airspace at every SHV/FSVL launch and hike & fly route), `show_launch_sites_on_map`, `show_launch_site`;
+- the plan: `propose_plan_change` (a card the pilot confirms) and `add_to_plan` (only when the pilot asks; applied at once, with Undo);
+- clouds: `show_clouds_on_map`;
+- wind: `compare_wind_models`, `get_wind_profile`, `get_wind_near_ground`, `get_wind_aloft_region`;
+- airspace: `get_airspace_briefing`, `get_airspace_ceilings`, `get_dabs`, `show_airspace_on_map`;
+- getting there: `plan_route_to_launch`, `show_hiking_trails`, and the browser-side `ask_device_location`.
 
 ## Run it
 
@@ -55,13 +61,13 @@ Set `PARA_MODEL` in `app/backend/.env` and restart the backend. `GET /api/health
 Things to know about local models:
 - `PARA_EFFORT` and prompt caching are Claude-only; Ollama models ignore them.
 - The backend sends temperature 0.5. Without it Ollama uses the model's default (often 1.0), at which small models drift, for example into the German of the launch-site data.
-- Raise Ollama's context length: Ollama app → Settings → Context length, 64k or the model's maximum (`ollama show <name>`); or start the server with `OLLAMA_CONTEXT_LENGTH=65536 ollama serve`. The default (automatic: 32k on one team laptop, 2026-11-09) overflows in long chats with several tool calls, and Ollama then silently drops the start of the conversation, system prompt included (log: `truncated = 1` in `~/.ollama/logs/server.log`). The OpenAI-compatible endpoint ignores a per-request `num_ctx`. Check with `ollama ps` (column `CONTEXT`). Even at 64k, a long chat can exceed the model's maximum (`input length … exceeds the model's maximum context length`). So for `ollama:` models the backend cuts tool results from earlier turns down to their ids, names, dates and coordinates (`compact_old_tool_results` in `para_oracle/agent.py`), so `select_launch_site` and the route tools still work on an earlier search; for anything else (the wind, the airspace) the model calls the tool again. Starting a new chat also helps.
+- Raise Ollama's context length: Ollama app → Settings → Context length, 64k or the model's maximum (`ollama show <name>`); or start the server with `OLLAMA_CONTEXT_LENGTH=65536 ollama serve`. The default (automatic: 32k on one team laptop, 2026-11-09) overflows in long chats with several tool calls, and Ollama then silently drops the start of the conversation, system prompt included (log: `truncated = 1` in `~/.ollama/logs/server.log`). The OpenAI-compatible endpoint ignores a per-request `num_ctx`. Check with `ollama ps` (column `CONTEXT`). Even at 64k, a long chat can exceed the model's maximum (`input length … exceeds the model's maximum context length`). So for `ollama:` models the backend cuts tool results from earlier turns down to their ids, names, dates and coordinates (`compact_old_tool_results` in `para_oracle/agent.py`), so `show_launch_site`, `propose_plan_change` and the route tools still work on an earlier search; for anything else (the wind, the airspace) the model calls the tool again. Starting a new chat also helps.
 - They are much slower: one wind question on `gemma4:31b` took about 4 minutes on a laptop (2026-11-05).
 - They call the wind tools less reliably than Claude (for example with a wrong date). Check that every answer is grounded in tool output before trusting a model for the demo.
 
 ## Settings in `app/backend/.env`
 
-Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. Variables already set in your shell win over `.env`. If the backend uses the wrong key or model, run `unset ANTHROPIC_API_KEY PARA_MODEL PARA_EFFORT PARA_PROMPT OLLAMA_BASE_URL` and start it again.
+Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. Variables already set in your shell win over `.env`. If the backend uses the wrong key or model, run `unset ANTHROPIC_API_KEY PARA_MODEL PARA_EFFORT PARA_PROMPT OLLAMA_BASE_URL OPENROUTESERVICE_API_KEY` and start it again.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -70,16 +76,28 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `PARA_EFFORT` | `low` | `low`, `medium` or `high`. Ollama models ignore it. |
 | `OLLAMA_BASE_URL` | `http://localhost:11434/v1` | Ollama's OpenAI-compatible endpoint, used only for `ollama:` models. |
 | `OPENROUTESERVICE_API_KEY` | (none) | [openrouteservice](https://openrouteservice.org/dev/#/signup) key for car, bike and hike routes (free: 2,000 routes a day, 40 a minute). Without it those modes answer with an error; public transport works without a key. |
-| `PARA_PROMPT` | `v9` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
+| `PARA_PROMPT` | `v10` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `app/backend/para_oracle/main.py` | FastAPI: `POST /agent` (AG-UI), `GET /api/layers/wind`, `GET /api/layers/wind/detail`, `GET /api/layers/wind-aloft`, `GET /api/layers/airspace`, `GET /api/route-to-launch`, `GET /api/health` |
+| `app/dev.sh` | Starts the backend and the frontend together |
+| `app/backend/para_oracle/main.py` | FastAPI: `POST /agent` (AG-UI), `GET /api/layers/wind`, `GET /api/layers/wind/detail`, `GET /api/layers/clouds`, `GET /api/layers/wind-aloft`, `GET /api/layers/airspace`, `GET /api/route-to-launch`, `GET /api/health` |
 | `app/backend/para_oracle/wind.py` | Wind grid from Open-Meteo: fetch, cache, Swiss-time day slices (`GET /api/layers/wind`) |
 | `app/backend/para_oracle/wind_detail.py` | Finer arrows for zoomed-in views: per-run cache and the 2,500-calls/24 h detail budget (`GET /api/layers/wind/detail`) |
-| `app/backend/para_oracle/tools/model_compare.py` | Agent tool `compare_wind_models`: 10 m wind of five models at one point, spread and agreement per hour, 30-min cache, the agent's 1,400-calls/24 h budget |
+| `app/backend/para_oracle/clouds.py` | Cloud cover and cloud base from the wind grid's own snapshot (`GET /api/layers/clouds`) |
+| `app/backend/para_oracle/launch_sites.py` | SHV/FSVL launches and landings from `output/sites.json`, hike & fly routes, wind sectors parsed from the poster text |
+| `app/backend/para_oracle/tools/launch_sites.py` | Agent tools `find_launch_sites`, `show_launch_sites_on_map` and `show_launch_site` (AG-UI CUSTOM events `launch_sites`, `launch_site_focus`) |
+| `app/backend/para_oracle/plan.py` | The pilot's plan as the browser sends it with every run (AG-UI state `trip_plan`), validated leniently, and its description for the prompt |
+| `app/backend/para_oracle/tools/plan.py` | Agent tools `propose_plan_change` and `add_to_plan`: check a launch, landing, route, day or checklist against the data; the browser shows a card the pilot confirms, or applies the change the pilot asked for, with Undo |
+| `app/backend/para_oracle/tools/clouds.py` | Agent tool `show_clouds_on_map`: switches the map's cloud layer on, for a day the forecast has, in the cover or cloud-base view |
+| `app/backend/para_oracle/rain.py` | Rain and thunderstorms at the launches from MeteoSwiss's local forecasts |
+| `app/backend/para_oracle/foehn.py` | Föhn risk for a day from three Open-Meteo signals |
+| `app/backend/para_oracle/sun.py` | Sunrise and sunset, so only hours in daylight fit |
+| `app/backend/para_oracle/regions.py` | Region names a pilot types (cantons, large regions, flying regions; DE/FR/IT/EN) resolved to cantons and districts |
+| `app/backend/para_oracle/geocode.py` | Swiss place names to coordinates with swisstopo's search |
+| `app/backend/para_oracle/tools/model_compare.py` | Agent tool `compare_wind_models`: 10 m wind of five models at one point, spread and agreement per hour, 30-min cache; spends from the agent's 3,000-calls/24 h budget |
 | `app/backend/para_oracle/tools/wind_aloft.py` | Agent tools `get_wind_profile` and `get_wind_aloft_region`: wind at heights above sea level and ground, nearest DWD ICON level; 3 h column cache |
 | `app/backend/para_oracle/tools/wind_near_ground.py` | Agent tool `get_wind_near_ground`: 10/100/200 m above ground on a 0.025-0.1° grid; 10 m from the map's ICON-CH1 grid where it has the point |
 | `app/backend/para_oracle/airspace.py` | Airspace and DABS per day through the root script `airspace_briefing.py`: point briefings, ceilings, the map layer (`GET /api/layers/airspace`) |
@@ -87,20 +105,27 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `app/backend/para_oracle/routes.py` | The trip to a launch in steps (to the bottom, up, the walk): openrouteservice (car, bike, hike), transport.opendata.ch (public transport, lifts, the valley station), swisstopo height profile (hike climb), DIN 33466 walking time; in-memory caches |
 | `app/backend/para_oracle/tools/routes.py` | Agent tools `plan_route_to_launch` (AG-UI CUSTOM event `route`) and `show_hiking_trails` (event `hiking_trails`) |
 | `app/backend/para_oracle/trails.py` | Official hiking trails near a hike or around a point, selected and clipped in LV95 |
+| `app/backend/para_oracle/testdata/` | Test data (development only): made-up answers in the formats of every outside service (`services.py`), from a made-up week of weather, terrain and places (`world.py`); the `X-Para-Data: test` switch (`__init__.py`) |
 | `app/backend/para_oracle/open_meteo_calls.py` | Persistent ledger of Open-Meteo forecast calls, minute pacing, budget checks |
 | `app/backend/para_oracle/data/wind_mask_ch10km.json` | The 0.1° lattice points within 10 km of Switzerland (border © swisstopo) |
-| `app/backend/scripts/build_wind_mask.py` | One-off builder of that mask from swisstopo's national border |
+| `app/backend/para_oracle/data/site_regions.json`, `hikeandfly_sites.json` | Canton, district and municipality of every launch, and the hike & fly locations (from swisstopo) |
+| `app/backend/scripts/` | One-off builders of those three files from swisstopo (`build_wind_mask.py`, `build_site_regions.py`, `build_hikeandfly_sites.py`); the app never runs them |
 | `app/backend/para_oracle/agent.py` | The Pydantic AI agent: Claude with its settings, a local Ollama model, or the TestModel |
 | `app/backend/para_oracle/prompts/agent/` | Versioned system prompts (`PARA_PROMPT`) |
 | `app/backend/para_oracle/settings.py` | Environment settings and `REPO_ROOT` |
 | `app/backend/tests/` | pytest; runs on the TestModel, never calls Claude |
-| `app/frontend/src/app/layout/` | The chat, trip and map panes: widths dragged at the splitters (arrow keys too; double-click resets), collapsing with the arrow in each pane's top-right corner (`pane-hide.ts`; the map's sits under the zoom buttons) or the top-bar toggles, reopening from the collapsed rail, remembered in `localStorage`; on phones the panes stack and only collapse |
-| `app/frontend/src/app/chat/` | CopilotKit chat, the error banner, and the location prompt (`location/`, frontend tool `ask_device_location`) |
-| `app/frontend/src/app/trip/` | Trip panel between chat and map: day, limits, best window and the launches that fit, as dashboard tiles and a list; a click selects the launch on the map |
+| `app/frontend/src/app/layout/` | The chat's width beside the map: dragged at the splitter (arrow keys too; double-click resets), remembered in `localStorage`; on phones the map sits above the chat |
+| `app/frontend/src/app/chat/` | CopilotKit chat, the error banner, the location prompt (`location/`, frontend tool `ask_device_location`), and `chat-bridge.ts` (sends the plan as AG-UI state with every run; counts the pilot's turns so cards fold) |
+| `app/frontend/src/app/plan/` | The plan: `plan-store.ts` (the pilot's decisions only, in `localStorage`; changed only by clicks), the plan window over the map (`plan-overlay`, top-bar "Plan" button), the plan's pin on the map |
+| `app/frontend/src/app/widgets/` | Cards: the launch card (docked on the map, in the chat, in the plan) and the chat cards for `find_launch_sites`, `show_launch_site`, `plan_route_to_launch`, `propose_plan_change` and `add_to_plan` (`registerRenderToolCall`); `launch-photos.ts`, a launch's photos |
+| `app/frontend/src/app/trip/` | "Getting there" inside a launch card or the plan (`getting-there/`), the föhn line of a search (`foehn-banner.ts`) and the "New trip" button (`new-trip.ts`, which also empties the plan) |
 | `app/frontend/src/app/map/` | MapLibre map with the swisstopo light base map |
-| `app/frontend/src/app/map/wind/` | Wind arrows, legend, popup and the time bar under the map |
+| `app/frontend/src/app/map/wind/` | Wind arrows, the finer arrows when zoomed in, legend, popup and the time bar under the map |
+| `app/frontend/src/app/map/clouds/` | Cloud layer (off by default): cover and cloud-base views, its legend |
+| `app/frontend/src/app/map/launch-sites/` | Launches from the agent's `launch_sites` event (every result kept by `result_id` for the chat cards), the selected launch and its landings, legend |
 | `app/frontend/src/app/map/airspace/` | Airspace layer (on demand), its legend with the on/off button, and the click popup |
 | `app/frontend/src/app/map/route/` | Route layer for `plan_route_to_launch`: lines per leg, start and launch markers, legend with "Hide route"/"Show route"; the selected hiking trails |
+| `app/frontend/src/app/test-data.ts` | The top bar's "Test data" toggle (development only): adds `X-Para-Data: test` to the map's requests, the route card and the chat agent (`ChatAgent`) |
 | `app/frontend/src/app/forecast/` | The app's one selected date and hour (`ForecastTime`), Swiss-time helpers |
 | `requirements.txt` (repo root) | Pinned Python packages for the course, exported from `app/backend` |
 
@@ -119,6 +144,40 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 - If the chat shows a red banner, check the uvicorn terminal first. A crash in `/agent` before the reply starts reaches the browser as HTTP 500, and a backend that isn't running as 502 from the dev server's proxy. When your last message got no answer, the banner's Retry sends it again.
 - The base map is swisstopo's keyless vector light base map; MapLibre's attribution control shows its "© swisstopo" credit.
 
+## Test data (development only)
+
+The "Test data" switch in the top bar makes the backend answer from made-up data instead of the live services (Open-Meteo, MeteoSwiss, swisstopo, the SHV airspace API, transport.opendata.ch, openrouteservice), for testing while those are down or slow. The top bar turns red while it is on. It is remembered per browser. Remove it before real users see the app (added 2026-11-18).
+
+- **How:** with the switch on, every request carries the header `X-Para-Data: test`. The backend then answers that request from a second set of stores, which keep their caches in `cache/test-data/`, so test and live data never mix. Their outside calls get made-up answers from `para_oracle/testdata/services.py` in the real formats; no data request leaves the machine. Only the LLM call goes out.
+- **The agent can't tell:** the prompt, the tools and the shape of every result are the same as live, and no result says "test". A test run shows how the agent behaves on live data.
+- **The week:** the weather follows the weekday, so you know what to expect:
+
+  | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+  |---|---|---|---|---|---|---|
+  | rain | fair, light NW | south föhn | good thermal day | afternoon thunderstorms | good day, light W | bise |
+
+  The wind picks up in the afternoon, and cumulus builds on the thermal days.
+- **Made up besides the weather:**
+  - **Terrain:** worked out from the known launch, landing and town altitudes.
+  - **Places:** about 75 towns plus every launch and landing.
+  - **Timetables:** trains and buses at :07 and :37, and a lift up to three in four high launches.
+  - **Trails:** a mesh of hiking trails.
+  - **DABS:** for today and tomorrow, a few areas active plus one NOTAM.
+- **Not made up:** the airspace polygons come from the cached SHV file (`cache/shv-airspaces.json`; static data, not a forecast), and the base map and photos still load from swisstopo and hikeandfly.com.
+- **Wrong place names:** a town that isn't among the made-up places isn't found, just as a typo isn't.
+
+## The plan and the cards
+
+Decided 2026-11-17 (Lukas): less text, chat and map always shown, the plan as a window over the map that holds only decisions, details in cards that close when the pilot moves on.
+
+- **Three places, three jobs.** The map is for exploring (every search redraws it). Cards are for one thing the pilot is looking at. The plan holds only what the pilot decided: day, launch, landing, way there, checklist.
+- **The plan changes only on a click or when the pilot asks:** "Add to plan" (or "Replace in plan", after an inline confirmation) in a launch or route card, a confirmed proposal card, the plan window itself, or a request in the chat ("add Niesen to my plan"). Searching or asking about other places never touches it. Replacing the launch also removes its landing and way there. Each item is a snapshot taken when it was added ("Forecast as checked …"); "Check my plan in the chat" asks the agent to re-check it.
+- **The agent reads the plan; it changes it only when asked.** The browser sends the plan with every run as AG-UI state `trip_plan` (`chat-bridge.ts` → `para_oracle/plan.py`, appended to the system prompt). When the pilot decides in the chat ("let's go to Niesen"), the agent calls `propose_plan_change`: a card with "Add to plan"/"Replace" and "Not now". When the pilot asks it to put something in the plan ("add Niesen to my plan", or "yes" to its question), it calls `add_to_plan`: the browser applies the change as the card appears (once, by the result's `change_id`) and the card says what it added or replaced, with Undo while the plan is still as the change left it (added 2026-11-18, Lukas). Prompt `v10`: replace the plan's launch this way only when the pilot named the new one; when unsure, propose.
+- **Checklist:** "Check the DABS and NOTAMs" always, plus items made in code from the launch's warnings (föhn, thunderstorms, low cloud base or low cloud, hike not checked) and the route (does the lift run). The agent may propose up to 5 items; the pilot can add their own.
+- **Cards:** each shows a short verdict and the warnings that must not be missed (föhn, thunderstorms, danger airspace, cloud base under 500 m above the launch); everything else is behind "More", "Getting there" or "Steps". A chat card folds to its header once the pilot sends the next message. A click on a launch docks its card over the map (closes on a click elsewhere, ×, or a new search); the plan's launch keeps a pin labelled "Your plan" on the map whatever search is shown.
+- **Photos:** a launch card shows the launch's photos above the verdict: one wide strip, or up to three tiles with "+N" for the rest, credited to the photographer and the source; a click opens one large with a link to its page. Today only the hike & fly routes have photos (one each, from hikeandfly.com, scraped as `image_url` and `photo_credit`); the SHV/FSVL data has none. They travel only in the map event (`photos`), never to the agent. A photo that fails to load drops out. hikeandfly.com's photos belong to their photographers: credit them, and ask before a public demo.
+- **Stored in the browser:** the plan in `localStorage` (`para-oracle.plan`), so it survives a reload; the chat doesn't. "New trip" clears both. Cards in the chat find their data by `result_id` and `route_id` from the map events of this page only.
+
 ## Wind layer
 
 - **Data:** 10 m wind, gusts and direction from MeteoSwiss's ICON-CH1/ICON-CH2 models via Open-Meteo (`meteoswiss_icon_seamless`). No key; the free tier is non-commercial only. The map credits "Weather data by Open-Meteo.com" and "Source: MeteoSwiss" and keeps the credits expanded, as the licences require.
@@ -127,7 +186,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 - **Finer arrows** (`GET /api/layers/wind/detail?date=&south=&west=&north=&east=&level=3|4`, `wind_detail.py`): from zoom 9 the map asks for the lattice points of level ≤ 3 (zoom 9) or ≤ 4 (zoom 10 on) inside the visible box that the base grid lacks; more than 2,000 answer 422 "Zoom in further". The values are aligned to the base day's hours. Points come from an in-memory cache, which is dropped when the base snapshot changes or MeteoSwiss publishes a newer run, so all cached points share one set of runs (`runs` in the answer; `base_fetched_at` tells the map its base day is outdated). Missing points are fetched only when their runs are certain: never while a newer run hasn't settled (503 with `Retry-After` until it has), while a `meta.json` the cache relies on fails, or while the base grid hasn't caught up with a newer ICON-CH1 run (the popup's model and "earlier run" labels come from the base day). Cached areas keep answering meanwhile. Two requested points that get the same model cell back are shown once. The map stays north-up and flat, so the box it asks for is the visible area.
 - **Days and hours:** today plus about four days, 06:00–20:00 Swiss time. The backend asks Open-Meteo for GMT and converts in code, because Open-Meteo's `Europe/Zurich` option ignores daylight saving.
 - **Cost and cache:** one location costs one of Open-Meteo's weighted calls (free tier per IP: 600/minute, 5,000/hour, 10,000/day), so a base fetch costs 757. The backend fetches again only when a newer **ICON-CH1** run has settled (checked through the free `meta.json` at most every 10 minutes): ~8 fetches, ~6,060 calls a day. A newer ICON-CH2 run alone waits for the next ICON-CH1 refetch (at most 3 h later), unless ICON-CH1 has stalled (its `meta.json` is missing or the snapshot is older than 3.5 h). The last answer is kept in `cache/wind/meteoswiss-icon-ch-v3.json` at the repo root (gitignored), so restarts don't fetch again. If Open-Meteo fails, it serves the cached data marked as old and backs off. A ceiling in the call ledger (`BASE_FETCHES_PER_HOUR = 2`, `BASE_FETCHES_PER_DAY = 9` whole fetches, a team setting in `wind.py`) stops a failure loop from spending the IP's hourly and daily limits.
-- **Detail budget:** finer arrows may spend `DETAIL_DAILY_CALLS = 2,500` calls per rolling 24 h (a team setting in `wind_detail.py`); cached points cost nothing. A view whose missing points don't fit is refused whole (429 with `retry_at`; the time bar says "Finer arrows paused until …" and the map asks again at that time), never half-fetched. Detail requests are tried once, so a retry can't charge a chunk twice past the budget. When a detail request fails with 503, the map keeps the finer arrows it already shows and asks again after `Retry-After`, or else after 30 s, 60 s and 120 s, then waits for the next move (each failed try costs one call). Base plus detail stay under ~8,560 calls a day, which leaves ~1,450 for the chat agent. An Open-Meteo 429 on a detail fetch answers 503 with `Retry-After` and leaves the base grid's backoff alone.
+- **Detail budget:** finer arrows may spend `DETAIL_DAILY_CALLS = 2,500` calls per rolling 24 h (a team setting in `wind_detail.py`); cached points cost nothing. A view whose missing points don't fit is refused whole (429 with `retry_at`; the time bar says "Finer arrows paused until …" and the map asks again at that time), never half-fetched. Detail requests are tried once, so a retry can't charge a chunk twice past the budget. When a detail request fails with 503, the map keeps the finer arrows it already shows and asks again after `Retry-After`, or else after 30 s, 60 s and 120 s, then waits for the next move (each failed try costs one call). Base plus detail stay under ~8,560 calls a day at worst. The chat agent's tools may spend up to 3,000, but never so much that less than two base fetches (1,514 calls) of the IP's 10,000 remain (see the model comparison's cost below), so when the map has spent a lot, the agent is refused first. An Open-Meteo 429 on a detail fetch answers 503 with `Retry-After` and leaves the base grid's backoff alone.
 - **Call ledger and pacing:** every forecast request (base or detail, failed ones too) is entered in `cache/wind/open-meteo-calls.json` with its time, calls and kind, pruned to 24 h and kept across restarts (`open_meteo_calls.py`). Requests go out one at a time in chunks of at most 599 locations (Open-Meteo allows 1,000), and a chunk waits (up to ~62 s) while the ledger shows 600 calls within the last minute. All chunks of a fetch ask for the same `start_date`/`end_date`, so they share one time axis even when midnight UTC falls between them. Read timeouts are not retried (the server may have charged the whole chunk); only 5xx answers and failed connections are. Ledger entries dated in the future (a clock set back) count as made now.
 - **Arrows** point downwind: a west wind (from 270°) points east. Colour and length both show the speed class. The classes (`app/frontend/src/app/map/wind/wind-classes.ts`) are team heuristics, not flying limits; have an experienced pilot review them.
 - Click an arrow for exact values: speed, gusts, direction it blows from, and the elevation of the model cell.
@@ -138,7 +197,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 - **Why:** disagreement between models is a reliability signal. Six of eight interviewed pilots named uncertain forecasts as a pain point. Agreement says how sure the models are, not whether it is flyable.
 - **Runs:** each model's run comes from its free `meta.json` and is named only if it had settled (10 min after availability) before the fetch; otherwise `run` is null.
 - **Cost:** Open-Meteo weighs a request as max(1, variables × models / 10) per location (`calculateQueryWeight` in open-meteo's `ForecastApiResult.swift`): 3 × 5 / 10 = 1.5, entered in the ledger as 2 calls of kind `agent`. The agent's tools together may spend `AGENT_DAILY_CALLS = 3,000` per rolling 24 h (a team setting in `open_meteo_calls.py`), and never more than leaves `MAP_RESERVE` (two base grid fetches, 1,514 calls) of the IP's 10,000 after everything spent in the last 24 h (`agent_free_at`). The base grid refreshes only when the map asks for it (no background loop, no polling), so its ~6,060 a day is a worst case that nights without users don't reach. Requests share the map's ledger lock and minute pacing, are tried once, and the same point (to 0.001°) and day is answered from memory for 30 minutes.
-- **Coordinates:** the tool takes coordinates only. Prompt `v1` tells the agent to ask the pilot for them and never estimate them; a site lookup tool comes later.
+- **Coordinates:** the tool takes coordinates only. The agent must never estimate them: prompt `v9` allows only coordinates from the pilot or from the results of `find_launch_sites`, `plan_route_to_launch` or `ask_device_location`.
 - **Size:** one answer is ~2,400 tokens.
 
 ### Wind at heights (agent tools)
@@ -156,7 +215,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 
 - **Data:** `cloud_cover_low`, `cloud_cover_mid`, `cloud_cover_high` and `cloud_base` from `meteoswiss_icon_seamless`, asked for in the wind grid's own request (`wind.CLOUD_VARIABLES`). Up to 10 variables weigh 1 call per location, so the clouds cost no extra Open-Meteo calls and share the wind's hours, runs, cache and stale handling. The cache file's version went to v3 with the clouds, so an older cache is fetched again once (757 calls) at the next start; a snapshot without clouds would still serve the wind, with `GET /api/layers/clouds` answering 503.
 - **Endpoint** (`GET /api/layers/clouds?date=`, `app/backend/para_oracle/clouds.py`): one 0.1° × 0.1° cell per mask point (within 10 km of Switzerland, 646 cells) with hourly low/mid/high cover (%) and the cloud base (m above sea level, null where no layer covers more than half the sky; Open-Meteo sends 20,900 m there). Each cell keeps the wind point's index (`i`), so a base wind arrow's popup shows the clouds at its point.
-- **Map** (`app/frontend/src/app/map/clouds/`): off by default; "Show clouds" in the legend column loads it for the time bar's day, and the hour follows the time bar. Two views: **Cover** stacks the three layers as grey shades (darkest for low cloud, fog included), and **Cloud base** colours each cell by its base in height bands, with dark grey where the base is less than 150 m above the model terrain (the slopes are in cloud; `GROUND_CLOUD_M`, a team heuristic). From zoom 9 the base is labelled in metres. The cells sit under the airspace and the wind arrows.
+- **Map** (`app/frontend/src/app/map/clouds/`): off by default; "Show clouds" in the legend column, or the agent's `show_clouds_on_map(date, view, latitude?, longitude?)` (AG-UI CUSTOM event `clouds`; the tool first checks that the forecast has the day), loads it for the time bar's day, and the hour follows the time bar. Two views: **Cover** stacks the three layers as grey shades (darkest for low cloud, fog included), and **Cloud base** colours each cell by its base in height bands, with dark grey where the base is less than 150 m above the model terrain (the slopes are in cloud; `GROUND_CLOUD_M`, a team heuristic). From zoom 9 the base is labelled in metres. The cells sit under the airspace and the wind arrows.
 - **Limits:** model values on ~8 × 11 km cells, not observations: local fog and convective clouds can differ. The cloud base is ICON-CH's CEILING; that it is above sea level was checked against the terrain (data-sources.md §4.1). Low cloud is everything from 800 hPa (~2,000 m) down, so it doesn't say whether a launch at 1,800 m is above or below it; the cloud base does.
 
 ## Airspace
@@ -192,7 +251,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 
 ## Föhn warning
 
-- **Never a reason a launch fails** (team decision, 2026-11-11): `find_launch_sites` proposes launches as before. The result's `foehn` gives the day's risk (`likely`, `possible` or none) for south and north föhn in the searched hours, and each launch on the side a föhn falls on carries `foehn_warning`. The trip panel shows a red banner for `likely` and an amber one for `possible`; prompt `v7` tells the agent to say it first and advise against flying there.
+- **Never a reason a launch fails** (team decision, 2026-11-11): `find_launch_sites` proposes launches as before. The result's `foehn` gives the day's risk (`likely`, `possible` or none) for south and north föhn in the searched hours, and each launch on the side a föhn falls on carries `foehn_warning`. The search card in the chat and each launch card show a red line for `likely` and an amber one for `possible`; prompt `v7` tells the agent to say it first and advise against flying there.
 - **Signals** (`app/backend/para_oracle/foehn.py`), scored per hour and direction: the Lugano−Zurich-Kloten `pressure_msl` difference (MeteoSwiss ICON-CH1/CH2 on Open-Meteo; ≥ 4 hPa 2 points, ≥ 2 hPa 1); model gusts ≥ 30 km/h blowing *down* a föhn valley (south föhn: Andermatt, Altdorf, Glarus, Chur, Bad Ragaz, Meiringen; north föhn: Airolo, Biasca, Roveredo, Lugano; 1 point); 700 hPa wind ≥ 40 km/h from the föhn side over the Gotthard (DWD ICON; 1 point). 3+ points is `likely`, 2 `possible`: the gradient alone is never more than `possible`. All values, valleys and sectors are team heuristics (2026-11-11) for a pilot to review.
 - **Sides of the Alps** (`side_of`, from the launch's canton, district and municipality): Ticino, Moesa, Bernina, Bregaglia, Val Müstair, Simplon and Zwischbergen are south; the rest of the Engadin is inner-Alpine and counts for both; launches without a canton count for both; everything else is north.
 - **Cost and cache:** 12 Open-Meteo calls per refresh (11 places at the surface, the Gotthard aloft), from the agent's budget, cached for 3 h. If they fail, the result carries `foehn.error` and the rest is unchanged.
@@ -201,7 +260,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 ## Landings
 
 - **Data:** the `landeplaetze` of each poster in `output/sites.json` (SHV/FSVL Infotafeln, 145 landings, 139 with coordinates). Each SHV/FSVL launch carries every landing on its poster (`LaunchSite.landings`, `app/backend/para_oracle/launch_sites.py`): the posters don't say which launch lands where. Lenk_low's two landings lie ~100 km off (data-pipeline.md §5) and are flagged `coordinates known to be wrong` (`BAD_LANDING_COORDINATES`), so they are never drawn. Hike & fly routes only have the `hike.landing` text.
-- **In `find_launch_sites`:** each launch's `landings` come nearest first, with the straight-line `distance_km` and `height_below_launch_m` computed in code, plus difficulty, remarks and landing pattern in the poster's language. Like the airspace texts, only the best 10 proposed launches give them to the agent; the others give `landings_count`. `select_launch_site` returns the selected launch's landings. The map payload always has them all.
+- **In `find_launch_sites`:** each launch's `landings` come nearest first, with the straight-line `distance_km` and `height_below_launch_m` computed in code, plus difficulty, remarks and landing pattern in the poster's language. Like the airspace texts, only the best 10 proposed launches give them to the agent; the others give `landings_count`. `show_launch_site` returns the launch's landings. The map payload always has them all.
 - **Map:** the selected launch's landings are drawn as violet "L" markers with their name and distance, and listed in its popup. Clicking a landing keeps the launch selected.
 - **Not checked:** the wind and conditions at the landing. Prompt `v8` tells the agent to name the nearest one or two, translate their remarks, say this, and offer `get_wind_near_ground` around the landing.
 
@@ -213,7 +272,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 2. **Up** (`up`): `lift` takes the timetable's lift from the valley station (queried by station id) after the arrival there; `hike` routes on foot along swisstopo's official hiking trails (`trails.route_on_trails`: the trail sections in a box around bottom and launch, joined where their ends meet within 3 m, shortest way by Dijkstra, start and launch snapped to the nearest trail within 600 m; no key needed), with openrouteservice's `foot-hiking` only as a fallback when the trails don't connect and a key is set; the ascent and descent from swisstopo's height profile along it (swissALTI3D; the service wants LV95, converted with swisstopo's approximate formulas), the walking time from DIN 33466 (4 km/h, 300 m/h up, 500 m/h down, no breaks; a team assumption from 2026-11-07, not reviewed by a pilot) and the trail grades from swisstopo (only alpine trails are marked; OpenStreetMap's SAC scale on the fallback); `auto` takes the lift where there is one.
 3. **The walk to the launch** from the top station, as the timetable gives it.
 
-**Getting there in the trip panel:** once a launch is selected (in the trip panel or on the map), the panel's "Getting there" card (`app/frontend/src/app/trip/getting-there/`) shows the poster's access text (`access`, in the poster's language) and plans the trip with `GET /api/route-to-launch`: the same `plan_trip` as the agent's tool, no LLM. It plans by itself when the start is known (the last start typed there, kept in localStorage, or the device's location with "Always use my location"; the "Use my location" box is the pilot's consent), aiming to arrive at the launch's first fitting hour when that is at least 3 hours ahead, else leaving now. The trip is drawn on the map like the agent's.
+**Getting there in a launch card:** the "Getting there" button of a launch card (on the map, in the chat or in the plan; `app/frontend/src/app/trip/getting-there/`) shows the poster's access text (`access`, in the poster's language) and plans the trip with `GET /api/route-to-launch`: the same `plan_trip` as the agent's tool, no LLM. It plans by itself when opened and the start is known (the last start typed there, kept in localStorage, or the device's location with "Always use my location"; the "Use my location" box is the pilot's consent), aiming to arrive at the launch's first fitting hour when that is at least 3 hours ahead, else leaving now. The trip is drawn on the map like the agent's. It enters the plan only through the card's "Add way there to plan".
 
 **Place names** (`geocode.py`): municipalities, postcodes, stations (timetable), Swiss Names places, addresses, in that order; a result counts only if it holds the name as whole words (accents and ü/ue folded), since swisstopo's search is fuzzy (it ranked "Péry-La Heutte" first for "Hüttenberg"). For a route's start, of several places of that name the one nearest the launch wins.
 

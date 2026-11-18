@@ -65,7 +65,7 @@ def test_cors_rejects_other_origins():
 
 
 def test_health_reports_model_and_prompt():
-    assert client.get("/api/health").json() == {"status": "ok", "model": "test", "prompt": "v9"}
+    assert client.get("/api/health").json() == {"status": "ok", "model": "test", "prompt": "v10"}
 
 
 def test_other_host_names_are_rejected():
@@ -83,7 +83,7 @@ def test_empty_settings_fall_back_to_defaults(monkeypatch):
     for name in ("PARA_MODEL", "PARA_EFFORT", "PARA_PROMPT"):
         monkeypatch.setenv(name, "")
     settings = load_settings()
-    assert (settings.model, settings.effort, settings.prompt) == ("claude-haiku-5-5", "low", "v9")
+    assert (settings.model, settings.effort, settings.prompt) == ("claude-haiku-5-5", "low", "v10")
 
 
 def test_ollama_model_builds_without_an_anthropic_key(monkeypatch):
@@ -144,7 +144,7 @@ def test_old_tool_results_keep_only_their_ids_for_local_models():
     compacted = compact_old_tool_results(messages)
     old = compacted[2].parts[0]
     assert old.tool_call_id == "a"
-    # select_launch_site and the route tools still find their inputs.
+    # show_launch_site, propose_plan_change and the route tools still find their inputs.
     assert old.content["kept"] == {
         "result_id": "ab12cd34",
         "date": "2026-11-14",
@@ -153,3 +153,24 @@ def test_old_tool_results_keep_only_their_ids_for_local_models():
     # The current turn's result stays whole, and the input is not changed.
     assert compacted[-1].parts[0].content is result
     assert messages[2].parts[0].content is result
+
+
+def test_the_plan_reaches_the_agent_as_state(monkeypatch):
+    seen = []
+    import para_oracle.plan as plan_module
+
+    original = plan_module.describe_plan
+
+    def spy(plan):
+        seen.append(plan)
+        return original(plan)
+
+    monkeypatch.setattr(plan_module, "describe_plan", spy)
+    body = run_input("Hello")
+    body["state"] = {"trip_plan": {"day": {"date": "2026-11-22"}, "launch": {"site_id": "a/b", "name": "Niederhorn"}}}
+    response = client.post("/agent", json=body, headers={"Accept": "text/event-stream"})
+    assert response.status_code == 200
+    assert seen and seen[-1].launch.name == "Niederhorn" and seen[-1].day.date == "2026-11-22"
+    # The next run without state starts from an empty plan: the state is per run.
+    client.post("/agent", json=run_input("Hi"), headers={"Accept": "text/event-stream"})
+    assert seen[-1].launch is None

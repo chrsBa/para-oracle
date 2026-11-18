@@ -213,7 +213,7 @@ def test_public_transport_goes_to_the_valley_station_then_up_by_lift(fake_http):
     legs = result.metadata.value["legs"]
     assert [leg["mode"] for leg in legs] == ["transit", "walk", "cableway", "walk"]
     assert result.metadata.value["trails"] is None
-    # The trip panel shows the same steps the agent got.
+    # The route card shows the same steps the agent got.
     trip = result.metadata.value["trip"]
     assert trip["steps"] == value["steps"] and trip["route_id"] == result.metadata.value["route_id"]
     assert "drawn_on_map" not in trip

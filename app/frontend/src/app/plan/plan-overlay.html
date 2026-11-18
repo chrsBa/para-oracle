@@ -1,0 +1,169 @@
+<div class="scrim" (click)="close()" aria-hidden="true"></div>
+<section class="window" role="dialog" aria-labelledby="plan-title" tabindex="-1">
+  <header class="head">
+    <div>
+      <h2 id="plan-title">Your plan</h2>
+      <p class="po-small po-muted">Only what you decided. The chat can suggest; you add.</p>
+    </div>
+    <button type="button" class="po-icon-btn" aria-label="Close the plan" title="Close (Esc)" (click)="close()">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.75" />
+      </svg>
+    </button>
+  </header>
+
+  @if (store.isEmpty()) {
+    <div class="empty">
+      <p><strong>Nothing decided yet.</strong></p>
+      <p class="po-muted">
+        Ask the chat where you can fly, look around on the map, and click
+        <strong>Add to plan</strong> on the launch you choose. Asking about other places never changes the plan.
+      </p>
+    </div>
+  } @else {
+    <div class="body">
+      <!-- Day -->
+      <section class="slot" aria-label="Day">
+        <h3>Day</h3>
+        <div class="slot-row">
+          @if (changingDay()) {
+            <input type="date" [min]="today" [value]="plan().day ?? today" (change)="setDay($any($event.target).value)" aria-label="Day" />
+            <button type="button" class="po-link" (click)="changingDay.set(false)">Cancel</button>
+          } @else {
+            <span>{{ day() ?? 'Not set' }}</span>
+            <button type="button" class="po-link" (click)="changingDay.set(true)">Change</button>
+          }
+        </div>
+      </section>
+
+      <!-- Launch -->
+      <section class="slot" aria-label="Launch">
+        <h3>Launch</h3>
+        @if (plan().launch; as launch) {
+          <app-launch-card [result]="launch.result" [site]="launch.site" mode="plan" />
+          <div class="slot-row po-small po-muted">
+            <span>Forecast as checked {{ addedAt() }}.</span>
+            <button type="button" class="po-link danger-link" (click)="removeLaunch()">Remove</button>
+          </div>
+        } @else {
+          <p class="po-muted po-small">No launch yet. Click <strong>Add to plan</strong> on a launch card.</p>
+        }
+      </section>
+
+      @if (plan().launch) {
+        <!-- Landing -->
+        <section class="slot" aria-label="Landing">
+          <h3>Landing</h3>
+          @if (plan().landing; as landing) {
+            <div class="slot-row">
+              <span><strong>{{ landing.name }}</strong>
+                @if (landingFacts()) {
+                  <span class="po-muted po-small"> · {{ landingFacts() }}</span>
+                }
+              </span>
+              <button type="button" class="po-link danger-link" (click)="store.setLanding(null)">Remove</button>
+            </div>
+          } @else if (landingChoices().length) {
+            <p class="po-small po-muted">Pick one from the poster:</p>
+            <div class="po-actions">
+              @for (landing of landingChoices(); track landing.name) {
+                <button type="button" class="po-btn" (click)="store.setLanding(landing)">
+                  {{ landing.name }}
+                  @if (landing.distance_km !== undefined) {
+                    <span class="po-muted">{{ landing.distance_km }} km</span>
+                  }
+                </button>
+              }
+            </div>
+          } @else {
+            <p class="po-small po-muted">The poster has no landing with coordinates; check locally.</p>
+          }
+        </section>
+
+        <!-- Way there -->
+        <section class="slot" aria-label="Way there">
+          <h3>Way there</h3>
+          @if (plan().route; as planned) {
+            <div class="slot-row">
+              <span><strong>{{ planned.route.summary || 'Planned' }}</strong>
+                <span class="po-muted po-small"> · from {{ planned.route.from.name }}</span>
+              </span>
+              <button type="button" class="po-link danger-link" (click)="store.setRoute(null)">Remove</button>
+            </div>
+            <div class="po-actions">
+              @if (planned.route.trip) {
+                <button type="button" class="po-btn" [attr.aria-expanded]="steps()" (click)="steps.set(!steps())">Steps</button>
+              }
+              <button type="button" class="po-btn" (click)="showRoute()">Show on map</button>
+            </div>
+            @if (steps() && planned.route.trip; as trip) {
+              <app-trip-steps [trip]="trip" />
+            }
+          } @else if (planningRoute()) {
+            <app-getting-there [site]="plan().launch!.site" [date]="plan().launch!.result.date" />
+          } @else {
+            <button type="button" class="po-btn" (click)="planningRoute.set(true)">Plan the way there</button>
+          }
+          @if (newRoute(); as route) {
+            <div class="po-actions">
+              <button type="button" class="po-btn primary" (click)="store.setRoute(route); planningRoute.set(false)">
+                {{ plan().route ? 'Replace with this way there' : 'Add this way there' }}
+              </button>
+              <span class="po-small po-muted">{{ route.summary }}</span>
+            </div>
+          }
+        </section>
+      }
+
+      <!-- Checklist -->
+      <section class="slot" aria-label="Checklist">
+        <h3>
+          Checklist
+          @if (plan().checklist.length) {
+            <span class="count">{{ checksDone() }}/{{ plan().checklist.length }}</span>
+          }
+        </h3>
+        <ul class="checks">
+          @for (item of plan().checklist; track item.id) {
+            <li [class.done]="item.done">
+              <label>
+                <input type="checkbox" [checked]="item.done" (change)="store.toggleCheck(item.id)" />
+                <span>{{ item.text }}</span>
+              </label>
+              <button type="button" class="po-icon-btn" [attr.aria-label]="'Remove ' + item.text" title="Remove" (click)="store.removeCheck(item.id)">
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                  <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.75" />
+                </svg>
+              </button>
+            </li>
+          }
+        </ul>
+        <form class="add-check" (submit)="$event.preventDefault(); addCheck()">
+          <input
+            type="text"
+            [value]="draft()"
+            (input)="draft.set($any($event.target).value)"
+            [attr.maxlength]="maxCheck"
+            placeholder="Add your own check"
+            aria-label="Add your own check"
+          />
+          <button type="submit" class="po-btn" [disabled]="!draft().trim()">Add</button>
+        </form>
+      </section>
+    </div>
+  }
+
+  <footer class="foot">
+    @if (!store.isEmpty()) {
+      <div class="po-actions">
+        <button type="button" class="po-btn" (click)="recheck()" title="Asks the chat to check your plan with the latest forecast">
+          Check my plan in the chat
+        </button>
+      </div>
+    }
+    <p class="po-small po-muted">
+      This briefing may be incomplete or even incorrect. You are responsible to verify all presented information.
+      All liability is disclaimed.
+    </p>
+  </footer>
+</section>

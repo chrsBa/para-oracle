@@ -80,3 +80,30 @@ mgl-map {
 .warning.info {
   color: var(--po-text-muted);
 }
+
+/* The clicked launch's card, docked top right under the zoom buttons. */
+:host {
+  position: relative;
+}
+
+.map-card {
+  position: absolute;
+  top: 0.625rem;
+  right: 3.25rem;
+  z-index: 3;
+  width: min(20rem, calc(100% - 4.5rem));
+  max-height: calc(100% - 6rem);
+  overflow-y: auto;
+  border-radius: 0.625rem;
+}
+
+@media (max-width: 760px) {
+  .map-card {
+    top: auto;
+    right: 0.5rem;
+    bottom: 3.5rem;
+    left: 0.5rem;
+    width: auto;
+    max-height: 60%;
+  }
+}

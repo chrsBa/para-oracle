@@ -12,8 +12,28 @@ import { drawLaunchIcon, launchIconId, type LaunchKind, type Sector } from './la
  */
 export const LAUNCH_SITES_EVENT = 'launch_sites';
 
-/** The agent's `select_launch_site`: the launch the pilot has decided on (SELECT_EVENT). */
-export const SELECT_EVENT = 'launch_site_selected';
+/**
+ * The agent's `show_launch_site`: one launch the pilot asked about, to show on the map beside its
+ * card in the chat (FOCUS_EVENT). It never changes the pilot's plan.
+ */
+export const FOCUS_EVENT = 'launch_site_focus';
+
+/** A photo of a launch, for its card (today: the hike & fly route page's photo). */
+export interface SitePhoto {
+  url: string;
+  /** The photographer, as the source credits them ("@pilot"); null if not given. */
+  credit?: string | null;
+  /** The page the photo comes from. */
+  page?: string | null;
+  source: string;
+  /** The image's width / height; with `panels`, the image is a collage of several photos. */
+  aspect?: number;
+  /** Each photo of a collage as [left, right] fractions of the image's width. */
+  panels?: [number, number][];
+  /** A smaller copy for the cards, and a larger one for the viewer (else `url`). */
+  thumb?: string;
+  large?: string;
+}
 
 /** One launch of a `find_launch_sites` result, as the backend sends it. */
 export interface LaunchSite {
@@ -48,6 +68,8 @@ export interface LaunchSite {
   sectors_from_deg?: Sector[];
   /** The landings on the launch's SHV/FSVL poster, nearest first; missing for hike & fly. */
   landings?: Landing[];
+  /** Photos for the card; only the map's copy has them, never the agent. */
+  photos?: SitePhoto[];
   /** Swiss local "07:14-17:08": only hours in it were checked. */
   daylight: string;
   status: 'fits' | 'no_fit';
@@ -72,6 +94,22 @@ export interface LaunchSite {
    * foehn_warning). Never a reason the launch fails.
    */
   foehn_warning?: FoehnWarning;
+  /** Only for "fits": MeteoSwiss's local forecast at the nearest forecast point (backend local_forecast_at). */
+  local_forecast?: {
+    forecast_point: string | null;
+    distance_km?: number;
+    rain_mm_max?: number;
+    rain_probability_max_pct?: number;
+    thunderstorm_risk_hours?: string[];
+  };
+  /** Only for "fits": the cloud base and low cloud in the fitting hours (backend clouds_at). */
+  clouds?: {
+    cloud_base_m_min?: number | null;
+    low_cloud_pct_max?: number | null;
+    cloud_base_above_launch_m_min?: number | null;
+    cloud_base?: string;
+    hours_without_cloud_data?: number;
+  };
   /** Only for "no_fit": hours that failed, by reason. */
   hours_failing?: Partial<
     Record<
@@ -464,18 +502,25 @@ export function failingText(failing: LaunchSite['hours_failing']): string | null
   return parts.length ? parts.join(', ') : null;
 }
 
+/** A result with the launches of `extra` it lacks: a partial redraw mustn't lose launches. */
+function merged(known: LaunchSitesResult | undefined, extra: LaunchSitesResult): LaunchSitesResult {
+  if (!known) {
+    return extra;
+  }
+  const ids = new Set(known.sites.map((site) => site.site_id));
+  return { ...known, sites: [...known.sites, ...extra.sites.filter((site) => !ids.has(site.site_id))] };
+}
+
 /**
- * The launch sites the agent last put on the map. Every agent run is watched (CopilotKit may run
- * a per-thread clone of the agent), and a `launch_sites` CUSTOM event replaces what is shown; a
- * `launch_site_selected` event selects the launch the pilot has decided on.
+ * The launch sites the agent last put on the map, and every result of this page so a card in the
+ * chat can find its launch. Every agent run is watched (CopilotKit may run a per-thread clone of
+ * the agent): a `launch_sites` CUSTOM event replaces what is shown, a `launch_site_focus` event
+ * shows one launch. None of this touches the pilot's plan (plan/plan-store.ts).
  */
 @Injectable({ providedIn: 'root' })
 export class LaunchSites {
   readonly result = signal<LaunchSitesResult | null>(null);
-  /**
-   * The selected launch's index in the result, shared by the map's popup and the trip panel;
-   * a new result clears it.
-   */
+  /** The selected launch's index in the result, whose card the map shows; a new result clears it. */
   readonly selected = linkedSignal<LaunchSitesResult | null, number | null>({
     source: this.result,
     computation: () => null,
@@ -487,6 +532,8 @@ export class LaunchSites {
   });
   /** The result while it is shown on the map, else null: what the map layers draw. */
   readonly shown = computed(() => (this.visible() ? this.result() : null));
+  /** Every result by its id, with all launches any event of it carried. */
+  private readonly results = signal<ReadonlyMap<string, LaunchSitesResult>>(new Map());
 
   constructor() {
     const watched = new WeakSet<AbstractAgent>();
@@ -502,16 +549,51 @@ export class LaunchSites {
             if (event.name === LAUNCH_SITES_EVENT) {
               const result = parseLaunchSites(event.value);
               if (result) {
+                this.remember(result);
                 this.result.set(result);
               }
-            } else if (event.name === SELECT_EVENT) {
-              this.selectSite((event.value as { site_id?: unknown } | null)?.site_id);
+            } else if (event.name === FOCUS_EVENT) {
+              const value = event.value as { result_id?: unknown; site_id?: unknown } | null;
+              this.focus(value?.result_id, value?.site_id);
             }
           },
         });
       },
     });
     inject(DestroyRef).onDestroy(() => subscription.unsubscribe());
+  }
+
+  /** The result with this id, as far as this page has seen it; undefined if never seen. */
+  byId(resultId: string | null | undefined): LaunchSitesResult | undefined {
+    return resultId ? this.results().get(resultId) : undefined;
+  }
+
+  /** One launch of a known result; undefined if this page hasn't seen it. */
+  site(resultId: string | null | undefined, siteId: string | null | undefined): LaunchSite | undefined {
+    return this.byId(resultId)?.sites.find((site) => site.site_id === siteId);
+  }
+
+  remember(result: LaunchSitesResult): void {
+    if (!result.result_id) {
+      return;
+    }
+    this.results.update((known) => new Map(known).set(result.result_id, merged(known.get(result.result_id), result)));
+  }
+
+  /**
+   * Shows one launch on the map: its result (a known one, when the map shows another) and the
+   * launch selected. Nothing when the launch isn't known.
+   */
+  focus(resultId: unknown, siteId: unknown): void {
+    const current = this.result();
+    if (typeof resultId === 'string' && resultId && current?.result_id !== resultId) {
+      const known = this.byId(resultId);
+      if (!known?.sites.some((site) => site.site_id === siteId)) {
+        return;
+      }
+      this.result.set(known);
+    }
+    this.selectSite(siteId);
   }
 
   /** Selects a launch of the current result by its id and shows the launches; else nothing. */
@@ -525,5 +607,11 @@ export class LaunchSites {
 
   toggleVisible(): void {
     this.visible.update((visible) => !visible);
+  }
+
+  /** Clears the map and every remembered result, for a new trip. */
+  clear(): void {
+    this.result.set(null);
+    this.results.set(new Map());
   }
 }

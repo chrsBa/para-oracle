@@ -13,7 +13,7 @@ Scoring per hour and side: the gradient gives 2 points at >= GRADIENT_STRONG_HPA
 are flown well above 4 hPa, and wind in the axis or aloft is what makes it likely. All thresholds,
 valleys and sectors are team heuristics (2026-11-11), not reviewed by an experienced pilot.
 
-The result never fails a launch (team decision, 2026-11-11): the trip panel shows a banner, and
+The result never fails a launch (team decision, 2026-11-11): the search card shows a banner, and
 each launch on the side the föhn falls on carries a warning. The SHV also warns that föhn has broken
 through at under 4 hPa, so no level here means "no föhn": it means these signals don't show it.
 
@@ -286,7 +286,7 @@ class FoehnStore:
 
     async def day(self, day: date, from_hour: int, to_hour: int) -> dict[str, Any]:
         """The day's föhn risk for the hours `from_hour`-`to_hour` (Swiss time), for the agent and
-        the trip panel: the worst `level` and one entry per direction."""
+        the search card: the worst `level` and one entry per direction."""
         signals = await self._current()
         sides = [
             summarise(hours_of(signals.surface, signals.aloft, day, from_hour, to_hour, foehn), foehn)

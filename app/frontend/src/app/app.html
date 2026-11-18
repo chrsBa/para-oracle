@@ -1,14 +1,27 @@
-<header class="topbar">
+<header class="topbar" [class.test-data]="testData.on()">
   <div class="brand">
     <img class="logo" src="logo.svg" alt="" width="40" height="28" />
     <h1 class="name">Para-Oracle</h1>
     <span class="badge">Prototype</span>
   </div>
-  <span class="tagline">Plan a paragliding day in the Swiss Alps</span>
+  <div class="tagline-row">
+    <span class="tagline">Plan a paragliding day in the Swiss Alps</span>
+    <!-- Development only: the backend answers from made-up data (test-data.ts). -->
+    <label class="test-toggle" title="Answer from made-up data instead of the live weather, airspace and timetable services">
+      <input
+        type="checkbox"
+        role="switch"
+        [checked]="testData.on()"
+        (change)="testData.on.set($any($event.target).checked)"
+      />
+      <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+      Test data
+    </label>
+  </div>
   <button
     type="button"
-    class="new-trip"
-    title="Clear the chat, the launches and the route, and start over"
+    class="top-btn new-trip"
+    title="Clear the chat, the map and the plan, and start over"
     (click)="newTrip()"
   >
     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -16,108 +29,54 @@
     </svg>
     New trip
   </button>
-  <div class="pane-toggles" role="group" aria-label="Panels">
-    @for (id of panes; track id) {
-      <button
-        type="button"
-        [attr.aria-pressed]="!isCollapsed(id)"
-        [attr.aria-controls]="'pane-' + id"
-        [disabled]="!isCollapsed(id) && !canCollapse(id)"
-        [title]="
-          isCollapsed(id)
-            ? 'Show ' + labels[id]
-            : canCollapse(id)
-              ? 'Hide ' + labels[id]
-              : 'At least one panel stays open'
-        "
-        (click)="toggle(id)"
-      >
-        {{ labels[id] }}
-      </button>
+  <button
+    type="button"
+    class="top-btn plan-btn"
+    [class.flash]="flash()"
+    [attr.aria-pressed]="plan.open()"
+    aria-controls="plan-window"
+    [title]="plan.open() ? 'Close your plan' : 'Open your plan'"
+    (click)="togglePlan()"
+  >
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d="M4 2.5h8v11H4zM6 6h4M6 8.5h4M6 11h2.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+    </svg>
+    Plan
+    @if (plan.count()) {
+      <span class="count" aria-label="decisions">{{ plan.count() }}</span>
     }
-  </div>
+  </button>
 </header>
 
-<main class="workspace" #workspace [class.resizing]="resizing() !== null">
-  @for (id of panes; track id) {
-    <section
-      class="pane"
-      [id]="'pane-' + id"
-      [attr.data-pane]="id"
-      [class]="id"
-      [class.collapsed]="isCollapsed(id)"
-      [class.filler]="filler() === id"
-      [style.--pane-width.px]="layout().widths[id]"
-      [style.--pane-min.px]="minWidth[id]"
-      [attr.aria-label]="id === 'map' ? null : labels[id]"
-    >
-      @if (isCollapsed(id)) {
-        <button
-          type="button"
-          class="rail"
-          [attr.aria-label]="'Show ' + labels[id]"
-          [attr.aria-expanded]="false"
-          (click)="toggle(id)"
-        >
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" />
-          </svg>
-          <span class="rail-label">{{ labels[id] }}</span>
-        </button>
-      }
-      <!-- Hidden, not removed: a collapsed pane keeps the chat history and the map's state. -->
-      <div class="pane-body" [hidden]="isCollapsed(id)">
-        @switch (id) {
-          @case ('chat') {
-            <app-chat-panel />
-            <app-pane-hide
-              class="corner"
-              [label]="labels.chat"
-              [disabled]="!canCollapse('chat')"
-              (hide)="toggle('chat')"
-            />
-          }
-          @case ('trip') {
-            <app-trip-panel>
-              <app-pane-hide
-                paneControl
-                [label]="labels.trip"
-                [disabled]="!canCollapse('trip')"
-                (hide)="toggle('trip')"
-              />
-            </app-trip-panel>
-          }
-          @case ('map') {
-            <!-- No label on this pane: MapLibre already marks its canvas as the "Map" region. -->
-            <app-map-panel>
-              <app-pane-hide
-                paneControl
-                [label]="labels.map"
-                [onMap]="true"
-                [disabled]="!canCollapse('map')"
-                (hide)="toggle('map')"
-              />
-            </app-map-panel>
-          }
-        }
-      </div>
-    </section>
-    @if (hasSplitter(id)) {
-      <div
-        class="splitter"
-        [class.active]="resizing() === id"
-        role="separator"
-        tabindex="0"
-        aria-orientation="vertical"
-        [attr.aria-controls]="'pane-' + id"
-        [attr.aria-label]="'Resize ' + labels[id]"
-        [attr.aria-valuenow]="layout().widths[id]"
-        [attr.aria-valuemin]="minWidth[id]"
-        title="Drag to resize, double-click to reset"
-        (pointerdown)="startResize(id, $event)"
-        (keydown)="resizeByKey(id, $event)"
-        (dblclick)="resetWidth(id)"
-      ></div>
+<main
+  class="workspace"
+  #workspace
+  [class.resizing]="resizing()"
+  [style.--chat-width.px]="chatWidth()"
+  [style.--chat-min.px]="minChat"
+>
+  <section class="pane chat" aria-label="Chat">
+    <app-chat-panel />
+  </section>
+  <div
+    class="splitter"
+    [class.active]="resizing()"
+    role="separator"
+    tabindex="0"
+    aria-orientation="vertical"
+    aria-label="Resize the chat"
+    [attr.aria-valuenow]="chatWidth()"
+    [attr.aria-valuemin]="minChat"
+    title="Drag to resize, double-click to reset"
+    (pointerdown)="startResize($event)"
+    (keydown)="resizeByKey($event)"
+    (dblclick)="resetWidth()"
+  ></div>
+  <!-- No label on this pane: MapLibre already marks its canvas as the "Map" region. -->
+  <section class="pane map">
+    <app-map-panel />
+    @if (plan.open()) {
+      <app-plan-overlay id="plan-window" />
     }
-  }
+  </section>
 </main>
