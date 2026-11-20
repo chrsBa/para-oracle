@@ -10,18 +10,31 @@ forecast doesn't fit either (rain.py; no Open-Meteo calls), nor does an hour who
 (ICON-CH CEILING, the lowest layer covering more than half the sky) is less than
 CLOUD_CLEARANCE_M above the launch. The checks run here, not in the LLM.
 
+The 10 m wind alone misses what the pilot meets right after launch (2026-11-20). For the launches
+with an hour that passes the checks above:
+- Wind above the launch: an hour fails when the wind ABOVE_LAUNCH_M above the launch reaches
+  `max_wind_kmh`. DWD ICON's column (wind_aloft.py: 80-180 m above the model terrain and pressure
+  levels, the nearest model height, not interpolated), shared with `get_wind_profile`'s cache.
+- Lee: a warning, never a reason an hour fails, when the wind LEE_ABOVE_LAUNCH_M above the launch
+  blows over the ridge from behind (`from_behind`).
+- The nearest landing: an hour fails when the 10 m wind or gusts at the launch's nearest landing
+  with coordinates (`closest_landing`) reach the limits in that hour or the next, when the pilot
+  lands. Same model as the launch.
+A failure of either fetch leaves the result intact and says what was not checked, as for rain.
+
 The default limits (30 km/h wind, 35 km/h gusts) and the hours (09:00-18:00) are team heuristics
 (2026-11-05) that no experienced pilot has reviewed yet; the pilot can change them.
 
 Cost: 5 variables of one model (wind, and the cloud base and low cloud cover), 1 call per launch, so about 185 for all of Switzerland, cached for
-CACHE_SECONDS. Spends from the agent's budget (`agent_free_at`).
+CACHE_SECONDS; for the launches with a passing hour, 1 more per nearest landing not cached and ~2.3
+per wind column above the launch (cached 3 h). Spends from the agent's budget (`agent_free_at`).
 
 Every search draws its launches on the chat's map: the tool result carries an AG-UI CUSTOM event
 (MAP_EVENT) with the launches and their coordinates from the data, not from the LLM, which the
 frontend's map listens for. `show_launch_sites_on_map` redraws a result, or only some of its launches.
 
 Each SHV/FSVL launch carries the landings on its poster (`landings`), nearest first, with the
-straight-line distance and height difference computed here. Their conditions are not checked.
+straight-line distance and height difference computed here. Only the nearest one's wind is checked.
 """
 
 import asyncio
@@ -50,6 +63,8 @@ from ..rain import RAIN_MM, RAIN_PROBABILITY_PCT, RainForecast, RainPoint, RainS
 from ..open_meteo_calls import AGENT_DAILY_CALLS, CHUNK_SIZE, CallLedger, agent_free_at, wait_for_minute
 from ..clouds import NO_CEILING_M
 from ..wind import FIRST_HOUR, FORECAST_URL, LAST_HOUR, NOT_SENT, SWISS, TIMEOUT, USER_AGENT, utc_day, utc_iso
+from .model_compare import run_label
+from .wind_aloft import AloftUnavailable, WindAloft, column, key_of, nearest
 from .wind_near_ground import CACHE_SECONDS, FORECAST_DAYS, MAX_DAYS_AHEAD, check_locations
 
 log = logging.getLogger(__name__)
@@ -66,6 +81,33 @@ FROM_HOUR, TO_HOUR = 9, 18
 CLOUD_CLEARANCE_M = 200
 """An hour fails when the cloud base is less than this above the launch: launching into or just under
 the cloud. Team heuristic (2026-11-11), not reviewed by an experienced pilot."""
+ABOVE_LAUNCH_M = (100, 200, 500)
+"""An hour fails when the wind this far above the launch reaches `max_wind_kmh`: the pilot gets blown
+back or into the lee right after launch, though the 10 m wind fits. Team heuristic (2026-11-20), not
+reviewed by an experienced pilot."""
+LEE_ABOVE_LAUNCH_M = (500, 1000)
+LEE_MIN_KMH = 15.0
+LEE_MARGIN_DEG = 90.0
+"""A lee warning when the wind this far above the launch blows at LEE_MIN_KMH or more from more than
+LEE_MARGIN_DEG outside the launch's sectors: over the ridge from behind, while the 10 m wind (often a
+thermal or valley breeze) can still blow up the slope. Never a reason an hour fails. Team heuristics
+(2026-11-20), not reviewed by an experienced pilot."""
+REASONS = (
+    "wind_direction",
+    "wind_speed",
+    "gusts",
+    "wind_aloft",
+    "landing_wind",
+    "rain",
+    "thunderstorm",
+    "cloud_base",
+    "no_local_forecast",
+    "no_aloft_data",
+    "no_landing_data",
+    "no_data",
+    "dark",
+)
+"""Why an hour fails, as counted in `hours_failing` and listed on the map."""
 RADIUS_KM = 25.0
 """Default radius around a place (`near`), in km straight-line: team assumption (2026-11-05)."""
 MAX_RADIUS_KM = 200.0
@@ -79,7 +121,8 @@ AIRSPACE_DETAIL = 10
 warnings and counts (the map has all). Keeps a Switzerland-wide result from doubling in size."""
 """Finder results kept for `show_launch_sites_on_map`, newest last."""
 SOURCE = (
-    "Open-Meteo.com (CC BY 4.0), MeteoSwiss ICON-CH1/CH2 10 m wind, cloud base and low cloud; rain and thunderstorms: Source: MeteoSwiss, "
+    "Open-Meteo.com (CC BY 4.0), MeteoSwiss ICON-CH1/CH2 10 m wind at the launch and its nearest landing, cloud base and "
+    "low cloud; wind above the launch: Open-Meteo.com (CC BY 4.0), DWD ICON; rain and thunderstorms: Source: MeteoSwiss, "
     "local forecasts; "
     "föhn: Open-Meteo.com (CC BY 4.0), MeteoSwiss ICON-CH1/CH2 pressure and 10 m wind, DWD ICON 700 hPa wind; "
     "launch and landing sites: SHV/FSVL Infotafeln; "
@@ -116,6 +159,40 @@ async def post_forecast(sites: list[LaunchSite], first_day: date) -> Any:
 class Entry:
     location: dict
     fetched_at: float
+
+
+@dataclass(frozen=True)
+class LandingPoint:
+    """A launch's nearest landing, fetched and cached like a launch (same model and variables)."""
+
+    id: str
+    lat: float
+    lon: float
+
+
+@dataclass
+class HourCheck:
+    """One hour at one launch: the forecast there and why it fails so far."""
+
+    hour: int
+    at: datetime
+    speed: float | None
+    direction: float | None
+    gust: float | None
+    base: float | None
+    low: float | None
+    failing: list[str]
+    wet: tuple[float | None, float | None] | None
+
+
+@dataclass
+class SiteCheck:
+    launch_m: float | None
+    sunrise: datetime
+    sunset: datetime
+    point: tuple[RainPoint, float] | None
+    storm_hours: list[int]
+    hours: list[HourCheck]
 
 
 def _fold(text: str) -> str:
@@ -160,12 +237,14 @@ class LaunchWind:
         airspace: AirspaceStore | None = None,
         rain: RainStore | None = None,
         foehn: FoehnStore | None = None,
+        aloft: WindAloft | None = None,
     ) -> None:
         self.sites = sites
         self._photos = {site.id: list(site.photos) for site in sites if site.photos}
         self.airspace = airspace
         self.rain = rain
         self.foehn = foehn
+        self.aloft = aloft
         self.ledger = ledger
         self._send = send
         self._geocode = geocode
@@ -182,7 +261,7 @@ class LaunchWind:
         if not today <= day <= last:
             raise ValueError(f"the date must lie between {today.isoformat()} and {last.isoformat()}")
 
-    async def entries(self, sites: list[LaunchSite]) -> dict[str, Entry]:
+    async def entries(self, sites: list[LaunchSite] | list[LandingPoint]) -> dict[str, Entry]:
         async with self._lock:
             now = self.clock()
             self._cache = {k: e for k, e in self._cache.items() if now - e.fetched_at < CACHE_SECONDS}
@@ -287,45 +366,24 @@ class LaunchWind:
         rain, local_forecast = await self._rain(checkable)
         foehn = await self._foehn(day, from_hour, to_hour) if checkable else None
 
-        proposed, rejected = [], []
-        # The map's hours (its time bar runs FIRST_HOUR-LAST_HOUR): per launch [wind, from, gusts, fits,
-        # why not] (the reasons of hour_failures, plus "outside_hours" outside the searched hours).
-        map_hours: list[str] = []
-        hourly: dict[str, list[list[Any]]] = {}
+        # First the checks at the launch itself (no more calls), then the wind above the launch and
+        # at its nearest landing, fetched only for the launches with an hour that passes the first.
+        checks: dict[str, SiteCheck] = {}
         for site in checkable:
-            fits = []
-            reasons = dict.fromkeys(
-                (
-                    "wind_direction",
-                    "wind_speed",
-                    "gusts",
-                    "rain",
-                    "thunderstorm",
-                    "cloud_base",
-                    "no_local_forecast",
-                    "no_data",
-                    "dark",
-                ),
-                0,
-            )
             # Without an altitude on the poster, the terrain at the launch (Open-Meteo's 90 m elevation model).
             launch_m = site.altitude_m or entries[site.id].location.get("elevation")
-            fit_clouds: list[tuple[float | None, float | None]] = []
             sunrise, sunset = sun_times(site.lat, site.lon, day)
             point = rain.nearest(site.lat, site.lon) if rain else None
-            rain_hours: list[tuple[float | None, float | None]] = []
-            storm_hours: list[int] = []
+            check = SiteCheck(launch_m, sunrise, sunset, point, [], [])
             hours = site_hours(entries[site.id].location, day, min(from_hour, FIRST_HOUR), max(to_hour, LAST_HOUR))
-            if not map_hours:  # the same hours for every launch
-                map_hours = [at.isoformat() for hour, at, *_ in hours if FIRST_HOUR <= hour <= LAST_HOUR]
-            site_hourly = []
             for hour, at, speed, direction, gust, base, low in hours:
                 failing = hour_failures(site, at, speed, direction, gust, sunrise, sunset, max_wind_kmh, max_gust_kmh)
                 if failing not in (["dark"], ["no_data"]) and cloud_too_low(base, launch_m):
                     failing.append("cloud_base")
                 thundery = rain.thundery(point[0].id, at) if point else None
                 if thundery and FIRST_HOUR <= hour <= LAST_HOUR:
-                    storm_hours.append(hour)
+                    check.storm_hours.append(hour)
+                wet = None
                 if rain and failing not in (["dark"], ["no_data"]):
                     wet = rain.hour(point[0].id, at) if point else (None, None)
                     rainy = is_rainy(*wet)
@@ -335,21 +393,81 @@ class LaunchWind:
                         failing.append("thunderstorm")
                     if rainy is None or thundery is None:
                         failing.append("no_local_forecast")
-                    if from_hour <= hour <= to_hour and not failing:
-                        rain_hours.append(wet)
-                in_window = from_hour <= hour <= to_hour
-                if FIRST_HOUR <= hour <= LAST_HOUR:
+                check.hours.append(HourCheck(hour, at, speed, direction, gust, base, low, failing, wet))
+            checks[site.id] = check
+        candidates = [
+            s
+            for s in checkable
+            if any(
+                not h.failing and (from_hour <= h.hour <= to_hour or FIRST_HOUR <= h.hour <= LAST_HOUR)
+                for h in checks[s.id].hours
+            )
+        ]
+        aloft, aloft_info = await self._aloft(candidates)
+        landing_of = {s.id: closest_landing(s) for s in candidates}
+        landing_points = {
+            p.id: p for found in landing_of.values() if found for p in [landing_point(found[0])]
+        }
+        landing_winds, landing_info = await self._landing_winds(list(landing_points.values()))
+
+        proposed, rejected = [], []
+        # The map's hours (its time bar runs FIRST_HOUR-LAST_HOUR): per launch [wind, from, gusts, fits,
+        # why not] (REASONS, plus "outside_hours" outside the searched hours).
+        map_hours: list[str] = []
+        hourly: dict[str, list[list[Any]]] = {}
+        for site in checkable:
+            check = checks[site.id]
+            if not map_hours:  # the same hours for every launch
+                map_hours = [h.at.isoformat() for h in check.hours if FIRST_HOUR <= h.hour <= LAST_HOUR]
+            above = None
+            if aloft is not None and site.id in aloft:
+                location = aloft[site.id].location
+                above = winds_above(location, check.launch_m or location["elevation"])
+            landing = landing_of.get(site.id)
+            at_landing = None
+            if landing_winds is not None and landing is not None:
+                at_landing = landing_winds[landing_point(landing[0]).id]
+            fits = []
+            reasons = dict.fromkeys(REASONS, 0)
+            fit_clouds: list[tuple[float | None, float | None]] = []
+            rain_hours: list[tuple[float | None, float | None]] = []
+            fit_above: list[dict[int, list[float] | None]] = []
+            lee_hours: list[tuple[int, list[float]]] = []
+            fit_landing: list[tuple[float, float]] = []
+            site_hourly = []
+            for h in check.hours:
+                failing = h.failing
+                lee, landing_now = None, None
+                if failing not in (["dark"], ["no_data"]):
+                    unix = int(h.at.timestamp())
+                    if above is not None:
+                        values = above.get(unix)
+                        failing += aloft_failures(values, max_wind_kmh)
+                        lee = lee_wind(values, site.sectors) if values else None
+                    if at_landing is not None:
+                        landing_failing, landing_now = landing_failures(at_landing, unix, max_wind_kmh, max_gust_kmh)
+                        failing += landing_failing
+                in_window = from_hour <= h.hour <= to_hour
+                if FIRST_HOUR <= h.hour <= LAST_HOUR:
                     reasons_now = failing if in_window else ["outside_hours", *failing]
-                    site_hourly.append([speed, direction, gust, not reasons_now, reasons_now])
+                    site_hourly.append([h.speed, h.direction, h.gust, not reasons_now, reasons_now])
                 if not in_window:
                     continue
                 for reason in failing:
                     reasons[reason] += 1
                 if not failing:
-                    fits.append((hour, speed, direction, gust))
-                    fit_clouds.append((base, low))
+                    fits.append((h.hour, h.speed, h.direction, h.gust))
+                    fit_clouds.append((h.base, h.low))
+                    if rain:
+                        rain_hours.append(h.wet)
+                    if above is not None:
+                        fit_above.append(above[unix])
+                    if lee:
+                        lee_hours.append((h.hour, lee))
+                    if landing_now:
+                        fit_landing.append(landing_now)
             hourly[site.id] = site_hourly
-            daylight = f"{sunrise.astimezone(SWISS):%H:%M}-{sunset.astimezone(SWISS):%H:%M}"
+            daylight = f"{check.sunrise.astimezone(SWISS):%H:%M}-{check.sunset.astimezone(SWISS):%H:%M}"
             if fits:
                 proposed.append(
                     {
@@ -359,8 +477,15 @@ class LaunchWind:
                         "wind_kmh_max": round(max(f[1] for f in fits), 1),
                         "gust_kmh_max": round(max(f[3] for f in fits), 1),
                         "wind_from_deg": direction_range([f[2] for f in fits]),
-                        **({"local_forecast": local_forecast_at(point, rain_hours, storm_hours)} if rain else {}),
-                        "clouds": clouds_at(fit_clouds, launch_m),
+                        **({"wind_above_launch": above_launch_at(fit_above)} if above is not None else {}),
+                        **lee_warning(lee_hours),
+                        **({"landing_wind": landing_wind_at(landing, fit_landing)} if landing_winds is not None else {}),
+                        **(
+                            {"local_forecast": local_forecast_at(check.point, rain_hours, check.storm_hours)}
+                            if rain
+                            else {}
+                        ),
+                        "clouds": clouds_at(fit_clouds, check.launch_m),
                         **foehn_warning(site, foehn),
                     }
                 )
@@ -401,6 +526,8 @@ class LaunchWind:
             "proposed": proposed,
             # Each proposed launch has its own `airspace` (ceiling and warnings); this is what applies to all.
             "airspace": airspace,
+            "wind_above_launch": aloft_info,
+            "landing_wind": landing_info,
             "local_forecast": local_forecast,
             "clouds": {
                 "an_hour_fails_when": f"the cloud base is less than {CLOUD_CLEARANCE_M} m above the launch",
@@ -416,17 +543,23 @@ class LaunchWind:
             "not_checked": [{**brief_landings(describe(s, sectors=False)), "why": s.problem} for s in wanted if s.problem],
             "notes": [
                 "Model wind 10 m above ground at the launch's coordinates (ICON-CH1 ~1 km for ~33 h, then ICON-CH2 "
-                "~2 km): valley wind, thermals, lee and föhn on site can differ.",
+                "~2 km), and above the launch from DWD ICON (`wind_above_launch`): valley wind, thermals, lee and "
+                "föhn on site can differ.",
+                "Lee (`lee_warning`) is a warning, never a reason an hour fails: the wind above the launch blows "
+                "over the ridge from behind. No warning does not mean no lee: side valleys and nearby ridges are "
+                "not checked.",
                 "Sunrise and sunset assume a flat horizon: below a ridge or in a valley the sun comes later and "
                 "goes earlier.",
-                "Wind, rain, thunderstorm risk, the cloud base at the launch and airspace are checked: not "
-                "the clouds or fog at the landing, thermals or visibility. The model cloud base is coarse (~1-2 km "
-                "cells, smoothed terrain) and can be off by a few hundred metres. "
-                "NOTAMs outside the DABS are not seen.",
+                "Wind at and above the launch, the wind at its nearest landing, rain, thunderstorm risk, the cloud "
+                "base at the launch and airspace are checked: not the clouds or fog at the landing, thermals or "
+                "visibility. The model cloud base is coarse (~1-2 km cells, smoothed terrain) and can be off by a "
+                "few hundred metres. NOTAMs outside the DABS are not seen.",
                 "`landings` are the landing fields on the launch's SHV/FSVL poster, nearest first, with the "
                 "straight-line distance and height below the launch; the poster doesn't say which launch lands "
-                "where, and the wind at the landing is not checked. Remarks are in the poster's language. "
-                "Launches past the best few give only `landings_count`: `show_launch_site` gives their landings.",
+                "where. Only the nearest landing's wind is checked (`landing_wind`), at the model point, not the "
+                "others'; a hike & fly launch's landing has no coordinates and is not checked. Remarks are in the "
+                "poster's language. Launches past the best few give only `landings_count`: `show_launch_site` "
+                "gives their landings.",
                 "Föhn (`foehn`) is a warning for the day, never a reason an hour fails: launches on the side the "
                 "föhn falls on stay proposed but carry `foehn_warning`. No warning does not mean no föhn.",
                 "Rain and thunderstorms are MeteoSwiss's local forecast at the nearest forecast point "
@@ -471,6 +604,60 @@ class LaunchWind:
             "3-hour period that includes the hour, so up to 2 hours before a forecast storm",
             "rules": "team heuristics, not reviewed by an experienced pilot",
             "source": "Source: MeteoSwiss, local forecasts (open data)",
+        }
+
+    async def _aloft(self, sites: list[LaunchSite]) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+        """The wind column above each launch (wind_aloft.Entry) and the result's `wind_above_launch`.
+        None for the columns when they can't be had: the result stays intact and says so."""
+        if self.aloft is None:
+            return None, None
+        heights = ", ".join(str(h) for h in ABOVE_LAUNCH_M)
+        info: dict[str, Any] = {
+            "an_hour_fails_when": f"the wind {heights} m above the launch reaches max_wind_kmh",
+            "lee_warning_when": f"the wind {' or '.join(str(h) for h in LEE_ABOVE_LAUNCH_M)} m above the launch blows "
+            f"at {LEE_MIN_KMH:g} km/h or more from more than {LEE_MARGIN_DEG:g}° outside the launch's sectors "
+            "(over the ridge from behind); never a reason an hour fails",
+            "method": "DWD ICON 80-180 m above the model terrain and pressure levels; each height takes the "
+            "nearest model height (named in the launch's `wind_above_launch`), not interpolated. Between ~2,000 and "
+            "~3,100 m there is no model level.",
+            "rules": "team heuristics, not reviewed by an experienced pilot",
+            "source": "Open-Meteo.com (CC BY 4.0); DWD ICON (ICON-D2 for ~48 h, then ICON-EU and ICON global)",
+        }
+        if not sites:
+            return {}, info
+        try:
+            columns = await self.aloft.columns([(s.lat, s.lon) for s in sites])
+        except AloftUnavailable as error:
+            return None, {
+                "error": f"{error} The wind above the launches was not checked: tell the pilot to check the upper "
+                "wind (get_wind_profile at the launch) before flying."
+            }
+        by_site = {s.id: columns[key_of(s.lat, s.lon)] for s in sites}
+        oldest = min(by_site.values(), key=lambda e: e.fetched_at)
+        info["fetched_at"] = utc_iso(oldest.fetched_at)
+        info["icon_d2_run"] = run_label(oldest.meta, oldest.fetched_at)
+        return by_site, info
+
+    async def _landing_winds(
+        self, points: list[LandingPoint]
+    ) -> tuple[dict[str, dict[int, tuple[float | None, float | None]]] | None, dict[str, Any]]:
+        """Per nearest landing, {unix hour: (wind, gusts)}, and the result's `landing_wind`. None for
+        the winds when they can't be had: the result stays intact and says so."""
+        try:
+            got = await self.entries(points) if points else {}
+        except LaunchWindUnavailable as error:
+            return None, {
+                "error": f"{error} The wind at the landings was not checked: tell the pilot to check it before flying."
+            }
+        winds = {}
+        for point_id, entry in got.items():
+            hourly = entry.location["hourly"]
+            winds[point_id] = dict(zip(hourly["time"], zip(hourly["wind_speed_10m"], hourly["wind_gusts_10m"])))
+        return winds, {
+            "an_hour_fails_when": "at the launch's nearest landing with coordinates, the 10 m wind reaches "
+            "max_wind_kmh or the gusts reach max_gust_kmh, in that hour or the next (when the pilot lands)",
+            "rules": "team heuristics, not reviewed by an experienced pilot",
+            "source": "Open-Meteo.com (CC BY 4.0), MeteoSwiss ICON-CH1/CH2 10 m wind",
         }
 
     async def _foehn(self, day: date, from_hour: int, to_hour: int) -> dict[str, Any] | None:
@@ -561,6 +748,122 @@ def hour_failures(
     if gust >= max_gust_kmh:
         failing.append("gusts")
     return failing
+
+
+def winds_above(location: dict, launch_m: float) -> dict[int, dict[int, list[float] | None]]:
+    """Per unix hour of a wind_aloft column, per height above the launch (ABOVE_LAUNCH_M and
+    LEE_ABOVE_LAUNCH_M), [speed km/h, from degrees, model height above the launch] of the nearest
+    model height, or None."""
+    hourly, terrain = location["hourly"], location["elevation"]
+    heights = sorted({*ABOVE_LAUNCH_M, *LEE_ABOVE_LAUNCH_M})
+    out = {}
+    for i, unix in enumerate(hourly["time"]):
+        levels = column(hourly, i, terrain)
+        out[unix] = {h: nearest(levels, launch_m + h, launch_m) for h in heights}
+    return out
+
+
+def aloft_failures(values: dict[int, list[float] | None] | None, max_wind_kmh: float) -> list[str]:
+    """["wind_aloft"] when the wind at any of ABOVE_LAUNCH_M reaches the limit, ["no_aloft_data"]
+    when one is missing, else []."""
+    if values is None or any(values.get(h) is None for h in ABOVE_LAUNCH_M):
+        return ["no_aloft_data"]
+    if any(values[h][0] >= max_wind_kmh for h in ABOVE_LAUNCH_M):
+        return ["wind_aloft"]
+    return []
+
+
+def from_behind(direction: float, sectors: tuple[tuple[float, float], ...]) -> bool:
+    """Whether a wind from `direction` lies more than LEE_MARGIN_DEG outside every sector; never for
+    a sector that the margin widens to the full circle ("alle")."""
+    for frm, to in sectors:
+        span = (to - frm) % 360 or 360
+        if span + 2 * LEE_MARGIN_DEG >= 360 or (direction - frm + LEE_MARGIN_DEG) % 360 <= span + 2 * LEE_MARGIN_DEG:
+            return False
+    return True
+
+
+def lee_wind(values: dict[int, list[float] | None], sectors: tuple[tuple[float, float], ...]) -> list[float] | None:
+    """The strongest wind at LEE_ABOVE_LAUNCH_M that blows from behind at LEE_MIN_KMH or more, as
+    [speed, from, model height above the launch, height above the launch], or None."""
+    behind = [
+        [*v, h]
+        for h in LEE_ABOVE_LAUNCH_M
+        if (v := values.get(h)) is not None and v[0] >= LEE_MIN_KMH and from_behind(v[1], sectors)
+    ]
+    return max(behind, key=lambda v: v[0], default=None)
+
+
+def closest_landing(site: LaunchSite) -> tuple[Landing, float] | None:
+    """The launch's nearest landing with coordinates and its straight-line km, or None."""
+    options = [
+        (landing, distance_km(site.lat, site.lon, landing.lat, landing.lon))
+        for landing in site.landings
+        if landing.problem is None and landing.lat is not None and landing.lon is not None
+    ]
+    return min(options, key=lambda option: option[1], default=None)
+
+
+def landing_point(landing: Landing) -> LandingPoint:
+    return LandingPoint(f"landing:{landing.lat:.4f},{landing.lon:.4f}", landing.lat, landing.lon)
+
+
+def landing_failures(
+    winds: dict[int, tuple[float | None, float | None]], unix: int, max_wind_kmh: float, max_gust_kmh: float
+) -> tuple[list[str], tuple[float, float] | None]:
+    """(why the landing fails, (wind, gusts)) for the hour at `unix` and the next, when the pilot
+    lands; the next hour counts only where the forecast has it."""
+    values = [v for t in (unix, unix + 3600) if (v := winds.get(t)) is not None]
+    if unix not in winds or any(None in v for v in values):
+        return ["no_landing_data"], None
+    speed, gust = max(v[0] for v in values), max(v[1] for v in values)
+    return (["landing_wind"] if speed >= max_wind_kmh or gust >= max_gust_kmh else []), (speed, gust)
+
+
+def above_launch_at(hours: list[dict[int, list[float] | None]]) -> list[dict[str, Any]]:
+    """Per height of ABOVE_LAUNCH_M, the strongest wind in the hours that fit."""
+    out = []
+    for h in ABOVE_LAUNCH_M:
+        speed, direction, model_height = max((values[h] for values in hours), key=lambda v: v[0])
+        out.append(
+            {
+                "above_launch_m": h,
+                "wind_kmh_max": round(speed, 1),
+                "from_deg": direction,
+                "model_height_above_launch_m": model_height,
+            }
+        )
+    return out
+
+
+def lee_warning(hours: list[tuple[int, list[float]]]) -> dict[str, Any]:
+    """`lee_warning` with the fitting hours that have lee and the strongest wind from behind; else nothing."""
+    if not hours:
+        return {}
+    speed, direction, model_height, height = max((wind for _, wind in hours), key=lambda v: v[0])
+    return {
+        "lee_warning": {
+            "hours": windows([hour for hour, _ in hours]),
+            "wind_kmh_max": round(speed, 1),
+            "from_deg": direction,
+            "above_launch_m": height,
+            "model_height_above_launch_m": model_height,
+        }
+    }
+
+
+def landing_wind_at(landing: tuple[Landing, float] | None, hours: list[tuple[float, float]]) -> dict[str, Any]:
+    """The nearest landing and its strongest wind and gusts in the hours that fit (and the hour after each)."""
+    if landing is None:
+        return {"checked": False, "why": "no landing with coordinates in the data"}
+    where, km = landing
+    return {
+        "checked": True,
+        "landing": where.name,
+        "distance_km": round(km, 1),
+        "wind_kmh_max": round(max(h[0] for h in hours), 1),
+        "gust_kmh_max": round(max(h[1] for h in hours), 1),
+    }
 
 
 def foehn_warning(site: LaunchSite, foehn: dict[str, Any] | None) -> dict[str, Any]:
@@ -768,7 +1071,11 @@ def launch_sites_tools(store: LaunchWind) -> list[Callable[..., Awaitable[Any]]]
         Swiss time, and that hour must be dry and without thunderstorm risk in MeteoSwiss's local
         forecast (below 0.1 mm rain and a 50 % probability of rain; no thunderstorm symbol in a
         3-hour period that includes the hour), and the cloud base must be at least 200 m above the
-        launch (MeteoSwiss ICON-CH model cloud base). Föhn never fails an hour: the result's `foehn` gives the
+        launch (MeteoSwiss ICON-CH model cloud base). The wind 100, 200 and 500 m above the launch
+        must also be below `max_wind_kmh` (DWD ICON), and at the launch's nearest landing the 10 m
+        wind and gusts must be below the limits in that hour and the next. Lee never fails an hour:
+        a launch whose wind 500 or 1,000 m above it blows over the ridge from behind has
+        `lee_warning`. Föhn never fails an hour either: the result's `foehn` gives the
         day's föhn risk (likely, possible or none) per direction with its evidence, and each launch on the
         side the föhn falls on has `foehn_warning`. Only full hours between each launch's sunrise and sunset
         count, whatever the window. Checks all of Switzerland unless `region`, `near` or `area` narrow it (they
@@ -778,7 +1085,10 @@ def launch_sites_tools(store: LaunchWind) -> list[Callable[..., Awaitable[Any]]]
         wind and gusts in those hours), how many were not proposed, and the launches that could
         not be checked and why. Each launch has its canton and municipality, and with `near`
         its distance. With a filter, also each launch not proposed and how many hours
-        failed on direction, wind, gusts, rain, thunderstorms, a low cloud base or darkness. Each proposed launch has
+        failed on direction, wind, gusts, wind above the launch, wind at the landing, rain,
+        thunderstorms, a low cloud base or darkness. Each proposed launch has `wind_above_launch`
+        (the strongest wind per height in its fitting hours, with the model height it comes from)
+        and `landing_wind` (the nearest landing, its distance and strongest wind and gusts). Each proposed launch has
         `local_forecast`: the forecast point used, the most rain and highest rain probability in its
         fitting hours, and the day's hours with a thunderstorm risk. Each proposed launch has `clouds`: the
         lowest cloud base in its fitting hours (m above sea level and above the launch) and the most
@@ -787,10 +1097,12 @@ def launch_sites_tools(store: LaunchWind) -> list[Callable[..., Awaitable[Any]]]
         activations over the launch and within 5 km; `airspace` at the top level gives the DABS
         used and the nationwide DABS items. The best proposed SHV/FSVL launches list the
         `landings` on their poster (nearest first, distance, height below the launch, remarks);
-        the others give `landings_count`. The landing's wind is not checked. The checked launches
+        the others give `landings_count`. Only the nearest landing's wind is checked. The checked launches
         are drawn on the map beside the chat by themselves: those that fit in green, the others in grey.
 
-        Costs 1 of the agent's Open-Meteo calls per launch not cached (all of Switzerland: ~185).
+        Costs 1 of the agent's Open-Meteo calls per launch not cached (all of Switzerland: ~185),
+        plus, for launches with an hour that passes the checks at the launch, 1 per nearest landing
+        and ~2.3 per wind column above the launch not cached.
 
         Args:
             date: Swiss local date, YYYY-MM-DD, from today up to 4 days ahead.

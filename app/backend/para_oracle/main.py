@@ -61,6 +61,7 @@ def build_stores(cache_dir: Path, ors_key: str | None, ledger: CallLedger | None
         airspace=airspace_store,
         rain=RainStore(cache_dir / "meteoswiss-rain"),
         foehn=FoehnStore(wind_store.ledger),
+        aloft=wind_aloft_store,
     )
     route_planner = RoutePlanner(ors_key)
     agent = build_agent(

@@ -140,6 +140,11 @@ export function launchChecks(site: LaunchSite, day: string): string[] {
       `${capital(site.foehn_warning.foehn)} ${site.foehn_warning.level} ${site.foehn_warning.hours.join(', ')}: check MeteoSwiss's föhn bulletin and the valley wind stations`,
     );
   }
+  if (site.lee_warning) {
+    checks.push(
+      `Lee possible ${site.lee_warning.hours.join(', ')}: the wind above the launch blows from behind; check the upper wind and the live stations on the ridge`,
+    );
+  }
   const storms = site.local_forecast?.thunderstorm_risk_hours ?? [];
   if (storms.length) {
     checks.push(`Thunderstorms forecast ${storms.join(', ')}: be landed well before`);
