@@ -94,6 +94,37 @@ export interface LaunchSite {
    * foehn_warning). Never a reason the launch fails.
    */
   foehn_warning?: FoehnWarning;
+  /**
+   * Only for "fits": the strongest wind 100, 200 and 500 m above the launch in the fitting hours
+   * (backend above_launch_at, DWD ICON). Missing when it couldn't be checked.
+   */
+  wind_above_launch?: {
+    above_launch_m: number;
+    wind_kmh_max: number;
+    from_deg: number;
+    model_height_above_launch_m: number;
+  }[];
+  /**
+   * Only for "fits": the wind higher above the launch blows over the ridge from behind (backend
+   * lee_warning). Never a reason the launch fails.
+   */
+  lee_warning?: {
+    hours: string[];
+    wind_kmh_max: number;
+    from_deg: number;
+    above_launch_m: number;
+    model_height_above_launch_m: number;
+  };
+  /** Only for "fits": the wind at the launch's nearest landing (backend landing_wind_at). */
+  landing_wind?:
+    | {
+        checked: true;
+        landing: string;
+        distance_km: number;
+        wind_kmh_max: number;
+        gust_kmh_max: number;
+      }
+    | { checked: false; why: string };
   /** Only for "fits": MeteoSwiss's local forecast at the nearest forecast point (backend local_forecast_at). */
   local_forecast?: {
     forecast_point: string | null;
@@ -116,10 +147,14 @@ export interface LaunchSite {
       | 'wind_direction'
       | 'wind_speed'
       | 'gusts'
+      | 'wind_aloft'
+      | 'landing_wind'
       | 'rain'
       | 'thunderstorm'
       | 'cloud_base'
       | 'no_local_forecast'
+      | 'no_aloft_data'
+      | 'no_landing_data'
       | 'no_data'
       | 'dark',
       number
@@ -362,10 +397,14 @@ export const HOUR_REASONS: Record<string, string> = {
   wind_direction: "wind not from the launch's side",
   wind_speed: 'wind too strong',
   gusts: 'gusts too strong',
+  wind_aloft: 'wind too strong above the launch',
+  landing_wind: 'wind too strong at the landing',
   rain: 'rain forecast',
   thunderstorm: 'thunderstorm risk',
   cloud_base: 'cloud base too low',
   no_local_forecast: 'no MeteoSwiss local forecast',
+  no_aloft_data: 'no wind data above the launch',
+  no_landing_data: 'no wind data at the landing',
   dark: 'dark',
   no_data: 'no data',
   outside_hours: 'outside the searched hours',
@@ -489,10 +528,14 @@ export function failingText(failing: LaunchSite['hours_failing']): string | null
     wind_direction: 'wind direction',
     wind_speed: 'wind',
     gusts: 'gusts',
+    wind_aloft: 'wind above the launch',
+    landing_wind: 'wind at the landing',
     rain: 'rain',
     thunderstorm: 'thunderstorm risk',
     cloud_base: 'low cloud base',
     no_local_forecast: 'no local forecast',
+    no_aloft_data: 'no wind data above',
+    no_landing_data: 'no landing wind data',
     no_data: 'no data',
     dark: 'dark',
   };

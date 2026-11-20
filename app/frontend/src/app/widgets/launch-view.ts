@@ -41,6 +41,11 @@ export interface LaunchView {
 /** Below this the cloud base over the launch is worth a warning (m), though the hour still fits. */
 const LOW_CLOUD_CLEARANCE_M = 500;
 
+/** "Lee possible 10:00-14:00: 20 km/h from 0° 500 m above the launch". */
+export function leeText(lee: NonNullable<LaunchSite['lee_warning']>): string {
+  return `Lee possible ${lee.hours.join(', ')}: ${lee.wind_kmh_max} km/h from ${lee.from_deg}° ${lee.above_launch_m} m above the launch`;
+}
+
 function capital(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
@@ -60,6 +65,9 @@ export function launchView(
       level: warning.level === 'likely' ? 'danger' : 'caution',
       text: `${capital(warning.foehn)} ${warning.level} ${warning.hours.join(', ')}`,
     });
+  }
+  if (site.lee_warning) {
+    alerts.push({ level: 'caution', text: leeText(site.lee_warning) });
   }
   const storms = site.local_forecast?.thunderstorm_risk_hours ?? [];
   if (storms.length) {
@@ -93,6 +101,20 @@ export function launchView(
   const facts: [string, string | null | undefined][] = [
     ['Difficulty', site.difficulty],
     ['Poster wind', site.wind_on_poster],
+    [
+      'Wind above the launch',
+      site.wind_above_launch
+        ?.map((h) => `+${h.above_launch_m} m: up to ${h.wind_kmh_max} km/h`)
+        .join(', '),
+    ],
+    [
+      'Wind at the landing',
+      site.landing_wind?.checked
+        ? `${site.landing_wind.landing} (${site.landing_wind.distance_km} km): up to ${site.landing_wind.wind_kmh_max} km/h, gusts ${site.landing_wind.gust_kmh_max} km/h`
+        : site.landing_wind
+          ? `not checked: ${site.landing_wind.why}`
+          : null,
+    ],
     ['Airspace', site.airspace ? `${ceilingText(site.airspace)}. Check DABS and NOTAM.` : null],
     ['Rain (fitting hours)', rain],
     [

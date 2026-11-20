@@ -17,6 +17,7 @@ from para_oracle.tools.launch_sites import (
     AIRSPACE_DETAIL,
     LaunchWind,
     direction_range,
+    from_behind,
     launch_sites_tools,
     windows,
 )
@@ -31,7 +32,9 @@ def launch_sites_tool(store):
         return result if isinstance(result, dict) else result.return_value
 
     return call
-from para_oracle.wind import SWISS
+from para_oracle.open_meteo_calls import AGENT_DAILY_CALLS
+from para_oracle.wind import FIRST_HOUR, SWISS
+from test_wind_aloft import make_location as make_aloft_location, make_store as make_aloft_store
 
 DAY = date(2026, 11, 5)
 NOW = datetime(2026, 11, 4, 20, 0, tzinfo=SWISS).timestamp()
@@ -159,19 +162,20 @@ def location(speed: float, direction: float, gust: float, calm_from: int | None 
     }
 
 
-def make_store(tmp_path, sites, answers):
+def make_store(tmp_path, sites, answers, aloft=None):
+    """Landings ("landing:lat,lon") not in `answers` get a calm wind; `aloft` is a WindAloft or None."""
     sent = []
 
     async def send(chunk, first_day):
         sent.append([s.id for s in chunk])
-        answer = [answers[s.id] for s in chunk]
+        answer = [answers.get(s.id) or location(5, 0, 8) if s.id.startswith("landing:") else answers[s.id] for s in chunk]
         return answer[0] if len(answer) == 1 else answer
 
     async def sleep(_):
         pass
 
     ledger = CallLedger(tmp_path / "calls.json", clock=lambda: NOW)
-    return LaunchWind(sites, ledger, send=send, sleep=sleep, clock=lambda: NOW), sent
+    return LaunchWind(sites, ledger, send=send, sleep=sleep, clock=lambda: NOW, aloft=aloft), sent
 
 
 def test_find_proposes_launches_that_fit(tmp_path):
@@ -791,3 +795,122 @@ def test_find_without_local_forecast_still_checks_wind(tmp_path):
     assert result["proposed"][0]["hours_that_fit"] == ["09:00-17:00"]
     assert "local_forecast" not in result["proposed"][0]
     assert "were not checked" in result["local_forecast"]["error"]
+
+
+# --- Wind above the launch, lee and the nearest landing -------------------------------------------
+
+
+def aloft_store(tmp_path, speed=lambda z: 10.0, direction=lambda z: 180.0, budget=AGENT_DAILY_CALLS):
+    """A WindAloft whose columns stand on the test launch's terrain (1,500 m). Above it the model
+    heights are 1,620 m (100 m above the launch), 1,680 m (200 m) and 800 hPa at 2,036 m (500 and 1,000 m)."""
+    store, sent = make_aloft_store(tmp_path, location=make_aloft_location(1500.0, speed, direction))
+    store.budget = budget
+    return store, sent
+
+
+def test_from_behind():
+    assert from_behind(0, SOUTH)  # a north wind over a south launch
+    assert not from_behind(260, SOUTH)  # 57.5° past the sector's edge: a crosswind, not from behind
+    assert from_behind(300, SOUTH)  # 97.5° past it
+    assert not from_behind(0, ((0, 360),))  # "alle"
+    assert not from_behind(0, ((90, 270),))  # widened by 90° on both sides: the full circle
+
+
+def test_find_fails_hours_with_too_much_wind_above_the_launch(tmp_path):
+    aloft, _ = aloft_store(tmp_path, speed=lambda z: 10.0 if z < 1900 else 40.0)
+    store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)}, aloft=aloft)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05", area="Testgebiet"))
+    assert result["proposed"] == []
+    assert result["not_proposed"][0]["hours_failing"] == {"wind_aloft": 9, "dark": 1}  # 18:00 is dark
+    assert "100, 200, 500 m above the launch" in result["wind_above_launch"]["an_hour_fails_when"]
+    # The pilot's higher limit lets the launch through.
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05", max_wind_kmh=45, max_gust_kmh=50))
+    above = result["proposed"][0]["wind_above_launch"]
+    assert above == [
+        {"above_launch_m": 100, "wind_kmh_max": 10.0, "from_deg": 180, "model_height_above_launch_m": 120},
+        {"above_launch_m": 200, "wind_kmh_max": 10.0, "from_deg": 180, "model_height_above_launch_m": 180},
+        {"above_launch_m": 500, "wind_kmh_max": 40.0, "from_deg": 180, "model_height_above_launch_m": 536},
+    ]
+    assert result["wind_above_launch"]["icon_d2_run"]
+
+
+def test_find_warns_of_lee_but_still_proposes(tmp_path):
+    aloft, _ = aloft_store(
+        tmp_path, speed=lambda z: 10.0 if z < 1900 else 20.0, direction=lambda z: 180.0 if z < 1900 else 0.0
+    )
+    store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)}, aloft=aloft)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05"))
+    assert result["proposed"][0]["lee_warning"] == {
+        "hours": ["09:00-17:00"],
+        "wind_kmh_max": 20.0,
+        "from_deg": 0,
+        "above_launch_m": 500,
+        "model_height_above_launch_m": 536,
+    }
+    # The same wind from the launch's side, or too weak from behind, gives no warning.
+    for speed, direction in ((20.0, 180.0), (10.0, 0.0)):
+        aloft, _ = aloft_store(tmp_path, speed=lambda z, s=speed: s, direction=lambda z, d=direction: d)
+        store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)}, aloft=aloft)
+        assert "lee_warning" not in asyncio.run(launch_sites_tool(store)(date="2026-11-05"))["proposed"][0]
+
+
+def test_find_fetches_the_wind_above_only_where_an_hour_passes(tmp_path):
+    aloft, sent = aloft_store(tmp_path)
+    sites = [site("Good"), LaunchSite(**{**site("Tailwind").__dict__, "lat": 46.8})]
+    answers = {"test/good": location(12, 180, 20), "test/tailwind": location(12, 0, 20)}
+    store, _ = make_store(tmp_path, sites, answers, aloft=aloft)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05"))
+    assert [p["name"] for p in result["proposed"]] == ["Good"]
+    assert sent == [[(46.7, 8.0)]]
+
+
+def test_find_without_the_wind_above_still_checks_the_rest(tmp_path):
+    aloft, sent = aloft_store(tmp_path, budget=0)
+    store, _ = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)}, aloft=aloft)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05"))
+    assert [p["name"] for p in result["proposed"]] == ["Good"]
+    assert "wind_above_launch" not in result["proposed"][0]
+    assert "not checked" in result["wind_above_launch"]["error"]
+    assert sent == []
+
+
+def landing_location(strong_from: int) -> dict:
+    """Calm at the landing until the Swiss hour `strong_from`, then 15 km/h with 40 km/h gusts."""
+    loc = location(5, 0, 8)
+    strong = [datetime.fromtimestamp(t, SWISS).hour >= strong_from for t in TIMES]
+    loc["hourly"]["wind_speed_10m"] = [15.0 if s else 5.0 for s in strong]
+    loc["hourly"]["wind_gusts_10m"] = [40.0 if s else 8.0 for s in strong]
+    return loc
+
+
+def test_find_checks_the_wind_at_the_nearest_landing(tmp_path):
+    landings = (landing("A Far", lat=46.6), landing("B Near"))
+    good = LaunchSite(**{**site("Good").__dict__, "landings": landings})
+    # Gusty at B Near from 14:00: 13:00 fails too, as the pilot lands in the next hour. A Far is not checked.
+    answers = {"test/good": location(12, 180, 20), "landing:46.6900,8.0000": landing_location(14)}
+    store, sent = make_store(tmp_path, [good], answers)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05", area="Testgebiet"))
+    assert sent == [["test/good"], ["landing:46.6900,8.0000"]]
+    proposed = result["proposed"][0]
+    assert proposed["hours_that_fit"] == ["09:00-12:00"]
+    assert proposed["landing_wind"] == {
+        "checked": True,
+        "landing": "B Near",
+        "distance_km": 1.1,
+        "wind_kmh_max": 5.0,
+        "gust_kmh_max": 8.0,
+    }
+    hourly = asyncio.run(launch_sites_tools(store)[1](result_id=result["result_id"])).metadata.value["sites"][0]["hourly"]
+    assert hourly[13 - FIRST_HOUR][4] == ["landing_wind"]
+    # Gusty all day: never proposed.
+    answers["landing:46.6900,8.0000"] = landing_location(0)
+    store, _ = make_store(tmp_path, [good], answers)
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05", area="Testgebiet"))
+    assert result["not_proposed"][0]["hours_failing"] == {"landing_wind": 9, "dark": 1}
+
+
+def test_find_says_when_a_launch_has_no_landing_to_check(tmp_path):
+    store, sent = make_store(tmp_path, [site("Good")], {"test/good": location(12, 180, 20)})
+    result = asyncio.run(launch_sites_tool(store)(date="2026-11-05"))
+    assert result["proposed"][0]["landing_wind"] == {"checked": False, "why": "no landing with coordinates in the data"}
+    assert sent == [["test/good"]]

@@ -95,4 +95,38 @@ describe('launchView', () => {
       { level: 'danger', text: 'Thunderstorm risk 15:00-18:00' },
     ]);
   });
+
+  it('warns of lee and shows the wind above the launch and at the landing', () => {
+    const view = launchView(
+      RESULT,
+      {
+        ...FITS,
+        wind_above_launch: [
+          { above_launch_m: 100, wind_kmh_max: 12, from_deg: 200, model_height_above_launch_m: 120 },
+          { above_launch_m: 500, wind_kmh_max: 22, from_deg: 340, model_height_above_launch_m: 536 },
+        ],
+        lee_warning: {
+          hours: ['10:00-12:00'],
+          wind_kmh_max: 22,
+          from_deg: 340,
+          above_launch_m: 500,
+          model_height_above_launch_m: 536,
+        },
+        landing_wind: { checked: true, landing: 'Lehn', distance_km: 2, wind_kmh_max: 8, gust_kmh_max: 15 },
+      },
+      undefined,
+    );
+    expect(view.alerts).toContainEqual({
+      level: 'caution',
+      text: 'Lee possible 10:00-12:00: 22 km/h from 340° 500 m above the launch',
+    });
+    expect(view.facts).toContainEqual({
+      label: 'Wind above the launch',
+      value: '+100 m: up to 12 km/h, +500 m: up to 22 km/h',
+    });
+    expect(view.facts).toContainEqual({
+      label: 'Wind at the landing',
+      value: 'Lehn (2 km): up to 8 km/h, gusts 15 km/h',
+    });
+  });
 });

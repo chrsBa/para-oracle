@@ -166,6 +166,7 @@ export class SearchCard implements ToolRenderer<Args> {
         fit: fitText(site).replace(/^fits /, ''),
         warn:
           !!site.foehn_warning ||
+          !!site.lee_warning ||
           !!site.local_forecast?.thunderstorm_risk_hours?.length ||
           !!site.airspace?.warnings.some((w) => w.level === 'danger'),
       }));
