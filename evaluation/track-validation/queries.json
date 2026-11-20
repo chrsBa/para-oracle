@@ -1,0 +1,14 @@
+[
+  {
+    "id": "zentralschweiz",
+    "text": "We want to go paragliding in Zentralschweiz on {date}. Which launch sites fit, and when should we fly?"
+  },
+  {
+    "id": "berner-oberland",
+    "text": "Where can I fly in the Berner Oberland on {date}? I'm a new pilot, my limit is 20 km/h wind."
+  },
+  {
+    "id": "ostschweiz",
+    "text": "Is it flyable in Ostschweiz on {date}? Which launches would you pick?"
+  }
+]

@@ -27,3 +27,6 @@ course-material/**/*.pdf
 
 # Test caches
 .pytest_cache/
+
+# Track validation: saved XContest pages and IGC files hold pilot names
+evaluation/track-validation/raw/

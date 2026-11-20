@@ -111,6 +111,7 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `app/backend/para_oracle/data/site_regions.json`, `hikeandfly_sites.json` | Canton, district and municipality of every launch, and the hike & fly locations (from swisstopo) |
 | `app/backend/scripts/` | One-off builders of those three files from swisstopo (`build_wind_mask.py`, `build_site_regions.py`, `build_hikeandfly_sites.py`); the app never runs them |
 | `app/backend/para_oracle/agent.py` | The Pydantic AI agent: Claude with its settings, a local Ollama model, or the TestModel |
+| `app/backend/para_oracle/trackval/` | Track validation: logs the agent's launch proposals for a day and scores them against the flights pilots logged ([evaluation/track-validation/README.md](../evaluation/track-validation/README.md)) |
 | `app/backend/para_oracle/prompts/agent/` | Versioned system prompts (`PARA_PROMPT`) |
 | `app/backend/para_oracle/settings.py` | Environment settings and `REPO_ROOT` |
 | `app/backend/tests/` | pytest; runs on the TestModel, never calls Claude |

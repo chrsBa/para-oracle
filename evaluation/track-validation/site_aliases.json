@@ -1,0 +1,4 @@
+{
+  "_comment": "XContest launch name -> site id from `python -m para_oracle.trackval unmatched`. Run `rematch` after editing.",
+  "xcontest": {}
+}
