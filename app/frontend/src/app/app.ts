@@ -10,11 +10,13 @@ import {
 } from '@angular/core';
 import { ChatPanel } from './chat/chat-panel';
 import { MIN_CHAT, defaultChatWidth, dragChatWidth, parseChatWidth } from './layout/pane-layout';
+import { LlmControls } from './llm/llm-controls';
 import { MapPanel } from './map/map-panel';
 import { PlanOverlay } from './plan/plan-overlay';
 import { PlanStore } from './plan/plan-store';
 import { NewTrip } from './trip/new-trip';
 import { TestData } from './test-data';
+import { TestDataToggle } from './test-data-toggle';
 
 /** Per-browser convenience only; the layout falls back to its default without it. */
 const STORAGE_KEY = 'para-oracle.layout';
@@ -28,7 +30,7 @@ const KEY_STEP = 16;
  */
 @Component({
   selector: 'app-root',
-  imports: [ChatPanel, MapPanel, PlanOverlay],
+  imports: [ChatPanel, LlmControls, MapPanel, PlanOverlay, TestDataToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
   styleUrl: './app.css',

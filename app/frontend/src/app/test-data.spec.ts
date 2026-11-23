@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import type { RunAgentInput } from '@ag-ui/client';
-import { ChatAgent, TEST_DATA_HEADER, TestData } from './test-data';
+import { ChatAgent } from './chat/chat-agent';
+import { TEST_DATA_HEADER, TestData } from './test-data';
 
 const INPUT = {
   threadId: 't',

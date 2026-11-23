@@ -7,7 +7,7 @@ import {
 } from '@copilotkit/angular';
 import { provideMaplibreWorker } from '@maplibre/ngx-maplibre-gl/config';
 import { BACKEND_URL } from './backend-url';
-import { ChatAgent } from './test-data';
+import { ChatAgent } from './chat/chat-agent';
 
 const AGENT_URL = `${BACKEND_URL}/agent`;
 
@@ -18,7 +18,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
     // Keep these in the root providers: on a lazy route provideCopilotKit never takes effect.
     provideCopilotKit({
-      // ChatAgent: an HttpAgent that adds the test data header while the top bar's toggle is on.
+      // ChatAgent: an HttpAgent that adds the top bar's development headers (test data, model, prompt).
       selfManagedAgents: { default: new ChatAgent({ url: AGENT_URL }) },
       enableInspector: false,
     }),

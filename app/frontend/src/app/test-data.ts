@@ -1,5 +1,5 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
-import { HttpAgent, type RunAgentInput } from '@ag-ui/client';
+import { setRunHeaders } from './chat/chat-agent';
 
 /**
  * Test data, for development only (remove before real users see the app): with the top bar's
@@ -10,8 +10,8 @@ import { HttpAgent, type RunAgentInput } from '@ag-ui/client';
 export const TEST_DATA_HEADER = 'X-Para-Data';
 const STORAGE_KEY = 'para-oracle.test-data';
 
-/** The headers a backend request carries now; read by the chat agent at each run. */
-let currentHeaders = headersFor(readStored());
+// The chat's runs (chat/chat-agent.ts) carry the stored setting from the start.
+setRunHeaders('test-data', headersFor(readStored()));
 
 @Injectable({ providedIn: 'root' })
 export class TestData {
@@ -22,21 +22,13 @@ export class TestData {
 
   constructor() {
     effect(() => {
-      currentHeaders = this.headers();
+      setRunHeaders('test-data', this.headers());
       try {
         localStorage.setItem(STORAGE_KEY, this.on() ? '1' : '0');
       } catch {
         // Storage blocked: the toggle just isn't remembered.
       }
     });
-  }
-}
-
-/** The chat's AG-UI agent, sending the test data header while the toggle is on. */
-export class ChatAgent extends HttpAgent {
-  protected override requestInit(input: RunAgentInput): RequestInit {
-    const init = super.requestInit(input);
-    return { ...init, headers: { ...(init.headers as Record<string, string>), ...currentHeaders } };
   }
 }
 

@@ -7,16 +7,9 @@
   <div class="tagline-row">
     <span class="tagline">Plan a paragliding day in the Swiss Alps</span>
     <!-- Development only: the backend answers from made-up data (test-data.ts). -->
-    <label class="test-toggle" title="Answer from made-up data instead of the live weather, airspace and timetable services">
-      <input
-        type="checkbox"
-        role="switch"
-        [checked]="testData.on()"
-        (change)="testData.on.set($any($event.target).checked)"
-      />
-      <span class="track" aria-hidden="true"><span class="thumb"></span></span>
-      Test data
-    </label>
+    <app-test-data-toggle />
+    <!-- Development only, for the token-efficiency tests: the chat's model and prompt, and its tokens (llm/). -->
+    <app-llm-controls />
   </div>
   <button
     type="button"

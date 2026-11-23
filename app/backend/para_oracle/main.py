@@ -2,6 +2,7 @@
 
 import math
 import sys
+from dataclasses import replace
 from datetime import date
 from functools import cache
 from pathlib import Path
@@ -10,12 +11,14 @@ from typing import Annotated, Any
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic_ai import Agent
+from pydantic_ai.exceptions import UserError
 from pydantic_ai.ui.ag_ui import AGUIAdapter
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import JSONResponse, Response
 
-from . import testdata
+from . import llm_options, testdata
 from .agent import build_agent
 from .airspace import AirspaceStore, AirspaceUnavailable, check_day
 from .launch_sites import load_hikeandfly, load_sites
@@ -45,7 +48,7 @@ testdata.install()
 
 
 def build_stores(cache_dir: Path, ors_key: str | None, ledger: CallLedger | None = None) -> SimpleNamespace:
-    """Every store and the agent whose tools use them, with their caches under `cache_dir`."""
+    """Every store and the agents whose tools use them, with their caches under `cache_dir`."""
     wind_store = WindStore(cache_dir / "wind", ledger=ledger)
     # The same ledger as the map: one Open-Meteo minute limit per IP, and one request at a time.
     model_comparison = ModelComparison(wind_store.ledger)
@@ -63,19 +66,22 @@ def build_stores(cache_dir: Path, ors_key: str | None, ledger: CallLedger | None
         foehn=FoehnStore(wind_store.ledger),
     )
     route_planner = RoutePlanner(ors_key)
-    agent = build_agent(
-        settings,
-        tools=[
-            *launch_sites_tools(launch_wind),
-            *plan_tools(launch_wind),
-            comparison_tool(model_comparison),
-            *aloft_tools(wind_aloft_store),
-            near_ground_tool(near_ground_store),
-            *airspace_tools(airspace_store),
-            *clouds_tools(wind_store),
-            *route_tools(route_planner),
-        ],
-    )
+    tools = [
+        *launch_sites_tools(launch_wind),
+        *plan_tools(launch_wind),
+        comparison_tool(model_comparison),
+        *aloft_tools(wind_aloft_store),
+        near_ground_tool(near_ground_store),
+        *airspace_tools(airspace_store),
+        *clouds_tools(wind_store),
+        *route_tools(route_planner),
+    ]
+
+    @cache
+    def agent_for(model: str, prompt: str) -> Agent:
+        """The agent for a model and prompt from the top bar (llm_options.py), made on first use."""
+        return build_agent(replace(settings, model=model, prompt=prompt), tools=tools)
+
     return SimpleNamespace(
         wind_store=wind_store,
         wind_detail_store=DetailStore(wind_store),
@@ -83,7 +89,9 @@ def build_stores(cache_dir: Path, ors_key: str | None, ledger: CallLedger | None
         near_ground_store=near_ground_store,
         airspace_store=airspace_store,
         route_planner=route_planner,
-        agent=agent,
+        # The .env's model and prompt, made now, so a broken setting still fails at startup.
+        agent=agent_for(settings.model, settings.prompt),
+        agent_for=agent_for,
     )
 
 
@@ -96,6 +104,7 @@ near_ground_store = _live.near_ground_store
 airspace_store = _live.airspace_store
 route_planner = _live.route_planner
 agent = _live.agent
+agent_for = _live.agent_for
 
 
 @cache
@@ -131,13 +140,34 @@ app.add_middleware(testdata.TestDataSwitch)
 
 @app.post("/agent")
 async def run_agent(request: Request) -> Response:
+    # The model and prompt picked in the top bar (development only, llm_options.py), else the .env's.
+    try:
+        model, prompt = llm_options.choice(request.headers, settings)
+        agent = stores().agent_for(model, prompt)
+    except ValueError as error:
+        raise HTTPException(400, str(error)) from None
+    except UserError as error:
+        # A Claude model on a backend without ANTHROPIC_API_KEY (one set up for Ollama, say).
+        raise HTTPException(503, str(error)) from None
     # A fresh state per run: the adapter writes the browser's plan (AG-UI `state`) into it.
-    return await AGUIAdapter.dispatch_request(request, agent=stores().agent, deps=PlanDeps(ChatState()))
+    # After the run, a CUSTOM event reports the tokens it used, for the top bar's counter.
+    return await AGUIAdapter.dispatch_request(
+        request,
+        agent=agent,
+        deps=PlanDeps(ChatState()),
+        on_complete=llm_options.usage_reporter(model, prompt),
+    )
 
 
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "model": settings.model, "prompt": settings.prompt}
+
+
+@app.get("/api/llm-options")
+def llm_options_list() -> dict[str, Any]:
+    """The models and prompts the top bar offers (development only), and the .env's defaults."""
+    return llm_options.options(settings)
 
 
 DATE_PATTERN = r"^\d{4}-\d{2}-\d{2}$"

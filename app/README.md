@@ -42,11 +42,12 @@ The browser calls the backend on the page's own origin: `ng serve` forwards `/ag
 
 ## Choosing a model
 
-Set `PARA_MODEL` in `app/backend/.env` and restart the backend. `GET /api/health` (http://127.0.0.1:8000/api/health) shows which model and prompt are loaded.
+Set `PARA_MODEL` in `app/backend/.env` and restart the backend. `GET /api/health` (http://127.0.0.1:8000/api/health) shows the model and prompt from `.env`. While developing, the top bar's Model and Prompt menus switch between three Claude models and three prompts without a restart, with `.env` as their default (see [Model, prompt and token count](#model-prompt-and-token-count-development-only)).
 
 | `PARA_MODEL` | Needs | Use it for |
 |---|---|---|
 | `claude-haiku-5-5` | `ANTHROPIC_API_KEY` | Building: fast and cheap |
+| `claude-sonnet-5-5` | `ANTHROPIC_API_KEY` | Comparing models: between the two in speed and cost |
 | `claude-opus-5-5` | `ANTHROPIC_API_KEY` | The demo: best answers |
 | `ollama:<name>`, e.g. `ollama:gemma4:31b` | Ollama running locally, no key | Experiments without API costs, and comparing models |
 | `test` | Nothing | UI work: Pydantic AI's TestModel answers with a fixed text, at no cost |
@@ -76,14 +77,14 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `PARA_EFFORT` | `low` | `low`, `medium` or `high`. Ollama models ignore it. |
 | `OLLAMA_BASE_URL` | `http://localhost:11434/v1` | Ollama's OpenAI-compatible endpoint, used only for `ollama:` models. |
 | `OPENROUTESERVICE_API_KEY` | (none) | [openrouteservice](https://openrouteservice.org/dev/#/signup) key for car, bike and hike routes (free: 2,000 routes a day, 40 a minute). Without it those modes answer with an error; public transport works without a key. |
-| `PARA_PROMPT` | `v10` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. |
+| `PARA_PROMPT` | `v10` | System prompt version: `app/backend/para_oracle/prompts/agent/<version>.md`. With `PARA_MODEL`, the default of the top bar's menus. |
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `app/dev.sh` | Starts the backend and the frontend together |
-| `app/backend/para_oracle/main.py` | FastAPI: `POST /agent` (AG-UI), `GET /api/layers/wind`, `GET /api/layers/wind/detail`, `GET /api/layers/clouds`, `GET /api/layers/wind-aloft`, `GET /api/layers/airspace`, `GET /api/route-to-launch`, `GET /api/health` |
+| `app/backend/para_oracle/main.py` | FastAPI: `POST /agent` (AG-UI), `GET /api/layers/wind`, `GET /api/layers/wind/detail`, `GET /api/layers/clouds`, `GET /api/layers/wind-aloft`, `GET /api/layers/airspace`, `GET /api/route-to-launch`, `GET /api/llm-options`, `GET /api/health` |
 | `app/backend/para_oracle/wind.py` | Wind grid from Open-Meteo: fetch, cache, Swiss-time day slices (`GET /api/layers/wind`) |
 | `app/backend/para_oracle/wind_detail.py` | Finer arrows for zoomed-in views: per-run cache and the 2,500-calls/24 h detail budget (`GET /api/layers/wind/detail`) |
 | `app/backend/para_oracle/clouds.py` | Cloud cover and cloud base from the wind grid's own snapshot (`GET /api/layers/clouds`) |
@@ -111,11 +112,12 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `app/backend/para_oracle/data/site_regions.json`, `hikeandfly_sites.json` | Canton, district and municipality of every launch, and the hike & fly locations (from swisstopo) |
 | `app/backend/scripts/` | One-off builders of those three files from swisstopo (`build_wind_mask.py`, `build_site_regions.py`, `build_hikeandfly_sites.py`); the app never runs them |
 | `app/backend/para_oracle/agent.py` | The Pydantic AI agent: Claude with its settings, a local Ollama model, or the TestModel |
-| `app/backend/para_oracle/prompts/agent/` | Versioned system prompts (`PARA_PROMPT`) |
+| `app/backend/para_oracle/llm_options.py` | The top bar's models and prompts (development only): the lists (`GET /api/llm-options`), the `X-Para-Model` and `X-Para-Prompt` headers, and the `token_usage` event after each run |
+| `app/backend/para_oracle/prompts/agent/` | Versioned system prompts (`PARA_PROMPT`); `v10-short.md` and `v10-long.md` are the token tests' variants of `v10` |
 | `app/backend/para_oracle/settings.py` | Environment settings and `REPO_ROOT` |
 | `app/backend/tests/` | pytest; runs on the TestModel, never calls Claude |
 | `app/frontend/src/app/layout/` | The chat's width beside the map: dragged at the splitter (arrow keys too; double-click resets), remembered in `localStorage`; on phones the map sits above the chat |
-| `app/frontend/src/app/chat/` | CopilotKit chat, the error banner, the location prompt (`location/`, frontend tool `ask_device_location`), and `chat-bridge.ts` (sends the plan as AG-UI state with every run; counts the pilot's turns so cards fold) |
+| `app/frontend/src/app/chat/` | CopilotKit chat, the error banner, the location prompt (`location/`, frontend tool `ask_device_location`), `chat-bridge.ts` (sends the plan as AG-UI state with every run; counts the pilot's turns so cards fold), and `chat-agent.ts` (the AG-UI agent; adds the top bar's development headers: test data, model, prompt) |
 | `app/frontend/src/app/plan/` | The plan: `plan-store.ts` (the pilot's decisions only, in `localStorage`; changed only by clicks), the plan window over the map (`plan-overlay`, top-bar "Plan" button), the plan's pin on the map |
 | `app/frontend/src/app/widgets/` | Cards: the launch card (docked on the map, in the chat, in the plan) and the chat cards for `find_launch_sites`, `show_launch_site`, `plan_route_to_launch`, `propose_plan_change` and `add_to_plan` (`registerRenderToolCall`); `launch-photos.ts`, a launch's photos |
 | `app/frontend/src/app/trip/` | "Getting there" inside a launch card or the plan (`getting-there/`), the föhn line of a search (`foehn-banner.ts`) and the "New trip" button (`new-trip.ts`, which also empties the plan) |
@@ -125,7 +127,8 @@ Neither uv, uvicorn nor Pydantic AI reads `.env` by itself, hence `--env-file`. 
 | `app/frontend/src/app/map/launch-sites/` | Launches from the agent's `launch_sites` event (every result kept by `result_id` for the chat cards), the selected launch and its landings, legend |
 | `app/frontend/src/app/map/airspace/` | Airspace layer (on demand), its legend with the on/off button, and the click popup |
 | `app/frontend/src/app/map/route/` | Route layer for `plan_route_to_launch`: lines per leg, start and launch markers, legend with "Hide route"/"Show route"; the selected hiking trails |
-| `app/frontend/src/app/test-data.ts` | The top bar's "Test data" toggle (development only): adds `X-Para-Data: test` to the map's requests, the route card and the chat agent (`ChatAgent`) |
+| `app/frontend/src/app/test-data.ts`, `test-data-toggle.ts` | The top bar's "Test data" switch (development only): adds `X-Para-Data: test` to the map's requests, the route card and the chat agent (`chat/chat-agent.ts`) |
+| `app/frontend/src/app/llm/` | The top bar's Model and Prompt menus and token count (development only): `llm-options.ts` (the backend's lists; the picks, sent as headers and remembered), `token-usage.ts` (adds up the `token_usage` events of the chat on screen), `llm-controls` |
 | `app/frontend/src/app/forecast/` | The app's one selected date and hour (`ForecastTime`), Swiss-time helpers |
 | `requirements.txt` (repo root) | Pinned Python packages for the course, exported from `app/backend` |
 
@@ -165,6 +168,24 @@ The "Test data" switch in the top bar makes the backend answer from made-up data
   - **DABS:** for today and tomorrow, a few areas active plus one NOTAM.
 - **Not made up:** the airspace polygons come from the cached SHV file (`cache/shv-airspaces.json`; static data, not a forecast), and the base map and photos still load from swisstopo and hikeandfly.com.
 - **Wrong place names:** a town that isn't among the made-up places isn't found, just as a typo isn't.
+
+## Model, prompt and token count (development only)
+
+For the token-efficiency tests (added 2026-11-23, Lukas): two menus beside the "Test data" switch pick the chat's Claude model and system prompt, and a box shows how many tokens the chat on screen has used. Remove them before real users see the app, together with test data and the 1360px tagline rule in `app.css`.
+
+- **Models:** Haiku 5.5, Sonnet 5.5 and Opus 5.5. Effort (`PARA_EFFORT`), prompt caching and the tools are the same for all three, and there is no fallback model, so every reply comes from the model picked.
+- **Prompts** (`para_oracle/prompts/agent/`), giving the model less or more context for deciding what to do:
+
+  | Menu | File | Words | What |
+  |---|---|---|---|
+  | Short | `v10-short.md` | 652 | Only v10's rules: role, replies and cards, the plan, language, launch sites, the warnings that must be in the text, the other tools; the tool descriptions say the rest |
+  | Standard | `v10.md` | 4,369 | The current prompt |
+  | Long | `v10-long.md` | 5,538 | v10 word for word, plus who the pilots are (the interview findings in aggregate, no names or quotes), how to decide what to do, a playbook of requests and the tools that answer them, reviewing the pilot's plan, and four examples |
+
+  Short and Long are drafts for the team to discuss. Long's examples are made up, with placeholders, not taken from the interview inputs, so they can't leak into the evaluation.
+- **How:** the browser sends the picks with every chat run as the headers `X-Para-Model` and `X-Para-Prompt` (`llm/llm-options.ts`, through `chat/chat-agent.ts`). The backend accepts only the ids on its lists (`para_oracle/llm_options.py`, served by `GET /api/llm-options`; anything else gets 400) and builds one agent per model and prompt on first use. `PARA_MODEL` and `PARA_PROMPT` in `.env` are the defaults; a value that isn't on the lists is offered too, marked "(.env)". The picks are remembered per browser (`localStorage`, `para-oracle.llm-options`) and apply from the next message.
+- **The count:** after each reply the backend sends the AG-UI CUSTOM event `token_usage` with Pydantic AI's figures for the run: model requests, tool calls, input tokens (cache reads and writes included), cache reads, cache writes, output tokens (thinking included) and the cost at list prices (from genai-prices; none for the TestModel or Ollama). The box adds them up for the chat on screen (`llm/token-usage.ts`) and shows the input and output tokens; its tooltip has the rest. "New trip" or a reload starts again at zero. A reply that fails or is stopped reports nothing. A chat that mixed models or prompts is marked "mixed", so start a new trip for each setup you measure.
+- **First numbers** (2026-11-23, test data, one run each, so not a measurement): a short message without a tool call took ~11.9k input tokens with Short on Sonnet 5.5 and ~22k with Long on Opus 5.5. "Where can I fly tomorrow?" with Standard on Haiku 5.5 took 88.6k input tokens over two model requests, 774 output tokens and ~$0.009. Of the input, 19.3k was the part every request repeats (prompt and tool definitions) and about 50k the `find_launch_sites` result, more than any prompt.
 
 ## The plan and the cards
 

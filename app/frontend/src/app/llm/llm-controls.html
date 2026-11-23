@@ -1,0 +1,23 @@
+<label class="pick" [title]="modelTitle()">
+  <span class="label">Model</span>
+  <select [disabled]="!llm.model()" (change)="llm.pick('model', $any($event.target).value)">
+    @for (choice of llm.models(); track choice.id) {
+      <option [value]="choice.id" [selected]="choice.id === llm.model()">{{ choice.label }}</option>
+    }
+  </select>
+</label>
+<label class="pick" [title]="promptTitle()">
+  <span class="label">Prompt</span>
+  <select [disabled]="!llm.prompt()" (change)="llm.pick('prompt', $any($event.target).value)">
+    @for (choice of llm.prompts(); track choice.id) {
+      <option [value]="choice.id" [selected]="choice.id === llm.prompt()">{{ choice.label }}</option>
+    }
+  </select>
+</label>
+<span class="tokens" [title]="tokenTitle()">
+  <span class="label">Tokens</span>
+  <span class="count">{{ tokenText() }}</span>
+  @if (mixed()) {
+    <span class="mixed">mixed</span>
+  }
+</span>
