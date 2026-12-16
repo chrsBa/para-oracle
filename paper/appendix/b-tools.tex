@@ -1,0 +1,65 @@
+\section{Implementation Details: Stack, Model Configuration and Tools}
+\label{app:tools}
+
+\subsection{Stack}
+\begin{itemize}
+  \item \emph{Frontend:} Angular 22.2, CopilotKit for Angular 0.6.0, AG-UI client 1.0.2, MapLibre GL 6.16 with the swisstopo vector light base map, TypeScript 6.0, tests with Vitest.
+  \item \emph{Backend:} Python $\geq$3.11, FastAPI 0.162, Pydantic AI 2.63 with its AG-UI adapter, AG-UI protocol 1.0.0, Anthropic SDK 2.3.0; cost estimates with the genai-prices library 0.2.1.
+\end{itemize}
+All Python packages are pinned in \texttt{requirements.txt} (supplementary material, folder ``03 Prototype Code'').
+
+\subsection{Model configuration}
+\begin{table}[H]
+  \caption{Model configuration as set in the prototype's code. Settings marked ``library default'' were not chosen by the team. The E1 and E2 reports record the model and prompt but not the other settings.}
+  \label{tab:model-config}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth} X@{}}
+    \toprule
+    Setting & Value \\
+    \midrule
+    Models & \texttt{claude-haiku-5-5} (default), \texttt{claude-sonnet-5-5}, \texttt{claude-opus-5-5}; local Ollama models during development (e.g.\ \texttt{gemma4:31b}) \\
+    Effort & \texttt{low} (Claude only) \\
+    Temperature & not set for Claude; 0.5 for Ollama models \\
+    Maximum output tokens & library default \\
+    Thinking & library default (adaptive thinking, on for these models) \\
+    Prompt caching & on; the static system prompt comes first, today's date and the pilot's plan after it \\
+    Retries and fallback & SDK default of two retries; no fallback model \\
+    History & the full chat is sent with every message; for Ollama models, older tool results are cut to their identifiers \\
+    List prices used for cost estimates (USD per million tokens, input / output) & Haiku 0.10 / 0.50; Sonnet 2.00 / 10.00; Opus 4.00 / 20.00 (cache reads 10\% of the input price for Haiku, 5\% for Sonnet and Opus) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Agent tools}
+{\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth} X >{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+  \caption{The 17 agent tools (16 in the backend, one in the browser) and the interface they trigger.}
+  \label{tab:tools}\\
+    \toprule
+    Tool & What the code computes & Interface \\
+    \midrule
+  \endfirsthead
+    \toprule
+    Tool & What the code computes & Interface \\
+    \midrule
+  \endhead
+    \texttt{find\_launch\_sites} & Hour-by-hour fit of every launch in a region, near a place or in a flying area (Table~\ref{tab:checks}); föhn risk; airspace warnings; landings; reasons per failed hour & Search card; launch markers on the map \\
+    \texttt{show\_launch\_sites\_on\_map} & A subset of an earlier search result & Launch markers \\
+    \texttt{show\_launch\_site} & One launch's details and the landings on its poster & Launch card; docked card and landings on the map \\
+    \texttt{propose\_plan\_change} & Validates a proposed change of day, launch, landing, route or checklist; changes nothing & Proposal card the pilot confirms \\
+    \texttt{add\_to\_plan} & Same validation; the browser applies it at once (the prompt allows it only when the pilot asks) & Card with \ui{Undo} \\
+    \texttt{show\_clouds\_on\_map} & Checks that the forecast covers the day & Cloud layer (cover or cloud base) \\
+    \texttt{compare\_wind\_models} & Hourly agreement of four high-resolution models (ICON-CH1, ICON-CH2, ICON-D2, AROME HD), with ECMWF IFS as reference & Text \\
+    \texttt{get\_wind\_profile} & Wind at 1{,}000--4{,}000~m above sea level and 10--1{,}000~m above ground & Text \\
+    \texttt{get\_wind\_aloft\_region} & Strongest and median wind per height over a region; points above a limit & Text \\
+    \texttt{get\_wind\_near\_ground} & The same at 10, 100 and 200~m above ground on a fine grid & Text \\
+    \texttt{get\_airspace\_briefing} & Ceiling, airspaces overhead and nearby, DABS and NOTAM items, wildlife zones & Text \\
+    \texttt{get\_airspace\_ceilings} & Ceilings at up to 25 points & Text \\
+    \texttt{get\_dabs} & DABS activations for today or tomorrow & Text \\
+    \texttt{show\_airspace\_on\_map} & -- & Airspace layer, zoomed to a point \\
+    \texttt{plan\_route\_to\_launch} & Car, bike or public transport to the valley; lift (timetable) or hike (DIN 33466 walking time); walk to the launch & Route card; route on the map \\
+    \texttt{show\_hiking\_trails} & Official hiking trails around a point & Trails on the map \\
+    \texttt{ask\_device\_location} (browser) & Asks for consent, then locates the device (rounded to about 100~m) & Location prompt in the chat \\
+    \bottomrule
+\end{xltabular}
+}

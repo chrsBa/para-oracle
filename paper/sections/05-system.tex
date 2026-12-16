@@ -1,0 +1,110 @@
+\section{The Para-Oracle System}
+\label{sec:system}
+
+Para-Oracle shows a chat beside a map of Switzerland. A pilot asks, for example,
+\begin{systext}
+Where can I fly near Interlaken on Tuesday between 10 and 3?
+\end{systext}
+and the assistant answers with a short text, cards and map changes.
+
+\subsection{Architecture}
+Para-Oracle has a frontend and a backend (versions in Appendix~\ref{app:tools}):
+\begin{itemize}
+  \item \emph{Frontend.} An Angular application with a CopilotKit chat and a MapLibre map on the swisstopo base map.
+  \item \emph{Backend.} A FastAPI service that runs a Pydantic AI agent~\cite{pydanticai2026}. The agent ran on Claude Haiku~5.5 by default, with Sonnet~5.5 and Opus~5.5 for comparison~\cite{anthropic2026models}.
+  \item \emph{Communication.} The two communicate over the AG-UI protocol~\cite{agui2026}, which streams text, tool calls and tool results as events and carries the shared plan and custom events for the map.
+\end{itemize}
+The backend keeps no conversation state: every message carries the chat history and the plan.
+
+\subsection{Deterministic core: data and checks}
+\label{sec:system-core}
+The launch database combines 197 launches from the SHV/FSVL site information~\cite{shv2026fluggebiete} and 73 routes from the hike \& fly platform hikeandfly.com. Of these 270 launches, 241 can be checked; the others have no known location or no clear wind directions. The other data come from these sources (Appendix~\ref{app:data}):
+\begin{itemize}
+  \item \emph{forecasts}: MeteoSwiss's ICON-CH1 and ICON-CH2 models~\cite{meteoswiss2026iconch} through the Open-Meteo API~\cite{zippenfenig2023openmeteo};
+  \item \emph{rain and thunderstorms}: MeteoSwiss's open local forecasts~\cite{meteoswiss2026localforecast};
+  \item \emph{airspace}: the SHV/FSVL airspace service and the Daily Airspace Bulletin Switzerland (DABS);
+  \item \emph{routes}: public-transport timetables, openrouteservice and swisstopo.
+\end{itemize}
+
+The main tool, \texttt{find\_launch\_sites}, checks every launch $\ell$ hour by hour against the rules in Table~\ref{tab:checks}:
+\begin{align*}
+  \mathrm{fit}(\ell, h) &\iff \text{every rule passes for launch } \ell \text{ at hour } h,\\
+  \mathrm{fit}(\ell) &\iff \mathrm{fit}(\ell, h) \text{ for at least one hour } h \text{ in the time window.}
+\end{align*}
+Fitting launches are sorted by their number of fitting hours, most first. Wind sectors are parsed from posters in German, French and Italian, where ``O'' means east (\emph{Ost}) in German but west (\emph{ouest}, \emph{ovest}) in French and Italian; launches whose directions remain unclear are left out rather than guessed.
+
+\begin{table*}[t]
+  \caption{Hourly rules of the launch search. Föhn and airspace produce warnings but never remove a launch.}
+  \label{tab:checks}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l X l@{}}
+    \toprule
+    Rule & An hour fails when \ldots & Pilot can change \\
+    \midrule
+    Time window & it lies outside 09:00--18:00 Swiss time & yes \\
+    Daylight & it lies before sunrise or after sunset & no \\
+    Wind direction & the 10~m wind does not blow from one of the launch's poster sectors (±22.5° per direction) & no \\
+    Wind strength & the mean wind is 30~km/h or more, or the gusts are 35~km/h or more & yes \\
+    Cloud base & the cloud base is less than 200~m above the launch & no \\
+    Rain, thunderstorm & 0.1~mm/h of rain or a 50\% rain probability around that hour, or a thunderstorm symbol & no \\
+    Missing forecast & no MeteoSwiss local forecast point lies within 10~km & no \\
+    \midrule
+    Föhn (warning) & score from the Lugano--Zurich pressure difference, valley gusts and the 700~hPa wind: ``likely'' or ``possible'' & -- \\
+    Airspace (warning) & ``danger'' (e.g.\ the launch lies inside active airspace) or ``caution'' (e.g.\ a ceiling less than 500~m above the launch) & -- \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+All thresholds are team heuristics, labelled as such in the code, the tool results and the interface; no flight instructor has reviewed them. Two design decisions turned out to matter (Section~\ref{sec:e2-results}):
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Föhn is a warning, not an exclusion.} The team first discussed a hard rule,
+  \[
+    |\,p_{\mathrm{Lugano}} - p_{\mathrm{Zurich}}\,| \geq 4~\mathrm{hPa} \;\Rightarrow\; \text{no flying},
+  \]
+  but chose a warning, because the 4~hPa rule of thumb fails in both directions~\cite{oechslin2025foehn}, although the same article advises not flying when in doubt; a cross-Alpine pressure difference is also a regional signal, not a forecast for a specific launch~\cite{richner2013foehn}.
+  \item \emph{Pilots can raise the wind and gust limits} in words, with no upper bound.
+\end{enumerate}
+
+\subsection{The agent}
+\label{sec:system-agent}
+The agent has 17 tools for launch sites, the plan, wind, airspace, clouds, routes and the device location (Appendix~\ref{app:tools}). The work is divided as follows:
+\begin{itemize}
+  \item \emph{The model decides} which tools to call with which arguments (date, region or place, the pilot's limits), which of the sorted launches to name and how to word the warnings, and it replies in the pilot's language.
+  \item \emph{The code computes} everything else. Map data bypass the model: hourly arrays and photos go straight to the browser as events, and the model receives a compact summary, so it can change the map only through its tool calls, not by editing the data.
+\end{itemize}
+
+The system prompt (Appendix~\ref{app:prompts}) asks for replies of two to four sentences in which föhn, thunderstorm hours, airspace danger, a low cloud base and anything that was not checked come before anything else about a launch. When data are missing, the model is to name official sources such as MeteoSwiss, DABS and notices to airmen (NOTAMs), and it is told:
+\begin{systext}
+[...] Never give a bare go or no-go. When something is uncertain or missing, say so, and lean towards "don't fly yet, check again".
+\end{systext}
+Model settings are in Appendix~\ref{app:tools}.
+
+\subsection{The generative interface}
+\label{sec:system-ui}
+The model composes its answer from prebuilt components. Five tools render as cards in the chat through CopilotKit's tool-call rendering:
+\begin{itemize}
+  \item a \emph{search card} has the headline \ui{N of M launches fit} and shows the föhn banner and the best three launches;
+  \item a \emph{launch card} opens with \ui{Fits 10:00-14:00} or \ui{No fitting hour}, then the wind or the reason a launch fails, and the alerts;
+  \item \emph{route and proposal cards} show trips and plan changes.
+\end{itemize}
+Other tools change the map: they colour launches (green fits, grey does not) and draw landings, routes, hiking trails, clouds or airspace. Cards fold once the pilot moves on, but föhn, thunderstorm, airspace-danger and low-cloud alerts never fold away.
+
+The plan is the pilot's own. A plan window holds only their decisions (day, launch, landing, way there and a checklist). The agent can propose a change as a card that the pilot confirms or, when the pilot asks in words, apply it with an \ui{Undo} button.
+
+The launch card's details name the data source and fetch time. When a service fails, the tool result names what was not checked, for example:
+\begin{systext}
+[...] Airspace was not checked: tell the pilot to check it and the DABS.
+\end{systext}
+A disclaimer is always visible under the chat:
+\begin{systext}
+This briefing may be incomplete or even incorrect. The user is responsible to verify all presented information. All liability is disclaimed.
+\end{systext}
+
+\subsection{Development instruments}
+\label{sec:system-dev}
+The prototype also has instruments for development and testing:
+\begin{itemize}
+  \item A \emph{test-data switch} replaces most outside services with a synthetic week whose weather depends only on the weekday; the tool results keep their shape, so the agent cannot tell the difference.
+  \item Development-only \emph{menus} switch models and prompts, and a \emph{counter} estimates the cost of a chat.
+  \item \emph{Unit tests} run against a stub model to check the deterministic logic, not the LLM's answers.
+\end{itemize}

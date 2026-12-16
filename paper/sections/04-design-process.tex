@@ -1,0 +1,67 @@
+\section{Design Process}
+\label{sec:design}
+
+\subsection{Approach}
+We adapted the human-centred prompting (HCP) process taught in the seminar~\cite{pott2025usercentred}. Its six steps lead from user interviews and expert solutions through prompt engineering and evaluation to iteration and deployment. In research terms, the project is a small design-science effort~\cite{hevner2004design,gregor2013positioning}: we built and evaluated an artefact in iterations and report design knowledge.
+
+Five students did the work between mid-October and mid-December 2026 and logged their decisions with dates. The first code tested whether the data for such an assistant are available at all (Appendix~\ref{app:data}).
+
+\subsection[Problem understanding: interviews with pilots]{Problem understanding:\\ interviews with pilots}
+\label{sec:interviews}
+Two team members interviewed eight paragliding pilots (P1--P8) in late October 2026 in semi-structured sessions planned for 15--25 minutes, seven in English and one in French. The guide (Appendix~\ref{app:interviews}) asked for a walkthrough of the pilot's last flight, their decision factors, tools and pain points, the questions they would ask a knowledgeable assistant, and their view of an AI assistant. Six pilots had held their licence for between a few weeks and about a year; one was intermediate and one experienced. Names were replaced by a script, and the pseudonymised transcripts were coded in one pass with an LLM, so the counts below are indicative \todo{Q9}.
+
+The main findings were (number of pilots in parentheses):
+\begin{itemize}
+  \item \emph{Decision factors.} Every pilot weighed wind strength and clouds, and almost all weighed wind direction, rain and the suitability of launch and landing.
+  \item \emph{Tools.} Most used the Burnair app alongside MeteoSwiss, Windy, Meteoblue, the SHV app and the airspace map. Six combined these sources by hand, and five were unsure how to read the data or whether they had checked everything.
+  \item \emph{Wishes.} The pilots wished for everything in one view (7), suggestions of where to fly in the given weather (5), a map (5), explanations of why a site is or is not suggested (4), a checklist (3) and a review of their own plan by the assistant acting as a trainer (3).
+  \item \emph{AI assistant.} No pilot rejected an AI assistant, but five would double-check its output and three wanted to keep the decision rather than receive a bare go/no-go.
+\end{itemize}
+Two pilots described combining the sources by hand:
+\begin{pquote}
+``\ldots{} four or five applications \ldots\unkern'' \who{P5}\par
+``\ldots{} put your puzzle pieces together on your own'' \who{P2}
+\end{pquote}
+The interviews also yielded twelve questions pilots would ask, such as:
+\begin{pquote}
+``I want to go flying. Where is it okay in this weather?'' \who{P3}
+\end{pquote}
+
+\subsection{Design goals}
+\label{sec:design-goals}
+From the interviews we derived five design goals:
+\begin{description}[leftmargin=2.6em, labelindent=0em, itemsep=1pt]
+  \item[DG1] \emph{One view:} bring the decision factors together in a chat beside a map.
+  \item[DG2] \emph{Weather first:} answer ``where can I fly?'' for a region and a day, not only ``is site X flyable?''.
+  \item[DG3] \emph{Explain, do not judge:} show why a launch fits or not and what was not checked; never give a bare green light.
+  \item[DG4] \emph{The pilot decides:} change the pilot's plan only with their consent, and state uncertainty and missing data openly.
+  \item[DG5] \emph{Getting there:} include the way to the launch by public transport, lift or on foot.
+\end{description}
+
+Two team rules applied to all code and prompts that give flying advice:
+\begin{enumerate}[label=(\alph*)]
+  \item never state weather, site or airspace facts that do not come from a data source;
+  \item compute deterministic checks (wind-sector fit, thresholds, distances) in code, not in the LLM.
+\end{enumerate}
+
+\subsection{From the pitch to the prototype}
+The second HCP step asks for sketching sessions with users, expert interviews and a gold standard of ten expert solutions. We did not carry out this step. Expert knowledge entered the system through the official site information (launch orientations, landings, hazards) and published rules of thumb such as the föhn pressure difference~\cite{oechslin2025foehn}; the team set the thresholds itself (Section~\ref{sec:system-core}).
+
+The mock-up for the mid-term pitch ranked launches as \ui{GO}, \ui{MARGINAL} or \ui{NO-GO} beside a map (Appendix~\ref{app:mockup}). Three main changes separate it from the prototype:
+\begin{enumerate}[label=(\arabic*)]
+  \item After coaching feedback to show only what the user asks for, cards replaced the traffic-light verdict; they state whether and when a launch fits, which warnings apply and what was not checked (DG3).
+  \item The plan became the pilot's own (DG4; Section~\ref{sec:system-ui}).
+  \item The team had planned to use Google's A2UI format but built the prototype on AG-UI with CopilotKit's tool-call rendering \todo{Q5}.
+\end{enumerate}
+In both designs the model never writes interface code.
+
+\subsection{Prompt engineering and iteration}
+\label{sec:prompt-iteration}
+The system prompt went through eleven versions between 1 and 18 November 2026, growing from 221 to 4{,}369 words (Appendix~\ref{app:prompts}). Most versions followed new tools and checks, and the rules accumulated around three concerns:
+\begin{itemize}
+  \item \emph{Grounding} rules forbid facts beyond the tool results and require tool errors and missing data to be named.
+  \item \emph{Safety} rules fix where warnings appear and frame the assistant as decision support.
+  \item \emph{Interface} rules keep replies short, because the cards hold the details, and let the plan change only through the pilot.
+\end{itemize}
+
+Some rules came from observed failures. Small local models drifted into the German of the launch-site data, which the language rules address; small models also asked for the starting point in text despite the prompt, so the instruction was repeated in the route tool's result, where the model reads it when it applies. For E1 we also wrote a short and a long variant of the last version, the standard prompt (Section~\ref{sec:e1-method}).

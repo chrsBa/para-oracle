@@ -1,0 +1,27 @@
+\section{Data Sources and Terms}
+\label{app:data}
+
+{\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth} X >{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+  \caption{Data sources of the prototype, their use and their terms as recorded by the team. ``Written consent'' means the provider's terms require permission before public use.}
+  \label{tab:data}\\
+    \toprule
+    Source & Used for & Terms and credit \\
+    \midrule
+  \endfirsthead
+    \toprule
+    Source & Used for & Terms and credit \\
+    \midrule
+  \endhead
+    MeteoSwiss ICON-CH1/ICON-CH2 via the Open-Meteo Forecast API~\cite{zippenfenig2023openmeteo} & 10~m wind and gusts, cloud cover and cloud base, pressure (föhn) & CC BY 4.0; non-commercial free tier; ``Weather data by Open-Meteo.com'', ``Source: MeteoSwiss'' \\
+    DWD ICON (ICON-D2, ICON-EU), Météo-France AROME HD, ECMWF IFS via Open-Meteo & Wind aloft, 700~hPa wind for the föhn score, model comparison & CC BY 4.0 (DWD); AROME and IFS terms not recorded \todo{check} \\
+    MeteoSwiss local forecasts (open data) & Hourly rain, rain probability and thunderstorm symbols at about 5{,}800 points & CC BY 4.0; ``Source: MeteoSwiss'' \\
+    SHV/FSVL site information (launch-site posters) & Launches, wind sectors, altitudes, landings, remarks & All rights reserved; written consent needed for public use \\
+    hikeandfly.com shared routes & Hike \& fly launches; photos on launch cards & Terms not checked; photos credited to their photographers \\
+    SHV/FSVL airspace service and DABS (skybriefing.com) & Ceilings, airspace warnings, airspace layer & Written consent needed for public use of the SHV/FSVL data; DABS terms not recorded; only AIP, DABS and NOTAM are binding \\
+    swisstopo (geo.admin.ch) & Base map, place search, terrain, hiking trails, administrative boundaries & Free use with credit ``\copyright{} swisstopo'' \\
+    opentransportdata.swiss via transport.opendata.ch & Public transport and lifts & Credit ``Timetable data: opentransportdata.swiss'' \\
+    openrouteservice (HeiGIT), OpenStreetMap & Car and bike routes, hiking fallback & ODbL; free plan with a key \\
+    \bottomrule
+\end{xltabular}
+}

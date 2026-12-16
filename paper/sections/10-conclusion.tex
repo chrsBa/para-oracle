@@ -1,0 +1,12 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Para-Oracle shows that an LLM agent can combine scattered weather, launch-site, airspace and transport data into a conversational, map-based planning aid that the two pilots in our sessions found useful for first decisions. The evaluations also show where a key risk lies: when the deterministic layer labelled a hazardous launch as fitting, the model passed that label on, and neither the prompt nor the disclaimer prevented this. A generative UI in a safety-critical domain should therefore rest on hard constraints in code, show the same verdict in every view, and make its sources and capabilities visible.
+
+Next steps are:
+\begin{itemize}
+  \item the safety fixes found in E2;
+  \item a gold standard reviewed by flight instructors;
+  \item repeated runs;
+  \item a larger study with newly licensed pilots in real weather.
+\end{itemize}

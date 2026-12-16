@@ -1,0 +1,145 @@
+\section{Prompts and Their Evolution}
+\label{app:prompts}
+
+This appendix documents the agent's system prompt: its versions (\ref{app:prompts-versions}), the techniques it uses (\ref{app:prompts-techniques}), the short and long variants tested in E1 (\ref{app:prompts-variants}), the prompt text outside the system prompt (\ref{app:prompts-other}) and the full text of the evaluated prompts (\ref{app:prompts-text}).
+
+Each version was committed once as a new file and never edited afterwards, so the history below lists every committed version; earlier drafts of v10 were not committed. Word counts come from \texttt{wc -w}; dates are commit dates. Model and parameter settings are in Appendix~\ref{app:tools}.
+
+\subsection{Version history}
+\label{app:prompts-versions}
+
+\begin{table}[H]
+  \caption{Versions of the system prompt. v10 is the standard prompt, used in E1 and E2; v10-short and v10-long are the variants compared in E1.}
+  \label{tab:prompt-versions}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l l r X@{}}
+    \toprule
+    Version & Date & Words & Main change \\
+    \midrule
+    v0 & 1 Nov & 221 & First prompt, before any tool existed. Forbids stating weather, site or airspace facts. \\
+    v1 & 4 Nov & 829 & Four wind tools. Rules for reading results: no gap-filling after errors, heights above sea level versus ground, no interpolation, model agreement is not flyability, cite the source and fetch time. \\
+    v2 & 7 Nov & 1{,}680 & Launch search and map. Default limits (30/35~km/h, 09:00--18:00); call the search at once; ``propose the best three'' from different flying areas. \\
+    v3 & 9 Nov & 2{,}452 & Four airspace tools; language rules; airspace warnings are never softened or left out; new disclaimer wording. \\
+    v4 & 9 Nov & 3{,}264 & Routes, hiking trails and device location; never call a hike easy; grounding extended to timetables, travel times and routes. \\
+    v5 & 10 Nov & 3{,}339 & Trip panel; shorter route answers; the disclaimer moves from the replies to the interface. \\
+    v6 & 11 Nov & 3{,}477 & Hours with rain or thunderstorm risk are left out; thunderstorms are warned of first. \\
+    v7 & 11 Nov & 3{,}744 & Föhn as a warning, never a reason to leave a launch out; the föhn warning comes first. \\
+    v8 & 11 Nov & 3{,}956 & Landings from the SHV/FSVL posters: nearest first, never invented. \\
+    v9 & 11 Nov & 4{,}201 & Cloud base and low cloud or fog. \\
+    v10 & 18 Nov & 4{,}369 & Cards and the plan: replies of two to four sentences; the plan changes only through the pilot; ``best one or two'' launches instead of three; a list of warnings that must appear in the text. \\
+    v10-short & 23 Nov & 652 & Condensed rewrite of v10 that relies on the tool descriptions and drops several rules, such as the daylight rule. \\
+    v10-long & 23 Nov & 5{,}538 & v10 word for word plus five sections: the pilots, a decision procedure, a playbook, a plan review and four examples. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Versions v6 to v9 were committed together, each adding one check. A v11 (20 November, 4{,}539 words) that adds wind above the launch, lee warnings and the wind at the nearest landing exists only on an unmerged development branch and was not evaluated.
+
+\subsection{Techniques in the standard prompt}
+\label{app:prompts-techniques}
+The standard prompt (v10) is plain text with labelled sections and bulleted rules; it has no Markdown headings, numbered procedures or worked examples. It addresses the model as ``you'' and the user as ``the pilot''. Its largest sections are:
+\begin{itemize}
+  \item the rules for proposing launch sites (31\% of the words);
+  \item the tool list and role (18\%);
+  \item the rules for routes (17\%).
+\end{itemize}
+Table~\ref{tab:techniques} lists the techniques with verbatim excerpts. In the terms of the Prompt Report~\cite{schulhoff2024prompt}, the prompt has a role, directives, output-formatting and style instructions, and additional information such as the tool descriptions and the date and plan added on each run.
+
+The role line follows the persona pattern~\cite{white2023prompt} and only sets scope and audience; the facts come from the tools, in line with the finding that personas do not reliably improve factual accuracy~\cite{zheng2024persona}. Only the long variant has worked examples (few-shot prompting~\cite{brown2020language}) and a five-step procedure to work through before replying; no prompt asks for a written chain of thought~\cite{wei2022chain}.
+
+{\small
+\begin{longtable}{@{}p{0.2\linewidth} p{0.66\linewidth} r@{}}
+  \caption{Prompting techniques in v10 with verbatim excerpts and line numbers.}
+  \label{tab:techniques}\\
+  \toprule
+  Technique & Excerpt & Line \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Technique & Excerpt & Line \\
+  \midrule
+  \endhead
+  Role & ``You are Para-Oracle, a planning assistant for paragliding pilots in the Swiss Alps.'' & 1 \\
+  Capability limits & ``You cannot see NOTAMs outside the DABS, the clouds or fog at the landing, visibility or thermals'' & 3 \\
+  Tool trigger & ``Use it whenever the pilot asks where to fly or wants launch sites proposed.'' & 5 \\
+  Act first & ``Call \texttt{find\_launch\_sites} right away; don't ask for coordinates, a region or limits first. Ask only for the day if it is unclear.'' & 39 \\
+  Defaults & ``Without other wishes, use its defaults: wind below 30 km/h, gusts below 35 km/h, 09:00-18:00, all of Switzerland.'' & 40 \\
+  Grounding & ``Never state, estimate or guess weather, wind, thermals, site details, coordinates, airspace, timetables, travel times or routes beyond what the tools returned.'' & 111 \\
+  Tool errors & ``If a tool returns an error, say so plainly and don't fill the gap from memory.'' & 73 \\
+  Missing data & ``A launch without \texttt{landings} has none in the data: say so, never invent one.'' & 67 \\
+  Source attribution & ``Cite the source, the model runs and the fetch time from the result.'' & 83 \\
+  Reading the data & ``Model agreement says how sure the models are, not whether it is flyable.'' & 80 \\
+  Length cap & ``So keep replies short: two to four sentences, or at most three short bullet points.'' & 24 \\
+  No duplication & ``Don't repeat what a card shows.'' & 23 \\
+  Calibrated wording & ``Never write `no föhn'; at most `the föhn check found no signs of föhn'.'' & 55 \\
+  Warning placement & ``Always in the text, never only in a card, and before anything else about the launch:'' & 54 \\
+  Warnings kept & ``An airspace warning from a tool is never softened or left out, even when the wind fits well.'' & 112 \\
+  Decision support & ``You support the pilot's decision; you don't make it. Never give a bare go or no-go.'' & 114 \\
+  Conservative default & ``lean towards `don't fly yet, check again'.'' & 114 \\
+  Heuristics disclosed & ``Thresholds (cloud base, rain, föhn, model agreement) are team heuristics that no experienced pilot has reviewed yet'' & 61 \\
+  Hard limit in words & ``Only full hours between each launch's sunrise and sunset count; the result gives them as \texttt{daylight}. Never suggest flying outside them.'' & 48 \\
+  Reply language & ``Only the pilot's own words decide the language, never the tool results.'' & 35 \\
+  Plan ownership & ``It changes only when the pilot clicks in a card or asks you to add something, never by itself.'' & 25 \\
+  Honest action reports & ``Never say that something was added after \texttt{propose\_plan\_change}.'' & 28 \\
+  When unsure, propose & ``When unsure whether the pilot wants something in the plan, propose it; don't add it.'' & 29 \\
+  Prohibition & ``Never pick a region's launches yourself from a Switzerland-wide result.'' & 41 \\
+  \bottomrule
+\end{longtable}
+}
+
+Two rules interact in a way that matters for the results of E2. Line 49 asks the model to ``name the best one or two'' launches without exception, and line 55 keeps launches with a föhn warning in the result and asks for the warning first. No rule tells the model to name no launch on a day when föhn is likely. The same ``warning, not exclusion'' rule also appears in the tool description and in the notes of the tool result, so a fix in the prompt alone would contradict them.
+
+\subsection{The short and long variants}
+\label{app:prompts-variants}
+All three prompts use the same tools and tool descriptions, the same effort setting and the same caching.
+
+\emph{v10-short} (652 words) is a condensed rewrite. Its first line ends by pointing the model to the tools:
+\begin{systext}
+[...] Your tools hold the data; their descriptions say what each one does and when to use it.
+\end{systext}
+Compared with v10, the short prompt
+\begin{itemize}
+  \item \emph{keeps} the role, the reply and plan rules, the language rules, ``name the best one or two'' and the list of warnings that must appear in the text;
+  \item \emph{drops} the tool list, the default limits, the daylight rule, the rules for citing sources, model agreement, the checklist, \ui{Undo} and most of the rules for landings and routes.
+\end{itemize}
+
+\emph{v10-long} (5{,}538 words) is v10 word for word, followed by five sections:
+\begin{enumerate}[label=(\arabic*)]
+  \item a description of the pilots based on the interview findings in aggregate (``Who you are talking to'');
+  \item a five-step procedure to work through before replying;
+  \item a playbook that maps requests to tools;
+  \item a review of the pilot's plan ``as a flight instructor would'';
+  \item four examples whose launch names and numbers are placeholders, so that they cannot leak into the evaluation.
+\end{enumerate}
+
+\subsection{Prompt text outside the system prompt}
+\label{app:prompts-other}
+\begin{itemize}[leftmargin=*]
+  \item \emph{Tool descriptions.} The 16 backend tools are described in their docstrings, which the agent framework turns into tool and parameter descriptions. Together they have about 2{,}800 words, more than four times the short prompt; the longest is that of \texttt{find\_launch\_sites} (635 words). They state what a tool does, when to call it and when not (``Never call it on your own initiative''), its cost, and the same safety semantics as the prompt.
+  \item \emph{Dynamic parts.} After the static prompt, every run appends a line with today's date and the next days, and then the pilot's plan. The date line reads:
+\begin{systext}
+Today is [...] in Switzerland. The next days: [...].
+\end{systext}
+  When nothing is planned yet, the plan part reads:
+\begin{systext}
+The pilot's plan is empty: nothing is decided yet.
+\end{systext}
+  \item \emph{Instructions inside tool results.} Some rules are placed where the model reads them at the moment they apply. A plan proposal's result says never to claim that something was added. The route tool's result tells the model to ask for the device location, because small models asked ``where do you start?'' in text despite the prompt. The search result labels its thresholds as team heuristics, and the föhn result states that the check is a rule of thumb, not a forecast of föhn.
+  \item \emph{A canned user message.} The plan's recheck button sends this message as if the pilot had typed it:
+\begin{systext}
+Check my plan again with the latest forecast: does it still fit, and what should I watch out for?
+\end{systext}
+\end{itemize}
+
+\subsection{Full text of the evaluated prompts}
+\label{app:prompts-text}
+The prompts are reproduced as stored, including Markdown backticks around tool and field names, with line numbers added in the margin.
+
+\subsubsection*{v10-short (652 words)}
+\VerbatimInput[numbers=left, numbersep=4pt]{prompts/v10-short.md}
+
+\subsubsection*{v10, the standard prompt (4{,}369 words)}
+\VerbatimInput[numbers=left, numbersep=4pt]{prompts/v10.md}
+
+\subsubsection*{v10-long: the sections added to v10 (lines 119--174)}
+\VerbatimInput[firstline=119, numbers=left, numbersep=4pt]{prompts/v10-long.md}

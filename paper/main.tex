@@ -1,0 +1,119 @@
+%% Para-Oracle group paper -- first draft
+%% ACM two-column (sigconf) format with a single-column appendix, built with pdflatex + bibtex.
+%% Build: latexmk -pdf main.tex   (or: pdflatex, bibtex, pdflatex, pdflatex)
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{fvextra}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{xltabular}
+\usepackage{float}
+
+%% Visible markers for open points in the draft. Remove before submission.
+\newcommand{\todo}[1]{\textcolor[rgb]{0.8,0,0}{[TODO: #1]}}
+
+%% Characters in the prompt files that pdflatex does not know by default.
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\fvset{breaklines=true, breakafter={/-_}, fontsize=\scriptsize, frame=single, framesep=2mm}
+
+%% Narrow columns: let TeX stretch a line a little rather than let it run into the margin.
+\setlength{\emergencystretch}{1.5em}
+
+%% Let a column end where its text ends instead of stretching blank space into it.
+\raggedbottom
+
+%% Keep a lead-in line (``... as follows:'') with the list, quotation or box it introduces:
+%% no page or column break directly before such a display.
+\makeatletter
+\@beginparpenalty=\@M
+\makeatother
+
+%% Compact lists.
+\setlist{itemsep=0pt, parsep=0pt, topsep=2pt, partopsep=0pt}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=2em}
+
+%% Displayed quotations from people (interviewees P1--P8, pilots U1--U2, the E2 tester),
+%% one per line, each followed by \who{speaker}.
+\newenvironment{pquote}
+  {\list{}{\leftmargin=1.5em\rightmargin=1.5em\topsep=3pt\partopsep=0pt\parsep=1pt\itemsep=0pt}%
+   \item\relax\small\itshape\raggedright\microtypesetup{protrusion=false}}
+  {\endlist}
+\newcommand{\who}[1]{\mbox{\textup{(#1)}}}
+
+%% Displayed text that goes into or comes out of the system, verbatim:
+%% prompt lines, tool results and chat messages.
+\DefineVerbatimEnvironment{systext}{Verbatim}{frame=leftline, framerule=0.8pt, framesep=2.5mm,
+  xleftmargin=1.5em, rulecolor=\color{black!45}, fontsize=\small,
+  breaksymbolleft={}, samepage=true, formatcom={\topsep=3pt\partopsep=0pt}}
+
+%% Long appendix tables (longtable/xltabular) get captions as wide as the text, like the other tables.
+\setlength{\LTcapwidth}{\linewidth}
+
+%% Interface text (labels, buttons, card headlines) in the running text; never broken across lines.
+\newcommand{\ui}[1]{\mbox{\textsf{#1}}}
+
+\setcopyright{none}
+\settopmatter{printacmref=false, printfolios=true}
+
+\begin{document}
+
+\title{Para-Oracle: A Grounded Generative-UI Assistant for Paragliding Flight Planning in the Swiss Alps}
+
+%% TODO: confirm full names, order and e-mail addresses with the team.
+%% All authors share one affiliation, so it is printed once after the names.
+\author{Andy De Vantery}
+\author{Christoph Bachmann}
+\author{Lukas Hasler}
+\author{Maria \todo{surname}}
+\author{Suruchi \todo{surname}}
+\affiliation{\institution{University of Zurich}\city{Zurich}\country{Switzerland}}
+%% No footnote with the authors' addresses: it would only repeat the affiliation.
+\authorsaddresses{}
+
+\renewcommand{\shortauthors}{De Vantery et al.}
+
+\begin{abstract}
+\input{sections/00-abstract}
+\end{abstract}
+
+\input{sections/00-ccs}
+
+\maketitle
+
+\input{sections/01-introduction}
+
+\input{sections/02-related-work}
+
+\input{sections/03-hypotheses}
+
+\input{sections/04-design-process}
+
+\input{sections/05-system}
+
+\input{sections/06-evaluation}
+
+\input{sections/07-results}
+
+\input{sections/08-discussion}
+
+\input{sections/09-limitations}
+
+\input{sections/10-conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+%% The appendix is single-column: its long tables need the full page width.
+\onecolumn
+\appendix
+
+\input{appendix/appendix}
+
+\end{document}

@@ -1,0 +1,38 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Generative user interfaces}
+\label{sec:rw-genui}
+Lee defines a generative user interface as one that is created, refined or evolved through computational generative processes, with AI systems contributing to its design, implementation or adaptation~\cite{lee2025workingdefinition}. Practitioner writing stresses adaptation at run time: interfaces generated from the user's intent and context~\cite{jovanovic2024genui,oneill2024genui}, either as dynamic views and components or by handling instructions given in text or voice~\cite{oneill2024genui}; Para-Oracle combines both.
+
+Pott et al.\ note that personalisation in information systems has mostly adapted content while the interface stayed fixed, and they propose a taxonomy and research agenda for generative UIs~\cite{pott2026taxonomy}. Practitioners also warn that generative UIs inherit their models' hallucinations and that interfaces that change with every use hurt consistency~\cite{moran2024generativeui}.
+
+Systems differ in how much of the interface the model generates:
+\begin{itemize}
+  \item \emph{Complete interfaces.} An LLM can write complete pages, which raters preferred over markdown answers~\cite{leviathan2026generativeui}, and generated task-specific interfaces outperformed chat in information-dense, exploratory tasks~\cite{chen2026generativeinterfaces}.
+  \item \emph{Declarative components.} In Google's A2UI, the model describes components declaratively and the client renders them~\cite{a2ui2025}.
+  \item \emph{Tool calls only.} With CopilotKit's tool-call rendering over the AG-UI protocol, the model only calls tools, and the application renders its own components for the results~\cite{copilotkit2026,agui2026}.
+\end{itemize}
+Earlier systems combined natural language with generated widgets~\cite{vaithilingam2024dynavis} or with maps~\cite{cai2005conversational}. Para-Oracle sits at the constrained end: the model decides which cards and map layers appear, but their content comes from code.
+
+\subsection{Tool-using LLM agents and grounding}
+\label{sec:rw-agents}
+LLM agents interleave reasoning with actions such as tool calls~\cite{yao2023react}. Delegating computation to code is more reliable than computing in text: program-aided models let an interpreter compute~\cite{gao2023pal}, and LLM-Modulo frameworks pair LLMs with external verifiers because LLMs cannot reliably plan or check their own plans~\cite{kambhampati2024llmmodulo}.
+
+Retrieval-augmented generation grounds answers in retrieved documents~\cite{lewis2020rag}, but grounding reduces hallucination rather than eliminating it~\cite{huang2025hallucination}. LLMs are highly receptive to coherent evidence in their context, even when it conflicts with what they learned in training~\cite{xie2024chameleon}, and they tend to tailor answers to what the user appears to want~\cite{sharma2024sycophancy}. Cheaper models can answer many queries as well as expensive ones~\cite{chen2024frugalgpt}, and longer inputs can degrade performance even when the task stays the same~\cite{levy2024sametask,liu2024lost}.
+
+Evaluating agents is itself difficult. Outputs vary between identical runs~\cite{ouyang2025nondeterminism}, so $\tau$-bench measures how consistently an agent succeeds over repeated trials~\cite{yao2025taubench}, and LLM judges make grading scalable but have known biases~\cite{zheng2023judging}.
+
+\subsection{Trust, reliance and conversational interfaces}
+\label{sec:rw-trust}
+For decision support, the goal is appropriate reliance, not maximal trust~\cite{lee2004trust}. Automation is misused through over-reliance or disused after false alarms~\cite{parasuraman1997humans}, and pilots in automated cockpits show automation bias~\cite{mosier1998automation}. With LLMs, people followed explanations that were convincingly wrong~\cite{si2024verify}, longer explanations raised confidence without raising accuracy~\cite{steyvers2025know}, and first-person expressions of uncertainty reduced over-reliance~\cite{kim2024imnotsure}.
+
+Explanations help when they make verification cheaper~\cite{vasconcelos2023explanations}, and cognitive forcing functions help further, although users like them least~\cite{bucinca2021trust}. Citations raise trust even when they are random~\cite{ding2025citations}, so naming sources is not enough.
+
+Users of conversational agents often expect more than the system can do~\cite{luger2016bad}, and guidance on what to ask helps~\cite{yeh2022guide}. Systems should make clear what they can do, how well, and why they acted~\cite{amershi2019guidelines}, with transparency tailored to their stakeholders~\cite{liao2024transparency}. For spatial questions, diagrams make explicit what text leaves implicit~\cite{larkin1987diagram}, and decisions improve when the representation fits the task~\cite{vessey1991cognitive}.
+
+\subsection{Weather decisions in aviation and air sports}
+\label{sec:rw-domain}
+Experienced and inexperienced pilots search for and use weather information differently~\cite{wiggins1995expertise}, and in a simulated flight, less experienced pilots flew further into deteriorating weather before turning back~\cite{wiegmann2002situation}. Better information alone does not make pilots safe: with a portable weather app, pilots had better situation awareness but still flew closer to hazardous weather cells than guidelines advise~\cite{ahlstrom2016portable}. Numeric uncertainty estimates improved weather-related decisions, whereas categorical advice alone did not~\cite{joslyn2012uncertainty}. In a Swiss survey experiment, inconsistent warnings lowered their perceived quality, and warnings that differed in both text and visualisation were the most confusing~\cite{weyrich2019inconsistent}.
+
+Föhn, a typical Alpine hazard, is hard to forecast for a specific valley~\cite{richner2013foehn,drechsel2008objective}. LLM assistants are appearing in related settings, such as in-flight advisories for aviation~\cite{schlichting2025leraat} and access to official avalanche bulletins~\cite{lanzanasto2026albina}. We are not aware of a peer-reviewed evaluation of an LLM assistant for the weather decisions of recreational pilots.

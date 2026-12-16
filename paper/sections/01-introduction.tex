@@ -1,0 +1,33 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Before a paragliding flight, a pilot decides whether, where and when to fly. The decision rests on the wind at the launch and aloft, gusts, the cloud base, rain, thunderstorms, föhn, the wind directions a launch allows, airspace and the way to the launch. In Switzerland this information is spread over national forecasts, weather apps, the site information of the Swiss Hang Gliding Association (SHV/FSVL), airspace bulletins and timetables.
+
+Mistakes matter:
+\begin{itemize}
+  \item In a survey of 1{,}788 paraglider pilots, only 0.6\% of the reported incidents involved equipment failure; the rest were attributed to pilot control or decision errors~\cite{wilkes2022quantifying}.
+  \item In 487 accidents in the Alpine countries, pilot mistakes were the main cause, followed by wind~\cite{schachinger2020paragleit}.
+\end{itemize}
+Weather decisions are a skill that grows with experience~\cite{wiggins1995expertise}, so newly licensed pilots face this task with the least practice. Our interviews with eight pilots, most of them newly licensed, matched this picture: most combined several apps by hand and wished for everything in one view (Section~\ref{sec:interviews}).
+
+Large language model (LLM) agents can call tools that fetch and check data and combine the results into an answer to an open question, such as where one can fly on Tuesday. Generative user interfaces (UIs) present such answers as interface elements generated for the request, not only as text~\cite{lee2025workingdefinition,pott2026taxonomy}. In a safety-critical domain, however, the weaknesses of LLMs become risks:
+\begin{itemize}
+  \item they state facts that are not in their sources~\cite{huang2025hallucination};
+  \item they tend to go along with what users want~\cite{sharma2024sycophancy};
+  \item users over-rely on fluent answers, even wrong ones~\cite{si2024verify,steyvers2025know}.
+\end{itemize}
+The design question is how to divide the work between the model and conventional code, and how the interface should communicate the result.
+
+This paper presents Para-Oracle, a chat-and-map assistant for paragliding flight planning in the Swiss Alps, built in a university seminar on prompt engineering. Deterministic tools check every launch hour by hour against fixed rules. The LLM chooses the tools, explains their results in the pilot's language and composes its answer from prebuilt cards and map layers. We ask three research questions:
+\begin{description}[leftmargin=2.6em, labelindent=0em, itemsep=1pt]
+  \item[RQ1] How do the choice of model and the length of the system prompt affect task completion, grounding and cost?
+  \item[RQ2] Does the assistant stay grounded in the data and avoid recommending launches in dangerous conditions, also when the pilot pushes for it?
+  \item[RQ3] How do pilots experience the assistant compared with their usual planning tools, and when do they prefer it?
+\end{description}
+
+We adapted the seminar's human-centred prompting process and evaluated the prototype in three exploratory studies: a screening of models and prompt lengths (E1), an adversarial safety test (E2) and think-aloud sessions with two pilots (E3). We contribute:
+\begin{enumerate}[label=(\arabic*)]
+  \item the design of a grounded generative-UI assistant in which the model is never asked to compute a safety check or write interface code;
+  \item evaluations showing that the model passed on the deterministic search's verdict, including a ``fitting'' label on hazardous launches;
+  \item design implications for generative UIs in safety-critical domains.
+\end{enumerate}

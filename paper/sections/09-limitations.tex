@@ -1,0 +1,12 @@
+\section[Limitations and Ethical Considerations]{Limitations and\\ Ethical Considerations}
+\label{sec:limitations}
+
+\emph{Small samples and synthetic data.} E1 has one run per configuration and scenario, E2 has 20 runs in dangerous conditions and E3 has two pilots instead of the six to eight users the HCP process asks for, without counterbalancing (the assistant always came first). E1 covered one fair-weather day, and E2 tested only Haiku with the standard prompt. LLM outputs vary between identical runs~\cite{ouyang2025nondeterminism}, as D7 showed, so our results are directional. The synthetic data of E1 and E2 make inputs repeatable but do not test forecast errors or gaps in real data. Our findings concern the design as tested.
+
+\emph{Grading and expertise.} No second reviewer checked the E1 scores, and Claude graded the answers of a Claude model in E2; LLM judges have known biases and may favour their own answers~\cite{zheng2023judging}, and neither study measured agreement between graders.
+
+Team members evaluated their own system, which in E3 may have encouraged positive answers. We did not collect the ten expert solutions that the HCP process asks for as a gold standard, so we cannot say how close the assistant's plans come to an instructor's. The thresholds are unreviewed team heuristics, and the radio rule that U1 questioned suggests that domain mistakes in our own prompt can reach pilots when no expert reviews it.
+
+\emph{Interviews and hypotheses.} How the interviewees were recruited is not documented \todo{Q8}, and they skew towards newly licensed pilots, our target group. One LLM pass coded the pseudonymised transcripts, and only the Burnair count and the quotes were spot-checked against them \todo{Q9}. The hypotheses came after the studies, and the evaluations ran during development.
+
+\emph{Safety, data rights and privacy.} The prototype always shows a disclaimer (Section~\ref{sec:system-ui}), but a disclaimer does not make an unsafe answer safe, and E2 shows that the prototype is not ready for real flight decisions. Public use would need the SHV/FSVL's written consent for its launch-site data, and the Open-Meteo free tier allows only non-commercial use. Interview recordings and transcripts are kept outside the code repository, and only pseudonymised findings (P1--P8, U1--U2) are reported \todo{Q7}.

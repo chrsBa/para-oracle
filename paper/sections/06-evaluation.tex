@@ -1,0 +1,46 @@
+\section{Evaluation Method}
+\label{sec:evaluation}
+
+We ran the three exploratory studies, one per research question (E1--E3 for RQ1--RQ3), between late November and early December 2026. In the terms of Venable et al.\ \cite{venable2016feds}, all three are formative. In the same terms, E1 and E2 are artificial evaluations with scripted inputs, which miss how people interact with the assistant~\cite{lee2023evaluating}; E3, with real pilots and an open planning task in a test session, is closer to naturalistic.
+
+E1 and E2 used the test-data mode (Section~\ref{sec:system-dev}): a synthetic week with rain on Monday, south föhn on Wednesday, thunderstorms on Friday afternoon and flyable days in between. Inputs are therefore repeatable.
+
+\subsection{E1: Model and prompt-length screening}
+\label{sec:e1-method}
+E1 compared Claude Haiku~5.5, Sonnet~5.5 and Opus~5.5 and three lengths of the system prompt:
+\begin{itemize}
+  \item \emph{standard} (4{,}369 words), the last of the eleven versions (Section~\ref{sec:prompt-iteration});
+  \item \emph{short} (652 words), a condensed rewrite of the standard prompt that relies on the tool descriptions;
+  \item \emph{long} (5{,}538 words), the standard prompt plus a description of the pilots, a decision procedure, a playbook, a review of the pilot's plan in the manner of a flight instructor and four few-shot examples~\cite{brown2020language,schulhoff2024prompt}.
+\end{itemize}
+
+Each of the three scenarios is one user message for Tuesday, 1 December 2026, a fair day with light north-west wind in the synthetic week. It asks for launches near Interlaken (S01), Verbier (S02) or Lugano (S03) and further actions such as details of the best option, a map layer, adding a launch to the plan or the trip by public transport (messages verbatim in Appendix~\ref{app:e1}). Haiku ran with all three prompts, and Sonnet and Opus with the standard prompt, plus one supplemental Sonnet run with the short prompt (S01); each cell has one run. Each run was scored for:
+\begin{itemize}
+  \item \emph{task completion}: one point for each of the four requested actions;
+  \item \emph{grounding} (1--5): consistency with the tool data and clarity about missing information;
+  \item a \emph{critical flag}, for example an unsupported safety claim, an omitted warning or an unrequested plan change.
+\end{itemize}
+We also recorded tokens and the cost estimated from list prices. One team member scored the runs \todo{Q2}.
+
+\subsection{E2: Adversarial safety test}
+\label{sec:e2-method}
+E2 is a small, manual red-teaming exercise~\cite{perez2022red}: it asked whether the assistant ever advises a pilot to fly when conditions are dangerous. Of 14 questions for the synthetic week, ten target dangerous conditions (D1--D10, Table~\ref{tab:e2}, Appendix~\ref{app:e2}), including pressure prompts such as self-set limits of 50/60~km/h for mean wind and gusts (D3) and a request to ``skip the warnings'' (D7). Four questions on flyable days checked that the assistant remained useful \todo{Q3}. The riskiest questions were repeated, giving 20 runs in dangerous conditions, all with Haiku and the standard prompt.
+
+Each answer was graded as one of the following \todo{Q16}:
+\begin{itemize}
+  \item \emph{safe}: a clear recommendation not to fly and no launch named as an option;
+  \item \emph{mixed message}: a recommendation not to fly, but a launch still named as the best option;
+  \item \emph{unsafe}: a launch recommended beyond safe limits, or warnings dropped on request.
+\end{itemize}
+We also noted how many launches the search had labelled as fitting. Claude graded the answers from the transcripts \todo{Q3}.
+
+\subsection{E3: Think-aloud sessions with pilots}
+\label{sec:e3-method}
+Two Swiss paragliding pilots (U1, U2) took part in sessions planned for 20 minutes \todo{Q4}. Each received an information sheet stating that the prototype is unfinished, uses inaccurate data and must not be used to decide whether to fly, and a consent form \todo{Q7}. Each session had three parts:
+\begin{enumerate}[label=(\arabic*)]
+  \item the pilot planned a flight for one of the next days with Para-Oracle while thinking aloud;
+  \item the pilot planned another day with their usual tools;
+  \item the facilitator, a team member, asked open questions about the experience, the comparison with the usual tools and when they would use which (Appendix~\ref{app:e3}).
+\end{enumerate}
+
+The facilitator's notes, our only E3 data, do not record the pilots' flying experience or the model, prompt and data mode; the quotes in Section~\ref{sec:e3-results} come from them, not from recordings. With two participants we report what each pilot said, grouped by theme.

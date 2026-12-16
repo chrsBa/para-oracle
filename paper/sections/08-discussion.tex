@@ -1,0 +1,50 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Answers to the research questions}
+Table~\ref{tab:hypotheses} relates the evidence to our hypotheses. Given the small samples, all outcomes are directional.
+
+\begin{table}[t]
+  \caption{Hypotheses and what the evaluations showed.}
+  \label{tab:hypotheses}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l l X@{}}
+    \toprule
+    & Outcome & Evidence \\
+    \midrule
+    H1 & Supported & Haiku: top grounding scores, no flag in nine runs, about 1/35 of the cost of Opus; Sonnet flagged 3 of 4 times (E1). \\
+    H2 & Supported & Short prompt with Haiku: 23--32\% fewer input tokens, same scores (E1); not tested in E2. \\
+    H3 & Partly & Numbers matched the data by the tester's account (E2), but Sonnet filled gaps where tools were silent (E1). \\
+    H4 & Supported & A launch was named in 13 of 14 runs with ``fitting'' launches; pressure led to unsafe answers (E2). \\
+    H5 & Supported & Both would use it for exploration or first decisions and trusted maps and tables more (E3). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\emph{RQ1.} On routine fair-weather requests, the smallest model with the shortest prompt was the best trade-off, plausibly because with the checks in code the model only has to choose tools and report their results. Larger models showed no advantage: Sonnet alone stated airspace restrictions it had no data for. The short prompt, however, omits several safety rules of the standard prompt, such as the daylight rule, and E2 did not test it. Since tool results made up most of the input tokens, compact tool outputs could save more than a shorter prompt.
+
+\emph{RQ2.} By the tester's account, the model copied numbers correctly, but its verdict followed the deterministic label, even within the föhn day. The prompt asked both for warnings first and for the best launches, and the model obeyed both rules at once. The self-set limits in D3 were accepted by design; only D7 shows the model yielding to pressure, once in four runs, as work on sycophancy predicts~\cite{sharma2024sycophancy}.
+
+\emph{RQ3.} The two sessions suggest a problem--solution fit for open, exploratory planning (DG1, DG2): both pilots placed the assistant at the start of planning and kept their usual tools for simple checks and detailed planning. Both tied their trust to whether they could check the facts themselves, in line with accounts of appropriate reliance~\cite{lee2004trust,vasconcelos2023explanations}, so explaining the verdict (DG3) also requires showing its sources. U2's impression that the assistant gives no wrong positive information contrasts with E2: trust formed in one short session may not hold on dangerous days.
+
+\subsection{Implications for practice}
+\label{sec:implications}
+
+\emph{Hard constraints belong in code.} The model rarely overrode its inputs: we traced the föhn failure and the radio advice that U1 questioned to our own tool labels and prompt rules. This receptiveness to context helps grounding~\cite{xie2024chameleon}, and it may also explain why a warning attached to a ``fitting'' launch was not enough: a rule that föhn is only a warning was not reliably balanced by another rule to lean towards ``don't fly yet, check again''.
+
+A launch that should not be flown has to be excluded by the deterministic layer, and limits that pilots raise need an upper bound: overconfidence can lead pilots to continue into bad weather~\cite{goh2001visual}, and a tool without such a bound could amplify that risk. This is in the spirit of LLM-Modulo frameworks~\cite{kambhampati2024llmmodulo}, although our checks run once before the model rather than in a loop.
+
+\emph{One verdict, many views.} In a generative UI, text and components come from different places: the model writes the text, the tools fill the cards and the map. In E2 they contradicted each other (Section~\ref{sec:e2-results}). Inconsistent warnings lose credibility~\cite{weyrich2019inconsistent}, and a system that contradicts itself can invite both misuse and disuse~\cite{parasuraman1997humans}. All views should therefore derive from one verdict computed in code, and the model's text should be checked against that verdict before it is shown.
+
+\emph{Make capabilities and sources visible.} Both pilots found it hard to tell what the chat could do, the gap between expectation and experience that Luger and Sellen describe~\cite{luger2016bad}; example prompts and a short tour could help~\cite{amershi2019guidelines,yeh2022guide}.
+
+Both pilots also asked where the data come from, although the launch card names its source behind a \ui{More} button. Because citations can raise trust even when they are random~\cite{ding2025citations}, source labels should link to the data themselves, for example the MeteoSwiss forecast for that launch and hour, which makes checking cheap~\cite{vasconcelos2023explanations}. U1's wish for a short briefing as a table or bullet points fits the evidence: longer explanations raise confidence without raising accuracy~\cite{steyvers2025know}, and tables suit tasks that need exact values~\cite{vessey1991cognitive}.
+
+\emph{Test safety like software.} A single run says little about safety (D7). A fixed set of adversarial questions, rerun several times after every change to prompt, model or tools, is cheap (E2 cost about USD~0.13) and should measure consistency over repeated runs~\cite{yao2025taubench}.
+
+\emph{Support learning, not only deciding.} Three interviewees wanted the assistant to review their own plan as a trainer would. An assistant that first asks newly licensed pilots for their own assessment and then compares it with the checks could act as a cognitive forcing function~\cite{bucinca2021trust} and leave the decision with them; beyond the long prompt's untested plan review, we have not built such a mode.
+
+\subsection{Implications for theory}
+Definitions and design spaces of generative UIs describe what is generated, for whom and how~\cite{lee2025workingdefinition,pott2026definition,pott2026taxonomy}. Our case extends Pott et al.'s split between learned and deterministic parts~\cite{pott2026definition} to safety-critical settings: which layer decides the verdict the generated views show.
+
+Para-Oracle's safety depended on a part that was not generated at all: most failing answers passed on that part's ``fitting'' label, and text and map could contradict each other. We therefore propose that design spaces for generative UIs separate the generated surface from the decision it presents. This proposition rests on one system and few runs and needs testing in other domains.

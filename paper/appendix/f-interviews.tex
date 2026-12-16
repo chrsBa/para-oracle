@@ -1,0 +1,53 @@
+\section{Interviews: Guide, Participants and Coded Findings}
+\label{app:interviews}
+
+\emph{Guide.} Semi-structured, planned for 15--25 minutes with one interviewer; seven interviews were recorded and transcribed in MS Teams, and one was an audio recording with a separate transcript. A French translation of the guide was used for one interview. The guide's research question:
+\begin{pquote}
+``How do paragliders currently gather information about potential launch areas and how do they decide where they go flying? Which are the most cumbersome areas of this task?''
+\end{pquote}
+Its blocks (the guide has no block B):
+\begin{description}[leftmargin=2.2em, labelindent=0em, labelwidth=1.8em, itemsep=0pt]
+  \item[(A)] background and user group;
+  \item[(C)] walkthrough of the last flight from the first planning step until in the air, main decision factors, important tools and interface elements;
+  \item[(D)] challenges and pain points;
+  \item[(E)] the questions pilots ask themselves or would ask a knowledgeable assistant (to collect verbatim inputs);
+  \item[(F)] opinion on an AI assistant;
+  \item[(G)] trust.
+\end{description}
+
+\emph{Participants.} Eight pilots (P1--P8), seven interviews in English and one in French. Six had a new licence (a few weeks to about a year); P4 was intermediate; P8 was experienced and familiar with flight schools. Most flew hike \& fly and pleasure flights; a few wanted to fly thermals or cross-country.
+
+\emph{Analysis.} The transcripts were copied, names were replaced by a script, and the copies were coded in one LLM pass. This is lighter than a thematic analysis that reviews and refines its themes in several phases~\cite{braun2006thematic}. Only the Burnair count and the quoted statements were spot-checked against the transcripts \todo{verify all counts below against the transcripts before submission}.
+
+\begin{table}[H]
+  \caption{Coded interview findings (number of pilots out of 8).}
+  \label{tab:interviews}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    Category & Findings \\
+    \midrule
+    Decision factors & Wind strength (8), clouds (8), wind direction (7), general weather and rain (7), launch and landing suitability (7), travel distance (5), lee and turbulence (5), föhn (4), wind by altitude (4), airspace (4), knowing the site (4), time available (3), thermals (3). \\
+    Tools & Burnair (7), MeteoSwiss, the SHV app, Windy, Meteoblue, DABS or the airspace map; pilots also check whether a school or other pilots are flying (P2 and P8 call this a trap), phone friends and look again at the launch. \\
+    Pain points & Sources scattered and combined by hand (6); weather changes and uncertain forecasts (6); unsure how to read the data or whether everything was checked (5); planning time-consuming or tedious (4); local effects such as valley wind and lee hard to foresee (4); existing apps incomplete or overloaded (4). \\
+    Wished features & Everything in one view (7); ``where can I fly in this weather?'' suggestions (5); a map-based view (5); explanations of why a site is or is not suggested (4); site hazards and nearby alternatives (4); airspace, DABS and NOTAM (3); an interactive checklist (3); a review of the pilot's own plan as a ``trainer'' (3); the best time window (3); a score or difficulty rating (3); public transport (2); hike \& fly routes (2). \\
+    Attitude to an AI assistant & 5 yes (P2, P3, P4, P5, P7), 3 conditional (P1, P6, P8; P1 and P6 were not asked directly), none no; 5 would double-check its output; 3 want to keep the decision rather than get a bare go/no-go; P8 warns that numbers miss what pilots feel on site and that pilots may blame the tool. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\emph{Input corpus.} Questions the pilots said they would ask (verbatim unless marked; \texttt{<region>} replaces identifying places):
+\begin{itemize}[leftmargin=*]
+  \item P1: ``In \texttt{<region>}, where is the best spot to fly today, and why?''
+  \item P1: ``What do I have to check? What's important about this spot? What are the dangerous things?''
+  \item P2: ``Is my thought process safe? Did I make a good decision?''
+  \item P2 (paraphrase): ``Where I am right now, within two hours by public transport, which takeoff suits me best for freestyle, XC or hike \& fly?''
+  \item P3: ``I want to go flying. Where is it okay in this weather?''
+  \item P4 (paraphrase): ``How are the wind conditions that day, and when is the best time period to take off?''
+  \item P5: ``Where are the starting points where I can go flying with the weather which is coming up, and is it flyable or not?''
+  \item P5: ``What could be the reasons why we could not go flying?''
+  \item P6 (paraphrase): ``The model shows a strong thermal day but no valley wind. What does that mean?''
+  \item P7: ``Hey, where can I go flying from what to what time? What is not an option?''
+  \item P7: ``Is it possible to combine two different flights with the time window I have?''
+  \item P8 (translated from French): ``Got any advice for me?''
+\end{itemize}
