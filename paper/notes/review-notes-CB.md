@@ -1,0 +1,26 @@
+# Review Notes
+
+- Intro
+  - Research questions need to be more precise and understandable. Second part of RQ2 (avoid recommending launches in dangerous conditions, also when the pilot pushes for it?) is not really an important aspect. It is important there is a warning but not that there is not a result.
+- Related Work
+  - 2.1 Nice context, I like that the system's UI consistency was added as critical point.
+  - 2.2 Could be more guided/structured -> seems a bit all over the place.
+  - 2.3. Same as 2.3, many things in a short text makes it a bit hard to follow.
+  - 2.4. good
+- Hypotheses
+  - Good, only H4 is not really necessary in my opinion.
+- Design Process
+  - Nice, but I would write soften the claims that no gold standard and no expert interviews are carried out. Do we even need to tell this? Couldn't we start with the sentence "Expert knowledge entered the system..."?
+- System
+  - I'm not sure the time window from Table 1 is correct...
+  - In general not sure if all the entries in Table 1 are correct, an agent should verify this in with the current application code.
+  - We should mention the possibility to run the app with a local model for development purposes in 5.5
+- Eval
+  - Good
+- Results
+  - Is it correct hat Opus cost about 35-38 times more than Haiku? Token costs are only about 10 times more.
+  - 7.2 : Do we want to critically analyze the test data here?
+- Discussion & Limitations
+  - Good
+- Conclusion
+  - Next steps should rather be a small future work paragraph than a bullet point list in the end. 
