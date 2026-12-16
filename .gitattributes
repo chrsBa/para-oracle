@@ -1,0 +1,2 @@
+# Shell scripts keep LF line endings on every OS; bash fails on CRLF ("$'\r': command not found").
+*.sh text eol=lf

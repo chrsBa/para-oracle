@@ -27,7 +27,9 @@ Each session, from the repo root, start both with one command:
 app/dev.sh   # then open http://localhost:4200
 ```
 
-`app/dev.sh` checks that `app/backend/.env` and the frontend packages exist, then starts the backend on port 8000 and the frontend on port 4200 with both logs in one terminal. Ctrl-C stops both, and if one server exits (for example on a backend startup error, or because a port is already in use), the script stops the other.
+On Windows, run it in Git Bash (for example as a VS Code terminal profile), with Node from [nvm-windows](https://github.com/coreybutler/nvm-windows) and uv from `winget install astral-sh.uv`.
+
+`app/dev.sh` checks that uv, Node 22+, `app/backend/.env` and the frontend packages exist, then starts the backend on port 8000 and the frontend on port 4200 with both logs in one terminal. Ctrl-C stops both, and if one server exits (for example on a backend startup error, or because a port is already in use), the script stops the other.
 
 Or, to see the two logs apart, in two terminals from the repo root:
 
