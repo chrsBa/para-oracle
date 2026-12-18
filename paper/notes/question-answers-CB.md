@@ -12,9 +12,7 @@ Each answer gives the source of its information:
 | # | Status | Short answer | Owner if open |
 |---|---|---|---|
 | Q1 | partly answered | Order: alphabetical by surname. Maria's and Suruchi's surnames are still missing | Maria, Suruchi |
-| Q2 | answered| The runs were scored with Claude’s assistance, and the assessments were personally reviewed by me. The evaluation was based on three criteria: task completion (0–4), grounding accuracy (1–5), and the presence of critical errors (yes/no).
-
-The responses were checked against the available tool outputs, displayed information and synthetic test data to assess factual consistency, correct interpretation of the retrieved information, appropriate communication of data limitations, and the presence of unsupported claims. However, this was not an exhaustive numerical verification of every individual value, and no independent domain-expert validation was conducted.| Maria |
+| Q2 | answered| The runs were scored with Claude’s assistance, and the assessments were personally reviewed by me. The evaluation was based on three criteria: task completion (0–4), grounding accuracy (1–5), and the presence of critical errors (yes/no). The responses were checked against the available tool outputs, displayed information and synthetic test data to assess factual consistency, correct interpretation of the retrieved information, appropriate communication of data limitations, and the presence of unsupported claims. However, this was not an exhaustive numerical verification of every individual value, and no independent domain-expert validation was conducted.| Maria |
 | Q3 | open | – | Suruchi |
 | Q4 | open | – | facilitator |
 | Q5 | answered | AG-UI is the transport and A2UI a UI format; we render tool calls with CopilotKit because AG-UI fit the framework. Reword the sentence | – |
@@ -22,16 +20,12 @@ The responses were checked against the available tool outputs, displayed informa
 | Q7 | answered | All consent forms are signed (CB). Update the notes and the paper | interviewers (confirm the E3 forms) |
 | Q8 | answered | Personal network and a flight school or course | – |
 | Q9 | open | The team decides who re-checks the counts | team |
-| Q10 | answered (repo) | Yes. Test-data mode deliberately blocks live downloads from the SHV/FSVL airspace API and relies on locally cached airspace files instead. If the required cached files are unavailable, airspace retrieval fails. This behavior is explicitly implemented in testdata/services.py and airspace_briefing.py.
-
-The retrieval failures can therefore be explained by a limitation of the testing environment rather than an inherent failure of the language models. However, the models' ability to acknowledge unavailable data and avoid unsupported airspace-related claims was still considered part of the grounding evaluation. | Maria|
+| Q10 | answered (repo) | Yes. Test-data mode deliberately blocks live downloads from the SHV/FSVL airspace API and relies on locally cached airspace files instead. If the required cached files are unavailable, airspace retrieval fails. This behavior is explicitly implemented in testdata/services.py and airspace_briefing.py.The retrieval failures can therefore be explained by a limitation of the testing environment rather than an inherent failure of the language models. However, the models' ability to acknowledge unavailable data and avoid unsupported airspace-related claims was still considered part of the grounding evaluation. | Maria|
 | Q11 | answered | The slides are done; leave them. The paper keeps the abstract figures | – |
 | Q12 | answered | Edit in the repo (Git) | – |
 | Q13 | deferred | Decide later; the commit counts in App. I are fine as of the draft but need updating | team |
 | Q14 | deferred | Assign later | team |
-| Q15 | answered (repo, inference) | "All directions". The tool's reading is right and Sonnet's "north" is wrong. Based on the Hike & Fly dataset, “360°” refers to all launch orientations rather than exclusively north. This interpretation is supported by the dataset's separate use of “N” for north-facing launches and by the fact that all five routes labelled “360°” correspond to summit launches.
-
-The tool correctly interprets this value as a complete 360-degree range. Sonnet, however, interpreted it as a north-facing sector of 360° ± 22.5°, while simultaneously classifying a wind direction of 314° as suitable. This created an inconsistency in its reasoning and justified the critical error flag. | Maria |
+| Q15 | answered (repo, inference) | "All directions". The tool's reading is right and Sonnet's "north" is wrong. Based on the Hike & Fly dataset, “360°” refers to all launch orientations rather than exclusively north. This interpretation is supported by the dataset's separate use of “N” for north-facing launches and by the fact that all five routes labelled “360°” correspond to summit launches.The tool correctly interprets this value as a complete 360-degree range. Sonnet, however, interpreted it as a north-facing sector of 360° ± 22.5°, while simultaneously classifying a wind direction of 314° as suitable. This created an inconsistency in its reasoning and justified the critical error flag. | Maria |
 | Q16 | open | – | Suruchi |
 | Q17 | answered | No rerun. Drop H4 instead | – |
 | Q18 | answered (repo) | No app change on `main` after 23 Nov; no E2 fix is implemented | facilitator: confirm the E3 build |
