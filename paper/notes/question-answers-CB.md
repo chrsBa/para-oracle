@@ -41,7 +41,7 @@ Each answer gives the source of its information:
 - `\shortauthors` ("De Vantery et al.") must then follow the new first author. That is "Bachmann et al." unless a missing surname sorts before B.
 
 ### Q2: E1 scoring
-**Open, for Maria.** Who scored the 16 runs, and with what procedure? Were the answers checked against the tool data or only against the displayed data?
+**Open, for Maria.** Who scored the 16 runs, and with what procedure? Were the answers checked against the tool data or only against the displayed data? The runs were scored with Claude’s assistance, and the assessments were personally reviewed. The evaluation was based on three criteria: task completion (0–4), grounding accuracy (1–5), and the presence of critical errors (yes/no). The responses were checked against the available tool outputs, displayed information and synthetic test data to assess factual consistency, correct interpretation of the retrieved information, appropriate communication of data limitations, and the presence of unsupported claims. However, this was not an exhaustive numerical verification of every individual value, and no independent domain-expert validation was conducted.
 
 ### Q3: E2 question wording and grading
 **Open, for Suruchi.** We need:
