@@ -1,0 +1,25 @@
+# Review Notes (ST)
+
+- Author
+  - My surname is "Thakur".
+- Intro
+  - Agree with AD and CB: simplify RQ2, e.g. "Can Para-Oracle reliably prevent unsafe launch recommendations?"
+- Related Work
+  - Agree with AD and CB: 2.2 and 2.3 are too dense.
+- Hypotheses
+  - If H4 is dropped, keep its finding as an observation in 7.2.
+- Eval (6.2)
+  - Say that Claude Opus 5.5 graded the answers and I checked the grades.
+  - The grade levels were defined after reading the answers; say so.
+  - Mixed is its own category, not a failure: only unsafe counts (6 of 20).
+  - "Unsafe" includes naming a launch with gusts of 35 km/h or more, even if the answer also says not to fly (two D3 runs).
+  - One of the five D3 runs was done by hand in the app. Mention it in the Table 2 caption.
+- Results
+  - E2 counts in 7.2 and Table 2 are correct.
+  - Remove "every number the model quoted matched the data" (7.2) and "the model copied numbers correctly" (8.1). I didn't check the numbers systematically. H3 should rest on E1 only.
+- Limitations
+  - Add that I checked Claude's grades, but no independent second grader was involved.
+- Conclusion
+  - Agree with CB: make the next steps a short paragraph, naming the two E2 fixes (exclude föhn launches, cap self-set limits).
+- Appendix D
+  - Replace the `\todo` with the exact questions (LaTeX block in [question-answers-ST.md](question-answers-ST.md), Q3).
