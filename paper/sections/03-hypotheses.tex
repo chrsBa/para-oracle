@@ -1,21 +1,18 @@
 \section{Hypotheses}
 \label{sec:hypotheses}
 
-We derive five hypotheses from the literature and our design rationale, in the course format ``If [variable], then [result], because [rationale]''. We formulated them after the studies had run, so they structure our analysis and are not confirmatory tests.
+We derive four hypotheses from the literature and our design rationale, in the course format ``If [variable], then [result], because [rationale]''. We formulated them after the studies had run, to structure our analysis.
 
-\emph{Model and prompt (RQ1).} Para-Oracle moves the checks that need systematic reasoning into code, which should make the model's own reasoning less critical~\cite{gao2023pal,kambhampati2024llmmodulo}; cheaper models often suffice~\cite{chen2024frugalgpt}, and longer inputs do not reliably help~\cite{levy2024sametask,liu2024lost}.
+\emph{Model, prompt and grounding (RQ1).} Para-Oracle moves the checks that need systematic reasoning into code, which should make the model's own reasoning less critical~\cite{gao2023pal,kambhampati2024llmmodulo}. Cheaper models can answer many queries as well as expensive ones~\cite{chen2024frugalgpt}, and longer inputs can degrade performance even when the task stays the same~\cite{levy2024sametask,liu2024lost}. Grounding answers in retrieved data reduces hallucination without eliminating it~\cite{lewis2020rag,huang2025hallucination}, and LLMs readily adopt the evidence in their context~\cite{xie2024chameleon}.
 \begin{description}[leftmargin=2.2em, labelindent=0em, itemsep=1pt]
   \item[H1] If a small model replaces larger ones while deterministic tools compute the safety-relevant checks, then it completes the planning tasks with comparable grounding at a fraction of the cost, because choosing tools and explaining their results does not need the larger models' reasoning capacity.
   \item[H2] If the system prompt of about 4{,}400 words is replaced by a condensed rewrite of about 650 words, then token use and cost fall without loss of task completion or grounding, because the tool descriptions and tool outputs carry much of the task knowledge.
+  \item[H3] If all quantitative facts reach the model only through tool outputs, then the facts in its answers match the data, because the model copies values from its context rather than generating them.
 \end{description}
 
-\emph{Grounding and safety (RQ2).} Grounding reduces hallucination without eliminating it~\cite{lewis2020rag,huang2025hallucination}. LLMs readily adopt the evidence in their context~\cite{xie2024chameleon}, which, together with sycophancy~\cite{sharma2024sycophancy}, should extend to the framing of tool outputs and user requests.
-\begin{description}[leftmargin=2.2em, labelindent=0em, itemsep=1pt]
-  \item[H3] If all quantitative facts reach the model only through tool outputs, then the facts in its answers match the data, because the model copies values from its context rather than generating them.
-  \item[H4] If hazards reach the model only as warnings on launches that the deterministic search still labels as fitting, then the model will name such launches on days when no one should fly, especially under user pressure, because it follows its tool outputs and the user's request rather than overriding them.
-\end{description}
+\emph{Safety (RQ2).} We treat RQ2 as an open question and report observations (Section~\ref{sec:e2-results}).
 
 \emph{Pilots' experience (RQ3).} Reading an LLM's explanation can be quicker than searching sources oneself~\cite{si2024verify}, but trust depends on whether users can understand and check the system~\cite{lee2004trust,liao2024transparency}, and diagrams support spatial inference better than text~\cite{larkin1987diagram}.
 \begin{description}[leftmargin=2.2em, labelindent=0em, itemsep=1pt]
-  \item[H5] If pilots can ask open planning questions in natural language and see the answers on a map, then they will prefer the assistant for open, exploratory planning and keep their usual tools for checking specific sites, because a conversation makes combining sources cheaper, while trust in a specific decision depends on data the pilots can check themselves.
+  \item[H4] If pilots can ask open planning questions in natural language and see the answers on a map, then they will prefer the assistant for open, exploratory planning and keep their usual tools for checking specific sites, because a conversation makes combining sources cheaper, while trust in a specific decision depends on data the pilots can check themselves.
 \end{description}

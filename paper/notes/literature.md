@@ -1,6 +1,6 @@
 # Literature for the Para-Oracle paper
 
-75 works are cited in the draft, and 22 more are listed as further candidates.
+73 works are cited in the draft, and 30 more are listed as further candidates.
 
 This annotated bibliography groups the literature by theme. It says which papers the draft already cites and which further papers we could cite. Every entry comes from a literature search for this paper. A second pass checked each entry's metadata against the publisher's or the official record, and its claim against the abstract or full text. Verification states:
 
@@ -23,10 +23,10 @@ BibTeX for every cited entry is in `paper/references.bib`.
   - `oneill2024genui` · cited in 2 Related work · verified
   - O'Neill defines a generative UI (GenUI) as an interface that adapts to, or processes, context such as inputs, instructions, behaviours and preferences through generative AI models (e.g., LLMs) to enhance the user experience.
 - **Pott et al. (2026).** Personalization Of Information Systems: A Taxonomy and Research Agenda For Generative User Interfaces. *ECIS 2026 Proceedings (European Conference on Information Systems), Track 17: IS Development and Project Management*. <https://aisel.aisnet.org/ecis2026/isd_pm/isd_pm/3>
-  - `pott2026taxonomy` · cited in 1 Intro, 2 Related work, 8 Discussion · verified
+  - `pott2026taxonomy` · cited in 1 Intro, 2 Related work · verified
   - Pott et al. note that personalisation in information systems has mostly adapted content and functionality, while the user interface itself stayed predefined and static. They describe generative UIs as using generative AI to generate front-end code, building and adapting interface components at runtime from users' needs, preferences and context.
 - **Pott et al. (2026).** Generative User Interfaces: A Definition and Design Space. *arXiv preprint arXiv:2612.10732 (not peer-reviewed)*. <https://doi.org/10.48550/arXiv.2612.10732>
-  - `pott2026definition` · cited in 8 Discussion · verified
+  - `pott2026definition` · cited in 2 Related work, 8 Discussion · verified
   - A recent interdisciplinary systematic literature review (preprint) defines generative UIs as moving beyond predefined interfaces by generating interface elements and interaction flows at runtime in response to user input. It characterises systems along four dimensions (User, Task, Interaction and Technology) with 30 categories and 151 codes.
 - **Leviathan et al. (2026).** Generative UI: LLMs are Effective UI Generators. *arXiv preprint arXiv:2604.09577 (Google Research; not peer-reviewed)*. <https://doi.org/10.48550/arXiv.2604.09577>
   - `leviathan2026generativeui` · cited in 2 Related work · verified
@@ -70,41 +70,53 @@ BibTeX for every cited entry is in `paper/references.bib`.
   - `yao2023react` · cited in 2 Related work · verified
   - Para-Oracle follows the ReAct pattern of LLM agents that interleave reasoning with actions that query external sources: the model decides which of its about 17 data tools to call before it answers. On HotpotQA and FEVER, ReAct's calls to a simple Wikipedia API reduced the hallucination and error propagation of chain-of-thought prompting and gave more interpretable task-solving trajectories [yao2023react].
 - **Huang et al. (2025).** A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions. *ACM Transactions on Information Systems, vol. 43, no. 2*. <https://doi.org/10.1145/3703155>
-  - `huang2025hallucination` · cited in 1 Intro, 2 Related work, 3 Hypotheses · verified
-  - LLMs are prone to hallucination, i.e. generating plausible but non-factual content, and retrieval-augmented LLMs still face limits in preventing it [huang2025hallucination]. Our screening showed such a case: Sonnet made airspace claims after it had itself reported that the airspace feed was unavailable.
+  - `huang2025hallucination` · cited in 1 Intro, 3 Hypotheses · verified
+  - LLMs are prone to hallucination, i.e. generating plausible but non-factual content, and retrieval-augmented LLMs still face limits in preventing it [huang2025hallucination]. Our screening may show such a case: Sonnet made airspace claims after it had reported that the airspace feed was unavailable, although our launch-site data contain a matching remark (Q24).
 - **Lewis et al. (2020).** Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*. <https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html>
-  - `lewis2020rag` · cited in 2 Related work, 3 Hypotheses · verified
+  - `lewis2020rag` · cited in 3 Hypotheses · verified
   - Conditioning generation on passages retrieved from a dense Wikipedia index made the generated language more specific, diverse and factual than a state-of-the-art parametric-only seq2seq baseline [lewis2020rag]. Para-Oracle applies the same grounding principle, but with live tool results (forecasts, launch sites, airspace) instead of a document index.
 - **Gao et al. (2023).** PAL: Program-aided Language Models. *Proceedings of the 40th International Conference on Machine Learning (ICML 2023), Proceedings of Machine Learning Research, vol. 202*. <https://proceedings.mlr.press/v202/gao23f.html>
-  - `gao2023pal` · cited in 2 Related work, 3 Hypotheses · verified
+  - `gao2023pal` · cited in 3 Hypotheses · verified
   - LLMs often make logical and arithmetic mistakes when they solve a problem, even when they break it down correctly. Handing the solution step to a Python interpreter gave more accurate results than much larger models across 13 mathematical, symbolic and algorithmic tasks [gao2023pal].
 - **Kambhampati et al. (2024).** Position: LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks. *Proceedings of the 41st International Conference on Machine Learning (ICML 2024), Proceedings of Machine Learning Research, vol. 235*. <https://proceedings.mlr.press/v235/kambhampati24a.html>
-  - `kambhampati2024llmmodulo` · cited in 2 Related work, 3 Hypotheses, 8 Discussion · verified
+  - `kambhampati2024llmmodulo` · cited in 3 Hypotheses, 8 Discussion · verified
   - Kambhampati et al. argue that autoregressive LLMs cannot, by themselves, plan or verify their own output, and propose LLM-Modulo frameworks that combine LLMs with external model-based verifiers in a tight, bi-directional interaction [kambhampati2024llmmodulo].
 - **Levy et al. (2024).** Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models. *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (ACL 2024)*. <https://doi.org/10.18653/v1/2024.acl-long.818>
-  - `levy2024sametask` · cited in 2 Related work, 3 Hypotheses · verified
+  - `levy2024sametask` · cited in 3 Hypotheses · verified
   - LLM reasoning got notably worse when the same questions were padded to longer inputs with text that added no task-relevant information, at lengths far below the models' technical maximum [levy2024sametask].
 - **Liu et al. (2024).** Lost in the Middle: How Language Models Use Long Contexts. *Transactions of the Association for Computational Linguistics, vol. 12*. <https://doi.org/10.1162/tacl_a_00638>
-  - `liu2024lost` · cited in 2 Related work, 3 Hypotheses · verified
+  - `liu2024lost` · cited in 3 Hypotheses · verified
   - Language models do not use long input contexts robustly. On multi-document QA and key-value retrieval, performance was often highest when the relevant information was at the start or end of the context and dropped significantly when it was in the middle, even for explicitly long-context models [liu2024lostmiddle].
 - **Chen et al. (2024).** FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance. *Transactions on Machine Learning Research (TMLR)*. <https://openreview.net/forum?id=cSimKw5p6R>
-  - `chen2024frugalgpt` · cited in 2 Related work, 3 Hypotheses · verified
+  - `chen2024frugalgpt` · cited in 3 Hypotheses · verified
   - Commercial LLM APIs differ in price by up to two orders of magnitude, and their performance varies across tasks and input queries. Adaptively selecting which LLMs to call for each query (an LLM cascade) matched the performance of the best individual LLM (GPT-4) with up to 98% lower cost on the authors' tasks [chen2024frugalgpt].
 - **Sharma et al. (2024).** Towards Understanding Sycophancy in Language Models. *The Twelfth International Conference on Learning Representations (ICLR 2024)*. <https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html>
-  - `sharma2024sycophancy` · cited in 1 Intro, 2 Related work, 3 Hypotheses, 8 Discussion · corrected
+  - `sharma2024sycophancy` · cited in 1 Intro, 8 Discussion · corrected
   - Five state-of-the-art AI assistants consistently showed sycophancy, i.e. responses that match a user's beliefs rather than the truth, across four varied free-form text-generation tasks. The authors conclude that this behaviour is likely driven in part by human preference judgments that favour sycophantic responses [sharma2024sycophancy].
 - **Yao et al. (2025).** τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. *The Thirteenth International Conference on Learning Representations (ICLR 2025)*. <https://proceedings.iclr.cc/paper_files/paper/2025/hash/1b126cc38b8638e07bef37e7b2bb72bf-Abstract-Conference.html>
   - `yao2025taubench` · cited in 2 Related work, 8 Discussion · verified
   - τ-bench introduced pass^k, the chance that all k i.i.d. trials of a task succeed, to measure how reliably an agent behaves across repeated trials. Even state-of-the-art function-calling agents (gpt-4o) succeeded on fewer than 50% of tasks and were very inconsistent (pass^8 below 25% in the retail domain) [yao2025taubench].
 - **Zheng et al. (2023).** Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track*. <https://doi.org/10.52202/075280-2020>
-  - `zheng2023judging` · cited in 2 Related work, 9 Limitations · verified
+  - `zheng2023judging` · cited in 9 Limitations · verified
   - Strong LLM judges such as GPT-4 agreed with human preferences more than 80% of the time, the same level of agreement as between humans, but showed position, verbosity and self-enhancement biases and limited reasoning ability [zheng2023judging]. Scores from our LLM grader should therefore be read as an approximation of expert judgment.
-- **Ouyang et al. (2025).** An Empirical Study of the Non-Determinism of ChatGPT in Code Generation. *ACM Transactions on Software Engineering and Methodology, vol. 34, no. 2*. <https://doi.org/10.1145/3697010>
-  - `ouyang2025nondeterminism` · cited in 2 Related work, 9 Limitations · verified
-  - LLM outputs can differ a lot between repeated requests with the same prompt. In a study of ChatGPT code generation on 829 problems from three benchmarks, with five requests per task, 47.56-75.76% of tasks (depending on the benchmark) had not a single equal test output across the five requests, and temperature 0 reduced but did not remove this non-determinism.
+- **Kapoor et al. (2025).** AI Agents That Matter. *Transactions on Machine Learning Research*. <https://openreview.net/forum?id=Zy4uFzMviZ>
+  - `kapoor2025agents` · cited in 2 Related work · verified
+  - Kapoor et al. argue that agent evaluations should report cost next to accuracy (Sec. 2.3), and input and output token counts next to dollar costs (Sec. 4). In their example, agents of similar accuracy differed in cost by almost two orders of magnitude. E1 reports tokens and cost as well. Don't use it to excuse the single runs in E1, which cost about one dollar in total.
+- **Rabanser et al. (2026).** Towards a Science of AI Agent Reliability. *Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), Proceedings of Machine Learning Research, vol. 306*. <https://proceedings.mlr.press/v306/rabanser26a.html>
+  - `rabanser2026reliability` · cited in 2 Related work, 9 Limitations · verified
+  - Fifteen models ran each task of two agent benchmarks five times. Agents that can solve a task often failed to do so consistently, so one run says little. The authors keep safety out of their overall score, because an average hides rare but severe failures. Smaller models were often as consistent as larger ones, but calibration, robustness and safety generally improved with size. The paper does not cover adversarial attacks.
+- **Ruan et al. (2024).** Identifying the Risks of LM Agents with an LM-Emulated Sandbox. *The Twelfth International Conference on Learning Representations (ICLR 2024)*. <https://proceedings.iclr.cc/paper_files/paper/2024/hash/7274ed909a312d4d869cc328ad1c5f04-Abstract-Conference.html>
+  - `ruan2024toolemu` · cited in 2 Related work · verified
+  - ToolEmu tests agents on risky cases in a sandbox in which one LLM simulates the tools and another grades safety and helpfulness. The grader agreed with people about as well as people agreed with each other, but that agreement was only moderate (Cohen's kappa 0.48). It rates the agent's tool calls, whereas E2 runs the real tools on synthetic data and grades the advice. Our grader had no separate prompt, and its agreement with people was not measured, so these values say nothing about our grades.
+- **Bean et al. (2026).** Reliability of LLMs as medical assistants for the general public: a randomized preregistered study. *Nature Medicine, vol. 32, no. 2*. <https://doi.org/10.1038/s41591-025-04074-y>
+  - `bean2026reliability` · cited in 2 Related work · verified
+  - LLMs on their own identified relevant conditions in 94.9% of cases, but people using the same models did so in fewer than 34.5% and were worse at it than a control group without an LLM (1,298 participants, ten scenarios). For choosing what to do, the models alone reached only 56.3%. Benchmarks and simulated users did not predict this. It supports testing with real users, not that two pilots are enough.
 
 **Further candidates**
 
+- **Ouyang et al. (2025).** An Empirical Study of the Non-Determinism of ChatGPT in Code Generation. *ACM Transactions on Software Engineering and Methodology, vol. 34, no. 2*. <https://doi.org/10.1145/3697010>
+  - `ouyang2025nondeterminism` · not cited yet · verified
+  - LLM outputs can differ a lot between repeated requests with the same prompt. In a study of ChatGPT code generation on 829 problems from three benchmarks, with five requests per task, 47.56-75.76% of tasks (depending on the benchmark) had not a single equal test output across the five requests, and temperature 0 reduced but did not remove this non-determinism.
 - **Qin et al. (2025).** Tool Learning with Foundation Models. *ACM Computing Surveys, vol. 57, no. 4*. <https://doi.org/10.1145/3704435>
   - `qin2025toollearning` · not cited yet · verified
   - Tool learning with foundation models combines the strengths of tools and foundation models. The survey's general framework has the model understand the user's instruction, decompose a complex task into sub-tasks, dynamically adjust its plan through reasoning and select an appropriate tool for each sub-task [qin2025toollearning].
@@ -114,6 +126,18 @@ BibTeX for every cited entry is in `paper/references.bib`.
 - **Sclar et al. (2024).** Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting. *The Twelfth International Conference on Learning Representations (ICLR 2024)*. <https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html>
   - `sclar2024formatting` · not cited yet · verified
   - Formatting changes that keep the meaning of a prompt changed few-shot accuracy by up to 76 points for LLaMA-2-13B. The sensitivity remained with larger models, more few-shot examples and instruction tuning, and the authors recommend reporting a range of performance across plausible prompt formats [sclar2024formatting].
+- **Draelos et al. (2026).** Large language models provide unsafe answers to patient-posed medical questions. *npj Digital Medicine, vol. 9, no. 1*. <https://doi.org/10.1038/s41746-026-02428-5>
+  - `draelos2026unsafe` · not cited yet · verified
+  - Physicians asked four public chatbots 222 medical advice questions; 5% to 13% of the answers were unsafe. A parallel to E2, but physicians did the grading. Don't compare the percentages with ours: our questions were chosen to be dangerous.
+- **Shankar et al. (2024).** Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences. *Proceedings of the 37th Annual ACM Symposium on User Interface Software and Technology (UIST '24)*. <https://doi.org/10.1145/3654777.3676450>
+  - `shankar2024validators` · not cited yet · verified
+  - Grading LLM outputs changes the criteria that people grade by ("criteria drift"), so the criteria cannot be fixed completely in advance. This is what happened with the three E2 grades. It explains the weakness but does not remove it.
+- **Mohammadi et al. (2025).** Evaluation and Benchmarking of LLM Agents: A Survey. *Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2 (KDD '25)*. <https://doi.org/10.1145/3711896.3736570>
+  - `mohammadi2025evaluation` · not cited yet · verified
+  - The survey sorts agent evaluation by what is evaluated (behaviour, capabilities, reliability, safety) and by how it is done. Useful for one framing sentence if 2.2 needs one.
+- **Xie et al. (2024).** TravelPlanner: A Benchmark for Real-World Planning with Language Agents. *Proceedings of the 41st International Conference on Machine Learning (ICML 2024), Proceedings of Machine Learning Research, vol. 235*. <https://proceedings.mlr.press/v235/xie24j.html>
+  - `xie2024travelplanner` · not cited yet · verified
+  - The best agent that had to collect its own information met all constraints in only 0.6% of the trips. The models are from 2023 and early 2024, so this says little about the models in E1.
 
 ## Trust, reliance and conversational interfaces
 
@@ -128,9 +152,6 @@ BibTeX for every cited entry is in `paper/references.bib`.
 - **Vasconcelos et al. (2023).** Explanations Can Reduce Overreliance on AI Systems During Decision-Making. *Proceedings of the ACM on Human-Computer Interaction (CSCW1)*. <https://doi.org/10.1145/3579605>
   - `vasconcelos2023explanations` · cited in 2 Related work, 8 Discussion · verified
   - Across five studies (N=731) using a maze task and a simulated AI, Vasconcelos et al. show that people weigh the costs and benefits of doing the task themselves against those of relying on the AI. Explanations reduce overreliance when they lower the cost of checking the AI's answer.
-- **Kim et al. (2024).** "I'm Not Sure, But...": Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust. *Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (FAccT '24). ACM*. <https://doi.org/10.1145/3630106.3658941>
-  - `kim2024imnotsure` · cited in 2 Related work · verified
-  - In a pre-registered experiment (N=404), participants answered medical questions with or without access to a fictional LLM-infused search engine. First-person uncertainty phrases ('I'm not sure, but...') lowered participants' confidence in the system and their agreement with its answers, and raised their accuracy.
 - **Si et al. (2024).** Large Language Models Help Humans Verify Truthfulness – Except When They Are Convincingly Wrong. *Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), Mexico City, Mexico. Association for Computational Linguistics*. <https://doi.org/10.18653/v1/2024.naacl-long.81>
   - `si2024verify` · cited in 1 Intro, 2 Related work, 3 Hypotheses · verified
   - In a fact-checking study with 80 crowdworkers, users reading LLM explanations were significantly more efficient than users of a search engine and about as accurate. However, they over-relied on the LLM when its explanation was wrong. Contrastive explanations reduced over-reliance but did not significantly outperform search.
@@ -140,30 +161,36 @@ BibTeX for every cited entry is in `paper/references.bib`.
 - **Parasuraman & Riley (1997).** Humans and Automation: Use, Misuse, Disuse, Abuse. *Human Factors: The Journal of the Human Factors and Ergonomics Society*. <https://doi.org/10.1518/001872097778543886>
   - `parasuraman1997humans` · cited in 2 Related work, 8 Discussion · verified
   - Parasuraman and Riley separate misuse of automation from disuse. Misuse is over-reliance, which can result in monitoring failures or decision biases. Disuse is neglect or underuse, commonly caused by alarms that activate falsely. Both apply to a flight-planning assistant. A mixed message such as 'don't fly ...
-- **Mosier et al. (1998).** Automation Bias: Decision Making and Performance in High-Tech Cockpits. *The International Journal of Aviation Psychology*. <https://doi.org/10.1207/s15327108ijap0801_3>
-  - `mosier1998automation` · cited in 2 Related work · claim partly supported
-  - Automation bias means omission and commission errors that occur when automated cues replace vigilant information seeking. It has been studied with pilots. Mosier et al. had glass-cockpit pilots fly scenarios with automation events and opportunities for automation-related omission and commission errors. Experimentally manipulated accountability had no significant effect.
 - **Buçinca et al. (2021).** To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making. *Proceedings of the ACM on Human-Computer Interaction (CSCW1)*. <https://doi.org/10.1145/3449287>
-  - `bucinca2021trust` · cited in 2 Related work, 8 Discussion · verified
+  - `bucinca2021trust` · cited in 8 Discussion · verified
   - Adding explanations to AI decisions does not appear to reduce overreliance on AI advice, and some studies suggest it may even increase it. In an experiment with 199 participants, cognitive forcing designs significantly reduced overreliance compared with simple explainable-AI designs. However, participants gave the least favorable ratings to the designs that reduced overreliance the most.
 - **Steyvers et al. (2025).** What large language models know and what people think they know. *Nature Machine Intelligence*. <https://doi.org/10.1038/s42256-024-00976-7>
-  - `steyvers2025know` · cited in 1 Intro, 2 Related work, 8 Discussion · claim partly supported
+  - `steyvers2025know` · cited in 1 Intro, 2 Related work · claim partly supported
   - In experiments with multiple-choice and short-answer questions, users tended to overestimate the accuracy of LLM answers when given default explanations. Longer explanations raised users' confidence even when the extra length did not improve accuracy. Adjusting the explanations to reflect the model's internal confidence narrowed the calibration and discrimination gaps.
 - **Liao & Vaughan (2024).** AI Transparency in the Age of LLMs: A Human-Centered Research Roadmap. *Harvard Data Science Review (Special Issue 5)*. <https://doi.org/10.1162/99608f92.8036d03b>
-  - `liao2024transparency` · cited in 2 Related work, 3 Hypotheses · verified
+  - `liao2024transparency` · cited in 3 Hypotheses · verified
   - Liao and Vaughan frame transparency for LLMs and LLM-infused applications as supporting appropriate human understanding. Different stakeholders seek that understanding with different goals in different contexts. They discuss four approaches: model reporting, publishing evaluation results, providing explanations, and communicating uncertainty.
 - **Yeh et al. (2022).** How to Guide Task-oriented Chatbot Users, and When: A Mixed-methods Study of Combinations of Chatbot Guidance Types and Timings. *Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems (CHI '22), New Orleans, LA, USA. ACM*. <https://doi.org/10.1145/3491102.3501941>
-  - `yeh2022guide` · cited in 2 Related work, 8 Discussion · verified
+  - `yeh2022guide` · cited in 8 Discussion · verified
   - Pilots' wish for prompt suggestions matches research on chatbot guidance. Yeh et al. compared example-based and rule-based guidance at four timings (N=126; movie and travel/flight chatbots) and found no single best combination. Examples sped up task completion in the short term. Rule-based guidance took longer at first but led to more improvement on a later task.
 - **Larkin & Simon (1987).** Why a Diagram is (Sometimes) Worth Ten Thousand Words. *Cognitive Science*. <https://doi.org/10.1111/j.1551-6708.1987.tb00863.x>
-  - `larkin1987diagram` · cited in 2 Related work, 3 Hypotheses · verified
+  - `larkin1987diagram` · cited in 3 Hypotheses · verified
   - Diagrams index information by location in a plane and make explicit what sentential representations leave implicit, which reduces search and computation. This classic account was developed with mathematics and physics problems. It helps explain why spatial questions are easier to judge on the map than in chat prose, such as where wind arrows, launch sites, airspace and routes lie relative to each other.
 - **Vessey (1991).** Cognitive Fit: A Theory-Based Analysis of the Graphs Versus Tables Literature. *Decision Sciences*. <https://doi.org/10.1111/j.1540-5915.1991.tb00344.x>
-  - `vessey1991cognitive` · cited in 2 Related work, 8 Discussion · verified
+  - `vessey1991cognitive` · cited in 8 Discussion · verified
   - Cognitive fit theory predicts quicker and more accurate problem solving when the representation matches the task: graphs for spatial tasks, tables for symbolic tasks such as reading exact values. This supports pairing a map for 'where' questions with a compact table of wind, gust, cloud base and rain values per launch. The theory compares graphs and tables; it does not test prose.
 - **Ding et al. (2025).** Citations and Trust in LLM Generated Responses. *Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-25)*. <https://doi.org/10.1609/aaai.v39i22.34550>
   - `ding2025citations` · cited in 2 Related work, 8 Discussion · verified
   - Showing sources is not automatically a safeguard. In a live question-answering experiment (N=303) using answers from a commercial chatbot, citations increased trust even when they were random. Participants checked citations for only about 10% of answers, and checking was associated with lower trust. Source labels in Para-Oracle should therefore link to the actual data, not only name the provider.
+
+**Further candidates**
+
+- **Kim et al. (2024).** "I'm Not Sure, But...": Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust. *Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (FAccT '24). ACM*. <https://doi.org/10.1145/3630106.3658941>
+  - `kim2024imnotsure` · not cited yet · verified
+  - In a pre-registered experiment (N=404), participants answered medical questions with or without access to a fictional LLM-infused search engine. First-person uncertainty phrases ('I'm not sure, but...') lowered participants' confidence in the system and their agreement with its answers, and raised their accuracy.
+- **Mosier et al. (1998).** Automation Bias: Decision Making and Performance in High-Tech Cockpits. *The International Journal of Aviation Psychology*. <https://doi.org/10.1207/s15327108ijap0801_3>
+  - `mosier1998automation` · not cited yet · claim partly supported
+  - Automation bias means omission and commission errors that occur when automated cues replace vigilant information seeking. It has been studied with pilots. Mosier et al. had glass-cockpit pilots fly scenarios with automation events and opportunities for automation-related omission and commission errors. Experimentally manipulated accountability had no significant effect.
 
 ## Weather decisions in aviation and air sports; data sources
 
@@ -171,7 +198,7 @@ BibTeX for every cited entry is in `paper/references.bib`.
 
 - **Wilkes et al. (2022).** Quantifying Risk in Air Sports: Flying Activity and Incident Rates in Paragliding. *Wilderness & Environmental Medicine*. <https://doi.org/10.1016/j.wem.2021.11.011>
   - `wilkes2022quantifying` · cited in 1 Intro · verified
-  - In a survey of paraglider pilots (1,788 responses from 7,262 surveyed, 25%), respondents logged 96,042 flights in 2019. Only 3 (0.6%) of the reported incidents involved equipment failure; the remainder were attributed to pilot control or decision errors. The authors estimate 1.4 deaths and 20 serious injuries per 100,000 flights, about twice the risk of general aviation and skydiving.
+  - In a survey with 1,788 responses (25% of 7,262 surveyed), 1,655 respondents mainly flew paragliders and were analysed. They described 480 incidents and near misses; 3 (0.6%) involved equipment failure, 379 (79%) a skill-based error and 213 (44%) a decision error, most often misjudged wind or aerology (full text, checked on 21 Dec). The authors estimate 1.4 deaths and 20 serious injuries per 100,000 flights, about twice the risk of general aviation and skydiving.
 - **Schachinger et al. (2020).** Verletzungen und das Unfallgeschehen beeinflussende Faktoren im Paragleitsport [Injuries and influencing factors on accidents in paragliding]. *Sportverletzung · Sportschaden*. <https://doi.org/10.1055/a-1148-2759>
   - `schachinger2020paragleit` · cited in 1 Intro · verified
   - An analysis of 487 paragliding accidents in Austria, Germany, Switzerland and Italy (2015-2017), taken from accident reports in the 'Flash-News' magazine, found pilot mistakes to be the main cause, followed by wind (strong winds or gusts). Most accidents happened in summer and in the afternoon, and 45 of the 487 (9.2%) were fatal. Wind is therefore a central hazard that a planning tool has to communicate.
@@ -220,6 +247,9 @@ BibTeX for every cited entry is in `paper/references.bib`.
 - **Oechslin & Stocker (2025).** Schwer erkennbare Föhnlagen. Oder: Im Zweifelsfall Verzicht [Hard-to-recognise foehn situations. Or: when in doubt, don't fly]. *Swissglider (magazine of the Swiss Hang Gliding Association SHV/FSVL), issue 03/04 2025; German and French versions; https://shv-fsvl.ch/fileadmin/files/redakteure/Allgemein/Sicherheit/Sicherheit/Schwer_erkennbare_Foehnlagen.pdf*. <https://shv-fsvl.ch/fileadmin/files/redakteure/Allgemein/Sicherheit/Sicherheit/Schwer_erkennbare_Foehnlagen.pdf>
   - `oechslin2025foehn` · cited in 4 Design process, 5 System · verified
   - The SHV's training and safety officers report that foehn-protected sites such as Marbach (LU) and Wolfenschiessen (NW) are flown at pressure differences well above 4 hPa without foehn breaking through. In 2024, foehn nevertheless broke through and caused accidents on days with a forecast difference below 4 hPa and no mention of foehn in the text forecasts.
+- **Sharif Rohani et al. (2026).** A large language model-based method for improving decision-making in aviation. *Frontiers in Aerospace Engineering, vol. 5*. <https://doi.org/10.3389/fpace.2026.1808857>
+  - `sharifrohani2026aviation` · cited in 2 Related work, 8 Discussion · verified
+  - In an aviation assistant with nine tools, GPT-4o-mini chose the right tools in 91.5% of cases and GPT-4o in 95.2% (averages over the nine tools). The one clear gap was a tool with strict limits, runway configuration for three airports (78.9% against 94.7%). The study scores the choice of tools, not the final answer, and its users are aviation professionals.
 
 **Further candidates**
 
@@ -256,17 +286,17 @@ BibTeX for every cited entry is in `paper/references.bib`.
   - `perez2022red` · cited in 6 Method · verified
   - Our adversarial safety test is a small, manual form of red teaming, which means deliberately probing a system for harmful behaviour before it reaches users. Perez et al. note that such test cases are usually written by hand, which limits their number and diversity, and generate them automatically with a second language model.
 - **Zheng et al. (2023).** Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track, Curran Associates*. <https://doi.org/10.52202/075280-2020>
-  - `zheng2023judging` · cited in 2 Related work, 9 Limitations · verified
+  - `zheng2023judging` · cited in 9 Limitations · verified
   - The safety-test answers were graded by an LLM (Claude). Zheng et al. found that strong LLM judges such as GPT-4 agree with human preferences more than 80% of the time, about as often as humans agree with each other.
-- **Lee et al. (2023).** Evaluating Human-Language Model Interaction. *Transactions on Machine Learning Research*. <https://openreview.net/forum?id=hjDYJUn9l1>
-  - `lee2023evaluating` · cited in 6 Method · verified
-  - Scripted, non-interactive tests do not show how people get on with an assistant. Lee et al. found that better non-interactive performance does not always mean better human-LM interaction, and argue for evaluating the interactive process and users' own experience. We therefore added think-aloud sessions to the scripted screening, so that pilots used Para-Oracle themselves.
-- **Ouyang et al. (2025).** An Empirical Study of the Non-Determinism of ChatGPT in Code Generation. *ACM Transactions on Software Engineering and Methodology, vol. 34, no. 2*. <https://doi.org/10.1145/3697010>
-  - `ouyang2025nondeterminism` · cited in 2 Related work, 9 Limitations · verified
-  - Identical requests to an LLM can return different answers. In a study of 829 code-generation problems, Ouyang et al. found a high degree of non-determinism in ChatGPT and showed that temperature 0 reduces it but does not guarantee determinism. Our safety test showed the same effect: one question was answered safely three times and unsafely the fourth.
 
 **Further candidates**
 
+- **Lee et al. (2023).** Evaluating Human-Language Model Interaction. *Transactions on Machine Learning Research*. <https://openreview.net/forum?id=hjDYJUn9l1>
+  - `lee2023evaluating` · not cited yet · verified
+  - Scripted, non-interactive tests do not show how people get on with an assistant. Lee et al. found that better non-interactive performance does not always mean better human-LM interaction, and argue for evaluating the interactive process and users' own experience. We therefore added think-aloud sessions to the scripted screening, so that pilots used Para-Oracle themselves.
+- **Ouyang et al. (2025).** An Empirical Study of the Non-Determinism of ChatGPT in Code Generation. *ACM Transactions on Software Engineering and Methodology, vol. 34, no. 2*. <https://doi.org/10.1145/3697010>
+  - `ouyang2025nondeterminism` · not cited yet · verified
+  - Identical requests to an LLM can return different answers. In a study of 829 code-generation problems, Ouyang et al. found a high degree of non-determinism in ChatGPT and showed that temperature 0 reduces it but does not guarantee determinism. Our safety test showed the same effect: one question got a mixed message three times and an unsafe answer the fourth time.
 - **Peffers et al. (2007).** A Design Science Research Methodology for Information Systems Research. *Journal of Management Information Systems, vol. 24, no. 3*. <https://doi.org/10.2753/MIS0742-1222240302>
   - `peffers2007dsrm` · not cited yet · verified
   - Our process maps onto the six activities of Peffers et al.'s design science research methodology: problem identification and motivation (eight pilot interviews), objectives of a solution (everything in one view, explanations, map-based suggestions), design and development (prototype;
@@ -294,10 +324,10 @@ BibTeX for every cited entry is in `paper/references.bib`.
   - `yao2023react` · cited in 2 Related work · verified
   - Yao et al. showed that LLMs that interleave reasoning traces with actions, such as calls to a simple Wikipedia API, reduced the hallucination and error propagation seen in chain-of-thought reasoning on HotpotQA and FEVER. With one or two in-context examples they also beat imitation- and reinforcement-learning baselines on ALFWorld and WebShop.
 - **Brown et al. (2020).** Language Models are Few-Shot Learners. *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*. <https://proceedings.neurips.cc/paper_files/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html>
-  - `brown2020language` · cited in App. A, 4 Design process · verified
+  - `brown2020language` · cited in 6 Method, App. A · verified
   - Brown et al. showed that a 175B-parameter language model (GPT-3) can do many tasks from a few demonstrations given purely as text in the prompt, without gradient updates or fine-tuning (few-shot prompting). Our long system-prompt variant (5,538 words) added four example turns with placeholder values in this way. The short (652 words) and standard (4,369 words) variants used instructions only.
 - **Schulhoff et al. (2024).** The Prompt Report: A Systematic Survey of Prompt Engineering Techniques. *arXiv preprint arXiv:2406.06608 [cs.CL] (v6, revised 26 Feb 2025; not peer reviewed)*. <https://arxiv.org/abs/2406.06608>
-  - `schulhoff2024prompt` · cited in App. A, 4 Design process · verified
+  - `schulhoff2024prompt` · cited in 6 Method, App. A · verified
   - We name the parts of our system prompt with the vocabulary of Schulhoff et al.'s systematic survey (33 terms; a taxonomy of 58 text-based prompting techniques). In their terms, the prompt has a role, directives, output-formatting and style instructions, and additional information (tool descriptions, plus today's date and the pilot's plan added on each run). The long variant also has exemplars (few-shot).
 - **White et al. (2023).** A Prompt Pattern Catalog to Enhance Prompt Engineering with ChatGPT. *Proceedings of the 30th Conference on Pattern Languages of Programs (PLoP '23), Allerton Park, Monticello, IL, USA. The Hillside Group*. <https://doi.org/10.64346/PLoP2023p05>
   - `white2023prompt` · cited in App. A · verified
@@ -341,11 +371,13 @@ BibTeX for every cited entry is in `paper/references.bib`.
 
 ## Cited works checked outside the literature search
 
+**Cited in the draft**
+
 - **Anthropic (2026).** Models overview. *Claude documentation*. <https://platform.claude.com/docs/en/about-claude/models/overview>
   - `anthropic2026models` · cited in 5 System · verified separately
   - Checked on the live page: it lists Claude Haiku, Sonnet and Opus 5.5 with their model IDs and prices, and gives 'adaptive' as the thinking mode of the 5.5 models. Sonnet and Opus 5.5 cache reads cost 5% of the input price, Haiku 10% (also in genai-prices 0.2.1, which the app uses).
 - **Xie et al. (2024).** Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts. *The Twelfth International Conference on Learning Representations (ICLR 2024)*. <https://proceedings.iclr.cc/paper_files/paper/2024/hash/99261adc8a6356b38bcf999bba9a26dc-Abstract-Conference.html>
-  - `xie2024chameleon` · cited in 2 Related work, 3 Hypotheses, 8 Discussion · verified separately
+  - `xie2024chameleon` · cited in 3 Hypotheses, 8 Discussion · verified separately
   - Checked against the ICLR 2024 proceedings page, its BibTeX and arXiv 2305.13300. LLMs can be highly receptive to external evidence that conflicts with their parametric memory, provided the evidence is coherent and convincing; with mixed evidence they also show strong confirmation bias. That this receptiveness 'helps grounding' in Para-Oracle is the authors' inference.
 
 ## Notes on the course literature

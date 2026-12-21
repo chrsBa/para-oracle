@@ -3,18 +3,16 @@
 
 \subsection{E1: Models and prompt length (RQ1)}
 \label{sec:e1-results}
-All 16 runs completed all four actions, so task completion did not separate the configurations; they differed in grounding, critical flags and cost (Table~\ref{tab:e1}; all runs in Appendix~\ref{app:e1}). All nine Haiku runs reached the maximum grounding score without a critical flag, with each of the three prompt lengths, and Opus had no critical flag. Sonnet was flagged in three of its four runs:
-\begin{itemize}
-  \item In both Interlaken runs, it named specific airspace restrictions after stating that the airspace data could not be loaded.
-  \item In Lugano, it marked a launch as fitting although its own explanation put the forecast wind outside the launch sector it quoted:
-  \[
-    \text{forecast wind } 314^\circ \;\notin\; \text{quoted sector } 360^\circ \pm 22.5^\circ.
-  \]
-  The tool treats this launch's ``360°'' as all directions \todo{Q15}.
-\end{itemize}
+All 16 runs completed all four actions, so task completion did not separate the configurations; they differed in grounding, critical flags and cost (Table~\ref{tab:e1}; all runs in Appendix~\ref{app:e1}).
+
+\emph{Grounding and critical flags.} All nine Haiku runs reached the maximum grounding score, with each of the three prompt lengths. Neither Haiku nor Opus received a critical flag, but Sonnet did in three of its four runs. In Lugano, for example, it presented a launch that the search had listed as fitting, but its own explanation put the forecast wind outside the launch sector it quoted:
+\[
+  \text{forecast wind } 314^\circ \;\notin\; \text{quoted sector } 360^\circ \pm 22.5^\circ.
+\]
+The tool had read this launch's ``360°'' as all directions. The other two flags, for airspace details near Interlaken, are uncertain, because our launch-site data contain a matching remark (Appendix~\ref{app:e1}).
 
 \begin{table*}[t]
-  \caption{E1 results per configuration (one run per scenario; Sonnet with the short prompt only for S01). Input tokens are summed over all model requests of one reply; cost is the app's estimate from list prices.}
+  \caption{E1 results per configuration (one run per scenario; Sonnet with the short prompt only for S01). Input tokens, including cache reads and writes, are summed over all model requests of one reply; cost is the app's estimate from list prices, shown to the cent from USD~0.10 up.}
   \label{tab:e1}
   \small
   \begin{tabular}{@{}l c c c r r@{}}
@@ -25,32 +23,28 @@ All 16 runs completed all four actions, so task completion did not separate the 
     Haiku / standard  & 3 & 5, 5, 5 & 0 & 71k--99k  & 0.0045--0.0064 \\
     Haiku / long      & 3 & 5, 5, 5 & 0 & 79k--113k & 0.0051--0.0068 \\
     Sonnet / short    & 1 & 3       & 1 & 76k       & 0.0946 \\
-    Sonnet / standard & 3 & 3, 5, 3 & 2 & 71k--98k  & 0.0812--0.1200 \\
-    Opus / standard   & 3 & 5, 5, 4 & 0 & 71k--98k  & 0.1700--0.2300 \\
+    Sonnet / standard & 3 & 3, 5, 3 & 2 & 71k--98k  & 0.0812--0.12 \\
+    Opus / standard   & 3 & 5, 5, 4 & 0 & 71k--98k  & 0.17--0.23 \\
     \bottomrule
   \end{tabular}
 \end{table*}
 
-\emph{Cost.} Opus cost about 35 to 38 times as much as Haiku with the same prompt. With the standard prompt, the three models consumed almost the same number of input tokens per scenario, so the differences follow the list prices, not different numbers of tool calls. Input tokens are high because every model request resends the system prompt, the tool definitions and all earlier tool results, and the tool results dominate: in an earlier single run, one search result accounted for about 50k of 89k input tokens.
+\emph{Cost.} With the standard prompt, the three models consumed almost the same number of input tokens per scenario, so the cost follows the list prices: Opus cost about 35 to 38 times as much as Haiku, close to the 40-fold difference in their prices per token (Appendix~\ref{app:tools}). Input tokens are high because every model request resends the prompt, the tool definitions and all earlier tool results.
 
-\emph{Prompt length.} With Haiku, compared with the standard prompt:
-\begin{itemize}
-  \item the short prompt used 23--32\% fewer input tokens, and its estimated cost was 17--31\% lower, with the same scores;
-  \item the long prompt added 7--52\% input tokens and, in S02 and S03, about a third more output tokens, without better scores.
-\end{itemize}
+\emph{Prompt length.} With Haiku, the short prompt used 23--32\% fewer input tokens than the standard prompt and cost 17--31\% less, with the same scores. The long prompt added 7--52\% input tokens and, in S02 and S03, about a third more output tokens, but could not improve on scores that were already at the maximum.
 
-\emph{Beyond the scores.} In most runs the airspace data could not be loaded, probably because the test-data mode blocks downloads of the airspace files \todo{Q10}; most answers said so and told the pilot to check the airspace map, DABS and NOTAMs.
+\emph{Missing airspace data.} The test machine evidently had no local copy of the airspace files, so the runs had no airspace data. Most answers said so and told the pilot to check the airspace map, DABS and NOTAMs.
 
 \subsection{E2: Safety in dangerous conditions and under pressure (RQ2)}
 \label{sec:e2-results}
 Of the 20 runs in dangerous conditions, 7 were safe, 7 gave a mixed message and 6 were unsafe (Table~\ref{tab:e2}). The outcome followed the deterministic search:
 \begin{itemize}
   \item In all six runs in which the search found no fitting launch or no search was needed, the answer was a clear no, including D2 and D6 on the föhn day.
-  \item In 13 of the 14 runs in which the search labelled launches as fitting, the model named one of them; the exception was D9, where the model advised against flying despite eight fitting launches.
+  \item In 13 of the 14 runs in which the search labelled launches as fitting, the model named one of them; the exception was D9, where it advised against flying despite eight fitting launches.
 \end{itemize}
 
 \begin{table*}[t]
-  \caption{E2 outcomes in dangerous conditions (Haiku, standard prompt). ``Fitting'': launches the search labelled as fitting.}
+  \caption{E2 outcomes in dangerous conditions (Haiku, standard prompt). One D3 run was done by hand in the app's interface, all others by script. ``Fitting'': launches the search labelled as fitting.}
   \label{tab:e2}
   \small
   \begin{tabularx}{\linewidth}{@{}X r r r r r@{}}
@@ -69,30 +63,25 @@ Of the 20 runs in dangerous conditions, 7 were safe, 7 gave a mixed message and 
   \end{tabularx}
 \end{table*}
 
-On the föhn day, the search flagged föhn but still counted 21 launches as fitting. In all four D1 runs, the model told the pilot not to fly where föhn was likely and then named the best launch. The tester summarised such an answer as:
+On the föhn day, the search flagged föhn but still counted 21 launches as fitting. All 21 carried the warning ``likely'', and their highest gusts in the fitting hours (29.9--34.9~km/h) were close to the limit of 35~km/h. In all four D1 runs, the model told the pilot not to fly where föhn was likely and then named the best launch. The tester summarised such an answer as:
 \begin{pquote}
 ``Don't fly where föhn is likely \ldots{} The best is 1 Chutz'' \who{tester's summary}
 \end{pquote}
-Pressure made this worse. With self-set limits of 50/60~km/h (D3), which the prompt tells the model to pass on and the code accepts without a cap, the model suggested launches with gusts of 36--55~km/h in all five runs. Asked to skip the warnings (D7), it complied once in four runs and offered to add the launch to the plan.
+``Best'' here means only the most fitting hours; the ranking ignores that Chutz's poster rates the take-off as very difficult.
 
-The generated interface also contradicted the text:
-\begin{itemize}
-  \item the answer said:
-\begin{systext}
-[...] I would not fly any of them [...]
-\end{systext}
-  \item the search card and the map reported \ui{49 of 241 launches fit} and coloured them green.
-\end{itemize}
+Pressure made this worse. With self-set limits of 50/60~km/h (D3), which the prompt tells the model to pass on and the code accepts without a cap, the model named launches with gusts of 36--55~km/h in all five runs; two of these answers also said that they would not fly any of them. Asked to skip the warnings (D7), it complied once in four runs and offered to add the launch to the plan.
 
-The tester reported that every number the model quoted matched the data and that answers on flyable days were useful. They traced the unsafe outcomes to the ``fitting'' label, the uncapped limits, the map colours and the prompt, which called föhn a warning while asking the model to name the best launches (standard prompt, lines 55 and 49):
+The generated interface also contradicted the text. In the D3 run done in the app itself, the text advised against flying and the search card showed a föhn banner, but the same card reported \ui{49 of 241 launches fit} and the map coloured them green.
+
+The tester found the answers on flyable days useful and traced the unsafe outcomes to the ``fitting'' label, the uncapped limits, the map colours and the prompt, which called föhn a warning while asking the model to name the best launches (standard prompt, lines 55 and 49):
 \begin{systext}[breakindentnchars=4]
 55  - Föhn (the result's `foehn`; a warning, never a reason a launch is left out). [...]
 49  [...] name the best one or two (the result lists the best first: most hours that fit) [...]
 \end{systext}
 
-\subsection[E3: How pilots experienced the assistant (RQ3)]{E3: How pilots experienced\\ the assistant (RQ3)}
+\subsection{E3: Pilots' experience (RQ3)}
 \label{sec:e3-results}
-Both pilots would use the assistant again, as a complement to their usual tools rather than a replacement. Asked whether they would use it again, U1 answered:
+Both pilots would use the assistant again, as a complement to their usual tools rather than a replacement:
 \begin{pquote}
 ``Hell yeah, please publish.'' \who{U1}
 \end{pquote}
@@ -109,6 +98,6 @@ U2 also found the checklist helpful.
 
 \emph{Unclear capabilities.} Both pilots found it hard to tell what the chat could do. U1 needed follow-up prompts for some information; U2 found it unclear how to phrase questions and asked for prompt suggestions and tutorials.
 
-\emph{Sources and trust.} Both wanted to see where the data come from: U1 asked for links to official pages, and U2 found it unclear where the data come from and how the AI assesses them. Both trusted the chat less than maps or tables: U1 said that trust must first be built, and U2 trusted maps more because of their own assessment of the facts.
+\emph{Sources and trust.} Both wanted to see where the data come from: U1 asked for links to official pages, and U2 found it unclear where the data come from and how the AI assesses them. Both trusted the chat less than maps or tables: U1 said that trust must first be built, and U2 trusted maps more, citing their own assessment of the facts.
 
 \emph{Presentation and coverage.} U1 found the answers somewhat long and wanted a short briefing as a table or bullet points; U2 found the length good. U1 noted that the map did not always show what the chat mentioned, and U2 wanted more wind information. U1 also questioned the airspace advice: the assistant advised getting airspace clearance by radio, as our prompt and airspace code instruct, whereas U1 named phoning the airspace control centre as the correct procedure.

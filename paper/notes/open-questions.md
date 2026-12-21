@@ -1,71 +1,124 @@
 # Open questions for the paper draft
 
-The red tags in the PDF, such as `[TODO: Q3]`, point to the questions below.
+_Last updated 21 Dec 2026. Sources: the draft of 21 Dec; the answers in the team's Google Sheet "Open questions" (21 Dec); the earlier answers ([Christoph and Maria](question-answers-CB.md), [Andy](question-answers-AD.md), [Suruchi](question-answers-ST.md)) and review notes ([CB](review-notes-CB.md), [AD](review-notes-AD.md), [ST](review-notes-ST.md)); checks in the app code on `main` (last app commit `559079c`), the data, the git history, Maria's E1 report and the full text of Wilkes et al. (2022)._
 
-## Questions for the team
+The red tags in the PDF, such as `[TODO: Q4]`, point to the questions below. The paper is edited in the repo, in `paper/` (Q12).
+
+## Still open
 
 | # | Question | Where in the paper | Who can answer |
 |---|---|---|---|
-| Q1 | What are the surnames, and in what order should the authors appear? | `main.tex` | all |
-| Q2 | E1: Who scored the runs, and how? Were the answers checked against the tool data? | 6.1 | Maria |
-| Q3 | E2: What is the exact wording of all 14 questions, including the four good-day questions? How was grading done? Claude graded from the transcripts; did a second person check? | 6.2, App. D | Suruchi |
-| Q4 | E3: On which dates were the sessions held? Which model and prompt were used? Was the data live or test data? Were U1 and U2 among the eight interviewees? | 6.3 | facilitator |
-| Q5 | Why did we move from A2UI to AG-UI with CopilotKit's tool-call rendering? The decision log does not record it. | 4.4 | all |
-| Q6 | Do references count toward the 8–12 pages? In the two-column layout the body (title to conclusion) ends on p. 9, and the references take up the rest of p. 9, all of p. 10 and part of p. 11. The paper fits either way, but if references don't count, the body is only just above the 8-page minimum, so cuts would push it below. | whole paper | TA |
-| Q7 | **Blocking.** Our notes record signed consent forms for only 4 of the 8 interviews, and the course handout says data without a consent form are not valid. Will we collect the missing forms, or drop those interviews? The consent form also doesn't mention processing the pseudonymised transcripts with an LLM. Do signed forms exist for both E3 sessions? The paper says each E3 pilot received a consent form; confirm or correct that. | 4.2, 6.3, 9 | interviewers, Suruchi, facilitator |
-| Q8 | How were the interviewees recruited? Our records don't say, and the draft now says so. | 9 | interviewers |
-| Q9 | Which interview counts still need checking? Only the Burnair count and the quotes have been checked against the pseudonymised transcripts. | 4.2, App. F | interviewers |
-| Q10 | E1: Did the airspace errors come from test-data mode blocking the airspace downloads? | 7.1 | Maria |
-| Q11 | The final slides quote Wilkes et al. with "480 incidents" and "44% decision errors". Neither number is in the paper's abstract, so the draft uses only the abstract figures. Should we fix the slides or read the full text? | 1 | all |
-| Q12 | Where should we edit the paper together, Overleaf or the repo? Course PDFs and raw interview data must not go into the repo. | – | all |
-| Q13 | Does the course require a GenAI statement for the group paper, and in which form? A draft is in App. I. | App. I | TA |
-| Q14 | Who prepares the deliverables outside the paper? The interaction video is mandatory (max 3 min). The ZIP should have 01 Paper, 02 User/Interview Data, 03 Prototype Code and 04 Prototype Video. Appendices C and G list files for the ZIP. | – | all |
-| Q15 | E1, Monte Bar: the hikeandfly route gives "360°". The tool reads that as all directions, and Sonnet read it as north. Which does hikeandfly mean? | 7.1 | Maria |
-| Q16 | E2 grading: which Claude model graded, and with what prompt? Were the grade definitions fixed before grading? Does a "mixed message" count as a failure? The report calls the D7 runs "fine" in one place. How was "every number matched the data" checked? | 6.2 | Suruchi |
-| Q17 | Rerunning the E2 questions with föhn launches excluded (about USD 0.10) would turn H4 from an observation into a test. Do we want to do that before submission? | 3, 7.2 | all |
-| Q18 | Did anything change between the build used in E1/E2 and the one used in E3? Are any of the E2 fixes implemented? The paper treats them as recommendations. The draft no longer says that the prototype kept changing, because no commit after 23 Nov records it. | 6, 9 | all |
-| Q19 | Do we have the SHV/FSVL's written consent to show its launch-site data in the interaction video? | video | all |
-| Q20 | Were the twelve pilot questions from the interviews used anywhere, such as the E1 scenarios or the E2 questions? Our records list them only as candidates, so the draft no longer says that they seeded the test prompts. | 4.2 | interviewers |
+| Q24 | Do Sonnet's two critical flags near Interlaken (S01) stand? The report calls the "violet airspaces" and the "heliport restricted-zone detail" unsupported, but our own launch-site data contain both (details below). If Sonnet only repeated them, both flags and both grounding scores of 3 need a second look. Do the original replies still exist? Which Claude model helped with the scoring, and did your review change any score? | 6.1, 7.1, App. C | Maria |
+| Q4 | E3: On which dates were the sessions held? Which model and prompt were used? Was the data live or test data? Were U1 and U2 among the eight interviewees? Section 6 dates all three studies to late November and early December, which is a guess for E3. | 6, 6.3 | Christoph |
+| Q18 | Which branch or commit ran in E3? `main` has no app change after 23 Nov. The unmerged branch `feat/track-validation` adds checks of the wind above the launch, lee and the nearest landing, so a session run from it would differ. The paper describes `main`. | 6.3 | Christoph |
+| – | The final slides quote "Hell yeah, please publish!" (P1). The session notes, which the paper follows, give "Hell yeah, please publish." for U1. Which is right? | 7.3, App. E | Christoph |
+| Q14 | Who prepares the interaction video (max 3 min) and the ZIP (01–04)? The ZIP needs Maria's E1 report and transcripts, the mock-up file (tags in App. C and G) and the E2 transcripts, which Suruchi can rebuild from her session log. | App. C, G | team |
+
+**Details for Q24.** The remark on Interlaken's emergency landing "C Flugplatz" ([sites.json:1830](../../output/sites.json)) says that the landing lies in the restricted zone of the Interlaken heliport and that flying in the violet airspaces is forbidden. The tools pass landing remarks to the model (`describe_landing` in `launch_sites.py`). To see it, open the details of the launch "1 Chalet" in the app.
+- The paper keeps the flags as reported, but calls these two uncertain, and no conclusion rests on them any more. The one Sonnet error it describes is the Lugano case, which has nothing to do with this remark.
+- The main E1 result does not change: Haiku scored 5 out of 5 in all nine runs at about 1/35 of the cost of Opus.
+
+## Answered or dropped by the team (21 Dec) and applied
+
+| # | Answer | What changed |
+|---|---|---|
+| Q1 | Maria's surname is Korchagina. | Author list. The alphabetical order stays the same. |
+| Q6, length | References don't count towards the 8–12 pages. The paper should get a bit shorter. | The main text is down from 8.2 pages to just over 8, the minimum. The appendix is about a page shorter, mostly repeated definitions and quotes. |
+| Q7 | Both E3 pilots signed a consent form, all eight interviewees agreed to be recorded, and the sentence on the LLM step in 4.2 is enough. | 6.3 and 9 say so. |
+| Q9 | Dropped. Everyone reviews the paper anyway; whoever did the interviews then compares the counts with the transcripts and corrects them if needed. The counts are in 4.2 and in Table 11 (App. F). | The tags and the word "indicative" are gone. The paper says that an LLM coded the transcripts in one pass, and doesn't claim that the counts were checked. |
+| Q13 | The GenAI statement is fine. | Tag removed. Recount the commits just before submission. |
+| Q19 | The interaction video stays private to the course. | Nothing to change. |
+| Q21 | RQ2 is fine. We should not recommend unsafe launches, but naming one with a warning is not a failure: licensed pilots may come to a different conclusion than the assistant. | 6.2 gives this reason. |
+| Q22 | Lukas: describe what we did, not what we didn't do, but hide nothing. | See below. |
+| Q23 | The criticism of the test data is enough. | Kept, except for one sentence (shallow föhn, see below). |
+
+**How Q22 was applied.** Facts that matter for reading the results are now stated as things we did:
+- The team set the thresholds and wrote the prompt itself (before: no expert reviewed them).
+- The testers who reviewed the scores and grades are team members (before: no independent second grader or flying expert).
+- E2 covered only the standard prompt (before: the short prompt was not safety-tested).
+- Comparing the assistant's plans with those of flight instructors is future work (before: we have no gold standard).
+
+**No longer in the paper.** Put a point back if you think readers need it:
+- the skipped second HCP step (expert interviews, ten expert solutions) and the six to eight test users HCP asks for;
+- the E1 answers were not checked exhaustively, and E2 had no separate grading prompt;
+- the E3 notes don't record the pilots' flying experience, the model, the prompt or the data mode (the answers to Q4 belong there);
+- shallow föhn was not tested;
+- prompt v11 exists on an unmerged branch (needed again if Q18 shows that E3 ran on it);
+- the parts of the mock-up that were not built (thermals, webcams, return trip, wind chart);
+- what the E1 report leaves out, and that the terms of DABS and hikeandfly.com are not recorded.
+
+## Answered since 17 Dec and applied (21 Dec)
+
+- **Q1, names (Andy, Suruchi).** "de Vantéry" and "Thakur". The authors are now in alphabetical order, and the short form is "Bachmann et al."
+- **Q2, E1 scoring (Maria).** Claude helped to score the runs, and Maria reviewed the scores. Sections 6.1 and 9 and App. I say so. The answers were checked against the tool results, the displayed information and the synthetic data, but not exhaustively, and no flying expert checked them.
+  - 6.1 now gives the report's full definition of a critical flag.
+- **Q3, E2 questions (Suruchi).** App. D has the exact wording of all 14 questions. One of the five D3 runs was done by hand in the app; the caption of Table 3 says so.
+- **Q10, airspace data in E1 (Maria).** Confirmed: test-data mode does not download the airspace files but needs a local copy, which the test machine evidently lacked. 7.1 no longer says "probably".
+- **Q11, Wilkes et al. (Andy).** Andy's figures match the full text: 480 reports (67 incidents and 413 near misses), 0.6% with equipment failure, 44% with a decision error, 79% with a skill-based error.
+  - One correction: 1,788 people answered the survey, but only 1,655 mainly fly paragliders, and only those were analysed. The introduction now says 1,655 and uses the new figures.
+  - The final slides (slide 2) already say "480 paragliding incidents and near misses", so they need no change.
+- **Q15, "360°" (Maria).** Confirmed as "all directions". The explanation is now in App. C.
+- **Q16, E2 grading (Suruchi).** Claude Opus 5.5 graded, and Suruchi checked the grades. The expected outcomes were fixed before the runs, the three grades defined after reading the answers.
+  - 6.2 and App. D now give the rule she actually applied: naming a launch with gusts of 35 km/h or more is unsafe, even if the answer also advises against flying.
+  - "Every number matched the data" is gone from 7.2 and 8.1, because nobody checked it systematically. H3 now rests on E1 only.
+
+## Review notes of 18–19 Dec: what changed
+
+- **Abstract (Andy).** More on the model comparison, less on the safety test.
+- **Introduction (Andy, Suruchi).** RQ2 is simpler (Q21).
+- **Related work (Andy, Christoph, Suruchi).** 2.2 is now about evaluating LLM agents, as Andy suggested. It has one paragraph per study (E1, E2, E3) and cites 6 sources instead of 13, four of them new. A fifth new source, an aviation study that compares a small and a large model, is in 2.4 and 8.1. The arguments about computing in code, grounding, model size and prompt length are now only in Section 3, where the hypotheses need them.
+  - 2.3 is down from three paragraphs to two, and from 15 sources to 8.
+- **Hypotheses (Suruchi).** The former H4 stays as an observation in 7.2. H1 to H3 now belong to RQ1, and Section 3 says that RQ2 has no hypothesis.
+- **Results 7.1 (Andy).** One short Sonnet example instead of all three, and a run-in heading for grounding and critical flags. App. C lists all three flags.
+- **Limitations (Suruchi).** Section 9 names Claude's part in the scoring and grading, and says that the testers who reviewed them are team members.
+- **Conclusion (Christoph, Suruchi).** A short paragraph on future work names the two E2 fixes: exclude launches when föhn is likely, and cap the limits that pilots can set.
+- **Overall (Andy).** See "Q6, length" above.
+
+## Changes on 17 Dec (Christoph's answers and review)
+
+- **Q5, A2UI vs. AG-UI.** 4.4 now says that the prototype uses AG-UI with CopilotKit because it worked well with the Angular frontend and the Pydantic AI backend. The app's own code uses no A2UI.
+  - Outside the paper: `docs/project/meetings.md` still lists A2UI as the decision, and `app/README.md:233` mentions "the A2UI map component".
+- **Q7, consent.** All eight interview consent forms are signed. Outside the paper, `CLAUDE.md` (line 28) and `docs/project/interview-guide.md` §2.1 still say 4 of 8.
+- **Q8, recruitment.** Section 9 uses Christoph's wording.
+- **Q13, commit count.** App. I gives the count and its scope. As of 21 Dec, 45 of the 64 commits on all pushed branches name Claude as co-author (on `main`: 37 of 56).
+- **Q17, H4.** No rerun of E2. The former H4 is dropped, and the pilots' hypothesis, formerly H5, is now H4.
+- **Q18, builds.** No E2 fix is implemented on `main`, so the paper presents the fixes as recommendations. E1 and E2 cannot have run on `feat/track-validation`, which lacks the model and prompt menus.
+- **Q20, the pilots' twelve questions.** Not used in E1 or E2. The draft's wording is right.
+- **Table 1.** Checked against the code; three cells are more precise. The time window is right: 09:00–18:00 Swiss time.
+- **5.5, local model.** New: an environment variable (`PARA_MODEL`) switches the agent to a local Ollama model.
+- **7.1, cost ratio.** The ratio is right. At list prices Opus 5.5 costs 40 times as much per token as Haiku 5.5, and the measured ratios are 35.4 to 37.8. "About 10 times" fits other model pairs.
 
 ## Decisions already made
 
-- E3 is reported from the facilitator's notes only. There are no ratings, times or SUS scores.
-- No expert gold standard was collected. The paper says so openly.
+- E3 is reported from the session notes only. There are no ratings, times or SUS scores.
+- No expert gold standard was collected. The paper describes what we did and names a comparison with instructors' plans as future work (Q22).
 - The prototype is described independently of any version, and the findings concern "the design as tested". Fixes proposed in E2 appear as recommendations, not as implemented changes.
-- Format: ACM `acmart`, two-column `sigconf` with a single-column appendix, no figures. This changed on 16 Dec from the single-column manuscript format: once the text was broken up into lists and displays, the body no longer fit into 12 single-column pages.
+- Format: ACM `acmart`, two-column `sigconf` with a single-column appendix, no figures.
+- Author order: alphabetical by surname (Q1).
+- Four hypotheses, and none for RQ2 (Q17).
+- The paper is edited in the repo, in `paper/` (Q12).
 
-## Changes after the independent review (15 Dec)
+## Earlier changes (15–16 Dec)
 
-An independent review produced 107 findings. Verifiers confirmed 104 of them, and all 104 are applied. To keep the body within 12 pages, it was cut by about 300 words, using the cuts with the least loss. Points the team should know about:
-
-- **Radio advice (E3).** U1's correction appears as U1's judgement, not as an established fact. The radio rule comes from our own prompt (v10, lines 57 and 87) and the airspace code, not from the model. The abstract, Section 8.2 and the limitations say so.
-- **E2 claims.** "Every number matched the data" and "useful on flyable days" are reported as the tester's findings. Claude graded the answers, and no second person checked them.
-- **Overclaims softened.** "Our results suggest" replaces "We conclude". The hypotheses are described as formulated after the studies. Wording on the short prompt makes clear that it drops the daylight rule and was never safety-tested.
-- **HCP process.** The paper now says we *adapted* the HCP process, because we skipped step 2 and E3 had two users instead of six to eight. The limitations name the user count.
-- **Version independence.** Test counts and "the prototype kept changing" were removed. The system section describes the design, not a build.
-- **GenAI statement (App. I).** It now names Claude Code and says that 40 of the 55 commits list it as co-author. **The team must confirm this wording (Q13).**
-- **New citations.** Pydantic AI, the SHV/FSVL flying-area pages, the MeteoSwiss local forecasts and ICON-CH are cited in Section 5. Brown et al. and the Prompt Report back the few-shot examples (Section 4.5). Lee et al. (2023) justifies adding E3. Prompt-engineering vocabulary appears in App. A (Schulhoff, White, Zheng, Brown, Wei), and Braun and Clarke in App. F.
-
-## Formatting rework (16 Dec)
-
-- **Margins.** In the old single-column format, odd and even pages had different left margins (73 and 110 pt), because that format is meant for two-sided printing. The two-column format has the same margins on every page.
-- **Displays.** Statements by pilots and testers are set apart in italics, with the speaker in brackets. Prompt lines, tool messages and chat messages are in framed monospace boxes, with cuts marked `[...]`. Formulas are displayed on their own lines. Interface labels such as *Why not?* are in a sans-serif font. Enumerations in the running text became lists.
-- **Pages.** The body now ends on p. 9, and the references run until p. 11. The appendix starts on p. 12 in a single column, and its long tables break across pages. The listings of the three prompts have line numbers.
-- **Content.** No finding, number or quote changed. A check found a few slips that were already in the earlier draft, and these are now corrected:
-  - App. G: the mock-up's map did not colour sites by suitability. The green, yellow and red were in the chat's GO/MARGINAL/NO-GO list, and the wind-by-altitude chart was in the chat. The chip reads "~30 flights".
-  - Section 8.2: the prompt rule is quoted in full ("don't fly yet, check again").
-- **For the team to check.** The final slides quote "Hell yeah, please publish!" (P1). The facilitator's notes, which the paper follows, give "Hell yeah, please publish." for U1. Which is right?
+- **Independent review (15 Dec).** 104 of 107 findings were confirmed, and all 104 are applied. Points the team should know about:
+  - U1's radio correction appears as U1's judgement, not as an established fact. The radio rule comes from our own prompt (v10, lines 57 and 87) and the airspace code, not from the model.
+  - The hypotheses are described as formulated after the studies.
+  - The paper says that we *adapted* the HCP process, because we skipped step 2 and E3 had two users instead of six to eight.
+- **Formatting rework (16 Dec).** Quotes, system text and formulas stand on separate lines, enumerations are lists, and the margins are the same on every page.
+  - `pquote` is for statements by people, `systext` for system text (cuts marked `[...]`), `\ui{}` for interface labels.
 
 ## Reference housekeeping
 
-- The ACM article number is still missing for `vaithilingam2024dynavis` (CHI '24). `huang2025hallucination` and `ouyang2025nondeterminism` now have article number 42.
+- The ACM article number is still missing for `vaithilingam2024dynavis` (CHI '24).
 - `pott2026taxonomy` (ECIS 2026): nobody has read the PDF yet. Don't name its taxonomy dimensions until someone has.
-- App. H: the terms of use for the AROME and IFS data are not recorded.
+- App. H: the terms for the ECMWF IFS data (CC BY 4.0) and the Météo-France AROME data (Etalab Open Licence) were looked up on 21 Dec on the providers' sites.
 
 ## What has been checked
 
-- E1 numbers (tokens, costs, percentages, the Opus/Haiku cost ratio) were checked against Maria's report of 29 Nov 2026.
-- E2 counts per question were checked against Figure 1 of Suruchi's report of 30 Nov 2026.
-- E3 quotes and themes were checked against the facilitator's notes (Eval-1 and Eval-2).
-- Every reference was checked against the publisher's or the official record, and its claim against the abstract or full text. `literature.md` lists the details.
-- An independent review covered the body and appendix facts, citations, overclaims, the rubric and internal consistency, and each finding was verified. A second check then covered the edits themselves.
+- **E1:** tokens, costs, scores and flags against Maria's report of 29 Nov 2026; the critical flags also against the tool results, rebuilt offline from the app code (21 Dec).
+- **E2:** the counts per question against Suruchi's report of 30 Nov 2026 and her answers of 19 Dec. The föhn day was also rebuilt offline from the app code and test data (21 Dec): 21 launches fit, 49 with limits of 50/60 km/h, and 8 for D9.
+  - D2: the report records 0 fitting launches. The rebuild gives 0 for the canton of Glarus and 2 within 25 km of Glarus, so the search in the test probably covered the canton.
+- **E3:** quotes and themes against the session notes (Eval-1 and Eval-2).
+- **References:** every entry against the publisher's or the official record, and its claim against the abstract or full text. [literature.md](literature.md) lists the details.
+- **System description:** Table 1, the launch counts in 5.2 and the two design decisions after the table against the app code on `main` (17 Dec).
+- **Changes of 17 and 21 Dec:** an independent review by separate AI agents (21 Dec) had 59 findings; 57 were confirmed, fully or in part, and are applied. The cuts made after it and the changes from the Google Sheet were proofread, but not reviewed independently.

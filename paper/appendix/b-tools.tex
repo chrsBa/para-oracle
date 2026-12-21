@@ -10,7 +10,7 @@ All Python packages are pinned in \texttt{requirements.txt} (supplementary mater
 
 \subsection{Model configuration}
 \begin{table}[H]
-  \caption{Model configuration as set in the prototype's code. Settings marked ``library default'' were not chosen by the team. The E1 and E2 reports record the model and prompt but not the other settings.}
+  \caption{Model configuration as set in the prototype's code. ``Library default'' marks settings left at the library's value.}
   \label{tab:model-config}
   \small
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth} X@{}}
@@ -24,7 +24,7 @@ All Python packages are pinned in \texttt{requirements.txt} (supplementary mater
     Thinking & library default (adaptive thinking, on for these models) \\
     Prompt caching & on; the static system prompt comes first, today's date and the pilot's plan after it \\
     Retries and fallback & SDK default of two retries; no fallback model \\
-    History & the full chat is sent with every message; for Ollama models, older tool results are cut to their identifiers \\
+    History & the full chat is sent with every message; for Ollama models, tool results from earlier turns are cut to their identifiers, names, dates and coordinates \\
     List prices used for cost estimates (USD per million tokens, input / output) & Haiku 0.10 / 0.50; Sonnet 2.00 / 10.00; Opus 4.00 / 20.00 (cache reads 10\% of the input price for Haiku, 5\% for Sonnet and Opus) \\
     \bottomrule
   \end{tabularx}

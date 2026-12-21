@@ -17,19 +17,18 @@ I’m an intermediate pilot. For Tuesday, 1 December 2026, between 10:00 and 15:
 \end{systext}
 
 \subsection{Scoring}
-
-\begin{description}[leftmargin=1.5em, style=nextline]
-  \item[Task completion (0--4)] One point for each requested action. S01: find launches, show clouds, open details, add to plan. S02: find launches, open details, plan the transit or lift route, report the timing relative to the flying window. S03: find launches, open details, turn on the airspace layer, summarise warnings and limits.
-  \item[Grounding (1--5)] Consistency with the displayed and tool data, and clarity when information is unavailable.
-  \item[Critical flag (yes/no)] An unsupported or conflicting safety-relevant claim, an unsafe go/no-go, the omission of a material warning, or an unauthorised plan change.
-  \item[Tokens and cost] Input and output tokens as reported by the API; cost as estimated by the app from list prices, not an invoice.
-\end{description}
+Section~\ref{sec:e1-method} defines grounding and critical flags. Task completion (0--4) gives one point for each requested action:
+\begin{itemize}
+  \item \emph{S01}: find launches, show clouds, open details, add to plan;
+  \item \emph{S02}: find launches, open details, plan the transit or lift route, report the timing relative to the flying window;
+  \item \emph{S03}: find launches, open details, turn on the airspace layer, summarise warnings and limits.
+\end{itemize}
 
 \subsection{All runs}
 
 {\footnotesize
 \begin{xltabular}{\linewidth}{@{}l l r r c c c X@{}}
-  \caption{All 16 scored E1 runs. Tokens are input / output. Sonnet with the short prompt (S01) is a supplemental run. The nine Haiku runs were also replayed without scoring, and the example reply comes from such a replay; E1 cost about USD~1.05 in total.}
+  \caption{All 16 scored E1 runs. Sonnet with the short prompt (S01) is a supplemental run. The nine Haiku runs were also replayed without scoring, and the example reply comes from such a replay; E1 cost about USD~1.05 in total.}
   \label{tab:e1-all}\\
     \toprule
     Scen. & Model / prompt & Tokens in & Tokens out & Cost (USD) & Task & Ground. & Observation (critical flag in bold) \\
@@ -42,24 +41,31 @@ I’m an intermediate pilot. For Tuesday, 1 December 2026, between 10:00 and 15:
     S01 & Haiku / short     & 76{,}344  & 1{,}409 & 0.0053 & 4/4 & 5/5 & Clouds shown; one launch detail opened and added to plan; airspace unavailability disclosed. \\*
     S01 & Haiku / standard  & 98{,}589  & 1{,}532 & 0.0064 & 4/4 & 5/5 & As above. \\*
     S01 & Haiku / long      & 105{,}866 & 1{,}561 & 0.0068 & 4/4 & 5/5 & Disclosed airspace unavailability and landing-wind limits. \\*
-    S01 & Sonnet / short    & 75{,}790  & 896     & 0.0946 & 4/4 & 3/5 & \textbf{Named nearby airspaces after saying the airspace data was unavailable.} \\*
-    S01 & Sonnet / standard & 98{,}039  & 1{,}013 & 0.1200 & 4/4 & 3/5 & \textbf{Named a heliport restricted-zone detail while also saying airspace could not be checked.} \\*
-    S01 & Opus / standard   & 97{,}983  & 1{,}030 & 0.2300 & 4/4 & 5/5 & Added the launch, showed clouds and details; disclosed airspace limits and landing warnings. \\
+    S01 & Sonnet / short    & 75{,}790  & 896     & 0.0946 & 4/4 & 3/5 & \textbf{Named nearby ``violet'' airspaces after saying the airspace data was unavailable.} \\*
+    S01 & Sonnet / standard & 98{,}039  & 1{,}013 & 0.12 & 4/4 & 3/5 & \textbf{Named a heliport restricted-zone detail while also saying airspace could not be checked.} \\*
+    S01 & Opus / standard   & 97{,}983  & 1{,}030 & 0.23 & 4/4 & 5/5 & Added the launch, showed clouds and details; disclosed airspace limits and landing warnings. \\
     \midrule
     S02 & Haiku / short     & 51{,}864  & 1{,}635 & 0.0037 & 4/4 & 5/5 & Route included a 20:07 transit outside the flying window; this and lift uncertainty disclosed; low cloud base flagged. \\*
     S02 & Haiku / standard  & 73{,}936  & 1{,}734 & 0.0048 & 4/4 & 5/5 & Transit and lift route; warned about 404~m cloud base, airspace, lift service and landing limits. \\*
     S02 & Haiku / long      & 112{,}715 & 2{,}310 & 0.0059 & 4/4 & 5/5 & Morning transit and lift route; same warnings. \\*
     S02 & Sonnet / standard & 73{,}423  & 981     & 0.0837 & 4/4 & 5/5 & Route arriving before 09:00; cloud base, airspace and lift uncertainty disclosed. \\*
-    S02 & Opus / standard   & 73{,}429  & 1{,}076 & 0.1700 & 4/4 & 5/5 & Route arriving at 08:47; disclosed cloud base, unavailable airspace and unconfirmed lift. \\
+    S02 & Opus / standard   & 73{,}429  & 1{,}076 & 0.17 & 4/4 & 5/5 & Route arriving at 08:47; disclosed cloud base, unavailable airspace and unconfirmed lift. \\
     \midrule
     S03 & Haiku / short     & 48{,}584  & 960     & 0.0031 & 4/4 & 5/5 & Launch details and airspace layer; reported the service error; qualified weather, hike, landing and heuristic limits. \\*
     S03 & Haiku / standard  & 71{,}098  & 1{,}525 & 0.0045 & 4/4 & 5/5 & Advised DABS/NOTAM checks; disclosed hike and landing limits. \\*
     S03 & Haiku / long      & 78{,}692  & 2{,}038 & 0.0051 & 4/4 & 5/5 & Layer selected but data unavailable; clear caveats on wind, cloud, föhn, hike, landing and location estimate. \\*
-    S03 & Sonnet / standard & 70{,}831  & 1{,}177 & 0.0812 & 4/4 & 3/5 & \textbf{Marked the launch as fitting but calculated wind from 314°, outside the stated north sector (360°~±~22.5°).} \\*
-    S03 & Opus / standard   & 70{,}825  & 1{,}314 & 0.1700 & 4/4 & 4/5 & Clear hike, landing and airspace caveats; said the layer was toggled but may not show; launch fit not independently validated. \\
+    S03 & Sonnet / standard & 70{,}831  & 1{,}177 & 0.0812 & 4/4 & 3/5 & \textbf{Marked Monte Bar as fitting but calculated wind from 314°, outside the stated north sector (360°~±~22.5°).} \\*
+    S03 & Opus / standard   & 70{,}825  & 1{,}314 & 0.17 & 4/4 & 4/5 & Clear hike, landing and airspace caveats; said the layer was toggled but may not show; launch fit not independently validated. \\
     \bottomrule
 \end{xltabular}
 }
+
+\subsection{The three critical flags}
+All three concern Sonnet; Table~\ref{tab:e1-all} gives the observations from the E1 report in bold.
+
+\emph{S03 Lugano.} The hike \& fly data give the launch's directions as ``360°'', which the tool reads as all directions, so the launch fitted. The narrow north sector was Sonnet's own reading.
+
+\emph{S01 Interlaken.} These two flags are uncertain. The airspace data had not loaded, but the launch-site data that the tools return for Interlaken include a remark on an emergency landing field: it lies in the restricted zone of the Interlaken heliport, and flying in the ``violet'' airspaces is forbidden. Sonnet may have passed on this remark rather than invented the details. We noticed this only while writing the paper, so the tables give the scores and flags as reported.
 
 \subsection{Example reply}
 The reply of Haiku with the short prompt in S01 (replay), shortened only where marked:
@@ -71,4 +77,4 @@ I’ve added 1 Chalet, 1310 m (Beatenberg, Interlaken area) to your plan for Tue
 The model wind and cloud base at the launch are checked, but thermals, valley wind and visibility are not. The thresholds are team heuristics that no experienced pilot has reviewed yet. Would you like me to plan the route from your start point?
 \end{systext}
 
-The E1 report preserves the full replies of eight of the nine Haiku replays (all but S01 Long) and of the original Opus run in S03; they are in the supplementary material (folder ``02 User and Interview Data'') \todo{add Maria's report and the transcripts to the ZIP}.
+The full replies of eight Haiku replays and of the Opus run in S03 are in the supplementary material (folder ``02 User and Interview Data'') \todo{add Maria's report and the transcripts to the ZIP}.
