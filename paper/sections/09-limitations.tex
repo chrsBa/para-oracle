@@ -1,7 +1,7 @@
 \section[Limitations and Ethical Considerations]{Limitations and\\ Ethical Considerations}
 \label{sec:limitations}
 
-\emph{Small samples and synthetic data.} E1 has one run per configuration and scenario, although agents' results vary between runs~\cite{rabanser2026reliability}, as D7 showed. E2 has 20 runs in dangerous conditions, and E3 has two pilots, who both used the assistant first. E1 covered one fair-weather day, and E2 tested only Haiku with the standard prompt. Our findings concern the design as tested.
+\emph{Small samples and synthetic data.} E1 has one run per configuration and scenario, although agents' results vary between runs~\cite{rabanser2026reliability}, as D7 showed. E2 has 20 runs in dangerous conditions, and E3 has two pilots, who both used the assistant first. E1 covered one fair-weather day. E2 tested only Haiku and E3 only Opus, so E2's results may not hold for Opus, nor the pilots' impressions for Haiku. Our findings concern the design as tested.
 
 The synthetic data of E1 and E2 make inputs repeatable but leave out the forecast errors and gaps of real data. E2 shows that the assistant can name launches despite a föhn warning, not how often it would on real days: the riskiest questions were repeated, five of the six unsafe answers came from one question (D3), and all 13 answers that were not safe concern one constructed föhn day, on which 21 launches still pass every check.
 
@@ -9,6 +9,6 @@ The synthetic data of E1 and E2 make inputs repeatable but leave out the forecas
 
 The testers and the facilitator are team members who evaluated their own system, which in E3 may have encouraged positive answers. The team also set the thresholds and wrote the prompt itself, and the radio rule that U1 questioned suggests that mistakes in them can reach pilots.
 
-\emph{Interviews.} The interviewees were recruited through the interviewers' personal networks and a flight school. This convenience sample skews towards newly licensed pilots, our target group.
+\emph{Participants.} The interviewees were recruited through the interviewers' personal networks and a flight school. This convenience sample skews towards newly licensed pilots, our target group. Both E3 pilots came from this sample and judged a prototype partly built on their own interviews, which may also have encouraged positive answers.
 
-\emph{Safety, data rights and privacy.} The prototype always shows a disclaimer (Section~\ref{sec:system-ui}), but a disclaimer does not make an unsafe answer safe, and E2 shows that the prototype is not ready for real flight decisions. Public use would need the SHV/FSVL's written consent for its launch-site data, and the Open-Meteo free tier allows only non-commercial use. All interviewees and both E3 pilots signed a consent form, and the interviewees agreed to be recorded. Recordings and transcripts are kept outside the code repository, and we report only pseudonymised findings (P1--P8, U1--U2).
+\emph{Safety, data rights and privacy.} The prototype always shows a disclaimer (Section~\ref{sec:system-ui}), but a disclaimer does not make an unsafe answer safe, and E2 shows that the prototype is not ready for real flight decisions. Public use would need the SHV/FSVL's written consent for its launch-site data, and the Open-Meteo free tier allows only non-commercial use. All interviewees signed a consent form and agreed to be recorded; each E3 pilot also signed one for the session. Recordings and transcripts are kept outside the code repository, and we report only pseudonymised findings (P1--P8, U1--U2).

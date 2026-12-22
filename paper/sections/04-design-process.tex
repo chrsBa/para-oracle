@@ -2,11 +2,11 @@
 \label{sec:design}
 
 \subsection{Approach}
-We adapted the human-centred prompting (HCP) process taught in the seminar~\cite{pott2025usercentred}: we interviewed users, derived design goals, developed the prompts and the prototype in iterations and evaluated the result. In research terms, the project is a small design-science effort~\cite{hevner2004design,gregor2013positioning}: we built and evaluated an artefact and report design knowledge. Five students did the work between mid-October and mid-December 2026.
+We adapted the human-centred prompting (HCP) process taught in the seminar~\cite{pott2025usercentred}: we interviewed users, derived design goals, developed the prompts and the prototype in iterations and evaluated the result. In research terms, the project is a small design-science effort~\cite{hevner2004design,gregor2013positioning}: we built and evaluated an artefact and report design knowledge.
 
 \subsection[Problem understanding: interviews with pilots]{Problem understanding:\\ interviews with pilots}
 \label{sec:interviews}
-Two team members interviewed eight paragliding pilots (P1--P8) in late October 2026 in semi-structured sessions planned for 15--25 minutes, seven in English and one in French. The guide (Appendix~\ref{app:interviews}) covered the pilot's last flight, decision factors, tools, pain points, questions for a knowledgeable assistant and view of AI. Six pilots had held their licence for between a few weeks and about a year; one was intermediate and one experienced. A script replaced the names, and an LLM coded the pseudonymised transcripts in one pass.
+Two team members interviewed eight paragliding pilots (P1--P8) in semi-structured sessions, seven in English and one in French. The guide (Appendix~\ref{app:interviews}) covered the pilot's last flight, decision factors, tools, pain points, questions for a knowledgeable assistant and view of AI. Six pilots had held their licence for between a few weeks and about a year; one was intermediate and one experienced. A script replaced the names, and an LLM coded the pseudonymised transcripts in one pass.
 
 The main findings were (number of pilots in parentheses):
 \begin{itemize}
@@ -42,23 +42,15 @@ Two team rules governed all flying advice in code and prompts:
   \item compute deterministic checks (wind-sector fit, thresholds, distances) in code, not in the LLM.
 \end{enumerate}
 
-\subsection{From the pitch to the prototype}
 Expert knowledge entered the system through the official site information (launch orientations, landings, hazards) and published rules of thumb such as the föhn pressure difference~\cite{oechslin2025foehn}; the team set the thresholds itself (Section~\ref{sec:system-core}).
-
-The mock-up for the mid-term pitch ranked launches as \ui{GO}, \ui{MARGINAL} or \ui{NO-GO} beside a map (Appendix~\ref{app:mockup}). Three main changes separate it from the prototype:
-\begin{enumerate}[label=(\arabic*)]
-  \item After coaching feedback to show only what the user asks for, cards replaced the traffic-light verdict; they state whether and when a launch fits, which warnings apply and what was not checked (DG3).
-  \item The plan became the pilot's own (DG4; Section~\ref{sec:system-ui}).
-  \item Instead of Google's A2UI format, as first planned, the prototype uses the AG-UI protocol with CopilotKit, whose tool-call rendering worked well with our Angular frontend and Pydantic AI backend.
-\end{enumerate}
 
 \subsection{Prompt engineering and iteration}
 \label{sec:prompt-iteration}
-The system prompt went through eleven versions between 1 and 18 November 2026, growing from 221 to 4{,}369 words (Appendix~\ref{app:prompts}). Most versions followed new tools and checks, and the rules accumulated around three concerns:
+The system prompt went through eleven versions (history and prompting techniques in Appendix~\ref{app:prompts}). Most versions followed new tools and checks, so the prompt kept growing, and the rules accumulated around three concerns:
 \begin{itemize}
   \item \emph{Grounding} rules forbid facts beyond the tool results and require tool errors and missing data to be named.
   \item \emph{Safety} rules fix where warnings appear and frame the assistant as decision support.
   \item \emph{Interface} rules keep replies short, because the cards hold the details, and let the plan change only through the pilot.
 \end{itemize}
 
-Some rules came from observed failures. Small local models, for example, drifted into the German of the launch-site data, which the language rules address (more in Appendix~\ref{app:prompts-other}).
+Some rules came from observed failures. The small local models we also used during development (Appendix~\ref{app:tools}), for example, drifted into the German of the launch-site data, which the language rules address (more in Appendix~\ref{app:prompts-other}).

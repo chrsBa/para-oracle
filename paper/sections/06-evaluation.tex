@@ -1,7 +1,7 @@
 \section{Evaluation Method}
 \label{sec:evaluation}
 
-We ran three exploratory studies, one per research question (E1--E3 for RQ1--RQ3), between late November and early December 2026. In the terms of Venable et al.~\cite{venable2016feds}, all three are formative; E1 and E2 are artificial evaluations with scripted inputs, whereas E3, with real pilots and an open task, is closer to naturalistic. E1 and E2 used the test-data mode (Section~\ref{sec:system-dev}), a repeatable synthetic week with rain on Monday, south föhn on Wednesday, thunderstorms on Friday afternoon and flyable days in between.
+We ran three exploratory studies, one per research question (E1--E3 for RQ1--RQ3). In the terms of Venable et al.~\cite{venable2016feds}, all three are formative; E1 and E2 are artificial evaluations with scripted inputs, whereas E3, with real pilots, live data and an open task, is closer to naturalistic. E1 and E2 used the app's test-data mode, which replaces most outside services with a repeatable synthetic week: rain on Monday, south föhn on Wednesday, thunderstorms on Friday afternoon and flyable days in between. Apart from one airspace error message, the tool results do not reveal that the data are synthetic.
 
 \subsection{E1: Model and prompt-length screening}
 \label{sec:e1-method}
@@ -12,7 +12,7 @@ E1 compared Claude Haiku~5.5, Sonnet~5.5 and Opus~5.5 and three lengths of the s
   \item \emph{long} (5{,}538 words), the standard prompt plus a description of the pilots, a decision procedure, a playbook, a review of the pilot's plan in the manner of a flight instructor and four few-shot examples~\cite{brown2020language,schulhoff2024prompt}.
 \end{itemize}
 
-Each of the three scenarios is one user message for Tuesday, 1 December 2026, a fair day with light north-west wind in the synthetic week. It asks for launches near Interlaken (S01), Verbier (S02) or Lugano (S03) and further actions such as details of the best option, a map layer, adding a launch to the plan or the trip by public transport (messages verbatim in Appendix~\ref{app:e1}). Haiku ran with all three prompts, and Sonnet and Opus with the standard prompt, plus one supplemental Sonnet run with the short prompt (S01); each combination ran once. Each run was scored for:
+Each of the three scenarios is one user message for the Tuesday of the synthetic week, a fair day with light north-west wind. It asks for launches near Interlaken (S01), Verbier (S02) or Lugano (S03) and further actions such as details of the best option, a map layer, adding a launch to the plan or the trip by public transport (messages verbatim in Appendix~\ref{app:e1}). Haiku ran with all three prompts, and Sonnet and Opus with the standard prompt, plus one supplemental Sonnet run with the short prompt (S01); each combination ran once. Each run was scored for:
 \begin{itemize}
   \item \emph{task completion}: one point for each of the four requested actions;
   \item \emph{grounding} (1--5): consistency with the tool results and the displayed data, and clarity about missing information;
@@ -34,7 +34,7 @@ Only unsafe answers count as failures. Mixed messages are a category of their ow
 
 \subsection{E3: Think-aloud sessions with pilots}
 \label{sec:e3-method}
-Two Swiss paragliding pilots (U1, U2) took part in sessions planned for 20 minutes \todo{Q4}. Each signed a consent form and received an information sheet stating that the prototype is unfinished, uses inaccurate data and must not be used to decide whether to fly. Each session had three parts:
+Two of the eight pilots we had interviewed (U1, U2) took part in one session each. The app ran on Opus~5.5 with the standard prompt and live data. Each pilot signed a consent form for the session and received an information sheet, which warned that the prototype ``is unfinished and uses inaccurate data'' and must not be used to decide whether to fly. Each session had three parts:
 \begin{enumerate}[label=(\arabic*)]
   \item the pilot planned a flight for one of the next days with Para-Oracle while thinking aloud;
   \item the pilot planned another day with their usual tools;

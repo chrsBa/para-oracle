@@ -1,22 +1,48 @@
 # Open questions for the paper draft
 
-_Last updated 21 Dec 2026. Sources: the draft of 21 Dec; the answers in the team's Google Sheet "Open questions" (21 Dec); the earlier answers ([Christoph and Maria](question-answers-CB.md), [Andy](question-answers-AD.md), [Suruchi](question-answers-ST.md)) and review notes ([CB](review-notes-CB.md), [AD](review-notes-AD.md), [ST](review-notes-ST.md)); checks in the app code on `main` (last app commit `559079c`), the data, the git history, Maria's E1 report and the full text of Wilkes et al. (2022)._
+_Last updated 22 Dec 2026. Sources: the draft of 22 Dec; the answers in the team's Google Sheet "Open questions" (21 and 22 Dec); the earlier answers ([Christoph and Maria](question-answers-CB.md), [Andy](question-answers-AD.md), [Suruchi](question-answers-ST.md)) and review notes ([CB](review-notes-CB.md), [AD](review-notes-AD.md), [AD, round 2](review-notes-AD-v2.md), [ST](review-notes-ST.md)); checks in the app code on `main` (last app commit `559079c`), the data, the git history, Maria's E1 report and the full text of Wilkes et al. (2022)._
 
-The red tags in the PDF, such as `[TODO: Q4]`, point to the questions below. The paper is edited in the repo, in `paper/` (Q12).
+The red tag in App. C of the PDF belongs to Q14 below. The paper is edited in the repo, in `paper/` (Q12).
 
 ## Still open
 
 | # | Question | Where in the paper | Who can answer |
 |---|---|---|---|
 | Q24 | Do Sonnet's two critical flags near Interlaken (S01) stand? The report calls the "violet airspaces" and the "heliport restricted-zone detail" unsupported, but our own launch-site data contain both (details below). If Sonnet only repeated them, both flags and both grounding scores of 3 need a second look. Do the original replies still exist? Which Claude model helped with the scoring, and did your review change any score? | 6.1, 7.1, App. C | Maria |
-| Q4 | E3: On which dates were the sessions held? Which model and prompt were used? Was the data live or test data? Were U1 and U2 among the eight interviewees? Section 6 dates all three studies to late November and early December, which is a guess for E3. | 6, 6.3 | Christoph |
-| Q18 | Which branch or commit ran in E3? `main` has no app change after 23 Nov. The unmerged branch `feat/track-validation` adds checks of the wind above the launch, lee and the nearest landing, so a session run from it would differ. The paper describes `main`. | 6.3 | Christoph |
-| – | The final slides quote "Hell yeah, please publish!" (P1). The session notes, which the paper follows, give "Hell yeah, please publish." for U1. Which is right? | 7.3, App. E | Christoph |
-| Q14 | Who prepares the interaction video (max 3 min) and the ZIP (01–04)? The ZIP needs Maria's E1 report and transcripts, the mock-up file (tags in App. C and G) and the E2 transcripts, which Suruchi can rebuild from her session log. | App. C, G | team |
+| Q18 | Follow-up: you say that the E3 build had no differences from `main`. The unmerged branch `feat/track-validation` does differ, though: since 20 Nov it has prompt v11 as default and three extra launch checks (wind above the launch, nearest landing, lee). Did the sessions run on `main` or on that branch? The paper assumes `main`. Are "P1" and "P2" in your answers our U1 and U2? And why did the pilots use Opus, although Haiku is the default and did best in E1? Readers may ask, and half a sentence in 6.3 would answer it. | 6.3, App. E | Christoph |
+| Q14 | Who prepares the interaction video (max 3 min) and the ZIP (01–04)? The ZIP needs Maria's E1 report and transcripts (tag in App. C) and the E2 transcripts, which Suruchi can rebuild from her session log. | App. C | team |
 
 **Details for Q24.** The remark on Interlaken's emergency landing "C Flugplatz" ([sites.json:1830](../../output/sites.json)) says that the landing lies in the restricted zone of the Interlaken heliport and that flying in the violet airspaces is forbidden. The tools pass landing remarks to the model (`describe_landing` in `launch_sites.py`). To see it, open the details of the launch "1 Chalet" in the app.
 - The paper keeps the flags as reported, but calls these two uncertain, and no conclusion rests on them any more. The one Sonnet error it describes is the Lugano case, which has nothing to do with this remark.
 - The main E1 result does not change: Haiku scored 5 out of 5 in all nine runs at about 1/35 of the cost of Opus.
+
+## Changes on 22 Dec
+
+**Christoph's answers on E3**
+
+| # | Answer | What changed |
+|---|---|---|
+| Q4 | The sessions were on 26 and 29 Nov, with Opus, the standard prompt and live data. U1 and U2 are two of the eight interviewees. | 6.3 and App. E say so. The abstract, 8.1, 8.2 and 9 now keep apart that E2 tested Haiku and that the pilots used Opus. Section 9 adds that both pilots judged a prototype partly built on their own interviews. |
+| Q18 | No differences from `main`. | Nothing to change, but see the follow-up above. |
+| – | The quote "Hell yeah, please publish." belongs to the first pilot. | Nothing to change (U1). |
+
+**Andy's second review**
+
+| Point | What changed |
+|---|---|
+| 4.4, from the pitch to the prototype | Removed. Two sentences stay elsewhere: where the expert knowledge came from (4.3) and why we use AG-UI with CopilotKit (5.1). |
+| Intro of Section 5 | Removed. A screenshot of the app (Figure 1) replaces it. |
+| Table 1 to the appendix | **Not done so far:** the main text would go from 8.4 to about 8.1 pages, close to the minimum of 8. |
+| 5.3, second part | Two sentences instead of a paragraph and a prompt quote. |
+| 5.5, development instruments | Removed. The test-data mode is now explained in Section 6, the unit tests are in 5.3 and the local models in 4.4. |
+| App. C.5 and App. G | Removed. The data sources are now App. G and the GenAI statement is App. H. |
+| Time frames and word counts | Gone from the abstract and Sections 3, 4 and 6, except for the lengths of the three prompts in 6.1, because E1 compares them. The dates of the interviews and of E1 to E3 are now only in the appendix, next to the version table of the prompt. |
+
+**Figure 1.** The screenshot shows the app on `main` in test-data mode with Haiku 5.5 and the standard prompt, taken on 22 Dec. It shows names and heights of a few SHV/FSVL launches, so the consent point in Section 9 applies to it, too.
+
+**Length.** The main text is now about 8.4 pages long, with the figure. The minimum is 8.
+
+**Corrected in 5.4.** The paper said that alerts never fold away. In the app, a folded launch card in the chat hides its alerts and still shows "Fits ..." (`launch-card.html`); only the search card keeps its föhn banner. The paper now says what the app does. If someone works on the app again, the alerts should stay visible, as the comment in `launch-view.ts` intends.
 
 ## Answered or dropped by the team (21 Dec) and applied
 
@@ -41,16 +67,16 @@ The red tags in the PDF, such as `[TODO: Q4]`, point to the questions below. The
 **No longer in the paper.** Put a point back if you think readers need it:
 - the skipped second HCP step (expert interviews, ten expert solutions) and the six to eight test users HCP asks for;
 - the E1 answers were not checked exhaustively, and E2 had no separate grading prompt;
-- the E3 notes don't record the pilots' flying experience, the model, the prompt or the data mode (the answers to Q4 belong there);
+- the E3 notes don't record the pilots' flying experience;
 - shallow föhn was not tested;
 - prompt v11 exists on an unmerged branch (needed again if Q18 shows that E3 ran on it);
-- the parts of the mock-up that were not built (thermals, webcams, return trip, wind chart);
+- the mock-up for the mid-term pitch and what changed after it (22 Dec);
 - what the E1 report leaves out, and that the terms of DABS and hikeandfly.com are not recorded.
 
 ## Answered since 17 Dec and applied (21 Dec)
 
 - **Q1, names (Andy, Suruchi).** "de Vantéry" and "Thakur". The authors are now in alphabetical order, and the short form is "Bachmann et al."
-- **Q2, E1 scoring (Maria).** Claude helped to score the runs, and Maria reviewed the scores. Sections 6.1 and 9 and App. I say so. The answers were checked against the tool results, the displayed information and the synthetic data, but not exhaustively, and no flying expert checked them.
+- **Q2, E1 scoring (Maria).** Claude helped to score the runs, and Maria reviewed the scores. Sections 6.1 and 9 and the GenAI statement (now App. H) say so. The answers were checked against the tool results, the displayed information and the synthetic data, but not exhaustively, and no flying expert checked them.
   - 6.1 now gives the report's full definition of a critical flag.
 - **Q3, E2 questions (Suruchi).** App. D has the exact wording of all 14 questions. One of the five D3 runs was done by hand in the app; the caption of Table 3 says so.
 - **Q10, airspace data in E1 (Maria).** Confirmed: test-data mode does not download the airspace files but needs a local copy, which the test machine evidently lacked. 7.1 no longer says "probably".
@@ -76,16 +102,16 @@ The red tags in the PDF, such as `[TODO: Q4]`, point to the questions below. The
 
 ## Changes on 17 Dec (Christoph's answers and review)
 
-- **Q5, A2UI vs. AG-UI.** 4.4 now says that the prototype uses AG-UI with CopilotKit because it worked well with the Angular frontend and the Pydantic AI backend. The app's own code uses no A2UI.
+- **Q5, A2UI vs. AG-UI.** The paper says (since 22 Dec in 5.1) that the prototype uses AG-UI with CopilotKit because it worked well with the Angular frontend and the Pydantic AI backend. The app's own code uses no A2UI.
   - Outside the paper: `docs/project/meetings.md` still lists A2UI as the decision, and `app/README.md:233` mentions "the A2UI map component".
 - **Q7, consent.** All eight interview consent forms are signed. Outside the paper, `CLAUDE.md` (line 28) and `docs/project/interview-guide.md` §2.1 still say 4 of 8.
 - **Q8, recruitment.** Section 9 uses Christoph's wording.
-- **Q13, commit count.** App. I gives the count and its scope. As of 21 Dec, 45 of the 64 commits on all pushed branches name Claude as co-author (on `main`: 37 of 56).
+- **Q13, commit count.** The GenAI statement (now App. H) gives the count and its scope. As of 21 Dec, 45 of the 64 commits on all pushed branches name Claude as co-author (on `main`: 37 of 56).
 - **Q17, H4.** No rerun of E2. The former H4 is dropped, and the pilots' hypothesis, formerly H5, is now H4.
 - **Q18, builds.** No E2 fix is implemented on `main`, so the paper presents the fixes as recommendations. E1 and E2 cannot have run on `feat/track-validation`, which lacks the model and prompt menus.
 - **Q20, the pilots' twelve questions.** Not used in E1 or E2. The draft's wording is right.
 - **Table 1.** Checked against the code; three cells are more precise. The time window is right: 09:00–18:00 Swiss time.
-- **5.5, local model.** New: an environment variable (`PARA_MODEL`) switches the agent to a local Ollama model.
+- **Local model.** An environment variable (`PARA_MODEL`) switches the agent to a local Ollama model. Since 22 Dec this is in 4.4 and App. B.
 - **7.1, cost ratio.** The ratio is right. At list prices Opus 5.5 costs 40 times as much per token as Haiku 5.5, and the measured ratios are 35.4 to 37.8. "About 10 times" fits other model pairs.
 
 ## Decisions already made
@@ -93,7 +119,7 @@ The red tags in the PDF, such as `[TODO: Q4]`, point to the questions below. The
 - E3 is reported from the session notes only. There are no ratings, times or SUS scores.
 - No expert gold standard was collected. The paper describes what we did and names a comparison with instructors' plans as future work (Q22).
 - The prototype is described independently of any version, and the findings concern "the design as tested". Fixes proposed in E2 appear as recommendations, not as implemented changes.
-- Format: ACM `acmart`, two-column `sigconf` with a single-column appendix, no figures.
+- Format: ACM `acmart`, two-column `sigconf` with a single-column appendix and one figure, a screenshot of the app.
 - Author order: alphabetical by surname (Q1).
 - Four hypotheses, and none for RQ2 (Q17).
 - The paper is edited in the repo, in `paper/` (Q12).
@@ -111,14 +137,15 @@ The red tags in the PDF, such as `[TODO: Q4]`, point to the questions below. The
 
 - The ACM article number is still missing for `vaithilingam2024dynavis` (CHI '24).
 - `pott2026taxonomy` (ECIS 2026): nobody has read the PDF yet. Don't name its taxonomy dimensions until someone has.
-- App. H: the terms for the ECMWF IFS data (CC BY 4.0) and the Météo-France AROME data (Etalab Open Licence) were looked up on 21 Dec on the providers' sites.
+- App. G (data sources): the terms for the ECMWF IFS data (CC BY 4.0) and the Météo-France AROME data (Etalab Open Licence) were looked up on 21 Dec on the providers' sites.
 
 ## What has been checked
 
 - **E1:** tokens, costs, scores and flags against Maria's report of 29 Nov 2026; the critical flags also against the tool results, rebuilt offline from the app code (21 Dec).
 - **E2:** the counts per question against Suruchi's report of 30 Nov 2026 and her answers of 19 Dec. The föhn day was also rebuilt offline from the app code and test data (21 Dec): 21 launches fit, 49 with limits of 50/60 km/h, and 8 for D9.
   - D2: the report records 0 fitting launches. The rebuild gives 0 for the canton of Glarus and 2 within 25 km of Glarus, so the search in the test probably covered the canton.
-- **E3:** quotes and themes against the session notes (Eval-1 and Eval-2).
+- **E3:** quotes and themes against the session notes (Eval-1 and Eval-2); dates, model, prompt and data mode from Christoph's answers of 22 Dec.
 - **References:** every entry against the publisher's or the official record, and its claim against the abstract or full text. [literature.md](literature.md) lists the details.
 - **System description:** Table 1, the launch counts in 5.2 and the two design decisions after the table against the app code on `main` (17 Dec).
 - **Changes of 17 and 21 Dec:** an independent review by separate AI agents (21 Dec) had 59 findings; 57 were confirmed, fully or in part, and are applied. The cuts made after it and the changes from the Google Sheet were proofread, but not reviewed independently.
+- **Changes of 22 Dec:** four separate AI agents checked them (facts, completeness, reading flow, Figure 1), and four more tried to refute what they found. All 35 findings, some of them the same, were confirmed, fully or in part, and are applied. The wording that merges several findings was checked against the app code, but not reviewed again.

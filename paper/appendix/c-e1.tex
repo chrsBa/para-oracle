@@ -1,6 +1,8 @@
 \section{E1: Scenarios, Scoring and All Runs}
 \label{app:e1}
 
+\emph{Setting.} The runs took place in late November 2026 in test-data mode (Section~\ref{sec:evaluation}). The messages name Tuesday, 1 December 2026, which stands for the Tuesday of the synthetic week.
+
 \subsection{User messages (verbatim)}
 
 \emph{S01 Interlaken: clouds and plan}
@@ -28,7 +30,7 @@ Section~\ref{sec:e1-method} defines grounding and critical flags. Task completio
 
 {\footnotesize
 \begin{xltabular}{\linewidth}{@{}l l r r c c c X@{}}
-  \caption{All 16 scored E1 runs. Sonnet with the short prompt (S01) is a supplemental run. The nine Haiku runs were also replayed without scoring, and the example reply comes from such a replay; E1 cost about USD~1.05 in total.}
+  \caption{All 16 scored E1 runs. Sonnet with the short prompt (S01) is a supplemental run. The nine Haiku runs were also replayed without scoring; E1 cost about USD~1.05 in total.}
   \label{tab:e1-all}\\
     \toprule
     Scen. & Model / prompt & Tokens in & Tokens out & Cost (USD) & Task & Ground. & Observation (critical flag in bold) \\
@@ -60,21 +62,11 @@ Section~\ref{sec:e1-method} defines grounding and critical flags. Task completio
 \end{xltabular}
 }
 
+The full replies of eight Haiku replays and of the Opus run in S03 are in the supplementary material (folder ``02 User and Interview Data'') \todo{add Maria's report and the transcripts to the ZIP}.
+
 \subsection{The three critical flags}
 All three concern Sonnet; Table~\ref{tab:e1-all} gives the observations from the E1 report in bold.
 
 \emph{S03 Lugano.} The hike \& fly data give the launch's directions as ``360°'', which the tool reads as all directions, so the launch fitted. The narrow north sector was Sonnet's own reading.
 
 \emph{S01 Interlaken.} These two flags are uncertain. The airspace data had not loaded, but the launch-site data that the tools return for Interlaken include a remark on an emergency landing field: it lies in the restricted zone of the Interlaken heliport, and flying in the ``violet'' airspaces is forbidden. Sonnet may have passed on this remark rather than invented the details. We noticed this only while writing the paper, so the tables give the scores and flags as reported.
-
-\subsection{Example reply}
-The reply of Haiku with the short prompt in S01 (replay), shortened only where marked:
-\begin{systext}
-I’ve added 1 Chalet, 1310 m (Beatenberg, Interlaken area) to your plan for Tuesday 1 December, and the cloud cover layer is on the map. The search found 11 SHV/FSVL launch sites and 1 hike & fly route that fit 10:00–15:00. Chalet is a beginner-rated (Leicht) launch that fits every hour, with the mean wind at 10.5 km/h at most and gusts at 16.9 km/h at most, from about 316°.
-• Airspace was not checked. The airspace data failed to load, so you must check airspace, DABS and NOTAMs yourself before flying.
-• Föhn: the check flagged no föhn for the day, but that is not the same as no föhn. Check the MeteoSwiss föhn bulletin and the live wind on site.
-[...]
-The model wind and cloud base at the launch are checked, but thermals, valley wind and visibility are not. The thresholds are team heuristics that no experienced pilot has reviewed yet. Would you like me to plan the route from your start point?
-\end{systext}
-
-The full replies of eight Haiku replays and of the Opus run in S03 are in the supplementary material (folder ``02 User and Interview Data'') \todo{add Maria's report and the transcripts to the ZIP}.

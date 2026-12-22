@@ -1,18 +1,20 @@
 \section{The Para-Oracle System}
 \label{sec:system}
 
-Para-Oracle shows a chat beside a map of Switzerland. A pilot asks, for example,
-\begin{systext}
-Where can I fly near Interlaken on Tuesday between 10 and 3?
-\end{systext}
-and the assistant answers with a short text, cards and map changes.
+\begin{figure*}[t]
+  \setlength{\fboxsep}{0pt}%
+  \fcolorbox{black!35}{white}{\includegraphics[width=\dimexpr\linewidth-2\fboxrule\relax]{figures/app.png}}
+  \caption{Para-Oracle's answer to a question about a Thursday, with synthetic test data, Haiku~5.5 and the standard prompt (the app's top bar is cropped). The chat shows the question, the search card and the reply; the number before a launch's name is its number on the launch-site poster. The map shows fitting launches in green and the others in grey, the wind as arrows and, after a click on the first launch, its card and landings~(L).}
+  \Description{Screenshot of the app. On the left, a chat with the pilot's question, a card headed ``16 of 28 launches fit'' that lists three launches, a two-sentence reply, and a disclaimer below the input field. On the right, a map of the area around Interlaken with green and grey launch symbols, blue wind arrows, three purple landing symbols connected to the selected launch, the card of that launch and a time bar.}
+  \label{fig:app}
+\end{figure*}
 
 \subsection{Architecture}
-Para-Oracle has a frontend and a backend (versions in Appendix~\ref{app:tools}):
+Para-Oracle (Figure~\ref{fig:app}) has a frontend and a backend (versions in Appendix~\ref{app:tools}):
 \begin{itemize}
   \item \emph{Frontend.} An Angular application with a CopilotKit chat and a MapLibre map on the swisstopo base map.
-  \item \emph{Backend.} A FastAPI service that runs a Pydantic AI agent~\cite{pydanticai2026}. The agent ran on Claude Haiku~5.5 by default, with Sonnet~5.5 and Opus~5.5 for comparison~\cite{anthropic2026models}.
-  \item \emph{Communication.} The two communicate over the AG-UI protocol~\cite{agui2026}, which streams text, tool calls and tool results as events and carries the shared plan and custom events for the map.
+  \item \emph{Backend.} A FastAPI service that runs a Pydantic AI agent~\cite{pydanticai2026}. The agent ran on Claude Haiku~5.5 by default, with Sonnet~5.5 and Opus~5.5 as alternatives~\cite{anthropic2026models}.
+  \item \emph{Communication.} The two communicate over the AG-UI protocol~\cite{agui2026}, which streams text, tool calls and tool results as events and carries the shared plan and custom events for the map. We chose it because CopilotKit's tool-call rendering worked well with our Angular frontend and Pydantic AI backend.
 \end{itemize}
 
 \subsection{Deterministic core: data and checks}
@@ -30,7 +32,7 @@ The main tool, \texttt{find\_launch\_sites}, checks every launch $\ell$ hour by 
   \mathrm{fit}(\ell, h) &\iff \text{every rule passes for launch } \ell \text{ at hour } h,\\
   \mathrm{fit}(\ell) &\iff \mathrm{fit}(\ell, h) \text{ for at least one hour } h \text{ in the time window.}
 \end{align*}
-Fitting launches are sorted by their number of fitting hours, most first.
+Fitting launches are sorted by their number of fitting hours, most first, and ties by name.
 
 \begin{table*}[t]
   \caption{Hourly rules of the launch search. Föhn and airspace produce warnings but never remove a launch.}
@@ -69,25 +71,22 @@ All thresholds are team heuristics and are labelled as such in the code, the too
 The agent has 17 tools for launch sites, the plan, wind, airspace, clouds, routes and the device location (Appendix~\ref{app:tools}). The work is divided as follows:
 \begin{itemize}
   \item \emph{The model decides} which tools to call with which arguments (date, region or place, the pilot's limits), which of the sorted launches to name and how to word the warnings, and it replies in the pilot's language.
-  \item \emph{The code computes} all values and decides which launches fit. Map data bypass the model: hourly arrays and photos go straight to the browser, so the model can change the map only through its tool calls.
+  \item \emph{The code computes} all values and decides which launches fit; unit tests check this logic with a stub model. Map data bypass the model: hourly arrays and photos go straight to the browser, so the model can change the map only through its tool calls.
 \end{itemize}
 
-The system prompt (Appendix~\ref{app:prompts}; model settings in Appendix~\ref{app:tools}) asks for replies of two to four sentences in which föhn, thunderstorm hours, airspace danger, a low cloud base and anything that was not checked come before anything else about a launch. When data are missing, the model is to name official sources such as MeteoSwiss, DABS and notices to airmen (NOTAMs), and it is told:
-\begin{systext}
-[...] Never give a bare go or no-go. When something is uncertain or missing, say so, and lean towards "don't fly yet, check again".
-\end{systext}
+The system prompt (Appendix~\ref{app:prompts}; model settings in Appendix~\ref{app:tools}) asks for short replies that put the most serious warnings, and any check that returned an error, before everything else about a launch. When data are missing, the model is to name official sources, and it must never give a bare go or no-go.
 
 \subsection{The generative interface}
 \label{sec:system-ui}
-The model composes its answer from prebuilt components. Five tools render as cards in the chat through CopilotKit's tool-call rendering:
+The model composes its answer from a short text, prebuilt cards in the chat and changes on the map (Figure~\ref{fig:app}). Five tools render as cards:
 \begin{itemize}
-  \item a \emph{search card} has the headline \ui{N of M launches fit} and shows the föhn banner and the best three launches;
-  \item a \emph{launch card} opens with \ui{Fits 10:00-14:00} or \ui{No fitting hour}, then the wind or the reason a launch fails, and the alerts;
-  \item \emph{route and proposal cards} show trips and plan changes.
+  \item a \emph{search card} has the headline \ui{N of M launches fit} and shows the first three fitting launches, plus a föhn banner if föhn is possible or was not checked;
+  \item a \emph{launch card} opens with \ui{Fits 10:00-15:00} or \ui{No fitting hour}, then the wind or the reason a launch fails, and the alerts (DG3);
+  \item \emph{route and proposal cards} show trips (DG5) and plan changes.
 \end{itemize}
-Other tools change the map: they colour launches (green fits, grey does not) and draw landings, routes, hiking trails, clouds or airspace. Cards fold once the pilot moves on, but föhn, thunderstorm, airspace-danger and low-cloud alerts never fold away.
+Several tools also change the map: they colour launches (green fits at the hour shown, grey does not) and draw landings, routes, hiking trails, clouds or airspace. Search, launch and route cards fold once the pilot moves on: a folded search card keeps its föhn banner, and a folded launch card shows its name, verdict and wind.
 
-The plan is the pilot's own. A plan window holds only their decisions (day, launch, landing, way there and a checklist). The agent can propose a change as a card that the pilot confirms. When the pilot asks for a change in words, the app applies it at once and offers \ui{Undo}.
+The plan is the pilot's own (DG4). A plan window holds only their decisions (day, launch, landing, way there and a checklist). The agent can propose a change as a card that the pilot confirms. When the pilot asks for a change in words, the app applies it at once and offers \ui{Undo}.
 
 The launch card's details name the data source and fetch time. When a service fails, the tool result names what was not checked, for example:
 \begin{systext}
@@ -97,9 +96,3 @@ A disclaimer is always visible under the chat:
 \begin{systext}
 This briefing may be incomplete or even incorrect. The user is responsible to verify all presented information. All liability is disclaimed.
 \end{systext}
-
-\subsection{Development instruments}
-\label{sec:system-dev}
-A \emph{test-data switch} replaces most outside services with a synthetic week whose weather depends only on the weekday; apart from one airspace error message, the tool results do not reveal that the data are synthetic.
-
-Development-only menus switch models and prompts, a counter estimates the cost of a chat, and a setting switches the agent to a local model (Appendix~\ref{app:tools}). Unit tests check the deterministic logic with a stub model.
