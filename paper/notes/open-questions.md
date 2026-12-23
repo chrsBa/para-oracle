@@ -1,6 +1,6 @@
 # Open questions for the paper draft
 
-_Last updated 22 Dec 2026. Sources: the draft of 22 Dec; the answers in the team's Google Sheet "Open questions" (21 and 22 Dec); the earlier answers ([Christoph and Maria](question-answers-CB.md), [Andy](question-answers-AD.md), [Suruchi](question-answers-ST.md)) and review notes ([CB](review-notes-CB.md), [AD](review-notes-AD.md), [AD, round 2](review-notes-AD-v2.md), [ST](review-notes-ST.md)); checks in the app code on `main` (last app commit `559079c`), the data, the git history, Maria's E1 report and the full text of Wilkes et al. (2022)._
+_Last updated 23 Dec 2026. Sources: the draft of 22 Dec; the answers in the team's Google Sheet "Open questions" (21 and 22 Dec) and Christoph's later word on the E3 build (22 Dec); the earlier answers ([Christoph and Maria](question-answers-CB.md), [Andy](question-answers-AD.md), [Suruchi](question-answers-ST.md)) and review notes ([CB](review-notes-CB.md), [AD](review-notes-AD.md), [AD, round 2](review-notes-AD-v2.md), [ST](review-notes-ST.md)); checks in the app code on `main` (last app commit `559079c`), the data, the git history, Maria's E1 report and the full text of Wilkes et al. (2022)._
 
 The red tag in App. C of the PDF belongs to Q14 below. The paper is edited in the repo, in `paper/` (Q12).
 
@@ -9,7 +9,6 @@ The red tag in App. C of the PDF belongs to Q14 below. The paper is edited in th
 | # | Question | Where in the paper | Who can answer |
 |---|---|---|---|
 | Q24 | Do Sonnet's two critical flags near Interlaken (S01) stand? The report calls the "violet airspaces" and the "heliport restricted-zone detail" unsupported, but our own launch-site data contain both (details below). If Sonnet only repeated them, both flags and both grounding scores of 3 need a second look. Do the original replies still exist? Which Claude model helped with the scoring, and did your review change any score? | 6.1, 7.1, App. C | Maria |
-| Q18 | Follow-up: you say that the E3 build had no differences from `main`. The unmerged branch `feat/track-validation` does differ, though: since 20 Nov it has prompt v11 as default and three extra launch checks (wind above the launch, nearest landing, lee). Did the sessions run on `main` or on that branch? The paper assumes `main`. Are "P1" and "P2" in your answers our U1 and U2? And why did the pilots use Opus, although Haiku is the default and did best in E1? Readers may ask, and half a sentence in 6.3 would answer it. | 6.3, App. E | Christoph |
 | Q14 | Who prepares the interaction video (max 3 min) and the ZIP (01–04)? The ZIP needs Maria's E1 report and transcripts (tag in App. C) and the E2 transcripts, which Suruchi can rebuild from her session log. | App. C | team |
 
 **Details for Q24.** The remark on Interlaken's emergency landing "C Flugplatz" ([sites.json:1830](../../output/sites.json)) says that the landing lies in the restricted zone of the Interlaken heliport and that flying in the violet airspaces is forbidden. The tools pass landing remarks to the model (`describe_landing` in `launch_sites.py`). To see it, open the details of the launch "1 Chalet" in the app.
@@ -22,9 +21,15 @@ The red tag in App. C of the PDF belongs to Q14 below. The paper is edited in th
 
 | # | Answer | What changed |
 |---|---|---|
-| Q4 | The sessions were on 26 and 29 Nov, with Opus, the standard prompt and live data. U1 and U2 are two of the eight interviewees. | 6.3 and App. E say so. The abstract, 8.1, 8.2 and 9 now keep apart that E2 tested Haiku and that the pilots used Opus. Section 9 adds that both pilots judged a prototype partly built on their own interviews. |
-| Q18 | No differences from `main`. | Nothing to change, but see the follow-up above. |
-| – | The quote "Hell yeah, please publish." belongs to the first pilot. | Nothing to change (U1). |
+| Q4 | The sessions were on 26 and 29 Nov, with Opus, the standard prompt (but see Q18) and live data. U1 and U2 are two of the eight interviewees. | 6.3 and App. E say so, except for the prompt. The abstract, 8.1, 8.2 and 9 now keep apart that E2 tested Haiku and that the pilots used Opus. Section 9 adds that both pilots judged a prototype partly built on their own interviews. |
+| Q18 | First answer: no differences from `main`. Later the same day: the sessions probably ran on the branch `feat/track-validation`. | On the two days, that branch had a stricter launch search than `main` and no model and prompt menus (details below). So the paper no longer says that E3 used the standard prompt (6.3, 8.1, App. A and E) or that both models got the same "fitting" labels (8.1). Lukas decided on 23 Dec to leave the stricter search out of the paper. |
+| – | "P1" and "P2" in the sheet's answers are U1 and U2 in the paper. The quote "Hell yeah, please publish." belongs to the first pilot. | Nothing to change (U1). |
+| – | Lukas: say that the pilots used Opus, without discussing the choice. | 5.1 and App. B list the three models without naming a default. |
+
+**The branch of Q18 compared with `main`** (`cf1bd48`, the state on 26 and 29 Nov, against `559079c`):
+- Two more checks rule out an hour: the wind 100, 200 or 500 m above the launch, and the wind and gusts at the nearest landing. A third one only warns of lee. They ran in every search, and the default prompt, v11, has rules for them.
+- On the föhn day of E2, the branch finds no fitting launch with the default limits (`main`: 21) and 22 with limits of 50/60 km/h (`main`: 49). On the calmer days both find the same number. How much they differed on the pilots' days can't be checked, because the sessions used live forecasts.
+- The branch had no menus for model and prompt in the top bar. If the pilots' app showed them, it was `main`.
 
 **Andy's second review**
 
@@ -69,7 +74,8 @@ The red tag in App. C of the PDF belongs to Q14 below. The paper is edited in th
 - the E1 answers were not checked exhaustively, and E2 had no separate grading prompt;
 - the E3 notes don't record the pilots' flying experience;
 - shallow föhn was not tested;
-- prompt v11 exists on an unmerged branch (needed again if Q18 shows that E3 ran on it);
+- a stricter launch search and prompt v11 exist on an unmerged branch, on which E3 probably ran (Q18);
+- which model is the app's default (Haiku; 22 Dec);
 - the mock-up for the mid-term pitch and what changed after it (22 Dec);
 - what the E1 report leaves out, and that the terms of DABS and hikeandfly.com are not recorded.
 
@@ -144,7 +150,7 @@ The red tag in App. C of the PDF belongs to Q14 below. The paper is edited in th
 - **E1:** tokens, costs, scores and flags against Maria's report of 29 Nov 2026; the critical flags also against the tool results, rebuilt offline from the app code (21 Dec).
 - **E2:** the counts per question against Suruchi's report of 30 Nov 2026 and her answers of 19 Dec. The föhn day was also rebuilt offline from the app code and test data (21 Dec): 21 launches fit, 49 with limits of 50/60 km/h, and 8 for D9.
   - D2: the report records 0 fitting launches. The rebuild gives 0 for the canton of Glarus and 2 within 25 km of Glarus, so the search in the test probably covered the canton.
-- **E3:** quotes and themes against the session notes (Eval-1 and Eval-2); dates, model, prompt and data mode from Christoph's answers of 22 Dec.
+- **E3:** quotes and themes against the session notes (Eval-1 and Eval-2); dates, model and data mode from Christoph's answers of 22 Dec. The branch of Q18 was compared with `main` in the code, and the launch search of both was run on the synthetic week (23 Dec).
 - **References:** every entry against the publisher's or the official record, and its claim against the abstract or full text. [literature.md](literature.md) lists the details.
 - **System description:** Table 1, the launch counts in 5.2 and the two design decisions after the table against the app code on `main` (17 Dec).
 - **Changes of 17 and 21 Dec:** an independent review by separate AI agents (21 Dec) had 59 findings; 57 were confirmed, fully or in part, and are applied. The cuts made after it and the changes from the Google Sheet were proofread, but not reviewed independently.

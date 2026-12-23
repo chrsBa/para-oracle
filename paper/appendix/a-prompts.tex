@@ -1,7 +1,7 @@
 \section{Prompts and Their Evolution}
 \label{app:prompts}
 
-This appendix documents the agent's system prompt: its versions (\ref{app:prompts-versions}), the techniques it uses (\ref{app:prompts-techniques}), the short and long variants tested in E1 (\ref{app:prompts-variants}), the prompt text outside the system prompt (\ref{app:prompts-other}) and the full text of the evaluated prompts (\ref{app:prompts-text}).
+This appendix documents the agent's system prompt: its versions (\ref{app:prompts-versions}), the techniques it uses (\ref{app:prompts-techniques}), the short and long variants tested in E1 (\ref{app:prompts-variants}), the prompt text outside the system prompt (\ref{app:prompts-other}) and the full text of the short, standard and long prompts (\ref{app:prompts-text}).
 
 Each version was committed once as a new file and never edited afterwards, so the history below lists every version on the main branch. Word counts come from \texttt{wc -w}; dates are commit dates in 2026. Model and parameter settings are in Appendix~\ref{app:tools}.
 
@@ -9,7 +9,7 @@ Each version was committed once as a new file and never edited afterwards, so th
 \label{app:prompts-versions}
 
 \begin{table}[H]
-  \caption{Versions of the system prompt. v10 is the standard prompt, used in all three studies; v10-short and v10-long are the variants compared in E1.}
+  \caption{Versions of the system prompt. v10 is the standard prompt, used in E1 and E2; v10-short and v10-long are the variants compared in E1.}
   \label{tab:prompt-versions}
   \small
   \begin{tabularx}{\linewidth}{@{}l l r X@{}}
@@ -131,7 +131,7 @@ Check my plan again with the latest forecast: does it still fit, and what should
 \end{systext}
 \end{itemize}
 
-\subsection{Full text of the evaluated prompts}
+\subsection{Full text of the short, standard and long prompts}
 \label{app:prompts-text}
 The prompts are reproduced as stored, including Markdown backticks around tool and field names, with line numbers added in the margin.
 

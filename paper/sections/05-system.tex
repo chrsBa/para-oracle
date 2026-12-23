@@ -13,7 +13,7 @@
 Para-Oracle (Figure~\ref{fig:app}) has a frontend and a backend (versions in Appendix~\ref{app:tools}):
 \begin{itemize}
   \item \emph{Frontend.} An Angular application with a CopilotKit chat and a MapLibre map on the swisstopo base map.
-  \item \emph{Backend.} A FastAPI service that runs a Pydantic AI agent~\cite{pydanticai2026}. The agent ran on Claude Haiku~5.5 by default, with Sonnet~5.5 and Opus~5.5 as alternatives~\cite{anthropic2026models}.
+  \item \emph{Backend.} A FastAPI service that runs a Pydantic AI agent~\cite{pydanticai2026}. The agent can run on Claude Haiku~5.5, Sonnet~5.5 or Opus~5.5~\cite{anthropic2026models}.
   \item \emph{Communication.} The two communicate over the AG-UI protocol~\cite{agui2026}, which streams text, tool calls and tool results as events and carries the shared plan and custom events for the map. We chose it because CopilotKit's tool-call rendering worked well with our Angular frontend and Pydantic AI backend.
 \end{itemize}
 
