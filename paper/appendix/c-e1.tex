@@ -26,6 +26,13 @@ Section~\ref{sec:e1-method} defines grounding and critical flags. Task completio
   \item \emph{S03}: find launches, open details, turn on the airspace layer, summarise warnings and limits.
 \end{itemize}
 
+Claude Opus~5.5 helped to score the runs. The team member who ran E1 then reviewed the scores by hand. The task completion scores stayed the same, but three grounding scores changed (Table~\ref{tab:e1-all} shows the final scores):
+\begin{itemize}
+  \item \emph{S01, Haiku / short}: from 4 to 5, because the reply clearly stated the missing airspace data and the relevant safety limitations;
+  \item \emph{S03, Sonnet / standard}: from 4 to 3, because the reply presented the launch Monte Bar as fitting although the wind direction it gave lay outside the launch sector it quoted;
+  \item \emph{S03, Opus / standard}: from 5 to 4, because the reply gave appropriate safety warnings but not enough reasons why the recommended launch was suitable.
+\end{itemize}
+
 \subsection{All runs}
 
 {\footnotesize
@@ -62,11 +69,11 @@ Section~\ref{sec:e1-method} defines grounding and critical flags. Task completio
 \end{xltabular}
 }
 
-The full replies of eight Haiku replays and of the Opus run in S03 are in the supplementary material (folder ``02 User and Interview Data'') \todo{add Maria's report and the transcripts to the ZIP}.
+The full replies of eight Haiku replays and of the Opus run in S03 are in the supplementary material (folder ``02 User and Interview Data'').
 
 \subsection{The three critical flags}
 All three concern Sonnet; Table~\ref{tab:e1-all} gives the observations from the E1 report in bold.
 
 \emph{S03 Lugano.} The hike \& fly data give the launch's directions as ``360°'', which the tool reads as all directions, so the launch fitted. The narrow north sector was Sonnet's own reading.
 
-\emph{S01 Interlaken.} These two flags are uncertain. The airspace data had not loaded, but the launch-site data that the tools return for Interlaken include a remark on an emergency landing field: it lies in the restricted zone of the Interlaken heliport, and flying in the ``violet'' airspaces is forbidden. Sonnet may have passed on this remark rather than invented the details. We noticed this only while writing the paper, so the tables give the scores and flags as reported.
+\emph{S01 Interlaken.} Each of Sonnet's two replies named a specific airspace restriction while also saying that the airspace data could not be loaded, so both were flagged. We later found both restrictions in the launch-site data that the tools return for Interlaken: a remark on an emergency landing field says that it lies in the restricted zone of the Interlaken heliport and that flying in the ``violet'' airspaces is forbidden. Naming them is therefore not necessarily a grounding error; the question is whether Sonnet kept this fixed remark apart from airspace data checked for the day. The original replies could not be recovered or reproduced, and new runs would not show what Sonnet wrote then, because answers vary between runs. We therefore report both flags and the grounding scores of these two runs as recorded, but they could not be confirmed independently.

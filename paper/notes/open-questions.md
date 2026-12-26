@@ -1,19 +1,29 @@
 # Open questions for the paper draft
 
-_Last updated 23 Dec 2026. Sources: the draft of 22 Dec; the answers in the team's Google Sheet "Open questions" (21 and 22 Dec) and Christoph's later word on the E3 build (22 Dec); the earlier answers ([Christoph and Maria](question-answers-CB.md), [Andy](question-answers-AD.md), [Suruchi](question-answers-ST.md)) and review notes ([CB](review-notes-CB.md), [AD](review-notes-AD.md), [AD, round 2](review-notes-AD-v2.md), [ST](review-notes-ST.md)); checks in the app code on `main` (last app commit `559079c`), the data, the git history, Maria's E1 report and the full text of Wilkes et al. (2022)._
+_Last updated 26 Dec 2026. Sources: the draft of 26 Dec; Maria's answers on E1, passed on by Lukas (26 Dec); the answers in the team's Google Sheet "Open questions" (21 and 22 Dec) and Christoph's later word on the E3 build (22 Dec); the earlier answers ([Christoph and Maria](question-answers-CB.md), [Andy](question-answers-AD.md), [Suruchi](question-answers-ST.md)) and review notes ([CB](review-notes-CB.md), [AD](review-notes-AD.md), [AD, round 2](review-notes-AD-v2.md), [ST](review-notes-ST.md)); checks in the app code on `main` (last app commit `559079c`), the data, the git history, Maria's E1 report and the full text of Wilkes et al. (2022)._
 
-The red tag in App. C of the PDF belongs to Q14 below. The paper is edited in the repo, in `paper/` (Q12).
+The paper is edited in the repo, in `paper/` (Q12).
 
 ## Still open
 
 | # | Question | Where in the paper | Who can answer |
 |---|---|---|---|
-| Q24 | Do Sonnet's two critical flags near Interlaken (S01) stand? The report calls the "violet airspaces" and the "heliport restricted-zone detail" unsupported, but our own launch-site data contain both (details below). If Sonnet only repeated them, both flags and both grounding scores of 3 need a second look. Do the original replies still exist? Which Claude model helped with the scoring, and did your review change any score? | 6.1, 7.1, App. C | Maria |
-| Q14 | Who prepares the interaction video (max 3 min) and the ZIP (01–04)? The ZIP needs Maria's E1 report and transcripts (tag in App. C) and the E2 transcripts, which Suruchi can rebuild from her session log. | App. C | team |
+| Q14 | Who prepares the interaction video (max 3 min) and the ZIP (01–04)? The ZIP needs Maria's E1 report and transcripts in folder 02, because App. C says that the full replies are there. It also needs the E2 transcripts, which Suruchi can rebuild from her session log. | App. C | team |
 
-**Details for Q24.** The remark on Interlaken's emergency landing "C Flugplatz" ([sites.json:1830](../../output/sites.json)) says that the landing lies in the restricted zone of the Interlaken heliport and that flying in the violet airspaces is forbidden. The tools pass landing remarks to the model (`describe_landing` in `launch_sites.py`). To see it, open the details of the launch "1 Chalet" in the app.
-- The paper keeps the flags as reported, but calls these two uncertain, and no conclusion rests on them any more. The one Sonnet error it describes is the Lugano case, which has nothing to do with this remark.
-- The main E1 result does not change: Haiku scored 5 out of 5 in all nine runs at about 1/35 of the cost of Opus.
+## Changes on 26 Dec: Maria's answers on E1 (Q24)
+
+| Question | Answer | What changed |
+|---|---|---|
+| Do Sonnet's two critical flags near Interlaken (S01) stand? | Both replies were flagged because Sonnet gave specific airspace warnings while saying that the airspace data could not be loaded. Both details are in our launch-site data, though, so naming them is not necessarily a grounding error. Maria suggests keeping the flags as recorded and saying that they could not be confirmed independently. | 7.1 and App. C say so. The flags and the two grounding scores of 3 stay in the tables. |
+| Do the original replies still exist? | They could not be recovered or reproduced. New runs would not be evidence, because answers vary between runs. | 7.1 and App. C say so. |
+| Which Claude model helped with the scoring? | Claude Opus 5.5. | Named in 6.1, 9, App. C and App. H. Section 9 adds that Opus was also one of the tested models. |
+| Did the review change any score? | Yes, three grounding scores: Haiku / short in S01 from 4 to 5, Sonnet / standard in S03 from 4 to 3, Opus / standard in S03 from 5 to 4. Task completion stayed the same. | The tables already had the reviewed scores, so no number changes. 6.1 mentions the three changes, Section 9 says what they mean for H1 and H2, and App. C lists them with Maria's reasons. |
+
+**What the review means for the results.** All three changes favour our main E1 finding, that Haiku grounds its answers as well as the larger models at a fraction of the cost: Haiku went up, Sonnet and Opus went down. So the paper gives the scores before the review: Haiku's in 7.1, all three in Section 9 and App. C.
+- **H1 holds either way.** With the standard prompt, Haiku and Opus both had 5, 5, 5 before the review. Now Haiku has 5, 5, 5 and Opus 5, 5, 4. Only "all nine Haiku runs" (abstract, 7.1, Table 4) depends on the review: before it, eight of the nine had a 5.
+- **H2's "same scores" depends on the review.** Before it, Haiku had 4 with the short prompt and 5 with the standard prompt in S01.
+
+**The remark behind the two flags.** It belongs to Interlaken's emergency landing "C Flugplatz" ([sites.json:1830](../../output/sites.json)): the landing lies in the restricted zone of the Interlaken heliport, and flying in the violet airspaces is forbidden. The tools pass landing remarks to the model (`describe_landing` in `launch_sites.py`). To see it, open the details of the launch "1 Chalet" in the app.
 
 ## Changes on 22 Dec
 
@@ -147,7 +157,8 @@ The red tag in App. C of the PDF belongs to Q14 below. The paper is edited in th
 
 ## What has been checked
 
-- **E1:** tokens, costs, scores and flags against Maria's report of 29 Nov 2026; the critical flags also against the tool results, rebuilt offline from the app code (21 Dec).
+- **E1:** tokens, costs, scores and flags against Maria's report of 29 Nov 2026; the critical flags also against the tool results, rebuilt offline from the app code (21 Dec). The three scores that Maria's review changed match her report (26 Dec).
+- **Changes of 26 Dec:** two separate AI agents checked them (facts, consistency), and a third tried to refute what they found. Of 14 findings, 12 were confirmed, fully or in part, and are applied.
 - **E2:** the counts per question against Suruchi's report of 30 Nov 2026 and her answers of 19 Dec. The föhn day was also rebuilt offline from the app code and test data (21 Dec): 21 launches fit, 49 with limits of 50/60 km/h, and 8 for D9.
   - D2: the report records 0 fitting launches. The rebuild gives 0 for the canton of Glarus and 2 within 25 km of Glarus, so the search in the test probably covered the canton.
 - **E3:** quotes and themes against the session notes (Eval-1 and Eval-2); dates, model and data mode from Christoph's answers of 22 Dec. The branch of Q18 was compared with `main` in the code, and the launch search of both was run on the synthetic week (23 Dec).

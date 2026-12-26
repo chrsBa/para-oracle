@@ -5,11 +5,11 @@
 \label{sec:e1-results}
 All 16 runs completed all four actions, so task completion did not separate the configurations; they differed in grounding, critical flags and cost (Table~\ref{tab:e1}; all runs in Appendix~\ref{app:e1}).
 
-\emph{Grounding and critical flags.} All nine Haiku runs reached the maximum grounding score, with each of the three prompt lengths. Neither Haiku nor Opus received a critical flag, but Sonnet did in three of its four runs. In Lugano, for example, it presented a launch that the search had listed as fitting, but its own explanation put the forecast wind outside the launch sector it quoted:
+\emph{Grounding and critical flags.} All nine Haiku runs reached the maximum grounding score, with each of the three prompt lengths; the manual review (Section~\ref{sec:e1-method}) had raised the score of the short-prompt run in S01 from 4 to 5. Neither Haiku nor Opus received a critical flag, but Sonnet did in three of its four runs. In Lugano, for example, it presented a launch that the search had listed as fitting, but its own explanation put the forecast wind outside the launch sector it quoted:
 \[
   \text{forecast wind } 314^\circ \;\notin\; \text{quoted sector } 360^\circ \pm 22.5^\circ.
 \]
-The tool had read this launch's ``360°'' as all directions. The other two flags, for airspace details near Interlaken, are uncertain, because our launch-site data contain a matching remark (Appendix~\ref{app:e1}).
+The tool had read this launch's ``360°'' as all directions. The other two flags concern airspace restrictions that Sonnet named near Interlaken although the airspace data had not loaded. We report both flags as recorded, but they could not be confirmed: Sonnet may have taken the restrictions from our launch-site data, which contain both, and the original replies could not be recovered (Appendix~\ref{app:e1}).
 
 \begin{table*}[t]
   \caption{E1 results per configuration (one run per scenario; Sonnet with the short prompt only for S01). Input tokens, including cache reads and writes, are summed over all model requests of one reply; cost is the app's estimate from list prices, shown to the cent from USD~0.10 up.}
